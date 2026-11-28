@@ -89,7 +89,7 @@
     ]
   },
   "schema_version": 1,
-  "checked": "2026-11-28T11:39:20.996362+00:00",
+  "checked": "2026-11-28T19:56:47.578565+00:00",
   "sources": [
     "microsoft/winget-pkgs",
     "Homebrew/homebrew-cask",
@@ -565,7 +565,8 @@
       "expected_sha256": null,
       "sources": [
         "firmware-observation:data/discovery/firmware-frontier.json",
-        "saved-installer-index"
+        "saved-installer-index",
+        "derived-cross-platform"
       ],
       "advertised_urls": [
         "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController362.dmg"
@@ -1267,6 +1268,7 @@
       "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "derived-cross-platform"
       ],
       "advertised_urls": [
@@ -1284,6 +1286,7 @@
       "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "derived-cross-platform"
       ],
       "advertised_urls": [
@@ -1559,7 +1562,8 @@
       "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg",
       "expected_sha256": null,
       "sources": [
-        "firmware-observation:data/discovery/firmware-frontier.json"
+        "firmware-observation:data/discovery/firmware-frontier.json",
+        "derived-cross-platform"
       ],
       "advertised_urls": [
         "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg"
@@ -1577,7 +1581,8 @@
       "expected_sha256": null,
       "sources": [
         "firmware-observation:data/discovery/firmware-frontier.json",
-        "saved-installer-index"
+        "saved-installer-index",
+        "derived-cross-platform"
       ],
       "advertised_urls": [
         "https://update.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg"
@@ -1705,7 +1710,8 @@
       "expected_sha256": null,
       "sources": [
         "firmware-observation:data/discovery/firmware-frontier.json",
-        "saved-installer-index"
+        "saved-installer-index",
+        "derived-cross-platform"
       ],
       "advertised_urls": [
         "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController90.dmg"
@@ -1740,6 +1746,7 @@
       "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController901.dmg",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "derived-cross-platform"
       ],
       "advertised_urls": [
@@ -2176,6 +2183,7 @@
       "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController362.exe",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "derived-cross-platform"
       ],
       "advertised_urls": [
@@ -2858,7 +2866,8 @@
       "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController70.exe",
       "expected_sha256": null,
       "sources": [
-        "firmware-observation:data/discovery/firmware-frontier.json"
+        "firmware-observation:data/discovery/firmware-frontier.json",
+        "derived-cross-platform"
       ],
       "advertised_urls": [
         "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController70.exe"
@@ -2876,7 +2885,8 @@
       "expected_sha256": null,
       "sources": [
         "firmware-observation:data/discovery/firmware-frontier.json",
-        "saved-installer-index"
+        "saved-installer-index",
+        "derived-cross-platform"
       ],
       "advertised_urls": [
         "https://update.sonos.com/software/pc/dcr/SonosDesktopController70.exe"
@@ -3152,6 +3162,7 @@
       "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController831.exe",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "derived-cross-platform"
       ],
       "advertised_urls": [
@@ -3169,6 +3180,7 @@
       "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController831.exe",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "derived-cross-platform"
       ],
       "advertised_urls": [
@@ -3297,6 +3309,7 @@
       "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController90.exe",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "derived-cross-platform"
       ],
       "advertised_urls": [
@@ -3333,7 +3346,8 @@
       "expected_sha256": null,
       "sources": [
         "firmware-observation:data/discovery/firmware-frontier.json",
-        "saved-installer-index"
+        "saved-installer-index",
+        "derived-cross-platform"
       ],
       "advertised_urls": [
         "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController901.exe"
