@@ -4,20 +4,20 @@
   "provider": "desktop",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-11-28T02:39:06.961745+00:00",
+  "started_at": "2026-11-28T11:38:33.910019+00:00",
   "steps": [
     {
       "name": "discover_desktop_installers",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "candidates=588 available=485\n",
+      "output_tail": "candidates=600 available=497\n",
       "source_status": "partial"
     },
     {
       "name": "archive_desktop_installers",
       "status": "failed",
       "exit_code": 1,
-      "output_tail": "verified artifacts=251 attempted=32 new=13\n",
+      "output_tail": "verified artifacts=251 attempted=36 new=0\n",
       "failure_kind": "source-reported-incomplete",
       "source_status": "partial"
     },
@@ -50,6 +50,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-11-28T05:16:54.573701+00:00",
-  "next_due": "2026-11-28T06:16:54.573701+00:00"
+  "finished_at": "2026-11-28T15:38:35.205770+00:00",
+  "next_due": "2026-11-28T16:38:35.205770+00:00"
 }

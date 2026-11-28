@@ -89,7 +89,7 @@
     ]
   },
   "schema_version": 1,
-  "checked": "2026-11-28T02:39:45.465592+00:00",
+  "checked": "2026-11-28T11:39:20.996362+00:00",
   "sources": [
     "microsoft/winget-pkgs",
     "Homebrew/homebrew-cask",
@@ -129,8 +129,8 @@
   "wayback": {
     "provider": "shared-installer-history"
   },
-  "candidate_total": 588,
-  "available_total": 485,
+  "candidate_total": 600,
+  "available_total": 497,
   "candidates": [
     {
       "family": "legacy",
@@ -268,9 +268,28 @@
       "family": "legacy",
       "platform": "macos",
       "version": "classic-100",
+      "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg",
+      "expected_sha256": null,
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
+        "derived-cross-platform"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 33163261,
+      "etag": "\"df72f616475b5b357b40e652b9170def-4\""
+    },
+    {
+      "family": "legacy",
+      "platform": "macos",
+      "version": "classic-100",
       "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index",
         "derived-cross-platform"
       ],
@@ -545,6 +564,7 @@
       "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController362.dmg",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
       "advertised_urls": [
@@ -1059,9 +1079,28 @@
       "family": "legacy",
       "platform": "macos",
       "version": "classic-55",
+      "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController55.dmg",
+      "expected_sha256": null,
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
+        "derived-cross-platform"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController55.dmg"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 14915369,
+      "etag": "\"148bc69de5a772d2f9881e6460267fb9-2\""
+    },
+    {
+      "family": "legacy",
+      "platform": "macos",
+      "version": "classic-55",
       "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController55.dmg",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index",
         "derived-cross-platform"
       ],
@@ -1220,6 +1259,23 @@
       "http_status": 200,
       "content_length": 14861477,
       "etag": "\"72a05f0456cdaa183c655ee0b7fd49ea-2\""
+    },
+    {
+      "family": "legacy",
+      "platform": "macos",
+      "version": "classic-70",
+      "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg",
+      "expected_sha256": null,
+      "sources": [
+        "derived-cross-platform"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 15924934,
+      "etag": "\"7831d48414c164e3674061a9db967a15-2\""
     },
     {
       "family": "legacy",
@@ -1390,9 +1446,28 @@
       "family": "legacy",
       "platform": "macos",
       "version": "classic-81",
+      "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController81.dmg",
+      "expected_sha256": null,
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
+        "derived-cross-platform"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController81.dmg"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 24396894,
+      "etag": "\"fb082bd15707df149ea41bb423239157-3\""
+    },
+    {
+      "family": "legacy",
+      "platform": "macos",
+      "version": "classic-81",
       "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController81.dmg",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index",
         "derived-cross-platform"
       ],
@@ -1444,9 +1519,28 @@
       "family": "legacy",
       "platform": "macos",
       "version": "classic-82",
+      "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController82.dmg",
+      "expected_sha256": null,
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
+        "derived-cross-platform"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController82.dmg"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 22530244,
+      "etag": "\"0746af2278057d76e66c67bdee0bc6cc-3\""
+    },
+    {
+      "family": "legacy",
+      "platform": "macos",
+      "version": "classic-82",
       "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController82.dmg",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index",
         "derived-cross-platform"
       ],
@@ -1462,9 +1556,27 @@
       "family": "legacy",
       "platform": "macos",
       "version": "classic-831",
+      "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg",
+      "expected_sha256": null,
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 29181993,
+      "etag": "\"ee5ef9dc126d029c3ed01f6e2182fe26-4\""
+    },
+    {
+      "family": "legacy",
+      "platform": "macos",
+      "version": "classic-831",
       "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
       "advertised_urls": [
@@ -1500,6 +1612,7 @@
       "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController84.dmg",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index",
         "derived-cross-platform"
       ],
@@ -1591,6 +1704,7 @@
       "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController90.dmg",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
       "advertised_urls": [
@@ -1757,9 +1871,28 @@
       "family": "legacy",
       "platform": "windows",
       "version": "classic-100",
+      "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController100.exe",
+      "expected_sha256": null,
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
+        "derived-cross-platform"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController100.exe"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 25474480,
+      "etag": "\"31b93af49aacddad649c6b8bb9513703-4\""
+    },
+    {
+      "family": "legacy",
+      "platform": "windows",
+      "version": "classic-100",
       "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController100.exe",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index",
         "derived-cross-platform"
       ],
@@ -2537,9 +2670,28 @@
       "family": "legacy",
       "platform": "windows",
       "version": "classic-55",
+      "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController55.exe",
+      "expected_sha256": null,
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
+        "derived-cross-platform"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController55.exe"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 13688584,
+      "etag": "\"107fbac4914c7198c7fa25fb12d86e74-2\""
+    },
+    {
+      "family": "legacy",
+      "platform": "windows",
+      "version": "classic-55",
       "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController55.exe",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index",
         "derived-cross-platform"
       ],
@@ -2703,9 +2855,27 @@
       "family": "legacy",
       "platform": "windows",
       "version": "classic-70",
+      "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController70.exe",
+      "expected_sha256": null,
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController70.exe"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 14312688,
+      "etag": "\"724d7ec2a2f194f4e8e7d66479a49d00-2\""
+    },
+    {
+      "family": "legacy",
+      "platform": "windows",
+      "version": "classic-70",
       "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController70.exe",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
       "advertised_urls": [
@@ -2868,9 +3038,28 @@
       "family": "legacy",
       "platform": "windows",
       "version": "classic-81",
+      "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController81.exe",
+      "expected_sha256": null,
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
+        "derived-cross-platform"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController81.exe"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 20029544,
+      "etag": "\"2ac51eccf1832060015bca12fc1eb86c-3\""
+    },
+    {
+      "family": "legacy",
+      "platform": "windows",
+      "version": "classic-81",
       "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController81.exe",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index",
         "derived-cross-platform"
       ],
@@ -2923,9 +3112,28 @@
       "family": "legacy",
       "platform": "windows",
       "version": "classic-82",
+      "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController82.exe",
+      "expected_sha256": null,
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
+        "derived-cross-platform"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController82.exe"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 18708584,
+      "etag": "\"e8d6f23eba8f27f4b5693a6ef4c1429d-3\""
+    },
+    {
+      "family": "legacy",
+      "platform": "windows",
+      "version": "classic-82",
       "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController82.exe",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index",
         "derived-cross-platform"
       ],
@@ -2936,6 +3144,23 @@
       "http_status": 200,
       "content_length": 18708584,
       "etag": "\"e8d6f23eba8f27f4b5693a6ef4c1429d-3\""
+    },
+    {
+      "family": "legacy",
+      "platform": "windows",
+      "version": "classic-831",
+      "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController831.exe",
+      "expected_sha256": null,
+      "sources": [
+        "derived-cross-platform"
+      ],
+      "advertised_urls": [
+        "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController831.exe"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 25654752,
+      "etag": "\"b796156039d6b21d5391c1d4b293651e-4\""
     },
     {
       "family": "legacy",
@@ -2979,6 +3204,7 @@
       "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController84.exe",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index",
         "derived-cross-platform"
       ],
@@ -3106,6 +3332,7 @@
       "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController901.exe",
       "expected_sha256": null,
       "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
       "advertised_urls": [
@@ -6514,6 +6741,7 @@
       "sources": [
         "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
+        "saved-installer-index",
         "derived-cross-platform"
       ],
       "advertised_urls": [
