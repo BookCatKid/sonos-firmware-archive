@@ -4,7 +4,7 @@
   "provider": "desktop",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-11-28T19:56:10.026310+00:00",
+  "started_at": "2026-11-29T01:13:55.606236+00:00",
   "steps": [
     {
       "name": "discover_desktop_installers",
@@ -17,7 +17,7 @@
       "name": "archive_desktop_installers",
       "status": "failed",
       "exit_code": 1,
-      "output_tail": "verified artifacts=251 attempted=76 new=0\n",
+      "output_tail": "verified artifacts=251 attempted=3 new=0\n",
       "failure_kind": "source-reported-incomplete",
       "source_status": "partial"
     },
@@ -50,6 +50,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-11-28T23:56:53.844356+00:00",
-  "next_due": "2026-11-29T00:56:53.844356+00:00"
+  "finished_at": "2026-11-29T04:01:16.598043+00:00",
+  "next_due": "2026-11-29T05:01:16.598043+00:00"
 }
