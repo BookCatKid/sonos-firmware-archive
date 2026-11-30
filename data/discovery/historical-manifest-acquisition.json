@@ -9245,6 +9245,560 @@
         "checked_at": "2026-11-29T19:12:09.318024+00:00",
         "consecutive_failures": 0,
         "next_attempt_at": "2026-12-06T19:12:09.318024+00:00"
+      },
+      "e02c24ce014e0833925480634f8a79ae093cf2d952b2b59787fc433864f58637": {
+        "status": "preserved",
+        "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/update.upm",
+        "archive_capture": {
+          "timestamp": "20260828055102",
+          "digest": "ZZB4X2PGXOSER2HR3ZH4CQ5R5ARDDA5W",
+          "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+          "original_url": "http://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/update.upm"
+        },
+        "manifest": {
+          "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/update.upm",
+          "archive_capture": {
+            "timestamp": "20260828055102",
+            "digest": "ZZB4X2PGXOSER2HR3ZH4CQ5R5ARDDA5W",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "http://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/update.upm"
+          },
+          "sha256": "e89cfe7f2354f823e7e2ca8a93af1eb10de0124945045f74a517a93365d21225",
+          "bytes": 10603,
+          "metadata": {
+            "base_url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/^81.1-58074",
+            "manifest_version": "1.1",
+            "revision": "d98a2493-04c9-4fb7-b9d1-1cbe2ca5671a",
+            "system_version": "81.1-58074",
+            "default_version": "81.1-58074",
+            "warnings": [],
+            "landing_links": [
+              "https://www.sonos.com/icr2_appstore",
+              "market://details?id=com.sonos.acr2"
+            ],
+            "manifest_links": [],
+            "unresolved_links": [
+              {
+                "url": "market://details?id=com.sonos.acr2",
+                "manifest_url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/update.upm",
+                "error": "historical manifest link uses an unsupported URL"
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "version": "28.1-86141",
+              "package_model": 4,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/28.1-86141-v5.3.2-twphva-LR-1/28.1-86141-1-4.dmg",
+              "source": "image",
+              "filename": "28.1-86141-1-4.dmg",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 1,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-1.upd",
+              "source": "image",
+              "filename": "34.16-37101-1-1.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 3,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-LR-1/34.16-37101-1-3.exe",
+              "source": "image",
+              "filename": "34.16-37101-1-3.exe",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 4,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-LR-1/34.16-37101-1-4.dmg",
+              "source": "image",
+              "filename": "34.16-37101-1-4.dmg",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 5,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-5.upd",
+              "source": "image",
+              "filename": "34.16-37101-1-5.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 6,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-6.upd",
+              "source": "image",
+              "filename": "34.16-37101-1-6.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 7,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-7.upd",
+              "source": "image",
+              "filename": "34.16-37101-1-7.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 8,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-8.upd",
+              "source": "image",
+              "filename": "34.16-37101-1-8.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 9,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-9.upd",
+              "source": "image",
+              "filename": "34.16-37101-1-9.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 12,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-12.upd",
+              "source": "image",
+              "filename": "34.16-37101-1-12.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 13,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-13.upd",
+              "source": "image",
+              "filename": "34.16-37101-1-13.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 16,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-16.upd",
+              "source": "image",
+              "filename": "34.16-37101-1-16.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 17,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-17.upd",
+              "source": "image",
+              "filename": "34.16-37101-1-17.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "34.16-37101",
+              "package_model": 20,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-20.upd",
+              "source": "image",
+              "filename": "34.16-37101-1-20.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "38.9-46251",
+              "package_model": 4,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/38.9-46251-v8.1.1-mvckho-LR-1/38.9-46251-1-4.dmg",
+              "source": "image",
+              "filename": "38.9-46251-1-4.dmg",
+              "advertised_by": null
+            },
+            {
+              "version": "47.2-59120",
+              "package_model": 4,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg",
+              "source": "image",
+              "filename": "47.2-59120-1-4.dmg",
+              "advertised_by": null
+            },
+            {
+              "version": "55.1-74250",
+              "package_model": 17,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/55.1-74250-v11.0-ytwbbr-GA-1/55.1-74250-1-17.upd",
+              "source": "image",
+              "filename": "55.1-74250-1-17.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.19-46310",
+              "package_model": 8,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.19-46310-v11.12-rozcvdwa-GA-1/57.19-46310-1-8.upd",
+              "source": "image",
+              "filename": "57.19-46310-1-8.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.19-46310",
+              "package_model": 12,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.19-46310-v11.12-rozcvdwa-GA-1/57.19-46310-1-12.upd",
+              "source": "image",
+              "filename": "57.19-46310-1-12.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.19-46310",
+              "package_model": 17,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.19-46310-v11.12-rozcvdwa-GA-1/57.19-46310-1-17.upd",
+              "source": "image",
+              "filename": "57.19-46310-1-17.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.5-87010",
+              "package_model": 13,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-13.upd",
+              "source": "image",
+              "filename": "57.5-87010-1-13.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.5-87010",
+              "package_model": 14,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-14.upd",
+              "source": "image",
+              "filename": "57.5-87010-1-14.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.5-87010",
+              "package_model": 20,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-20.upd",
+              "source": "image",
+              "filename": "57.5-87010-1-20.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.5-87010",
+              "package_model": 21,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-21.upd",
+              "source": "image",
+              "filename": "57.5-87010-1-21.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.5-87010",
+              "package_model": 22,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-22.upd",
+              "source": "image",
+              "filename": "57.5-87010-1-22.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.5-87010",
+              "package_model": 23,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-23.upd",
+              "source": "image",
+              "filename": "57.5-87010-1-23.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.5-87010",
+              "package_model": 24,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-24.upd",
+              "source": "image",
+              "filename": "57.5-87010-1-24.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.5-87010",
+              "package_model": 28,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-28.upd",
+              "source": "image",
+              "filename": "57.5-87010-1-28.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "57.5-87010",
+              "package_model": 29,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-29.upd",
+              "source": "image",
+              "filename": "57.5-87010-1-29.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "64.3-21150",
+              "package_model": 3,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/64.3-21150-v13.2.3-hkzgqn-LR-1/64.3-21150-1-3.exe",
+              "source": "image",
+              "filename": "64.3-21150-1-3.exe",
+              "advertised_by": null
+            },
+            {
+              "version": "73.0-42060",
+              "package_model": 8,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/73.0-42060-v15.5-eqsrsbpq-GA-1/73.0-42060-1-8.upd",
+              "source": "image",
+              "filename": "73.0-42060-1-8.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "73.0-42060",
+              "package_model": 12,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/73.0-42060-v15.5-eqsrsbpq-GA-1/73.0-42060-1-12.upd",
+              "source": "image",
+              "filename": "73.0-42060-1-12.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "73.0-42060",
+              "package_model": 17,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/73.0-42060-v15.5-eqsrsbpq-GA-1/73.0-42060-1-17.upd",
+              "source": "image",
+              "filename": "73.0-42060-1-17.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 3,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-3.exe",
+              "source": "image",
+              "filename": "81.1-58074-1-3.exe",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 4,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-4.dmg",
+              "source": "image",
+              "filename": "81.1-58074-1-4.dmg",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 8,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-8.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-8.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 9,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-9.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-9.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 12,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-12.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-12.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 13,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-13.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-13.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 14,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-14.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-14.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 17,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-17.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-17.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 20,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-20.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-20.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 21,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-21.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-21.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 22,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-22.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-22.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 23,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-23.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-23.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 24,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-24.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-24.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 25,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-25.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-25.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 26,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-26.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-26.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 27,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-27.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-27.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 28,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-28.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-28.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 29,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-29.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-29.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 30,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-30.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-30.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 32,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-32.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-32.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 33,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-33.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-33.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 34,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-34.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-34.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 35,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-35.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-35.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 36,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-36.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-36.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 37,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-37.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-37.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 38,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-38.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-38.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 40,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-40.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-40.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 41,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-41.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-41.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 42,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-42.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-42.upd",
+              "advertised_by": null
+            },
+            {
+              "version": "81.1-58074",
+              "package_model": 49,
+              "url": "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-49.upd",
+              "source": "default-base",
+              "filename": "81.1-58074-1-49.upd",
+              "advertised_by": null
+            }
+          ],
+          "parse_error": null,
+          "fetched_from": "https://web.archive.org/web/20260828055102id_/http://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/update.upm",
+          "provenance": "independent-public-archive-replay",
+          "release_tag": "manifest-history-20260828"
+        },
+        "checked_at": "2026-11-30T11:29:22.279815+00:00",
+        "consecutive_failures": 0,
+        "next_attempt_at": "2026-12-07T11:29:22.279815+00:00"
       }
     }
   },
