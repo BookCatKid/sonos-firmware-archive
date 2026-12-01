@@ -4,13 +4,13 @@
   "provider": "google-play",
   "status": "failed",
   "executed": true,
-  "started_at": "2026-12-01T01:52:19.513565+00:00",
+  "started_at": "2026-12-01T19:08:38.223080+00:00",
   "steps": [
     {
       "name": "sweep_android_store_history",
       "status": "failed",
       "exit_code": 1,
-      "output_tail": "",
+      "output_tail": "archived com.sonos.acr@572383122\narchived com.sonos.acr@572383122\narchived com.sonos.acr2@1270401011\n",
       "failure_kind": "source-reported-incomplete",
       "source_status": "partial"
     }
@@ -28,6 +28,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-01T01:52:49.551897+00:00",
-  "next_due": "2026-12-01T02:52:49.551897+00:00"
+  "finished_at": "2026-12-01T19:32:48.728138+00:00",
+  "next_due": "2026-12-01T20:32:48.728138+00:00"
 }
