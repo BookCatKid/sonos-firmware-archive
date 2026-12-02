@@ -4,14 +4,14 @@
   "provider": "google-play-listings",
   "status": "ok",
   "executed": true,
-  "started_at": "2026-12-01T19:08:31.279217+00:00",
+  "started_at": "2026-12-02T15:35:49.746099+00:00",
   "steps": [
     {
       "name": "check_new_google_play_apps",
       "status": "ok",
-      "exit_code": 0,
-      "output_tail": "com.sonos.acr2: updated_on=Nov 11, 2026\ncom.sonos.acr: updated_on=Nov 12, 2026\nGoogle Play listings: status=ok\n",
-      "source_status": "ok"
+      "exit_code": 2,
+      "output_tail": "com.sonos.acr2: updated_on=Dec 1, 2026\ncom.sonos.acr: updated_on=Nov 12, 2026\nGoogle Play listings: status=change-detected\n",
+      "source_status": "change-detected"
     },
     {
       "name": "store-google-play-metadata",
@@ -22,6 +22,6 @@
   ],
   "errors": [],
   "pending": [],
-  "finished_at": "2026-12-01T19:08:31.927998+00:00",
-  "next_due": "2026-12-02T01:08:31.927998+00:00"
+  "finished_at": "2026-12-02T15:35:50.671070+00:00",
+  "next_due": "2026-12-02T21:35:50.671070+00:00"
 }
