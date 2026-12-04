@@ -4,13 +4,13 @@
   "provider": "release-audit",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-04T10:59:30.963790+00:00",
+  "started_at": "2026-12-04T18:59:38.630973+00:00",
   "steps": [
     {
       "name": "audit_release_assets",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "releases=191 github=10245 recorded=10149 missing=0 mismatched=0 extras=96 duplicated=82 unexplained=14\n",
+      "output_tail": "releases=191 github=10252 recorded=10149 missing=0 mismatched=0 extras=103 duplicated=88 unexplained=15\n",
       "source_status": "partial"
     }
   ],
@@ -21,6 +21,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-04T11:02:09.178798+00:00",
-  "next_due": "2026-12-04T12:02:09.178798+00:00"
+  "finished_at": "2026-12-04T19:03:09.571877+00:00",
+  "next_due": "2026-12-04T20:03:09.571877+00:00"
 }
