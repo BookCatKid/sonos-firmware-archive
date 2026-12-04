@@ -173,6 +173,25 @@ class WebArchiveTests(unittest.TestCase):
         self.assertNotIn(str(self.root), self.receipt.read_text())
         self.assertEqual(result['status'], 'ok')
 
+    def test_programming_error_fails_immediately_without_running_another_app(self):
+        captured = []
+        def capture(app, *args, **kwargs):
+            captured.append(app)
+            raise TypeError('capture implementation bug')
+        with patch.object(web, 'capture', side_effect=capture):
+            with self.assertRaisesRegex(TypeError, 'capture implementation bug'):
+                self.run_archive(('pro', 'controller'))
+        self.assertEqual(captured, ['pro'])
+
+    def test_upload_programming_error_does_not_discard_retained_capture(self):
+        with patch.object(web, 'upload_capture', side_effect=TypeError('upload implementation bug')):
+            with self.assertRaisesRegex(TypeError, 'upload implementation bug'):
+                self.run_archive()
+        import json
+        receipt = json.loads(self.receipt.read_text())
+        self.assertEqual(len(receipt['pending_captures']), 1)
+        self.assertEqual(receipt['deployments'], [])
+
     def test_retry_uploads_retained_missing_assets_without_recapturing(self):
         def fail_bundle(repository, tag, name, path):
             if name.endswith('complete.tar.gz'):

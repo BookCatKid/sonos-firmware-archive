@@ -30,6 +30,29 @@ class SitemapTests(unittest.TestCase):
             MODULE.parse_xml_sitemap(b'<html><a>gpl</a></html>')
 
 
+    def test_rate_limit_on_one_host_does_not_block_independent_sitemaps(self):
+        from argparse import Namespace
+        support = 'https://support.sonos.com/sitemap-index.xml'
+        support_extra = 'https://support.sonos.com/sitemap.xml'
+        other = 'https://www.sonos.com/sitemap.xml'
+        requested = []
+        def fetch(url):
+            requested.append(url)
+            if url == support:
+                return HttpResult(429, b'rate limited', 'text/plain', url)
+            return HttpResult(200, b'<urlset></urlset>', 'application/xml', url)
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)/'sitemaps.json'
+            args = Namespace(output=output, seed=[support, support_extra, other],
+                             recheck=False, delay=2.5)
+            with patch.object(MODULE, 'get_page', side_effect=fetch), patch.object(MODULE, 'pause'):
+                self.assertEqual(MODULE.scan(args), 0)
+            self.assertEqual(requested, [support, other])
+            report = json.loads(output.read_text())
+            self.assertEqual(report['sitemaps'][other]['state'], 'verified-xml')
+            self.assertEqual(report['sitemaps'][support]['state'], 'rate-limited')
+            self.assertNotIn(support_extra, report['sitemaps'])
+
     def test_resumable_checkpoint_does_not_trust_unverified_indexes(self):
         from argparse import Namespace
         root = 'https://www.sonos.com/sitemap.xml'

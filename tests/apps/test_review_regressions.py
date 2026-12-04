@@ -1,4 +1,5 @@
 import importlib.util
+import urllib.error
 from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
@@ -7,6 +8,38 @@ def load(name):
     spec=importlib.util.spec_from_file_location(name,next((ROOT / 'scripts').rglob(name + '.py')))
     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 class RedirectHistoryTests(unittest.TestCase):
+
+    def test_live_outage_still_checks_archived_redirects(self):
+        for name in ['discover_desktop_installers', 'discover_mobile_installers']:
+            m = load(name)
+            is_desktop = name == 'discover_desktop_installers'
+            suffix = 'exe' if is_desktop else 'apk'
+            discovered = f'https://update-software.sonos.com/software/Sonos_90.0-79210.{suffix}'
+            def head(request, *, timeout):
+                raise urllib.error.HTTPError(request.full_url, 302, 'archived redirect',
+                                             {'Location': discovered}, None)
+            opener = Mock()
+            opener.open.side_effect = head
+            with self.subTest(name=name), \
+                 patch.object(m.tls_requests, 'Session', side_effect=OSError('live network unavailable')), \
+                 patch.object(m.urllib.request, 'build_opener', return_value=opener):
+                result = (m.check_direct_redirects(include_history=True) if is_desktop
+                          else [m.resolve_latest_redirect(include_history=True)])
+            self.assertTrue(any(row['location'] == discovered and
+                                row['location_source'] in ('wayback', 'wayback-latest-redirect')
+                                for row in result), result)
+            self.assertTrue(any(row.get('error') for row in result))
+            self.assertGreater(opener.open.call_count, 0)
+
+    def test_probe_errors_do_not_hide_programming_faults(self):
+        for name in ['discover_desktop_installers', 'discover_mobile_installers']:
+            m = load(name)
+            item = {'url': 'https://update.sonos.com/software/Sonos_1.exe'}
+            with self.subTest(name=name), patch.object(m, 'open_advertised', side_effect=TypeError('coding bug')):
+                with self.assertRaisesRegex(TypeError, 'coding bug'):
+                    m.probe(item)
+            with patch.object(m, 'open_advertised', side_effect=OSError('network failed')):
+                self.assertEqual(m.probe(item)['probe_error'], 'network failed')
 
     def test_live_redirects_stop_before_requesting_private_hosts(self):
         for name in ['discover_desktop_installers', 'discover_mobile_installers']:

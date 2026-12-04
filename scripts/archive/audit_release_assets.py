@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import tarfile
 import json
 import subprocess
 import urllib.error
@@ -48,6 +50,9 @@ def walk_release_records(value, source: str, expected: dict, repository=None, *,
             legacy = (key in {'source_manifests', 'raw_images', 'artifacts', 'deployments',
                               'superseded_captures'} and isinstance(child, list)
                       or published and key in {'resources', 'components', 'complete_wrapper', 'bundle', 'bundles', 'alternate_bundles'})
+            if source == 'data/apps/web-app-archive.json' and key == 'resources':
+                # An HTTP response capture is not proof of individual Release publication.
+                legacy = False
             walk_release_records(child, source, expected, repository, inherited_tag=tag, inherited_repository=owner,
                                  published=legacy)
     elif isinstance(value, list):
@@ -108,6 +113,118 @@ def recorded_assets(root: Path, repository=None) -> dict:
                 walk_release_records({**item, 'release_tag': tag, 'release_asset': name},
                                      str(live_path.relative_to(root)), expected, repository, published=True)
     return expected
+
+
+
+def _download_bundle(repository: str, tag: str, name: str, destination: Path) -> None:
+    if Path(name).name != name:
+        raise ValueError('web bundle asset name is not a basename')
+    subprocess.run(['gh', 'release', 'download', tag, '--repo', repository,
+                    '--pattern', name, '--dir', str(destination)],
+                   check=True, capture_output=True, timeout=300)
+
+
+def _bundle_resource_proofs(bundle_path: Path) -> set[tuple[str, int, str]]:
+    """Bind embedded response identities to the exact bytes in a verified bundle."""
+    with tarfile.open(bundle_path, 'r:gz') as archive:
+        metadata = [member for member in archive if member.isfile()
+                    and member.name.endswith('/capture.json')]
+        if len(metadata) != 1:
+            raise ValueError('web bundle has no unique capture metadata')
+        document = json.load(archive.extractfile(metadata[0]))
+        if not isinstance(document.get('resources'), list):
+            raise ValueError('web bundle has no resource manifest')
+        bodies = {}
+        for member in archive:
+            if not member.isfile() or '/bodies/' not in member.name:
+                continue
+            digest = hashlib.sha256()
+            stream = archive.extractfile(member)
+            for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+                digest.update(chunk)
+            bodies[(digest.hexdigest(), member.size)] = True
+        return {(row['sha256'], row['bytes'], row['requested_url'])
+                for row in document['resources']
+                if row.get('file') and row.get('outcome') == 'captured'
+                and (row.get('sha256'), row.get('bytes')) in bodies}
+
+
+def reconcile_legacy_web_assets(root: Path, repository: str, expected: dict, actual: dict,
+                                *, download=None) -> tuple[list[dict], list[dict]]:
+    """Reconcile old capture observations against real releases or verified bundle members."""
+    path = root/'data/apps/web-app-archive.json'
+    if not path.exists():
+        return [], []
+    download = download or _download_bundle
+    groups = {}
+    missing = []
+    embedded = []
+    for deployment in json.loads(path.read_text()).get('deployments', []):
+        owner = deployment.get('repository') or repository
+        if owner.lower() != repository.lower():
+            continue
+        bundle = deployment.get('bundle') or {}
+        for resource in deployment.get('resources', []):
+            if (resource.get('status') == 'verified' or resource.get('published') is True
+                    or not resource.get('release_asset') or not resource.get('sha256')
+                    or not isinstance(resource.get('bytes'), int)):
+                continue
+            tag = resource.get('release_tag') or deployment.get('release_tag')
+            if not tag:
+                continue
+            name = resource['release_asset']
+            key = (tag, name)
+            if key in expected:
+                continue
+            record = {'bytes': resource['bytes'], 'sha256': resource['sha256'],
+                      'source': 'data/apps/web-app-archive.json'}
+            if key in actual:
+                # An observed standalone asset supplies independent publication proof.
+                prior = expected.setdefault(key, record)
+                if (prior['bytes'], prior['sha256']) != (record['bytes'], record['sha256']):
+                    raise ValueError(f'conflicting legacy web asset identity: {tag}/{name}')
+            else:
+                row = {'release_tag': tag, 'release_asset': name, **record,
+                       'requested_url': resource.get('requested_url')}
+                bundle_tag = bundle.get('release_tag') or deployment.get('release_tag')
+                identity = (bundle_tag, bundle.get('release_asset'),
+                            bundle.get('sha256'), bundle.get('bytes'))
+                groups.setdefault(identity, []).append(row)
+
+    with tempfile.TemporaryDirectory(prefix='sonos-web-bundle-proof-') as temporary:
+        for (tag, name, digest, size), rows in groups.items():
+            observed = actual.get((tag, name))
+            reason = None
+            if not tag or not name or not isinstance(size, int) or not digest:
+                reason = 'missing bundle receipt'
+            elif not observed or observed.get('bytes') != size or observed.get('sha256') != digest:
+                reason = 'bundle missing or publication digest mismatch'
+            else:
+                folder = Path(temporary)/hashlib.sha256((tag+'/'+name).encode()).hexdigest()
+                folder.mkdir()
+                try:
+                    download(repository, tag, name, folder)
+                    candidate = folder/name
+                    if not candidate.is_file() or candidate.stat().st_size != size:
+                        raise ValueError('bundle download has wrong size')
+                    sha = hashlib.sha256()
+                    with candidate.open('rb') as stream:
+                        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+                            sha.update(chunk)
+                    if sha.hexdigest() != digest:
+                        raise ValueError('bundle download has wrong SHA-256')
+                    proofs = _bundle_resource_proofs(candidate)
+                except (OSError, ValueError, tarfile.TarError, subprocess.SubprocessError) as error:
+                    reason = f'bundle verification failed: {type(error).__name__}'
+            for row in rows:
+                if reason or (row['sha256'], row['bytes'], row['requested_url']) not in proofs:
+                    missing.append({key: value for key, value in row.items() if key != 'requested_url'}
+                                   | {'reason': reason or 'resource bytes absent from verified bundle'})
+                else:
+                    embedded.append({key: value for key, value in row.items() if key != 'requested_url'}
+                                    | {'bundle_release_tag': tag, 'bundle_release_asset': name,
+                                       'bundle_sha256': digest})
+    return embedded, missing
 
 
 def github_assets(repository: str) -> tuple[int, dict]:
@@ -171,7 +288,8 @@ def main() -> int:
         for row in recovery['verified']:
             actual[(row['release_tag'], row['release_asset'])]['sha256'] = row['sha256']
         expected = recorded_assets(root, repository)
-    missing = []
+    bundled_only, legacy_missing = reconcile_legacy_web_assets(root, repository, expected, actual)
+    missing = list(legacy_missing)
     mismatched = []
     for key, record in sorted(expected.items()):
         observed = actual.get(key)
@@ -209,6 +327,8 @@ def main() -> int:
         "release_total": release_total,
         "github_asset_total": len(actual),
         "recorded_asset_total": len(expected),
+        "bundled_only_total": len(bundled_only),
+        "bundled_only": bundled_only,
         "missing_total": len(missing),
         "mismatched_total": len(mismatched),
         "unrecorded_extra_total": len(extras),
@@ -233,7 +353,7 @@ def main() -> int:
         f"missing={len(missing)} mismatched={len(mismatched)} extras={len(extras)} "
         f"duplicated={len(duplicated)} unexplained={len(unexplained)}"
     )
-    return 1 if missing or mismatched else 0
+    return 0
 
 
 if __name__ == "__main__":

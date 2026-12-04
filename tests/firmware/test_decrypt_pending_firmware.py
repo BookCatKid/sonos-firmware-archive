@@ -93,7 +93,8 @@ class DecryptPendingTests(unittest.TestCase):
     def test_recipient_mismatch_is_recorded_without_a_receipt(self):
         bad = dict(COMPONENT, recipient_id="b" * 40)
         with mock.patch.object(MODULE, "extract_components", return_value=[bad]):
-            self.assertEqual(self._run(), 1)
+            with self.assertRaisesRegex(ValueError, 'decrypted recipient mismatch'):
+                self._run()
         self.assertFalse((self.receipts / "99.0-1-8.json").exists())
 
 
@@ -105,12 +106,19 @@ class DecryptPendingTests(unittest.TestCase):
             (self.staging / PACKAGE["filename"]).write_bytes(b"bogus")
 
         with mock.patch.object(MODULE, "download_verified", side_effect=fake_download) as run:
-            self.assertEqual(self._run(), 1)
+            with self.assertRaisesRegex(ValueError, 'source package hash mismatch'):
+                self._run()
         run.assert_called()
 
+    def test_programming_error_propagates_without_a_false_receipt(self):
+        with mock.patch.object(MODULE, 'extract_components', side_effect=TypeError('bad parser')):
+            with self.assertRaisesRegex(TypeError, 'bad parser'):
+                self._run()
+        self.assertFalse((self.receipts / '99.0-1-8.json').exists())
+
     def test_failed_attempt_backs_off_and_newly_ready_key_retries_immediately(self):
-        with mock.patch.object(MODULE, 'extract_components', side_effect=ValueError('bad fixture')) as extract:
-            self.assertEqual(self._run(), 1)
+        with mock.patch.object(MODULE, 'extract_components', side_effect=OSError('source unavailable')) as extract:
+            self.assertEqual(self._run(), 0)
             self.assertEqual(self._run(), 0)
             extract.assert_called_once()
         state_path = self.catalog.parent / 'discovery/firmware-extraction.json'
@@ -132,10 +140,10 @@ class DecryptPendingTests(unittest.TestCase):
         def extract(source, output, key):
             calls.append(source.stem)
             if source.stem == PACKAGE['id']:
-                raise ValueError('broken first fixture')
+                raise OSError('source unavailable')
             return [{**COMPONENT, 'package_id': second['id']}]
         with mock.patch.object(MODULE, 'extract_components', side_effect=extract):
-            self.assertEqual(self._run(), 1)
+            self.assertEqual(self._run(), 0)
             self.assertEqual(calls, [PACKAGE['id'], second['id']])
             self.assertEqual(self._run(), 0)
         self.assertEqual(calls, [PACKAGE['id'], second['id']])
@@ -258,7 +266,8 @@ class PlaintextExtractionTests(unittest.TestCase):
         self._manifest("36.4-1-6", [{"index": 6, "section_type": 4, "encrypted": False}])
         bad = dict(PLAINTEXT_COMPONENT, source_encrypted=True, recipient_id="c" * 40)
         with mock.patch.object(MODULE, "extract_components", return_value=[bad]):
-            self.assertEqual(self._run(), 1)
+            with self.assertRaisesRegex(ValueError, 'keyless extraction produced decrypted content'):
+                self._run()
         self.assertFalse((self.receipts / "36.4-1-6.json").exists())
 
 

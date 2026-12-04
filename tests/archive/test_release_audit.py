@@ -1,5 +1,7 @@
 """Release auditing follows configured targets and verified publication state."""
 import importlib.util
+import io
+import tarfile
 import json
 import tempfile
 import unittest
@@ -24,6 +26,87 @@ def asset(name='source.bin', **extra):
 
 
 class ReleaseAuditTests(unittest.TestCase):
+    def test_legacy_web_captures_use_standalone_or_verified_bundle_evidence(self):
+        body = b'preserved historical web JavaScript'
+        other = b'published standalone stylesheet'
+        def resource(name, contents):
+            return {'status': 200, 'outcome': 'captured', 'requested_url': 'https://pro.sonos.com/'+name,
+                    'file': name, 'release_tag': 'apps-web-pro', 'release_asset': name,
+                    'sha256': hashlib.sha256(contents).hexdigest(), 'bytes': len(contents)}
+        bundled = resource('one.js', body)
+        standalone = resource('two.css', other)
+        capture = {'app': 'pro', 'resources': [bundled, standalone]}
+        def bundle_bytes(with_body=True):
+            stream = io.BytesIO()
+            with tarfile.open(fileobj=stream, mode='w:gz') as archive:
+                files = {'capture/capture.json': json.dumps(capture).encode()}
+                if with_body:
+                    files['capture/bodies/one.js'] = body
+                for name, contents in files.items():
+                    member = tarfile.TarInfo(name)
+                    member.size = len(contents)
+                    archive.addfile(member, io.BytesIO(contents))
+            return stream.getvalue()
+        payload = bundle_bytes()
+        tag, name = 'apps-web-pro', 'sonos-pro-fixture--complete.tar.gz'
+        bundle = {'release_tag': tag, 'release_asset': name,
+                  'sha256': hashlib.sha256(payload).hexdigest(), 'bytes': len(payload)}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            atomic_json(root/'data/apps/web-app-archive.json',
+                        {'deployments': [{**capture, 'release_tag': tag, 'bundle': bundle}]})
+            assets = {(tag, name): {'sha256': bundle['sha256'], 'bytes': bundle['bytes']},
+                      (tag, 'two.css'): {'sha256': standalone['sha256'], 'bytes': standalone['bytes']}}
+            expected = audit.recorded_assets(root, 'owner/archive')
+            self.assertIn((tag, name), expected)
+            self.assertNotIn((tag, 'one.js'), expected)
+            self.assertNotIn((tag, 'two.css'), expected)
+            def download(repository, release_tag, asset_name, destination):
+                self.assertEqual((repository, release_tag, asset_name),
+                                 ('owner/archive', tag, name))
+                (destination/asset_name).write_bytes(payload)
+            embedded, missing = audit.reconcile_legacy_web_assets(
+                root, 'owner/archive', expected, assets, download=download)
+            self.assertEqual(missing, [])
+            self.assertEqual([x['release_asset'] for x in embedded], ['one.js'])
+            self.assertEqual(embedded[0]['bundle_sha256'], bundle['sha256'])
+            self.assertIn((tag, 'two.css'), expected)
+            self.assertNotIn((tag, 'one.js'), expected)
+            output = root/'data/platform/audits/release-assets.json'
+            with patch.object(audit, '__file__', str(root/'scripts/archive/audit_release_assets.py')), \
+                 patch.object(audit, 'github_assets', return_value=(1, assets)), \
+                 patch.object(audit, '_download_bundle', side_effect=download), \
+                 patch('sys.argv', ['audit', '--repo', 'owner/archive', '--output', str(output)]):
+                self.assertEqual(audit.main(), 0)
+            report = json.loads(output.read_text())
+            self.assertEqual(report['bundled_only_total'], 1)
+            self.assertEqual(report['missing_total'], 0)
+            self.assertEqual(report['status'], 'ok')
+
+            # A damaged payload cannot supply proof, even with a matching
+            # release asset name and a plausible legacy resource receipt.
+            damaged = bundle_bytes(with_body=False)
+            missing_bundle = {**bundle, 'sha256': hashlib.sha256(damaged).hexdigest(),
+                              'bytes': len(damaged)}
+            atomic_json(root/'data/apps/web-app-archive.json',
+                        {'deployments': [{**capture, 'release_tag': tag, 'bundle': missing_bundle}]})
+            assets[(tag, name)] = {'sha256': missing_bundle['sha256'], 'bytes': missing_bundle['bytes']}
+            def broken(repository, release_tag, asset_name, destination):
+                (destination/asset_name).write_bytes(damaged)
+            still_expected = audit.recorded_assets(root, 'owner/archive')
+            embedded, missing = audit.reconcile_legacy_web_assets(
+                root, 'owner/archive', still_expected, assets, download=broken)
+            self.assertEqual(embedded, [])
+            self.assertEqual([x['release_asset'] for x in missing], ['one.js'])
+            with patch.object(audit, '__file__', str(root/'scripts/archive/audit_release_assets.py')), \
+                 patch.object(audit, 'github_assets', return_value=(1, assets)), \
+                 patch.object(audit, '_download_bundle', side_effect=broken), \
+                 patch('sys.argv', ['audit', '--repo', 'owner/archive', '--output', str(output)]):
+                self.assertEqual(audit.main(), 0)
+            report = json.loads(output.read_text())
+            self.assertEqual(report['missing_total'], 1)
+            self.assertEqual(report['status'], 'partial')
+
     def test_pending_capture_journals_are_not_published_asset_claims(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

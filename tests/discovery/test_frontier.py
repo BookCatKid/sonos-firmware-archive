@@ -296,7 +296,7 @@ class PreservationTests(unittest.TestCase):
             capture.write_bytes(payload)
             valid = {'url': BASE + 'good.upm', 'snapshot': str(capture), 'bytes': len(payload),
                      'sha256': hashlib.sha256(payload).hexdigest(), 'metadata': {}}
-            invalid = {**valid, 'url': BASE + 'bad.upm', 'snapshot': str(root / 'outside.upm')}
+            invalid = {**valid, 'url': BASE + 'bad.upm', 'snapshot': str(evidence / 'missing.upm')}
             candidates = [{ 'url': BASE + str(i) + '.upd', 'version': f'{i}.0-1', 'package_model': 17,
                             'filename': f'{i}.0-1-1.upd', 'available': True} for i in (1, 2)]
             state = {'manifests': [invalid, valid], 'probes': {c['url']: c for c in candidates},
@@ -322,6 +322,24 @@ class PreservationTests(unittest.TestCase):
             self.assertEqual(len(json.loads(catalog.read_text())['source_manifests']), 1)
             self.assertEqual(len(state['preservation_errors']), 2)
             self.assertEqual(operations, ['firmware', 'document'])
+
+    def test_manifest_evidence_digest_mismatch_fails_as_an_internal_invariant(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts/firmware'))
+        import discover_firmware as publisher
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            evidence = root / 'evidence'
+            evidence.mkdir()
+            path = root / 'catalog.json'
+            path.write_text(json.dumps({'packages': [], 'source_manifests': []}))
+            corrupted = evidence / 'invalid.upm'
+            corrupted.write_bytes(b'different')
+            state = {'manifests': [{'url': BASE + 'invalid.upm', 'snapshot': str(corrupted),
+                                   'bytes': 1, 'sha256': 'a'*64}], 'documents': [],
+                     'probes': {}, 'checked_urls': []}
+            with patch.object(publisher, 'archive_candidates', return_value={'errors': [], 'pending': 0}):
+                with self.assertRaisesRegex(ValueError, 'manifest capture hash mismatch'):
+                    publisher.preserve(state, path, root / 'state.json', evidence, root, 'owner/repo')
 
 
 if __name__ == '__main__':

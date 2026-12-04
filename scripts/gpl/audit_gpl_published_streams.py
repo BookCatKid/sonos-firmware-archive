@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import urllib.error
+import urllib.parse
 import sys
 from pathlib import Path
 
@@ -76,12 +77,17 @@ def run(args: argparse.Namespace, *, download=download_artifact, wait=pause) -> 
     observations = {identity(row): row[2].get('stream_integrity', {}) for row in queue}
     selected = select(queue, observations, key=identity, force=args.retry_failed)
     proofs = strong_proofs(records)
+    throttled_hosts = set()
+    storage_exhausted = False
     stats = {"selected": len(selected), "downloaded": 0, "verified": 0,
              "reused": 0, "mismatched": 0, "failed": 0, "bytes_downloaded": 0,
              "remaining_before": len(queue), "processed": 0}
     for version, name, item in selected:
         if winding_down():
             break
+        host = urllib.parse.urlsplit(item.get('fetch_url') or item.get('source_url') or '').hostname
+        if host in throttled_hosts or storage_exhausted:
+            continue
         stats['processed'] += 1
         previous = item.get('stream_integrity', {})
         valid_version(version)
@@ -142,11 +148,15 @@ def run(args: argparse.Namespace, *, download=download_artifact, wait=pause) -> 
         atomic_json(args.output / "artifacts.json", records)
         print(f"{version}/{name}: {item['stream_integrity']['state']} "
               f"{item['stream_integrity']['method']}", flush=True)
-        if item["stream_integrity"]["state"] in {"insufficient-space", "network-error", "rate-limited"} or (
-            item["stream_integrity"]["state"] == "http-error" and item["stream_integrity"].get("error", {}).get("http_status") in {429, 500, 502, 503, 504}
+        if item["stream_integrity"]["state"] == "rate-limited" or (
+            item["stream_integrity"]["state"] == "http-error"
+            and item["stream_integrity"].get("error", {}).get("http_status") == 429
         ):
-            print("stopping this batch after transient/storage failure", flush=True)
-            break
+            throttled_hosts.add(host)
+            print(f"{host}: rate limited; continuing other sources", flush=True)
+        if item["stream_integrity"]["state"] == "insufficient-space":
+            storage_exhausted = True
+            print("storage exhausted; leaving remaining downloads queued", flush=True)
         if stats["downloaded"] and item["stream_integrity"]["method"] != "sha256-equality-with-fully-verified-original-source":
             wait(args.delay)
     stats["remaining_after"] = len(pending(records, versions=set(args.version) if args.version else None))
@@ -167,12 +177,8 @@ def main() -> int:
     parser.add_argument("--retry-failed", action="store_true",
                         help="retry eligible failures immediately, bypassing their saved cooldown")
     args = parser.parse_args()
-    try:
-        run(args)
-        return 0
-    except (OSError, ValueError, KeyError, RuntimeError) as error:
-        print(f"GPL stream audit: {error}", file=sys.stderr)
-        return 1
+    run(args)
+    return 0
 
 
 if __name__ == "__main__":

@@ -27,7 +27,7 @@ def main() -> int:
                     row.get('verification', {}).get('verified') is True for row in result['artifacts'])
     print(f"hash-verified artifacts={result['artifact_total']} signature-checked={inspected} "
           f"attempted={result['attempted_this_run']} new={result['added_this_run']}")
-    return 1 if result['status'] == 'partial' else 0
+    return 0
 
 
 if __name__ == "__main__":

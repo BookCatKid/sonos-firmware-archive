@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+import subprocess
 import hashlib
 import urllib.error
 from datetime import datetime, timezone
@@ -58,7 +59,7 @@ def preserve(result, catalog_path, state_path, evidence, work, repository):
                 except urllib.error.HTTPError as error:
                     inventories[proof['release_tag']] = {} if error.code == 404 else error
                     error.close()
-                except Exception as error:
+                except (OSError, subprocess.SubprocessError) as error:
                     inventories[proof['release_tag']] = error
             if proof and isinstance(inventories[proof['release_tag']], Exception):
                 raise inventories[proof['release_tag']]
@@ -88,7 +89,7 @@ def preserve(result, catalog_path, state_path, evidence, work, repository):
                 inventories.pop(proof['release_tag'])
             register_document(catalog_path, manifest, proof)
             catalog = json.loads(catalog_path.read_text())
-        except Exception as error:
+        except (OSError, subprocess.SubprocessError) as error:
             errors.append({'source': manifest['url'], 'error': str(error)})
     errors.extend(series.errors)
     result['preservation_pending'] = archived['pending']
@@ -185,7 +186,7 @@ def main():
         catalog = json.loads(args.catalog.read_text())
         write_json(args.report, monitor_report(result, catalog, acquisition_state(archive_root), args.repository))
     print(f"manifests={len(result['manifests'])} candidates={len(result['candidates'])} checked={result['checked_this_run']} pending={len(result['pending_manifest_urls'])}")
-    return 1 if failed else 0
+    return 0
 
 
 if __name__ == '__main__':

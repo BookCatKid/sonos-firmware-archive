@@ -65,7 +65,7 @@ class LinkCoverageTests(unittest.TestCase):
         self.assertEqual(report['unattempted_total'], 0)
 
 
-    def test_the_cli_fails_on_unattempted_links_and_can_report_without_failing(self):
+    def test_cli_records_unattempted_links_as_partial_without_a_special_override(self):
         import sys
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as temporary:
@@ -74,11 +74,10 @@ class LinkCoverageTests(unittest.TestCase):
             (data/'artifacts.json').write_text(json.dumps(receipts()))
             output = data/'coverage.json'
             with patch.object(sys, 'argv', ['audit', '--data', str(data), '--output', str(output)]):
-                self.assertEqual(coverage.main(), 1)
-            self.assertEqual(json.loads(output.read_text())['unattempted_total'], 1)
-            with patch.object(sys, 'argv', ['audit', '--data', str(data),
-                                            '--output', str(output), '--allow-unattempted']):
                 self.assertEqual(coverage.main(), 0)
+            result = json.loads(output.read_text())
+            self.assertEqual(result['unattempted_total'], 1)
+            self.assertEqual(result['status'], 'partial')
 
 
 class EmptyArchiveValidationTests(unittest.TestCase):

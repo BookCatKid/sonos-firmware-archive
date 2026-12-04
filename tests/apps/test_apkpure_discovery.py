@@ -178,10 +178,10 @@ class APKPureSweepTests(APKPureSweepFixture, unittest.TestCase):
                 acquired.append(command[command.index('--variant-arch')+1])
                 self.assertEqual(command[command.index('--version-code')+1], '123')
             return types.SimpleNamespace(returncode=1, stdout='fixture unavailable')
-        self.assertEqual(self.run_sweep(acquire=acquire), 1)
+        self.assertEqual(self.run_sweep(acquire=acquire), 0)
         def outage(*args, **kwargs):
             raise StoreError('MetadataUnavailable')
-        self.assertEqual(self.run_sweep(metadata=outage, acquire=acquire), 1)
+        self.assertEqual(self.run_sweep(metadata=outage, acquire=acquire), 0)
         self.assertEqual(acquired, ['arm64-v8a', 'armeabi-v7a'])
         self.assertEqual(len(json.loads(self.ledger.read_text())['pending_selectors']), 3)
 

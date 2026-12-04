@@ -120,24 +120,18 @@ class ColdStartTargetCoverageTests(unittest.TestCase):
                     validate_metadata(root, target)
 
 
-    def test_optional_capabilities_never_block_a_target_that_can_still_work(self):
-        from unittest.mock import patch
+    def test_missing_declared_tools_fail_before_a_worker_runs(self):
         with tempfile.TemporaryDirectory() as temporary, \
              patch('sonos_firmware.platform.runner.shutil.which', return_value=None), \
              patch('sonos_firmware.platform.runner.importlib.util.find_spec', return_value=None):
             root = Path(temporary)
             registry = self.registry(root)
-            optional = [t for t in registry.values() if t.optional_capabilities]
-            self.assertTrue(optional, 'expected a target with optional capabilities')
-            for target in optional:
-                if target.capabilities:
-                    # A target with required capabilities is blocked separately.
-                    continue
+            requiring_tools = [t for t in registry.values() if t.capabilities]
+            self.assertTrue(requiring_tools)
+            for target in requiring_tools:
                 with self.subTest(target=target.name):
-                    report = run(target, root, 'fresh/archive',
-                                 environment={'GITHUB_ACTIONS': 'true'},
-                                 provider_map={target.provider: lambda c: [Step('metadata', ('fixture',))]},
-                                 execute=lambda *args: (0, 'discovered'))
-                    self.assertTrue(report['executed'])
-                    self.assertEqual(report['status'], 'ok')
-                    self.assertEqual(report['pending'], [])
+                    with self.assertRaisesRegex(RuntimeError, 'missing required capabilities'):
+                        run(target, root, 'fresh/archive',
+                            environment={'GITHUB_ACTIONS': 'true'},
+                            provider_map={target.provider: lambda c: [Step('never', ('fixture',))]},
+                            execute=lambda *args: (0, 'should not run'))

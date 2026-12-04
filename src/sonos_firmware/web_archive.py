@@ -475,7 +475,7 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
                 promote(document)
                 if capture_id == document['capture_id']:
                     resolved.add(document['app'])
-            except Exception as error:
+            except OSError as error:
                 document.update(checkpoint(document), error=str(error))
                 save()
     for app in apps:
@@ -503,8 +503,8 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
                                  'captured_total': document['captured_total'], 'gap_total': document['gap_total'],
                                  'pending_url_total': len(document['pending_urls'])}
             print(f"{app}: captured={document['captured_total']} gaps={document['gap_total']}")
-        except Exception as error:
-            observations[app] = {**checkpoint(observations.get(app)), 'status': 'failed', 'error': str(error)}
+        except OSError as error:
+            observations[app] = {**checkpoint(observations.get(app)), 'status': 'partial', 'error': str(error)}
         save()
     return state
 
@@ -543,13 +543,13 @@ def main() -> int:
         upload_capture(document, args.resume_metadata, args.repo)
         result = update_receipt(args.receipt, [document])
         print(f"{document['app']}: resumed captured={document['captured_total']} gaps={document['gap_total']}")
-        return 1 if result['status'] == 'partial' else 0
+        return 0
     if args.probe:
         print(json.dumps({"schema_version": 1, "probes": [public_probe(app) for app in apps]}, indent=2))
         return 0
     result = archive_apps(apps, args.capture_dir, args.receipt, args.repo,
                           capture_id=args.capture_id, upload=args.upload)
-    return 1 if result['status'] == 'partial' else 0
+    return 0
 
 
 if __name__ == "__main__":

@@ -264,6 +264,9 @@ def check_direct_redirects(*, include_history: bool = True) -> list[dict]:
     for name, url in DIRECT_ENDPOINTS.items():
         location = None
         source = None
+        status = None
+        live_error = None
+        history_error = None
         try:
             session = tls_requests.Session(impersonate="chrome")
             current = url
@@ -288,10 +291,8 @@ def check_direct_redirects(*, include_history: bool = True) -> list[dict]:
                     source = "live-redirect"
                     break
                 current = next_url
-        except Exception as error:
-            results.append({"name": name, "url": url, "http_status": None,
-                            "location": None, "error": str(error)})
-            continue
+        except (tls_requests.exceptions.RequestException, OSError, ValueError) as error:
+            live_error = str(error)
         if not location and include_history:
             current = f"https://web.archive.org/web/2id_/{url}"
             seen_redirects = set()
@@ -302,6 +303,7 @@ def check_direct_redirects(*, include_history: bool = True) -> list[dict]:
                     break
                 except urllib.error.HTTPError as error:
                     next_url = error.headers.get("Location")
+                    error.close()
                     if not next_url:
                         break
                     embedded = re.search(r"/web/\d+id_/(https?://.+)$", next_url)
@@ -311,10 +313,16 @@ def check_direct_redirects(*, include_history: bool = True) -> list[dict]:
                         source = "wayback-latest-redirect"
                         break
                     current = next_url
-                except Exception:
+                except (urllib.error.URLError, OSError, ValueError) as error:
+                    history_error = str(error)
                     break
-        results.append({"name": name, "url": url, "http_status": status,
-                        "location": location, "location_source": source})
+        result = {"name": name, "url": url, "http_status": status,
+                  "location": location, "location_source": source}
+        if live_error:
+            result["error"] = live_error
+        if history_error:
+            result["history_error"] = history_error
+        results.append(result)
     return results
 
 
@@ -361,7 +369,7 @@ def probe(item: dict) -> dict:
                     "etag": response.headers.get("ETag")}
     except urllib.error.HTTPError as error:
         return {**item, "http_status": error.code, "content_length": None, "etag": None}
-    except Exception as error:
+    except (OSError, ValueError) as error:
         return {**item, "http_status": None, "content_length": None,
                 "etag": None, "probe_error": str(error)}
 

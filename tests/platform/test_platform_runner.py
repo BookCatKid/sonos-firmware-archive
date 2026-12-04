@@ -27,26 +27,24 @@ class RunnerTests(unittest.TestCase):
         return {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': event, 'GITHUB_WORKFLOW_SHA': revision,
                 'GITHUB_WORKFLOW_REF': 'owner/repo/.github/workflows/archive.yml@refs/heads/main'}
 
-    def test_superseded_automatic_workflow_skips_without_overwriting_target_progress(self):
-        from unittest.mock import Mock
+    def test_changed_workflow_definition_does_not_suppress_current_worker(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            path, old = self.workflow_repo(root)
+            path, original = self.workflow_repo(root)
             path.write_text('name: corrected\n')
             self.commit_fixture(root)
-            state = root/'data/platform/targets/new-source.json'
-            state.parent.mkdir(parents=True)
-            state.write_text('{"status":"partial","pending":["retained"]}')
-            before = state.read_bytes()
-            provider = Mock(side_effect=AssertionError('obsolete workflow must not acquire'))
-            report = run(self.target(), root, 'owner/repo', environment=self.workflow_environment(old),
-                         provider_map={'fixture': provider})
-            self.assertEqual(report['status'], 'skipped')
-            self.assertFalse(report['executed'])
-            self.assertEqual(report['reason'], 'workflow definition superseded')
-            self.assertEqual(state.read_bytes(), before)
-            provider.assert_not_called()
-
+            called = []
+            def provider(context):
+                called.append('planned')
+                return [Step('current', ('fixture',))]
+            result = run(self.target(), root, 'owner/repo',
+                         environment=self.workflow_environment(original),
+                         provider_map={'fixture': provider},
+                         execute=lambda step, context, env: (0, 'current checkout runs'))
+            self.assertEqual(result['status'], 'ok')
+            self.assertTrue(result['executed'])
+            self.assertEqual(result['steps'][0]['name'], 'current')
+            self.assertEqual(called, ['planned'])
 
     def target(self, **extra):
         return Target.from_dict({'name': 'new-source', 'provider': 'fixture', 'description': 'Fixture source',
@@ -66,8 +64,11 @@ class RunnerTests(unittest.TestCase):
         def forbidden(c): raise AssertionError('must not execute')
         with tempfile.TemporaryDirectory() as temporary, patch(
                 'sonos_firmware.platform.runner.importlib.util.find_spec', return_value=None):
-            report = run(self.target(capabilities=['goopdl']), Path(temporary), 'owner/repo',
-                         environment={'GITHUB_ACTIONS': 'true'}, provider_map={'fixture': forbidden})
+            root = Path(temporary)
+            with self.assertRaisesRegex(RuntimeError, 'missing required capabilities: goopdl'):
+                run(self.target(capabilities=['goopdl']), root, 'owner/repo',
+                    environment={'GITHUB_ACTIONS': 'true'}, provider_map={'fixture': forbidden})
+            report = json.loads((root/'data/platform/targets/new-source.json').read_text())
             self.assertEqual(report['status'], 'blocked')
             self.assertFalse(report['executed'])
             self.assertEqual(report['pending'], ['goopdl'])
@@ -99,13 +100,137 @@ class RunnerTests(unittest.TestCase):
             self.assertTrue(is_due(root, target, now=finished+timedelta(hours=24)))
 
 
+    def test_partial_source_exit_is_resumable_without_failing_following_steps(self):
+        def provider(context):
+            return [Step('incomplete', ('fixture',), report=str(context.work/'source.json')),
+                    Step('after', ('fixture',))]
+        called = []
+        def execute(step, context, environment):
+            called.append(step.name)
+            if step.name == 'incomplete':
+                Path(step.report).write_text(json.dumps({'status': 'partial', 'pending': ['more']}))
+                return 0, 'source has remaining work'
+            return 0, 'finished'
+        with tempfile.TemporaryDirectory() as temporary:
+            report = run(self.target(), Path(temporary), 'owner/repo',
+                         environment={'GITHUB_ACTIONS': 'true'},
+                         provider_map={'fixture': provider}, execute=execute)
+        self.assertEqual(called, ['incomplete', 'after'])
+        self.assertEqual(report['status'], 'partial')
+        self.assertEqual([step['status'] for step in report['steps']], ['partial', 'ok'])
+        self.assertEqual(report['errors'], [])
+        self.assertEqual(report['pending'][0]['step'], 'incomplete')
+
+    def test_partial_source_only_exit_remains_partial_not_failed(self):
+        def provider(context):
+            return [Step('incomplete', ('fixture',), report=str(context.work/'source.json'))]
+        def execute(step, context, environment):
+            Path(step.report).write_text(json.dumps({'status': 'partial', 'pending': ['retry']}))
+            return 0, 'coverage incomplete'
+        with tempfile.TemporaryDirectory() as temporary:
+            report = run(self.target(), Path(temporary), 'owner/repo',
+                         environment={'GITHUB_ACTIONS': 'true'},
+                         provider_map={'fixture': provider}, execute=execute)
+        self.assertEqual(report['status'], 'partial')
+        self.assertEqual(report['steps'][0]['status'], 'partial')
+        self.assertEqual(report['errors'], [])
+
+    def test_actual_worker_fault_still_fails_and_skips_following_steps(self):
+        for report_status, output in (('failed', 'worker rejected source'),
+                                      ('partial', 'source still has queued work'),
+                                      ('partial', 'Traceback (most recent call last)\\nValueError')):
+            with self.subTest(report_status=report_status, output=output):
+                def provider(context):
+                    return [Step('broken', ('fixture',), report=str(context.work/'source.json')),
+                            Step('after', ('fixture',))]
+                called = []
+                def execute(step, context, environment):
+                    called.append(step.name)
+                    Path(step.report).write_text(json.dumps({'status': report_status}))
+                    return 1, output
+                with tempfile.TemporaryDirectory() as temporary:
+                    root = Path(temporary)
+                    report_file = root/'run-report.json'
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        run(self.target(), root, 'owner/repo',
+                            environment={'GITHUB_ACTIONS': 'true'}, report_path=report_file,
+                            provider_map={'fixture': provider}, execute=execute)
+                    report = json.loads(report_file.read_text())
+                self.assertEqual(called, ['broken'])
+                self.assertEqual(report['status'], 'failed')
+                self.assertEqual(report['errors'][0]['kind'], 'exception')
+                self.assertEqual(len(report['steps']), 1)
+                self.assertEqual(report['steps'][0]['name'], 'broken')
+
+    def test_worker_cannot_succeed_without_its_required_report(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            def provider(context):
+                return [Step('missing-report', ('fixture',), report=str(context.work/'missing.json'))]
+            root = Path(temporary)
+            with self.assertRaisesRegex(RuntimeError, 'required source report'):
+                run(self.target(), root, 'owner/repo',
+                    environment={'GITHUB_ACTIONS': 'true'},
+                    provider_map={'fixture': provider},
+                    execute=lambda *_: (0, 'pretended to succeed'))
+            result = json.loads((root/'data/platform/targets/new-source.json').read_text())
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['errors'][0]['kind'], 'exception')
+        self.assertEqual(result['steps'][0]['status'], 'failed')
+
+    def test_native_source_failure_is_not_greenwashed_by_zero_exit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            def provider(context):
+                return [Step('bad-source', ('fixture',), report=str(context.work/'failed.json'))]
+            def execute(step, context, environment):
+                Path(step.report).write_text(json.dumps({'status': 'failed', 'errors': ['failed to fetch']}))
+                return 0, 'caller returned zero'
+            root = Path(temporary)
+            with self.assertRaisesRegex(RuntimeError, 'source report has status failed'):
+                run(self.target(), root, 'owner/repo',
+                    environment={'GITHUB_ACTIONS': 'true'},
+                    provider_map={'fixture': provider}, execute=execute)
+            result = json.loads((root/'data/platform/targets/new-source.json').read_text())
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['errors'][0]['kind'], 'exception')
+
+    def test_subprocess_streams_failure_and_checkpoints_before_raising(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root/'run.json'
+            stdout, stderr = io.StringIO(), io.StringIO()
+            def provider(context):
+                return [Step('broken-command', ('fixture', '--fail')),
+                        Step('must-not-run', ('fixture', '--never'))]
+            with patch('sonos_firmware.platform.runner.subprocess.Popen') as start:
+                process = start.return_value.__enter__.return_value
+                process.stdout = ['specific failure from worker\n']
+                process.wait.return_value = 7
+                with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                    with self.assertRaises(subprocess.CalledProcessError) as failure:
+                        run(self.target(), root, 'owner/repo',
+                            environment={'GITHUB_ACTIONS': 'true'},
+                            provider_map={'fixture': provider}, report_path=path)
+            self.assertEqual(failure.exception.returncode, 7)
+            self.assertEqual(start.call_count, 1)
+            self.assertIn('specific failure from worker', stdout.getvalue())
+            self.assertIn('broken-command', stderr.getvalue())
+            report = json.loads(path.read_text())
+            self.assertEqual(report['status'], 'failed')
+            self.assertEqual([step['name'] for step in report['steps']], ['broken-command'])
+            self.assertEqual(report['steps'][0]['exit_code'], 7)
+
     def test_credentials_are_not_written_into_run_reports(self):
         token = 'secret-value-must-never-be-in-the-report'
         with tempfile.TemporaryDirectory() as temporary:
-            report = run(self.target(), Path(temporary), 'owner/repo',
-                         environment={'GITHUB_ACTIONS': 'true', 'GH_TOKEN': token},
-                         provider_map={'fixture': lambda c: [Step('test', ('fixture',))]},
-                         execute=lambda *args: (1, 'error token=' + token))
+            root = Path(temporary)
+            with self.assertRaises(subprocess.CalledProcessError):
+                run(self.target(), root, 'owner/repo',
+                    environment={'GITHUB_ACTIONS': 'true', 'GH_TOKEN': token},
+                    provider_map={'fixture': lambda c: [Step('test', ('fixture',))]},
+                    execute=lambda *args: (1, 'error token=' + token))
+            report = json.loads((root/'data/platform/targets/new-source.json').read_text())
             self.assertNotIn(token, json.dumps(report))
             self.assertIn('[REDACTED]', json.dumps(report))
 
@@ -133,18 +258,12 @@ class TargetRegistrationTests(unittest.TestCase):
             with patch.object(cli, 'run', return_value=partial), contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(cli.main(['--root', str(root), 'run', 'configured-source', '--execute',
                                           '--repository', 'owner/repo']), 0)
-            with patch.object(cli, 'run', return_value={**partial, 'status': 'failed'}), \
+            with patch.object(cli, 'run', side_effect=RuntimeError('original worker failed')), \
                     contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(cli.main(['--root', str(root), 'run', 'configured-source', '--execute',
-                                          '--repository', 'owner/repo']), 1)
-            source_only = {**partial, 'errors': [{'step': 'scan', 'kind': 'source-reported-incomplete'}]}
-            with patch.object(cli, 'run', return_value=source_only), contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(cli.main(['--root', str(root), 'run', 'configured-source', '--execute',
-                                          '--repository', 'owner/repo']), 0)
-            faulted = {**partial, 'errors': [{'step': 'scan', 'kind': 'exception', 'error': 'boom'}]}
-            with patch.object(cli, 'run', return_value=faulted), contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(cli.main(['--root', str(root), 'run', 'configured-source', '--execute',
-                                          '--repository', 'owner/repo']), 1)
+                with self.assertRaisesRegex(RuntimeError, 'original worker failed'):
+                    cli.main(['--root', str(root), 'run', 'configured-source', '--execute',
+                              '--repository', 'owner/repo'])
+
 
 
 class ExtractionCheckpointTests(unittest.TestCase):
@@ -175,7 +294,7 @@ class ExtractionCheckpointTests(unittest.TestCase):
             self.assertEqual(catalog.read_bytes(), source)
             self.assertFalse((root / 'data/raw/source.json').exists())
 
-    def test_successful_packages_publish_after_extraction_and_upload_failures(self):
+    def test_upload_failure_stops_before_later_packages_and_preserves_prior_publications(self):
         from unittest.mock import patch
         from sonos_firmware.platform.tasks import extract_firmware
         import subprocess
@@ -192,14 +311,12 @@ class ExtractionCheckpointTests(unittest.TestCase):
                     keys = work / 'keys'
                     keys.mkdir()
                     (keys / 'model17.pem').write_text('private fixture')
-                    raise subprocess.CalledProcessError(1, command)
                 elif script == 'decrypt_pending_firmware.py':
                     receipts = work / 'receipts'
                     receipts.mkdir(parents=True)
                     for package in ('alpha', 'beta', 'gamma', 'other'):
                         component_package = 'alpha' if package == 'other' else package
                         (receipts / (package + '.json')).write_text(json.dumps({'components': [{'package_id': component_package}]}))
-                    raise subprocess.CalledProcessError(1, command)
                 elif script == 'import_raw_receipts.py':
                     package = Path(command[2]).stem
                     staging = Path(command[command.index('--catalog') + 1])
@@ -213,18 +330,40 @@ class ExtractionCheckpointTests(unittest.TestCase):
                     if package == 'beta':
                         raise subprocess.CalledProcessError(1, command)
             with patch('sonos_firmware.platform.tasks.subprocess.run', side_effect=worker):
-                with self.assertRaisesRegex(RuntimeError, 'verified progress retained'):
+                with self.assertRaises(subprocess.CalledProcessError):
                     extract_firmware(root, work, 'owner/repo')
-            self.assertEqual(attempted, ['alpha', 'beta', 'gamma'])
+            self.assertEqual(attempted, ['alpha', 'beta'])
             document = json.loads(catalog.read_text())
             self.assertEqual(document['packages'], ['preserved-source'])
-            self.assertEqual(document['raw_images'], ['alpha', 'gamma'])
-            self.assertEqual(sorted(path.stem for path in (root / 'data/raw').glob('*.json')), ['alpha', 'gamma'])
+            self.assertEqual(document['raw_images'], ['alpha'])
+            self.assertEqual(sorted(path.stem for path in (root / 'data/raw').glob('*.json')), ['alpha'])
             report = json.loads((work / 'extraction.json').read_text())
-            self.assertEqual(report['published'], ['alpha', 'gamma'])
-            self.assertEqual(report['status'], 'partial')
-            self.assertTrue(any(row.get('package_id') == 'other' for row in report['errors']))
+            self.assertEqual(report['published'], ['alpha'])
+            self.assertEqual(report['status'], 'failed')
+            self.assertTrue(any(row.get('step') == 'extract-firmware' for row in report['errors']))
             self.assertFalse((work / 'keys').exists())
+
+    def test_setup_error_stops_before_decryption_or_publication(self):
+        from unittest.mock import patch
+        from sonos_firmware.platform.tasks import extract_firmware
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            work = root/'worker'
+            calls = []
+            def worker(command, **kwargs):
+                name = Path(command[1]).name
+                calls.append(name)
+                if name == 'prepare_model_keys.py':
+                    (work/'keys').mkdir()
+                    raise subprocess.CalledProcessError(1, command)
+            with patch('sonos_firmware.platform.tasks.subprocess.run', side_effect=worker):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    extract_firmware(root, work, 'owner/repo')
+            self.assertEqual(calls, ['refresh_key_recovery_ledger.py', 'prepare_model_keys.py'])
+            self.assertFalse((work/'keys').exists())
+            result = json.loads((work/'extraction.json').read_text())
+            self.assertEqual(result['status'], 'failed')
+            self.assertEqual(result['published'], [])
 
     def test_raw_upload_failure_keeps_earlier_source_publication_and_no_raw_receipt(self):
         from unittest.mock import patch
@@ -250,7 +389,7 @@ class ExtractionCheckpointTests(unittest.TestCase):
                     self.assertEqual(command[-2:], ['--repo', 'owner/custom-repository'])
                     raise subprocess.CalledProcessError(1, command)
             with patch('sonos_firmware.platform.tasks.subprocess.run', side_effect=worker):
-                with self.assertRaisesRegex(RuntimeError, 'verified progress retained'):
+                with self.assertRaises(subprocess.CalledProcessError):
                     extract_firmware(root, work, 'owner/custom-repository')
             self.assertEqual(catalog.read_bytes(), published_sources)
             self.assertFalse((root / 'data/raw/source.json').exists())
@@ -279,11 +418,11 @@ class HistoryBootstrapTests(unittest.TestCase):
                 return SimpleNamespace(returncode=0, stdout='verified publication')
             with patch.object(sys, 'argv', ['sweep', '--package', 'com.sonos.acr2',
                     '--receipt', str(directory/'archive.json'), '--ledger', str(ledger)]), \
-                 patch.object(module, 'discover_versions', side_effect=OSError('listing unavailable')), \
+                 patch.object(module, 'discover_versions', side_effect=module.StoreError('listing unavailable')), \
                  patch.object(module, 'discover_apkpure', return_value={'variants': [], 'errors': []}), \
                  patch.object(module, 'discover_sdk_levels', return_value={'levels': [29], 'errors': []}), \
                  patch.object(module, 'run_acquisition', side_effect=acquire):
-                self.assertEqual(module.main(), 1)
+                self.assertEqual(module.main(), 0)
             self.assertEqual(acquired, ['old'])
             document = json.loads(ledger.read_text())
             self.assertEqual(document['attempts'][0]['status'], 'archived')
@@ -313,12 +452,12 @@ class HistoryBootstrapTests(unittest.TestCase):
                  patch.object(module, 'discover_apkpure', return_value={'variants': [], 'errors': []}), \
                  patch.object(module, 'discover_sdk_levels', return_value={'levels': [29], 'errors': []}), \
                  patch.object(module, 'run_acquisition', side_effect=acquire):
-                self.assertEqual(module.main(), 1)
-                self.assertEqual(module.main(), 1)
+                self.assertEqual(module.main(), 0)
+                self.assertEqual(module.main(), 0)
                 from datetime import datetime, timedelta, timezone
                 from sonos_firmware import retry
                 with patch.object(retry, '_now', return_value=datetime.now(timezone.utc)+timedelta(hours=2)):
-                    self.assertEqual(module.main(), 1)
+                    self.assertEqual(module.main(), 0)
             self.assertEqual(acquired, ['old', 'new', 'old', 'new'])
             document = json.loads(ledger.read_text())
             self.assertEqual(document['pending_total'], 2)

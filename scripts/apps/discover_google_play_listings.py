@@ -10,6 +10,7 @@ import json
 import re
 import urllib.parse
 import urllib.request
+import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -49,18 +50,30 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    listings = [fetch(package, family) for package, family in PACKAGES.items()]
+    listings = []
+    source_errors = []
+    for package, family in PACKAGES.items():
+        try:
+            row = fetch(package, family)
+        except (urllib.error.URLError, TimeoutError) as error:
+            source_errors.append({'package': package, 'error': str(error)})
+            continue
+        if not row['updated_on']:
+            source_errors.append({'package': package, 'error': 'public listing omitted update date'})
+        listings.append(row)
     document = {
         "schema_version": 1,
         "checked": datetime.now(timezone.utc).isoformat(),
         "scope": "official-public-google-play-listing-metadata",
         "listings": listings,
+        "status": "partial" if source_errors else "ok",
+        "source_errors": source_errors,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(document, indent=2) + "\n")
     for item in listings:
         print(f"{item['package']}: updated_on={item['updated_on']}")
-    return 0 if all(x["updated_on"] for x in listings) else 1
+    return 0
 
 
 if __name__ == "__main__":

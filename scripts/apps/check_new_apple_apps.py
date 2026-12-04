@@ -16,6 +16,11 @@ APPS = {
     293523031: "s1",
 }
 LOOKUP = "https://itunes.apple.com/lookup"
+
+class LookupIncomplete(Exception):
+    """The store omitted a requested public app listing."""
+
+
 COMPARE_FIELDS = (
     "version",
     "current_version_release_date",
@@ -39,7 +44,7 @@ def fetch() -> dict:
     by_id = {int(item["trackId"]): item for item in payload.get("results", [])}
     missing = sorted(set(APPS) - set(by_id))
     if missing:
-        raise RuntimeError(f"Apple lookup omitted app IDs: {missing}")
+        raise LookupIncomplete(f"Apple lookup omitted app IDs: {missing}")
 
     listings = []
     for track_id, family in APPS.items():
@@ -113,15 +118,15 @@ def main() -> int:
             "changed_total": len(changes),
             "changed_listings": changes,
         }
-        code = 2 if changes else 0
-    except Exception as error:
+        code = 0
+    except (urllib.error.URLError, TimeoutError, LookupIncomplete) as error:
         current = None
         report = {
             "schema_version": 1,
-            "status": "error",
-            "error": str(error),
+            "status": "partial",
+            "source_error": str(error),
         }
-        code = 1
+        code = 0
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")

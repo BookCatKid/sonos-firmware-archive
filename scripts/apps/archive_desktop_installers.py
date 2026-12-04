@@ -28,7 +28,7 @@ def main() -> int:
                               default_platform='')
     result = preserve(source, args.discovery, args.receipt, args.repo, root=ROOT)
     print(f"verified artifacts={result['artifact_total']} attempted={result['attempted_this_run']} new={result['added_this_run']}")
-    return 1 if result['status'] == 'partial' else 0
+    return 0
 
 
 if __name__ == "__main__":

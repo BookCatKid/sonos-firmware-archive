@@ -163,11 +163,11 @@ class PlaySweepTests(unittest.TestCase):
         def throttled(*args):
             raise StoreError('RateLimitedError', status_code=429, retry_after=900)
         acquire = Mock(side_effect=AssertionError('source cooling down'))
-        self.assertEqual(self.run_sweep(acquire, throttled), 1)
+        self.assertEqual(self.run_sweep(acquire, throttled), 0)
         state = json.loads(self.ledger.read_text())
         self.assertEqual(state['next_request_at'], (self.clock.current+timedelta(seconds=900)).isoformat())
         later_listing = Mock(side_effect=AssertionError('must respect saved source cooldown'))
-        self.assertEqual(self.run_sweep(acquire, later_listing), 1)
+        self.assertEqual(self.run_sweep(acquire, later_listing), 0)
         later_listing.assert_not_called()
         acquire.assert_not_called()
         self.assertEqual(self.clock.sleeps, [])

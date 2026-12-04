@@ -38,15 +38,12 @@ def main(argv=None):
             selected = [t for t in selected if not args.due or is_due(root, t)]
             if args.matrix:
                 print(json.dumps({'include': [{'target': t.name, 'provider': t.provider, 'lock': t.lock or t.name,
-                    'java': 'java' in (*t.capabilities, *t.optional_capabilities),
-                    'java_optional': 'java' in t.optional_capabilities,
-                    'apkeep': 'apkeep' in (*t.capabilities, *t.optional_capabilities),
-                    'apkeep_optional': 'apkeep' in t.optional_capabilities,
-                    'goopdl': 'goopdl' in (*t.capabilities, *t.optional_capabilities),
-                    'goopdl_optional': 'goopdl' in t.optional_capabilities} for t in selected]}))
+                    'java': 'java' in t.capabilities,
+                    'apkeep': 'apkeep' in t.capabilities,
+                    'goopdl': 'goopdl' in t.capabilities} for t in selected]}))
             elif args.json:
                 print(json.dumps([{'name': t.name, 'description': t.description,
-                                  'capabilities': t.capabilities, 'optional_capabilities': t.optional_capabilities,
+                                  'capabilities': t.capabilities,
                                   'manual': t.manual} for t in selected], indent=2))
             else:
                 for target in selected:
@@ -68,15 +65,11 @@ def main(argv=None):
         elif args.if_due and not is_due(root, target):
             report = {'schema_version': 1, 'target': target.name, 'status': 'skipped', 'executed': False}
         else:
-            report = run(target, root, repository, options=options)
-        if args.report:
+            report = run(target, root, repository, options=options, report_path=args.report)
+        if args.report and (args.plan or not args.execute or args.if_due and report['status'] == 'skipped'):
             atomic_json(args.report, report)
         print(json.dumps(report, indent=2))
-        # Incomplete sources are pending work; other recorded errors are faults.
-        errors = report.get('errors') or []
-        faults = [row for row in errors
-                  if not isinstance(row, dict) or row.get('kind') != 'source-reported-incomplete']
-        return 1 if report['status'] in {'failed', 'blocked'} or faults else 0
+        return 0
     except (KeyError, ValueError) as error:
         parser.error(str(error))
 

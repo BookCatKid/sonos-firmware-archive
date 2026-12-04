@@ -240,6 +240,73 @@ class GPLDiscoveryStateTests(unittest.TestCase):
 
 
 class GPLMultiReleaseProgressTests(unittest.TestCase):
+    def test_transient_source_outage_checkpoint_is_a_normal_resume(self):
+        import argparse
+        import importlib.util
+        from unittest.mock import patch
+
+        spec = importlib.util.spec_from_file_location('gpl_resume', ROOT/'scripts/gpl/archive_gpl_direct.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        links = [
+            {'filename': name, 'origin': 'sonos', 'kind': 'source',
+             'url': 'https://www.sonos.com/documents/gpl/7.0/'+name}
+            for name in ('first.tar.xz', 'second.tar.xz')]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'catalog.json').write_text(json.dumps(
+                {'schema_version': 1, 'releases': {'7.0': {'state': 'verified', 'links': links}}}))
+            args = argparse.Namespace(output=root, next=True, version=[],
+                                      include_upstream=False, retry_errors=False,
+                                      filename=[], publish=False, store=root/'blobs',
+                                      delay=0, repo='owner/repo')
+            calls = []
+            def unavailable(link, store):
+                calls.append(link['filename'])
+                return {'state': 'network-error', 'filename': link['filename'],
+                        'error': 'network down'}
+            with patch.object(module, 'download_artifact', side_effect=unavailable), \
+                 patch.object(module.time, 'sleep'), patch.object(module, 'pause'):
+                self.assertEqual(module.archive(args), 0)
+            self.assertEqual(calls, ['first.tar.xz']*3 + ['second.tar.xz']*3)
+            recorded = json.loads((root/'artifacts.json').read_text())['artifacts']['7.0']
+            self.assertEqual(recorded['first.tar.xz']['state'], 'network-error')
+            self.assertEqual(recorded['second.tar.xz']['state'], 'network-error')
+
+    def test_rate_limited_host_does_not_block_independent_upstream_download(self):
+        import argparse
+        import importlib.util
+        from unittest.mock import patch
+        spec = importlib.util.spec_from_file_location('gpl_host_retry', ROOT/'scripts/gpl/archive_gpl_direct.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        links = [
+            {'filename': name, 'origin': origin, 'kind': 'source', 'url': url}
+            for name, origin, url in (
+                ('first.tar.xz', 'sonos', 'https://www.sonos.com/documents/gpl/7.0/first.tar.xz'),
+                ('second.tar.xz', 'sonos', 'https://www.sonos.com/documents/gpl/7.0/second.tar.xz'),
+                ('third.tar.xz', 'upstream', 'https://ftp.gnu.org/gnu/third.tar.xz'))]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root/'catalog.json').write_text(json.dumps(
+                {'schema_version': 1, 'releases': {'7.0': {'state': 'verified', 'links': links}}}))
+            args = argparse.Namespace(output=root, next=True, version=[], include_upstream=True,
+                                      retry_errors=False, filename=[], publish=False,
+                                      store=root/'blobs', delay=2.5, repo='owner/repo')
+            calls = []
+            def download(link, store):
+                calls.append(link['filename'])
+                if link['origin'] == 'sonos':
+                    return {'state': 'http-error', 'http_status': 429, 'retry_after': 7200}
+                return {'state': 'verified', 'sha256': 'a'*64, 'bytes': 4}
+            with patch.object(module, 'download_artifact', side_effect=download), patch.object(module, 'pause'):
+                self.assertEqual(module.archive(args), 0)
+            self.assertEqual(calls, ['first.tar.xz', 'third.tar.xz'])
+            recorded = json.loads((root/'artifacts.json').read_text())['artifacts']['7.0']
+            self.assertEqual(recorded['first.tar.xz']['http_status'], 429)
+            self.assertNotIn('second.tar.xz', recorded)
+            self.assertEqual(recorded['third.tar.xz']['state'], 'verified')
+
     def test_next_archives_all_due_incomplete_versions(self):
         import argparse
         import importlib.util
@@ -263,7 +330,7 @@ class GPLMultiReleaseProgressTests(unittest.TestCase):
                         "source_url": "https://www.sonos.com/documents/gpl/6.4/done.tar.xz"}}
             }}))
             args = argparse.Namespace(output=root, next=True, version=[], include_upstream=False,
-                                      retry_errors=False, continue_errors=True, filename=[],
+                                      retry_errors=False, filename=[],
                                       publish=False, store=root / "blobs",
                                       delay=2.5, repo="owner/repo")
             calls = []

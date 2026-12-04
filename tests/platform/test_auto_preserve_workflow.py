@@ -30,15 +30,13 @@ class PlatformWorkflowTests(unittest.TestCase):
         self.assertEqual(set(p.name for p in (ROOT / '.github/workflows').glob('*.yml')), {'archive.yml', 'verify.yml'})
 
 
-    def test_worker_failure_still_checkpoints_verified_progress_and_reports_failure(self):
-        self.assertTrue(self.steps['run']['continue-on-error'])
+    def test_worker_and_commit_fail_directly_with_checkpoints_preserved(self):
+        self.assertNotIn('Report failed work', self.steps)
+        self.assertNotIn('Note incomplete coverage', self.steps)
+        self.assertTrue(all('continue-on-error' not in step for step in self.job['steps']))
         self.assertIn('always()', self.steps['commit']['if'])
         self.assertIn('sonos-archive commit', self.steps['commit']['run'])
         self.assertEqual(self.steps['Retain run report and metadata checkpoint']['if'], 'always()')
-        failure = self.steps['Report failed work']
-        self.assertEqual(failure['if'],
-                         "always() && (steps.run.outcome == 'failure' || steps.commit.outcome == 'failure')")
-        self.assertEqual(failure['run'], 'exit 1')
 
 
     def test_keys_are_scoped_to_execution_and_not_logged(self):

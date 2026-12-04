@@ -196,7 +196,7 @@ class GPLRetryTests(unittest.TestCase):
                                   'source_url': index['links'][0]['url'], 'bytes': len(payload),
                                   **retry.checkpoint(success=True, now=NOW)} }}}))
             args = Namespace(output=root, version=[], next=True,                              filename=[], include_upstream=False, retry_errors=False,
-                             continue_errors=True, publish=False, store=store,
+                             publish=False, store=store,
                              repo='owner/repo', delay=0)
             with patch.object(module, 'download_artifact', side_effect=AssertionError('valid cached blob must not be acquired again')), \
                  patch.object(module, 'publish', return_value={'state': 'published'}) as publish:
@@ -248,7 +248,7 @@ class GPLRetryTests(unittest.TestCase):
                 return ''
             args = Namespace(output=root, version=[], next=True, limit=2, max_total_bytes=0,
                              filename=[], include_upstream=True, retry_errors=False,
-                             continue_errors=True, publish=True, store=root / 'objects',
+                             publish=True, store=root / 'objects',
                              repo='owner/repo', delay=0)
             with patch.object(module, 'download_artifact', side_effect=acquire), \
                  patch.object(module, 'run_gh', side_effect=github), patch.object(module, 'pause'):

@@ -14,7 +14,7 @@ from pathlib import Path
 
 from sonos_firmware import retry
 from sonos_firmware.deadline import remaining, winding_down
-from sonos_firmware.android_store import play_profiles, play_version, safe_error, run_apkeep, store_apps, StoreError, run_acquisition
+from sonos_firmware.android_store import play_profiles, play_version, run_apkeep, store_apps, StoreError, run_acquisition
 from sonos_firmware.releases import receipt_matches_repository
 from sonos_firmware.storage import atomic_json
 from sonos_firmware.delivery_archive import delivery_profiles
@@ -28,11 +28,10 @@ ROOT = Path(__file__).resolve().parents[2]
 PACKAGES = tuple(store_apps(ROOT))
 
 
-def discover_versions(apkeep: str, package: str, *, timeout=None) -> list[str]:
+def discover_versions(apkeep: str, package: str) -> list[str]:
     with tempfile.TemporaryDirectory(prefix='sonos-apkpure-list-') as temporary:
         result = run_apkeep(
-            [apkeep, '-a', package, '-d', 'apk-pure', '-o', 'output_format=json', '--list-versions', temporary],
-            timeout=timeout,
+            [apkeep, '-a', package, '-d', 'apk-pure', '-o', 'output_format=json', '--list-versions', temporary]
         )
     try:
         document = json.loads(result.stdout)
@@ -132,8 +131,7 @@ def sdk_contexts(state, observations, save, errors):
                     record.update(error='AndroidSDKIndexObservationIncomplete', source_errors=issues)
                 save()
                 break
-            except Exception as error:
-                sanitized = safe_error(error)
+            except StoreError as sanitized:
                 record.update(retry.checkpoint(record), error=str(sanitized))
                 if cooldown(record, {'status_code': sanitized.status_code, 'retry_after': sanitized.retry_after}):
                     record['next_attempt_at'] = record['next_request_at']
@@ -296,7 +294,7 @@ def main() -> int:
                         leads, parse_errors = result['variants'], result['errors']
                     else:
                         leads = [{**job, 'version_selector': selector, 'rank': rank} for rank, selector in enumerate(
-                            discover_versions(args.apkeep, job['package'], timeout=120))]
+                            discover_versions(args.apkeep, job['package']))]
                     for lead in leads:
                         queue.setdefault(identity(lead), {}).update(lead)
                     refresh = 168 if job.get('sdk') is not None and not leads and not parse_errors else args.refresh_hours
@@ -313,8 +311,7 @@ def main() -> int:
                     state['cooldown_failures'] = 0
                     save()
                     break
-                except Exception as error:
-                    sanitized = safe_error(error)
+                except StoreError as sanitized:
                     record = {'package': job['package'], 'error': str(sanitized),
                               'status_code': sanitized.status_code, 'retry_after': sanitized.retry_after}
                     if cooldown(state, record):
@@ -428,7 +425,7 @@ def main() -> int:
     if state['discovery_pending_total'] or not retry.due({'next_attempt_at': state.get('next_request_at')}):
         state['status'] = 'partial'
         atomic_json(args.ledger, state)
-    return int(state['status'] != 'ok')
+    return 0
 
 
 if __name__ == '__main__':

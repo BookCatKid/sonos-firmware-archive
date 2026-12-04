@@ -13,11 +13,11 @@ def firmware(c: Context):
         c.task('archive-historical-firmware', '--work-dir', c.work / 'history', '--repository', c.repository,
                report=str(c.work / 'history/replay.json')),
         c.task('extract-firmware', '--work-dir', c.work / 'extract', '--repository', c.repository,
-               after_failure=True, report=str(c.work / 'extract/extraction.json')),
+               report=str(c.work / 'extract/extraction.json')),
         c.script('firmware/discover_firmware.py', '--evidence-dir', c.observations / 'manifests',
                  '--work-dir', c.work / 'publish', '--report', report,
                  '--publish', '--repository', c.repository, *roots,
-                 after_failure=True, report=str(report)),
+                 report=str(report)),
     ]
 
 
@@ -31,7 +31,7 @@ def desktop(c: Context):
                      '--repo', c.repository,
                      '--refresh-hours', c.target.interval_hours,
                      '--historical-refresh-hours', c.options.get('historical_refresh_hours', 168),
-                     report=str(c.root / ('data/apps/' + c.target.provider + '-archive.json')), after_failure=True),
+                     report=str(c.root / ('data/apps/' + c.target.provider + '-archive.json'))),
             installer_history(c, 'desktop')]
 
 
@@ -42,7 +42,7 @@ def mobile(c: Context):
                      '--repo', c.repository,
                      '--refresh-hours', c.target.interval_hours,
                      '--historical-refresh-hours', c.options.get('historical_refresh_hours', 168),
-                     report=str(c.root / ('data/apps/' + c.target.provider + '-archive.json')), after_failure=True),
+                     report=str(c.root / ('data/apps/' + c.target.provider + '-archive.json'))),
             installer_history(c, 'mobile')]
 
 
@@ -50,7 +50,7 @@ def installer_history(c, kind):
     return c.task('archive-installer-history', '--kind', kind, '--work-dir', c.work/'history',
                   '--repository', c.repository,
                   '--refresh-hours', c.target.interval_hours,
-                  '--historical-refresh-hours', c.options.get('historical_refresh_hours', 168), after_failure=True,
+                  '--historical-refresh-hours', c.options.get('historical_refresh_hours', 168),
                   report=str(c.work/'history/replay.json'))
 
 
@@ -63,7 +63,7 @@ def apple(c: Context):
     current = c.work / 'current.json'
     report = c.work / 'discovery.json'
     return [c.script('apps/check_new_apple_apps.py', '--output', report, '--discovery-output', current,
-                     accepted_codes=(0, 2), report=str(report)),
+                     report=str(report)),
             c.task('store-apple-metadata', '--current', current)]
 
 
@@ -87,7 +87,7 @@ def google_play(c: Context):
 def google_play_listings(c: Context):
     current, report = c.work / 'current.json', c.work / 'discovery.json'
     return [c.script('apps/check_new_google_play_apps.py', '--output', report, '--discovery-output', current,
-                     accepted_codes=(0, 2), report=str(report)),
+                     report=str(report)),
             c.task('store-google-play-metadata', '--current', current)]
 
 
@@ -100,24 +100,24 @@ def release_audit(c: Context):
 def gpl_indexes(c: Context):
     selection = ('--version', c.options['version']) if c.options.get('version') else ('--all-known',)
     return [c.script('gpl/archive_gpl_direct.py', 'indexes', *selection, '--delay', 2.5),
-            c.script('gpl/archive_gpl_direct.py', 'report', after_failure=True)]
+            c.script('gpl/archive_gpl_direct.py', 'report')]
 
 
 def gpl(c: Context):
     return [c.task('scan-preserved-binaries', '--work-dir', c.work/'binary-scan', '--repository', c.repository,
                    report=str(c.root/'data/gpl/live/binary-evidence.json')),
             c.script('gpl/discover_gpl_sitemaps.py', '--delay', 2.5,
-                     report=str(c.root / 'data/gpl/live/site-evidence.json'), after_failure=True),
+                     report=str(c.root / 'data/gpl/live/site-evidence.json')),
             c.script('gpl/archive_gpl_direct.py', 'discover', '--delay', 2.5,
-                     report=str(c.root / 'data/gpl/live/discovery.json'), after_failure=True),
-            c.script('gpl/archive_gpl_direct.py', 'report', after_failure=True)]
+                     report=str(c.root / 'data/gpl/live/discovery.json')),
+            c.script('gpl/archive_gpl_direct.py', 'report')]
 
 
 def gpl_archive(c: Context):
     return [c.script('gpl/archive_gpl_direct.py', 'archive', '--next', '--include-upstream',
-                     '--continue-errors', '--publish', '--store', c.work / 'objects',
+                     '--publish', '--store', c.work / 'objects',
                      '--delay', 2.5, '--repo', c.repository),
-            c.script('gpl/archive_gpl_direct.py', 'report', after_failure=True)]
+            c.script('gpl/archive_gpl_direct.py', 'report')]
 
 
 def gpl_audit(c: Context):
@@ -129,9 +129,8 @@ def gpl_audit(c: Context):
                      report=str(c.root/'data/gpl/live/stream-audit.json')),
             c.script('gpl/audit_gpl_link_coverage.py',
                      '--output', c.root / 'data/gpl/live/link-coverage.json',
-                     after_failure=True,
                      report=str(c.root/'data/gpl/live/link-coverage.json')),
-            c.script('gpl/archive_gpl_direct.py', 'report', after_failure=True)]
+            c.script('gpl/archive_gpl_direct.py', 'report')]
 
 
 SUPPORTED_OPTIONS = {

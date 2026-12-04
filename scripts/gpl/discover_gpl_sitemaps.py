@@ -87,6 +87,7 @@ def scan(args: argparse.Namespace) -> int:
     queue.sort(key=lambda url: state['sitemaps'].get(url, {}).get('checked_at', ''))
     processed = set()
     requests = 0
+    throttled_hosts = set()
     leads = {version: set(urls) for version, urls in state.get("version_evidence", {}).items()}
     related = set(state.get("related_pages", []))
     while queue and not winding_down():
@@ -95,6 +96,8 @@ def scan(args: argparse.Namespace) -> int:
             print(f"skip out-of-scope sitemap: {url}")
             continue
         if url in processed:
+            continue
+        if urllib.parse.urlsplit(url).hostname in throttled_hosts:
             continue
         processed.add(url)
         prior = state["sitemaps"].get(url)
@@ -141,8 +144,8 @@ def scan(args: argparse.Namespace) -> int:
         atomic_json(args.output, state)
         requests += 1
         print(f"sitemap {requests}: {url} {result['state']} links={result.get('url_count', 0)} GPL_versions={result.get('gpl_versions', [])}", flush=True)
-        if result["state"] in {"rate-limited", "error"}:
-            break
+        if result["state"] == "rate-limited":
+            throttled_hosts.add(urllib.parse.urlsplit(url).hostname)
         pause(args.delay)
     errors = [{'url': url, 'state': row['state']} for url, row in state['sitemaps'].items()
               if row['state'] != 'verified-xml' and row.get('http_status') != 404]
@@ -159,11 +162,7 @@ def main() -> int:
     parser.add_argument("--recheck", action="store_true")
     parser.add_argument("--delay", type=float, default=2.5)
     args = parser.parse_args()
-    try:
-        return scan(args)
-    except (OSError, ValueError) as error:
-        print(f"sitemap discovery failed: {error}", file=sys.stderr)
-        return 1
+    return scan(args)
 
 
 if __name__ == "__main__":

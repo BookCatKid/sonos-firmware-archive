@@ -4,12 +4,10 @@ from __future__ import annotations
 import json
 import importlib.util
 import os
-import re
 import shutil
 import subprocess
 import sys
 import tempfile
-import time
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -47,7 +45,6 @@ def plan(target, root, repository, options=None, provider_map=None):
         raise ValueError(f'unknown provider: {target.provider}')
     return {'schema_version': 1, 'target': target.name, 'provider': target.provider,
             'status': 'planned', 'executed': False, 'capabilities': list(target.capabilities),
-            'optional_capabilities': list(target.optional_capabilities),
             'metadata': list(target.metadata), 'steps': [asdict(step) for step in implementation(context)]}
 
 
@@ -71,48 +68,34 @@ def redact(text, environment):
     return text
 
 
-def _source_incomplete(document):
-    if not isinstance(document, dict):
-        return False
-    return (document.get('status') in {'partial', 'incomplete', 'error', 'blocked', 'failed', 'unavailable'} or
-            bool(document.get('incomplete') or document.get('discovery_incomplete') or
-                 document.get('errors') or document.get('probe_errors') or document.get('skipped')))
-
-
-def _superseded_workflow(root, environment):
-    revision = environment.get('GITHUB_WORKFLOW_SHA', '')
-    if (environment.get('GITHUB_EVENT_NAME') not in {'push', 'schedule'} or
-            not environment.get('GITHUB_WORKFLOW_REF', '').endswith('/.github/workflows/archive.yml@refs/heads/main') or
-            not re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})', revision)):
-        return False
-    path = '.github/workflows/archive.yml'
-    try:
-        blobs = subprocess.check_output(['git', 'rev-parse', revision+':'+path, 'HEAD:'+path],
-            cwd=root, text=True, stderr=subprocess.DEVNULL, timeout=10).splitlines()
-    except (OSError, subprocess.SubprocessError):
-        return False
-    return len(blobs) == 2 and blobs[0] != blobs[1]
-
-
-def run(target, root, repository, *, environment=None, options=None, provider_map=None, execute=None):
+def run(target, root, repository, *, environment=None, options=None, provider_map=None,
+        execute=None, report_path=None):
     environment = dict(os.environ if environment is None else environment)
     if environment.get('GITHUB_ACTIONS') != 'true':
         raise ValueError('artifact acquisition runs in CI; use --plan for local target development')
-    if _superseded_workflow(root, environment):
-        # The current main push schedules every automatic target. A queued old
-        # definition must not occupy its lock or overwrite newer target state.
-        return {'schema_version': 1, 'target': target.name, 'provider': target.provider,
-                'status': 'skipped', 'executed': False, 'reason': 'workflow definition superseded'}
     options = {**target.options, **(options or {})}
     validate_options(target.provider, options)
     started = datetime.now(timezone.utc)
     report = {'schema_version': 1, 'target': target.name, 'provider': target.provider,
               'status': 'ok', 'executed': True, 'started_at': started.isoformat(),
               'steps': [], 'errors': [], 'pending': []}
-    missing = missing_capabilities(target, options)
-    if missing:
-        report.update(status='blocked', executed=False, pending=missing)
-    else:
+
+    def checkpoint():
+        finished = datetime.now(timezone.utc)
+        if report['status'] == 'ok' and report['pending']:
+            report['status'] = 'partial'
+        report['finished_at'] = finished.isoformat()
+        interval = target.interval_hours if report['status'] == 'ok' else min(1, target.interval_hours)
+        report['next_due'] = (finished + timedelta(hours=interval)).isoformat()
+        atomic_json(state_path(root, target), report)
+        if report_path:
+            atomic_json(report_path, report)
+
+    try:
+        missing = missing_capabilities(target, options)
+        if missing:
+            report.update(status='blocked', executed=False, pending=missing)
+            raise RuntimeError(f'{target.name}: missing required capabilities: {", ".join(missing)}')
         implementation = (provider_map or providers()).get(target.provider)
         if implementation is None:
             raise ValueError(f'unknown provider: {target.provider}')
@@ -122,7 +105,6 @@ def run(target, root, repository, *, environment=None, options=None, provider_ma
             child_env = {**environment, 'TMPDIR': str(work), 'TMP': str(work), 'TEMP': str(work)}
             observations = Path(parent) / 'sonos-discovery-metadata' / target.name if parent else work / 'observations'
             context = Context(root, work, repository, target, True, options, observations)
-            failed = False
             for step in implementation(context):
                 record = {'name': step.name, 'status': 'skipped'}
                 label = redact(f'[{target.name}] {step.name}', environment)
@@ -131,61 +113,57 @@ def run(target, root, repository, *, environment=None, options=None, provider_ma
                     report['pending'].append({'step': step.name, 'reason': 'four-hour soft wind-down requested'})
                     print(f'{label}: deferred at soft wind-down', file=sys.stderr, flush=True)
                     continue
-                if failed and not step.after_failure:
-                    report['steps'].append(record)
-                    print(f'{label}: skipped after an earlier failure', file=sys.stderr, flush=True)
-                    continue
                 print(f'{label}: starting', file=sys.stderr, flush=True)
-                log = work / (str(len(report['steps'])) + '.log')
-                step_started = time.time_ns()
                 try:
                     if execute:
                         code, output = execute(step, context, child_env)
                         output_tail = redact(output, environment)[-4000:]
-                        has_traceback = 'Traceback (most recent call last)' in output
+                        if output_tail:
+                            print(output_tail, file=sys.stderr, flush=True)
                     else:
-                        with log.open('w') as stream:
-                            process = subprocess.Popen(step.command, cwd=root, env=child_env,
-                                                       stdout=stream, stderr=subprocess.STDOUT)
-                            process.wait()
-                        code = process.returncode
+                        # Stream the worker's redacted output into its own failing
+                        # Actions step rather than holding it in a temporary file.
                         output_tail = ''
-                        has_traceback = False
-                        with log.open(errors='replace') as stream:
-                            for line in stream:
-                                has_traceback |= 'Traceback (most recent call last)' in line
-                                output_tail = (output_tail + redact(line, environment))[-4000:]
-                    record.update(exit_code=code, status='ok' if code in step.accepted_codes else 'failed',
-                                  output_tail=output_tail)
-                    if code not in step.accepted_codes:
-                        failed = True
-                        record['failure_kind'] = 'process-exit'
-                        report['errors'].append({'step': step.name, 'exit_code': code, 'kind': 'process-exit'})
-                    if step.report and Path(step.report).exists():
-                        native = json.loads(Path(step.report).read_text())
-                        record['source_status'] = native.get('status') if isinstance(native, dict) else None
-                        if _source_incomplete(native):
-                            if (code == 1 and code not in step.accepted_codes and
-                                    Path(step.report).stat().st_mtime_ns >= step_started and
-                                    not has_traceback):
-                                record['failure_kind'] = 'source-reported-incomplete'
-                                report['errors'][-1]['kind'] = record['failure_kind']
-                            record['status'] = 'partial' if code in step.accepted_codes else 'failed'
+                        with subprocess.Popen(step.command, cwd=root, env=child_env,
+                                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                              text=True, errors='replace', bufsize=1) as process:
+                            for line in process.stdout:
+                                safe = redact(line, environment)
+                                print(safe, end='', flush=True)
+                                output_tail = (output_tail + safe)[-4000:]
+                            code = process.wait()
+                    record.update(exit_code=code, output_tail=output_tail)
+                    if code:
+                        raise subprocess.CalledProcessError(code, step.command)
+                    if step.report:
+                        path = Path(step.report)
+                        if not path.is_file():
+                            raise RuntimeError(f'{step.name}: worker did not produce its required source report')
+                        native = json.loads(path.read_text())
+                        if not isinstance(native, dict):
+                            raise ValueError(f'{step.name}: source report must be a JSON object')
+                        record['source_status'] = native.get('status')
+                        if native.get('status') in {'partial', 'incomplete', 'unavailable'}:
+                            record['status'] = 'partial'
                             report['pending'].append({'step': step.name, 'reason': 'source reports incomplete work'})
+                        elif native.get('status') in {'failed', 'error', 'blocked'}:
+                            raise RuntimeError(f'{step.name}: source report has status {native["status"]} ({path})')
+                    if record['status'] == 'skipped':
+                        record['status'] = 'ok'
                 except Exception as error:
-                    failed = True
-                    record.update(status='failed', failure_kind='exception', error=redact(str(error), environment))
+                    record.update(status='failed', failure_kind='exception',
+                                  error=redact(str(error), environment))
                     report['errors'].append({'step': step.name, 'kind': 'exception', 'error': record['error']})
+                    report['steps'].append(record)
+                    report['status'] = 'failed'
+                    print(f'{label}: {record["error"]}', file=sys.stderr, flush=True)
+                    raise
                 report['steps'].append(record)
                 print(f'{label}: {record["status"]}', file=sys.stderr, flush=True)
-            if report['errors']:
-                report['status'] = 'partial' if any(s['status'] in {'ok', 'partial'} for s in report['steps']) else 'failed'
-            elif report['pending']:
-                report['status'] = 'partial'
-    finished = datetime.now(timezone.utc)
-    report['finished_at'] = finished.isoformat()
-    # Incomplete runs retry promptly; successful runs use the target's cadence.
-    interval = target.interval_hours if report['status'] == 'ok' else min(1, target.interval_hours)
-    report['next_due'] = (finished + timedelta(hours=interval)).isoformat()
-    atomic_json(state_path(root, target), report)
+    except Exception:
+        if report['status'] == 'ok':
+            report['status'] = 'failed'
+        raise
+    finally:
+        checkpoint()
     return report

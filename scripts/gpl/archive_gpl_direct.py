@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.parse
 from pathlib import Path
 
 from sonos_firmware.deadline import winding_down
@@ -338,6 +339,8 @@ def archive(args: argparse.Namespace) -> int:
                 observations[(version, link['url'])] = previous
     chosen = select(work, observations, key=lambda item: (item['version'], item['link']['url']), force=args.retry_errors)
     selected = {(item['version'], item['link']['url']) for item in chosen}
+    throttled_hosts = set()
+    storage_exhausted = False
     for version in versions:
         if winding_down():
             break
@@ -388,6 +391,9 @@ def archive(args: argparse.Namespace) -> int:
                     continue
                 # Ephemeral runner: recover missing local blobs from Sonos, not a
                 # stale receipt left by a previously interrupted publication.
+            host = urllib.parse.urlsplit(link.get('fetch_url') or link['url']).hostname
+            if host in throttled_hosts or storage_exhausted:
+                continue
             for attempt in range(3):
                 try:
                     result = download_artifact(link, args.store)
@@ -420,13 +426,12 @@ def archive(args: argparse.Namespace) -> int:
             atomic_json(args.output / "artifacts.json", records)
             count += 1
             print(f"{version}/{link['filename']}: {result['state']} bytes={result.get('bytes', 0)}", flush=True)
-            if result["state"] in {"insufficient-space", "invalid-artifact", "unexpected-content-type", "network-error", "incomplete-transfer"} or (
-                result["state"] == "http-error" and result.get("http_status") in {429, 500, 502, 503, 504}
-            ):
-                if not args.continue_errors or result["state"] in {"insufficient-space", "network-error", "incomplete-transfer"}:
-                    print("stopping on storage or transient failure", flush=True)
-                    return 2
-                print("recorded unavailable/invalid source; continuing", flush=True)
+            if result["state"] == "http-error" and result.get("http_status") == 429:
+                throttled_hosts.add(host)
+                print(f"{host}: rate limited; continuing other sources", flush=True)
+            if result["state"] == "insufficient-space":
+                storage_exhausted = True
+                print("storage exhausted; continuing already cached work", flush=True)
             pause(args.delay)
     print(f"attempted={count} verified_bytes={total_bytes}")
     return 0
@@ -527,7 +532,6 @@ def main() -> int:
     p.add_argument("--version", action="append", default=[])
     p.add_argument("--next", action="store_true", help="Resume unpublished sources and index snapshots across observed releases")
     p.add_argument("--include-upstream", action="store_true", help="Also preserve allowlisted upstream sources linked by observed indexes")
-    p.add_argument("--continue-errors", action="store_true", help="Record per-artifact failures without blocking the next file")
     p.add_argument("--retry-errors", action="store_true", help="Retry recorded failures immediately instead of waiting for backoff")
     p.add_argument("--filename", action="append", default=[], help="Only archive these exact source filenames")
     p.add_argument("--store", type=Path, default=ROOT / "artifacts/gpl-direct")
@@ -538,11 +542,7 @@ def main() -> int:
     p = sub.add_parser("report", help="Summarize direct host coverage without overstating completeness")
     p.set_defaults(func=report)
     args = parser.parse_args()
-    try:
-        return args.func(args)
-    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
-        print(f"GPL archiver: {error}", file=sys.stderr)
-        return 1
+    return args.func(args)
 
 
 if __name__ == "__main__":

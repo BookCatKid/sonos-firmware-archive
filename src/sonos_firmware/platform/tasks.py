@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def store_apple(root: Path, current_path: Path):
+    if not current_path.exists():
+        return
     current = json.loads(current_path.read_text())
     history_path = root / 'data/apps/apple-app-store-history.json'
     history = json.loads(history_path.read_text()) if history_path.exists() else {'schema_version': 1, 'snapshots': []}
@@ -32,65 +34,63 @@ def extract_firmware(root, work, repository):
     keys = work / 'keys'
     receipts = work / 'receipts'
     report_path = work / 'extraction.json'
-    errors = []
+    published = []
+
     def run(script, *args):
-        subprocess.run([sys.executable, str(root / 'scripts' / script), *(str(a) for a in args)], cwd=root, check=True)
+        subprocess.run([sys.executable, str(root / 'scripts' / script),
+                        *(str(a) for a in args)], cwd=root, check=True)
+
     try:
-        for script, arguments in [
-            ('recovery/refresh_key_recovery_ledger.py', ()),
-            ('recovery/prepare_model_keys.py', ('--directory', keys, '--report', work / 'keys.json', '--repository', repository)),
-            ('firmware/decrypt_pending_firmware.py', ('--key-directory', keys, '--staging', work / 'sources',
-             '--raw-directory', work / 'raw', '--repo', repository, '--receipt-output', receipts,
-             '--summary', report_path))]:
-            try:
-                run(script, *arguments)
-            except (OSError, subprocess.CalledProcessError) as error:
-                errors.append({'step': script, 'error': str(error)})
-        new = sorted(receipts.glob('*.json'))
+        run('recovery/refresh_key_recovery_ledger.py')
+        run('recovery/prepare_model_keys.py', '--directory', keys, '--report', work / 'keys.json',
+            '--repository', repository)
+        run('firmware/decrypt_pending_firmware.py', '--key-directory', keys, '--staging', work / 'sources',
+            '--raw-directory', work / 'raw', '--repo', repository,
+            '--receipt-output', receipts, '--summary', report_path)
+
         catalog = root / 'data/catalog.json'
         destination = root / 'data/raw'
-        published = []
-        for receipt in new:
+        for receipt in sorted(receipts.glob('*.json')):
             previous = catalog.read_bytes()
-            staged_catalog = work / 'raw-catalog.json'
-            staged_catalog.write_bytes(previous)
+            staged = work / 'raw-catalog.json'
+            staged.write_bytes(previous)
             promoted = False
             try:
                 document = json.loads(receipt.read_text())
                 if any(component.get('package_id') != receipt.stem for component in document['components']):
                     raise ValueError('extraction receipt contains another package')
-                run('firmware/import_raw_receipts.py', receipt, '--catalog', staged_catalog)
-                run('firmware/upload_raw_assets.py', '--directory', work / 'raw', '--catalog', staged_catalog,
+                run('firmware/import_raw_receipts.py', receipt, '--catalog', staged)
+                run('firmware/upload_raw_assets.py', '--directory', work / 'raw', '--catalog', staged,
                     '--package-id', receipt.stem, '--repo', repository)
-                write_json(catalog, json.loads(staged_catalog.read_text()))
+                write_json(catalog, json.loads(staged.read_text()))
                 promoted = True
                 destination.mkdir(parents=True, exist_ok=True)
                 write_json(destination / receipt.name, document)
-                published.append(receipt.stem)
-            except Exception as error:
-                # Roll back only this package; retain earlier successful sources
-                # and extracted packages so another failure cannot strand them.
+            except Exception:
                 if promoted:
                     write_json(catalog, json.loads(previous))
-                errors.append({'package_id': receipt.stem, 'step': 'publish', 'error': str(error)})
+                raise
+            published.append(receipt.stem)
+
+        inventory = inventory_preserved(root, work / 'inventories', repository, keys)
+        if inventory['errors']:
+            raise RuntimeError(f'firmware inventory reported {len(inventory["errors"])} failed operations')
         report = json.loads(report_path.read_text()) if report_path.exists() else {'schema_version': 1}
-        try:
-            inventory = inventory_preserved(root, work / 'inventories', repository, keys)
-            report['inventory'] = inventory
-            errors.extend(inventory['errors'])
-            if inventory['pending']:
-                report['status'] = 'partial'
-        except Exception as error:
-            errors.append({'step': 'inventory', 'error': str(error)})
+        report['inventory'] = inventory
         report['published'] = published
-        report['errors'] = report.get('errors', []) + errors
-        if errors:
+        if inventory['pending']:
             report['status'] = 'partial'
         write_json(report_path, report)
-        if errors:
-            raise RuntimeError(f'firmware extraction has {len(errors)} failed operations; verified progress retained')
+    except Exception as error:
+        report = json.loads(report_path.read_text()) if report_path.exists() else {'schema_version': 1}
+        report['status'] = 'failed'
+        report['published'] = published
+        report.setdefault('errors', []).append({'step': 'extract-firmware', 'error': str(error)})
+        write_json(report_path, report)
+        raise
     finally:
-        shutil.rmtree(keys, ignore_errors=True)
+        if keys.exists():
+            shutil.rmtree(keys)
 
 
 def main():
@@ -122,7 +122,10 @@ def main():
     if args.task == 'store-apple-metadata':
         store_apple(args.root, args.current)
     elif args.task == 'store-google-play-metadata':
-        write_json(args.root / 'data/apps/google-play-listings.json', json.loads(args.current.read_text()))
+        if args.current.exists():
+            document = json.loads(args.current.read_text())
+            if document.get('status', 'ok') == 'ok':
+                write_json(args.root / 'data/apps/google-play-listings.json', document)
     elif args.task == 'extract-firmware':
         extract_firmware(args.root, args.work_dir, args.repository)
     elif args.task == 'archive-installer-history':

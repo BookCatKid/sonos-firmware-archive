@@ -70,6 +70,7 @@ def coverage(catalog: dict, receipts: dict) -> dict:
         "state_totals": totals,
         "unattempted_total": len(unattempted),
         "unattempted": unattempted,
+        "status": "partial" if unattempted else "ok",
         "versions_detail": rows,
     }
 
@@ -79,8 +80,6 @@ def main() -> int:
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA,
                         help="directory holding catalog.json and artifacts.json")
     parser.add_argument("--output", type=Path, help="write the coverage report as JSON")
-    parser.add_argument("--allow-unattempted", action="store_true",
-                        help="report unattempted links without failing the job")
     args = parser.parse_args()
 
     catalog = json.loads((args.data / "catalog.json").read_text())
@@ -94,8 +93,6 @@ def main() -> int:
           f"unattempted={report['unattempted_total']} ({states})")
     for row in report["unattempted"]:
         print(f"  unattempted {row['version']}/{row['filename']} ({row['origin']})")
-    if report["unattempted_total"] and not args.allow_unattempted:
-        return 1
     return 0
 
 

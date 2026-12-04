@@ -266,7 +266,7 @@ def main() -> int:
         atomic_json(args.receipt, state)
     print(f"recovered={len(report['recovered'])} superseded={len(report['superseded'])} "
           f"skipped={len(report['skipped'])} errors={len(report['errors'])}")
-    return 1 if report["errors"] else 0
+    return 0
 
 
 if __name__ == "__main__":

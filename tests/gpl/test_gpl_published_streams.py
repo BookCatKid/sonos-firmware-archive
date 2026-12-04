@@ -86,6 +86,28 @@ class PublishedStreamAuditTests(unittest.TestCase):
             self.assertEqual(second['processed'], 0)
             self.assertEqual(second['status'], 'partial')
 
+    def test_throttled_host_does_not_block_independent_stream_audits(self):
+        now = datetime(2026, 11, 24, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as temporary, patch.object(retry, '_now', return_value=now):
+            root = Path(temporary)
+            rows = {name: self.published(name, digest, 10) for name, digest in
+                    [('first.tgz', 'a'*64), ('second.tgz', 'b'*64), ('third.tgz', 'c'*64)]}
+            rows['third.tgz']['source_url'] = 'https://ftp.gnu.org/gnu/third.tgz'
+            rows['third.tgz']['fetch_url'] = rows['third.tgz']['source_url']
+            (root/'artifacts.json').write_text(json.dumps({'artifacts': {'7.0': rows}}))
+            args = Namespace(output=root, store=root/'scratch', version=[], retry_failed=False, delay=0)
+            calls = []
+            def download(item, store):
+                calls.append(item['filename'])
+                if item['filename'] == 'first.tgz':
+                    return {'state': 'http-error', 'http_status': 429, 'retry_after': 7200}
+                return {'state': 'verified', 'sha256': rows[item['filename']]['sha256'],
+                        'bytes': 10, 'verification': 'tar-and-compression-integrity', 'members': 1}
+            report = MOD.run(args, download=download, wait=lambda delay: None)
+            self.assertEqual(calls, ['first.tgz', 'third.tgz'])
+            self.assertEqual(report['verified'], 1)
+            self.assertEqual(report['remaining_after'], 2)
+
     def test_identical_hash_can_reuse_proven_full_stream_without_downloading(self):
         payload = b"some complete tar blob"
         digest = hashlib.sha256(payload).hexdigest()

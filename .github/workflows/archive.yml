@@ -81,7 +81,6 @@ jobs:
       - run: python -m pip install -e .
       - uses: actions/setup-java@v6
         if: matrix.java
-        continue-on-error: ${{ matrix.java_optional }}
         with:
           distribution: temurin
           java-version: '21'
@@ -90,13 +89,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y squashfs-tools
       - name: Install desktop metadata reader
         if: matrix.provider == 'desktop'
-        continue-on-error: true
         run: |
           bash tools/install-7zip "$RUNNER_TEMP/acquisition-tools"
           echo "$RUNNER_TEMP/acquisition-tools" >> "$GITHUB_PATH"
       - name: Install pinned APKPure acquisition binary
         if: matrix.apkeep
-        continue-on-error: ${{ matrix.apkeep_optional }}
         run: |
           bash tools/install-apkeep "$RUNNER_TEMP/acquisition-tools"
           echo "$RUNNER_TEMP/acquisition-tools" >> "$GITHUB_PATH"
@@ -106,7 +103,6 @@ jobs:
         run: sha256sum --check SHA256SUMS
       - name: Install pinned Google Play client
         if: matrix.goopdl
-        continue-on-error: ${{ matrix.goopdl_optional }}
         run: |
           python -m pip install -e '.[google-play]'
           python -c "from pathlib import Path; from sonos_firmware.apk import ROOT; assert ROOT.resolve() == Path.cwd().resolve(), 'APK tools must resolve from the source checkout'"
@@ -118,7 +114,6 @@ jobs:
           restore-keys: observations-${{ matrix.target }}-
       - name: Discover, acquire, verify and publish
         id: run
-        continue-on-error: true
         env:
           TARGET: ${{ matrix.target }}
           EVENT: ${{ github.event_name }}
@@ -147,7 +142,6 @@ jobs:
       - name: Commit validated target progress
         if: always() && steps.run.outcome != 'skipped'
         id: commit
-        continue-on-error: true
         env:
           TARGET: ${{ matrix.target }}
         run: sonos-archive commit "$TARGET"
@@ -161,23 +155,3 @@ jobs:
             ${{ runner.temp }}/metadata-checkpoint.patch
             data/
           retention-days: 30
-      - name: Note incomplete coverage
-        if: always() && steps.run.outcome == 'success'
-        run: |
-          python - "$RUNNER_TEMP/archive-report.json" <<'PY'
-          import json, sys
-          try:
-              report = json.load(open(sys.argv[1]))
-          except Exception:
-              sys.exit(0)
-          pending = report.get('pending') or []
-          errors = report.get('errors') or []
-          if report.get('status') == 'partial' or pending:
-              sources = [row for row in errors
-                         if isinstance(row, dict) and row.get('kind') == 'source-reported-incomplete']
-              print(f"::warning title=Incomplete coverage::{report.get('target')} finished partial: "
-                    f"{len(pending)} pending step(s), {len(sources)} incomplete source(s)")
-          PY
-      - name: Report failed work
-        if: always() && (steps.run.outcome == 'failure' || steps.commit.outcome == 'failure')
-        run: exit 1

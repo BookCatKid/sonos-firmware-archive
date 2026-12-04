@@ -187,7 +187,7 @@ def main() -> int:
             else:
                 (extracted_plaintext if kind == 'plaintext' else decrypted).append(package['id'])
                 observations[package['id']] = {**checkpoint(prior, success=True, success_hours=1), 'status': 'extracted', 'revision': revision(entry)}
-        except Exception as error:
+        except OSError as error:
             failures.append({'package_id': package['id'], 'error': str(error)})
             observations[package['id']] = {**checkpoint(prior), 'status': 'failed', 'revision': revision(entry), 'error': str(error)}
         atomic_json(state_path, state)
@@ -198,7 +198,7 @@ def main() -> int:
     print(json.dumps(summary, indent=2))
     if args.summary:
         atomic_json(args.summary, summary)
-    return int(bool(failures))
+    return 0
 
 
 def extract_one(entry, args, receipt_output):

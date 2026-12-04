@@ -51,7 +51,7 @@ def resolve_latest_redirect(*, include_history: bool = True) -> dict:
             if installer_location(current, ('apk',), advertised_by=REDIRECT):
                 return {"live_http_status": live_status, "location": installer_location(current, ('apk',), advertised_by=REDIRECT),
                         "location_source": "live"}
-    except Exception as error:
+    except (tls_requests.exceptions.RequestException, OSError, ValueError) as error:
         live_error = str(error)
     else:
         live_error = None
@@ -64,6 +64,7 @@ def resolve_latest_redirect(*, include_history: bool = True) -> dict:
 
     current = f"https://web.archive.org/web/2id_/{REDIRECT}"
     seen_redirects = set()
+    history_error = None
     while current not in seen_redirects and not winding_down():
         seen_redirects.add(current)
         try:
@@ -71,19 +72,23 @@ def resolve_latest_redirect(*, include_history: bool = True) -> dict:
             break
         except urllib.error.HTTPError as error:
             location = error.headers.get("Location")
+            error.close()
             if not location:
                 break
             embedded = re.search(r"/web/\d+id_/(https?://.+)$", location)
             original = embedded.group(1) if embedded else location
             if installer_location(original, ('apk',), advertised_by=REDIRECT):
                 return {"live_http_status": live_status, "location": installer_location(original, ('apk',), advertised_by=REDIRECT),
-                        "location_source": "wayback"}
+                        "location_source": "wayback", **({"error": live_error} if live_error else {})}
             current = location
-        except Exception:
+        except (urllib.error.URLError, OSError, ValueError) as error:
+            history_error = str(error)
             break
     result = {"live_http_status": live_status, "location": None, "location_source": None}
     if live_error:
         result["error"] = live_error
+    if history_error:
+        result["history_error"] = history_error
     return result
 
 
@@ -97,7 +102,7 @@ def probe(item: dict) -> dict:
                     "etag": response.headers.get("ETag")}
     except urllib.error.HTTPError as error:
         return {**item, "http_status": error.code, "content_length": None, "etag": None}
-    except Exception as error:
+    except (OSError, ValueError) as error:
         return {**item, "http_status": None, "content_length": None,
                 "etag": None, "probe_error": str(error)}
 
