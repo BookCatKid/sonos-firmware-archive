@@ -2,32 +2,25 @@
   "schema_version": 1,
   "target": "google-play",
   "provider": "google-play",
-  "status": "failed",
+  "status": "partial",
   "executed": true,
-  "started_at": "2026-12-04T06:03:38.099380+00:00",
+  "started_at": "2026-12-04T06:56:46.562322+00:00",
   "steps": [
     {
       "name": "sweep_android_store_history",
-      "status": "failed",
-      "exit_code": 1,
+      "status": "partial",
+      "exit_code": 0,
       "output_tail": "",
-      "failure_kind": "source-reported-incomplete",
       "source_status": "partial"
     }
   ],
-  "errors": [
-    {
-      "step": "sweep_android_store_history",
-      "exit_code": 1,
-      "kind": "source-reported-incomplete"
-    }
-  ],
+  "errors": [],
   "pending": [
     {
       "step": "sweep_android_store_history",
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-04T06:04:29.375415+00:00",
-  "next_due": "2026-12-04T07:04:29.375415+00:00"
+  "finished_at": "2026-12-04T06:56:46.954602+00:00",
+  "next_due": "2026-12-04T07:56:46.954602+00:00"
 }
