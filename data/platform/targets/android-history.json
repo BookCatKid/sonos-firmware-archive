@@ -2,32 +2,25 @@
   "schema_version": 1,
   "target": "android-history",
   "provider": "android-history",
-  "status": "failed",
+  "status": "partial",
   "executed": true,
-  "started_at": "2026-12-04T06:02:52.209574+00:00",
+  "started_at": "2026-12-04T06:56:05.094818+00:00",
   "steps": [
     {
       "name": "sweep_android_store_history",
-      "status": "failed",
-      "exit_code": 1,
+      "status": "partial",
+      "exit_code": 0,
       "output_tail": "",
-      "failure_kind": "source-reported-incomplete",
       "source_status": "partial"
     }
   ],
-  "errors": [
-    {
-      "step": "sweep_android_store_history",
-      "exit_code": 1,
-      "kind": "source-reported-incomplete"
-    }
-  ],
+  "errors": [],
   "pending": [
     {
       "step": "sweep_android_store_history",
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-04T06:02:52.871782+00:00",
-  "next_due": "2026-12-04T07:02:52.871782+00:00"
+  "finished_at": "2026-12-04T06:56:05.839785+00:00",
+  "next_due": "2026-12-04T07:56:05.839785+00:00"
 }
