@@ -5,7 +5,7 @@
     "public_paths": "Fenway model-8 family (MPC8314, includes Play:1): UART + diagnostic firmware gives root shell; mdputil reads flash; public dumps exist (trulyspinach/sonos-fenway) - origin of the model-8 key. Amlogic-era models (Sonos One and siblings): public EL3 exploit dumps OTP/eFUSE and sonostool derives MDP/LUKS/OTA keys without a device oracle (blasty/sonos, HITB Amsterdam 2023); requires the physical device and the exploit chain. Sonos One Gen 2 (Amlogic A113): published PCIe DMA attack yields root shell and cleartext firmware (Synacktiv, 2021). Sonos One / Era 100: OTA remote kernel exploitation and secure-boot chain research (NCC Group, BlackHat USA 2024).",
     "searched_2026_09_03": "No published private keys were found for the then-missing recipients (checked: Fenway repo is model-8 only; trulyspinach/sonor has public Sub Gen1 MTD dumps but its published sample contains only MDP1 and no MDP3/model-private-key field; blasty/sonos ships tooling, not keys; systemcrash/sonos-firmware ships packages/manifests only). Recovery requires model-specific evidence and access to matching hardware or another verified key source.",
     "summary": {
-      "recovered_recipients": 7,
+      "recovered_recipients": 9,
       "models": [
         1,
         8,
@@ -13,9 +13,11 @@
         12,
         16,
         17,
-        26
+        26,
+        27,
+        28
       ],
-      "missing_recipient_groups": 27
+      "missing_recipient_groups": 25
     },
     "recovery_methods": [
       "public-model26-mdp3"
@@ -121,209 +123,6 @@
         }
       ],
       "recipient_id": "0cffd0659d3c9e6a93c99bf6c0e72fc1eeadc296"
-    },
-    {
-      "packages": [
-        {
-          "artifact_status": "preserved",
-          "package_id": "55.1-74250-1-28",
-          "package_model": 28,
-          "version": "55.1-74250"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "57.14-37030-1-28",
-          "package_model": 28,
-          "version": "57.14-37030"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "57.15-39070-1-28",
-          "package_model": 28,
-          "version": "57.15-39070"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "57.19-46310-1-28",
-          "package_model": 28,
-          "version": "57.19-46310"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "57.22-59130-1-28",
-          "package_model": 28,
-          "version": "57.22-59130"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "57.22-63071-1-28",
-          "package_model": 28,
-          "version": "57.22-63071"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "57.22-65130-1-28",
-          "package_model": 28,
-          "version": "57.22-65130"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "57.22-67080-1-28",
-          "package_model": 28,
-          "version": "57.22-67080"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "57.23-74170-1-28",
-          "package_model": 28,
-          "version": "57.23-74170"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "57.23-83121-1-28",
-          "package_model": 28,
-          "version": "57.23-83121"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "57.5-87010-1-28",
-          "package_model": 28,
-          "version": "57.5-87010"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "57.9-23010-1-28",
-          "package_model": 28,
-          "version": "57.9-23010"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "62.1-86220-1-28",
-          "package_model": 28,
-          "version": "62.1-86220"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "64.3-19080-1-28",
-          "package_model": 28,
-          "version": "64.3-19080"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "65.1-21040-1-28",
-          "package_model": 28,
-          "version": "65.1-21040"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "66.4-23090-1-28",
-          "package_model": 28,
-          "version": "66.4-23090"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "66.4-23130-1-28",
-          "package_model": 28,
-          "version": "66.4-23130"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "67.1-27100-1-28",
-          "package_model": 28,
-          "version": "67.1-27100"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "73.0-42060-1-28",
-          "package_model": 28,
-          "version": "73.0-42060"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "76.2-47270-1-28",
-          "package_model": 28,
-          "version": "76.2-47270"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "80.1-55014-1-28",
-          "package_model": 28,
-          "version": "80.1-55014"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "80.1-56190-1-28",
-          "package_model": 28,
-          "version": "80.1-56190"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "81.1-58074-1-28",
-          "package_model": 28,
-          "version": "81.1-58074"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "81.1-58210-1-28",
-          "package_model": 28,
-          "version": "81.1-58210"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "82.2-59204-1-28",
-          "package_model": 28,
-          "version": "82.2-59204"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "82.3-60160-1-28",
-          "package_model": 28,
-          "version": "82.3-60160"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "90.0-67171-1-28",
-          "package_model": 28,
-          "version": "90.0-67171"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "91.0-68261-1-28",
-          "package_model": 28,
-          "version": "91.0-68261"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "91.0-69300-1-28",
-          "package_model": 28,
-          "version": "91.0-69300"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "96.0-78270-1-28",
-          "package_model": 28,
-          "version": "96.0-78270"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "96.1-79270-1-28",
-          "package_model": 28,
-          "version": "96.1-79270"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "97.1-80312-1-28",
-          "package_model": 28,
-          "version": "97.1-80312"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "98.0-82170-1-28",
-          "package_model": 28,
-          "version": "98.0-82170"
-        }
-      ],
-      "recipient_id": "13c6f1c74b396d2ad490381d12ccdd7c545fe1d7"
     },
     {
       "packages": [
@@ -2776,131 +2575,6 @@
       "packages": [
         {
           "artifact_status": "preserved",
-          "package_id": "62.1-86220-1-27",
-          "package_model": 27,
-          "version": "62.1-86220"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "64.3-19080-1-27",
-          "package_model": 27,
-          "version": "64.3-19080"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "65.1-21040-1-27",
-          "package_model": 27,
-          "version": "65.1-21040"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "66.4-23090-1-27",
-          "package_model": 27,
-          "version": "66.4-23090"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "67.1-27100-1-27",
-          "package_model": 27,
-          "version": "67.1-27100"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "73.0-42060-1-27",
-          "package_model": 27,
-          "version": "73.0-42060"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "76.2-47270-1-27",
-          "package_model": 27,
-          "version": "76.2-47270"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "80.1-55014-1-27",
-          "package_model": 27,
-          "version": "80.1-55014"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "80.1-56190-1-27",
-          "package_model": 27,
-          "version": "80.1-56190"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "81.1-58074-1-27",
-          "package_model": 27,
-          "version": "81.1-58074"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "81.1-58210-1-27",
-          "package_model": 27,
-          "version": "81.1-58210"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "82.2-59204-1-27",
-          "package_model": 27,
-          "version": "82.2-59204"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "82.3-60160-1-27",
-          "package_model": 27,
-          "version": "82.3-60160"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "90.0-67171-1-27",
-          "package_model": 27,
-          "version": "90.0-67171"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "91.0-68261-1-27",
-          "package_model": 27,
-          "version": "91.0-68261"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "91.0-69300-1-27",
-          "package_model": 27,
-          "version": "91.0-69300"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "96.0-78270-1-27",
-          "package_model": 27,
-          "version": "96.0-78270"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "96.1-79270-1-27",
-          "package_model": 27,
-          "version": "96.1-79270"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "97.1-80312-1-27",
-          "package_model": 27,
-          "version": "97.1-80312"
-        },
-        {
-          "artifact_status": "preserved",
-          "package_id": "98.0-82170-1-27",
-          "package_model": 27,
-          "version": "98.0-82170"
-        }
-      ],
-      "recipient_id": "c9d56d385d3e0449fcc91dd57c315b387dbfa873"
-    },
-    {
-      "packages": [
-        {
-          "artifact_status": "preserved",
           "package_id": "55.1-74250-1-23",
           "package_model": 23,
           "version": "55.1-74250"
@@ -4718,6 +4392,342 @@
           "model": 26,
           "recipient_id": "b271039ff7ab0f3d395039f1f079ff71af9dea71"
         }
+      ]
+    },
+    "c9d56d385d3e0449fcc91dd57c315b387dbfa873": {
+      "coverage_packages": [
+        {
+          "artifact_status": "preserved",
+          "package_id": "62.1-86220-1-27",
+          "package_model": 27,
+          "version": "62.1-86220"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "64.3-19080-1-27",
+          "package_model": 27,
+          "version": "64.3-19080"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "65.1-21040-1-27",
+          "package_model": 27,
+          "version": "65.1-21040"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "66.4-23090-1-27",
+          "package_model": 27,
+          "version": "66.4-23090"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "67.1-27100-1-27",
+          "package_model": 27,
+          "version": "67.1-27100"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "73.0-42060-1-27",
+          "package_model": 27,
+          "version": "73.0-42060"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "76.2-47270-1-27",
+          "package_model": 27,
+          "version": "76.2-47270"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "80.1-55014-1-27",
+          "package_model": 27,
+          "version": "80.1-55014"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "80.1-56190-1-27",
+          "package_model": 27,
+          "version": "80.1-56190"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "81.1-58074-1-27",
+          "package_model": 27,
+          "version": "81.1-58074"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "81.1-58210-1-27",
+          "package_model": 27,
+          "version": "81.1-58210"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "82.2-59204-1-27",
+          "package_model": 27,
+          "version": "82.2-59204"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "82.3-60160-1-27",
+          "package_model": 27,
+          "version": "82.3-60160"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "90.0-67171-1-27",
+          "package_model": 27,
+          "version": "90.0-67171"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "91.0-68261-1-27",
+          "package_model": 27,
+          "version": "91.0-68261"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "91.0-69300-1-27",
+          "package_model": 27,
+          "version": "91.0-69300"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "96.0-78270-1-27",
+          "package_model": 27,
+          "version": "96.0-78270"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "96.1-79270-1-27",
+          "package_model": 27,
+          "version": "96.1-79270"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "97.1-80312-1-27",
+          "package_model": 27,
+          "version": "97.1-80312"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "98.0-82170-1-27",
+          "package_model": 27,
+          "version": "98.0-82170"
+        }
+      ],
+      "key_family": "configured-model-key",
+      "package_model": 27,
+      "package_models": [
+        27
+      ]
+    },
+    "13c6f1c74b396d2ad490381d12ccdd7c545fe1d7": {
+      "coverage_packages": [
+        {
+          "artifact_status": "preserved",
+          "package_id": "55.1-74250-1-28",
+          "package_model": 28,
+          "version": "55.1-74250"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "57.14-37030-1-28",
+          "package_model": 28,
+          "version": "57.14-37030"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "57.15-39070-1-28",
+          "package_model": 28,
+          "version": "57.15-39070"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "57.19-46310-1-28",
+          "package_model": 28,
+          "version": "57.19-46310"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "57.22-59130-1-28",
+          "package_model": 28,
+          "version": "57.22-59130"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "57.22-63071-1-28",
+          "package_model": 28,
+          "version": "57.22-63071"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "57.22-65130-1-28",
+          "package_model": 28,
+          "version": "57.22-65130"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "57.22-67080-1-28",
+          "package_model": 28,
+          "version": "57.22-67080"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "57.23-74170-1-28",
+          "package_model": 28,
+          "version": "57.23-74170"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "57.23-83121-1-28",
+          "package_model": 28,
+          "version": "57.23-83121"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "57.5-87010-1-28",
+          "package_model": 28,
+          "version": "57.5-87010"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "57.9-23010-1-28",
+          "package_model": 28,
+          "version": "57.9-23010"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "62.1-86220-1-28",
+          "package_model": 28,
+          "version": "62.1-86220"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "64.3-19080-1-28",
+          "package_model": 28,
+          "version": "64.3-19080"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "65.1-21040-1-28",
+          "package_model": 28,
+          "version": "65.1-21040"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "66.4-23090-1-28",
+          "package_model": 28,
+          "version": "66.4-23090"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "66.4-23130-1-28",
+          "package_model": 28,
+          "version": "66.4-23130"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "67.1-27100-1-28",
+          "package_model": 28,
+          "version": "67.1-27100"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "73.0-42060-1-28",
+          "package_model": 28,
+          "version": "73.0-42060"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "76.2-47270-1-28",
+          "package_model": 28,
+          "version": "76.2-47270"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "80.1-55014-1-28",
+          "package_model": 28,
+          "version": "80.1-55014"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "80.1-56190-1-28",
+          "package_model": 28,
+          "version": "80.1-56190"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "81.1-58074-1-28",
+          "package_model": 28,
+          "version": "81.1-58074"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "81.1-58210-1-28",
+          "package_model": 28,
+          "version": "81.1-58210"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "82.2-59204-1-28",
+          "package_model": 28,
+          "version": "82.2-59204"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "82.3-60160-1-28",
+          "package_model": 28,
+          "version": "82.3-60160"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "90.0-67171-1-28",
+          "package_model": 28,
+          "version": "90.0-67171"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "91.0-68261-1-28",
+          "package_model": 28,
+          "version": "91.0-68261"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "91.0-69300-1-28",
+          "package_model": 28,
+          "version": "91.0-69300"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "96.0-78270-1-28",
+          "package_model": 28,
+          "version": "96.0-78270"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "96.1-79270-1-28",
+          "package_model": 28,
+          "version": "96.1-79270"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "97.1-80312-1-28",
+          "package_model": 28,
+          "version": "97.1-80312"
+        },
+        {
+          "artifact_status": "preserved",
+          "package_id": "98.0-82170-1-28",
+          "package_model": 28,
+          "version": "98.0-82170"
+        }
+      ],
+      "key_family": "configured-model-key",
+      "package_model": 28,
+      "package_models": [
+        28
       ]
     }
   },
