@@ -45,7 +45,7 @@ class PlatformWorkflowTests(unittest.TestCase):
         run = self.steps['run']
         self.assertIn('umask 077', run['run'])
         self.assertNotIn('set -x', run['run'])
-        for model in (1, 8, 9, 12, 16, 17, 27):
+        for model in (1, 8, 9, 12, 16, 17, 27, 28):
             name = f'SONOS_MODEL_{model}_PRIVATE_KEY'
             self.assertEqual(run['env'][name], '${{ secrets.' + name + ' }}')
 
