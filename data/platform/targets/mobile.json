@@ -4,7 +4,7 @@
   "provider": "mobile",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-03T18:04:43.260444+00:00",
+  "started_at": "2026-12-04T06:56:22.955620+00:00",
   "steps": [
     {
       "name": "discover_mobile_installers",
@@ -15,10 +15,9 @@
     },
     {
       "name": "archive_mobile_installers",
-      "status": "failed",
-      "exit_code": 1,
-      "output_tail": "hash-verified artifacts=48 signature-checked=48 attempted=114 new=1\n",
-      "failure_kind": "source-reported-incomplete",
+      "status": "partial",
+      "exit_code": 0,
+      "output_tail": "hash-verified artifacts=48 signature-checked=48 attempted=0 new=0\n",
       "source_status": "partial"
     },
     {
@@ -29,13 +28,7 @@
       "source_status": "partial"
     }
   ],
-  "errors": [
-    {
-      "step": "archive_mobile_installers",
-      "exit_code": 1,
-      "kind": "source-reported-incomplete"
-    }
-  ],
+  "errors": [],
   "pending": [
     {
       "step": "archive_mobile_installers",
@@ -46,6 +39,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-03T22:04:58.919382+00:00",
-  "next_due": "2026-12-03T23:04:58.919382+00:00"
+  "finished_at": "2026-12-04T08:52:53.832612+00:00",
+  "next_due": "2026-12-04T09:52:53.832612+00:00"
 }
