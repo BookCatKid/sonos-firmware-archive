@@ -24259,17 +24259,15 @@
     },
     {
       "source_kind": "apkpure-recovery",
-      "source_version_selector": "92.00.33-release+20261120.530dc72",
-      "source_url": "https://data.winudf.com/XAPK/Y29tLnNvbm9zLmFjcjJfMTI3MDUwMDAzM19iOTZmZjU1ZA?filename=Sonos.xapk&is_hot=false&k=4304a22b0e7762c2e80edf3a6645319b6b145254&package_name=com.sonos.acr2&token=1796321108-4c1c6ff6d0-0-97ee685cf9ff9e6202cd3102a19ddb8f",
-      "acquired_at": "2026-12-03T18:05:55.661915+00:00",
+      "source_version_selector": "20261120.530dc72",
+      "source_url": "https://apkpure.com/sonos/com.sonos.acr2",
+      "acquired_at": "2026-12-04T19:28:22.128511+00:00",
       "acquisition_tool": {
-        "name": "sonos-firmware-archive",
-        "backend": "apkpure-api"
+        "name": "apkeep",
+        "version": "1.0.0",
+        "backend": "apk-pure"
       },
-      "delivery_profile": {
-        "arch": "armeabi-v7a",
-        "variant": "d2ad97b89eac157a669152953b2dd716-e4b6e08a24e3a6950d9f93713df9e5e24164c672269836f392898dc67fcfdfd6"
-      },
+      "delivery_profile": null,
       "family": "s2",
       "package": "com.sonos.acr2",
       "version_code": "1270500033",
@@ -24686,7 +24684,22 @@
         }
       ],
       "repository": "BookCatKid/sonos-firmware-archive",
-      "delivery_sha256": "239214963c51309007a26112fb4f50ce6d73ffd6064183b1bcd3d646ed78c732"
+      "delivery_sha256": "239214963c51309007a26112fb4f50ce6d73ffd6064183b1bcd3d646ed78c732",
+      "delivery_profiles": [
+        {},
+        {
+          "arch": "armeabi-v7a",
+          "variant": "d2ad97b89eac157a669152953b2dd716-e4b6e08a24e3a6950d9f93713df9e5e24164c672269836f392898dc67fcfdfd6"
+        }
+      ],
+      "source_urls": [
+        "https://apkpure.com/sonos/com.sonos.acr2",
+        "https://data.winudf.com/XAPK/Y29tLnNvbm9zLmFjcjJfMTI3MDUwMDAzM19iOTZmZjU1ZA?filename=Sonos.xapk&is_hot=false&k=4304a22b0e7762c2e80edf3a6645319b6b145254&package_name=com.sonos.acr2&token=1796321108-4c1c6ff6d0-0-97ee685cf9ff9e6202cd3102a19ddb8f"
+      ],
+      "source_version_selectors": [
+        "20261120.530dc72",
+        "92.00.33-release+20261120.530dc72"
+      ]
     },
     {
       "source_kind": "google-play-direct",
@@ -25886,11 +25899,11 @@
       "delivery_sha256": "2778ca0f9e26aef34cd7ae74e0d3f9702f00143b5f672de70b213398a4240b9b"
     }
   ],
-  "updated": "2026-12-04T19:26:44.613913+00:00",
+  "updated": "2026-12-04T19:28:25.924726+00:00",
   "artifact_total": 134,
   "pending_captures": [],
   "repository": "BookCatKid/sonos-firmware-archive",
-  "source_kind": "google-play-direct",
+  "source_kind": "apkpure-recovery",
   "pending_total": 0,
   "status": "ok",
   "errors": []

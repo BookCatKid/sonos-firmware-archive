@@ -2,25 +2,20 @@
   "schema_version": 1,
   "target": "android-history",
   "provider": "android-history",
-  "status": "partial",
+  "status": "ok",
   "executed": true,
-  "started_at": "2026-12-04T09:39:42.302281+00:00",
+  "started_at": "2026-12-04T19:27:13.018147+00:00",
   "steps": [
     {
       "name": "sweep_android_store_history",
-      "status": "partial",
+      "status": "ok",
       "exit_code": 0,
-      "output_tail": "",
-      "source_status": "partial"
+      "output_tail": "archived com.sonos.acr2@20261120.530dc72\n",
+      "source_status": "ok"
     }
   ],
   "errors": [],
-  "pending": [
-    {
-      "step": "sweep_android_store_history",
-      "reason": "source reports incomplete work"
-    }
-  ],
-  "finished_at": "2026-12-04T09:39:42.706809+00:00",
-  "next_due": "2026-12-04T10:39:42.706809+00:00"
+  "pending": [],
+  "finished_at": "2026-12-04T19:28:26.242382+00:00",
+  "next_due": "2026-12-05T19:28:26.242382+00:00"
 }
