@@ -2,20 +2,27 @@
   "schema_version": 1,
   "target": "web",
   "provider": "web",
-  "status": "ok",
+  "status": "failed",
   "executed": true,
-  "started_at": "2026-12-06T17:49:30.617578+00:00",
+  "started_at": "2026-12-06T21:08:52.658728+00:00",
   "steps": [
     {
       "name": "archive_web_apps",
-      "status": "ok",
-      "exit_code": 0,
-      "output_tail": "controller: captured=5 gaps=94\npro: captured=77 gaps=0\n",
-      "source_status": "ok"
+      "status": "failed",
+      "exit_code": 1,
+      "output_tail": "Traceback (most recent call last):\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/apps/archive_web_apps.py\", line 6, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/web_archive.py\", line 555, in main\n    result = archive_apps(apps, args.capture_dir, args.receipt, args.repo,\n                          capture_id=args.capture_id, upload=args.upload)\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/web_archive.py\", line 484, in archive_apps\n    proofs = series.publish_collection(paths)\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/release_series.py\", line 147, in publish_collection\n    raise ValueError('capture missing or does not match its receipt: '+name)\nValueError: capture missing or does not match its receipt: 20261206T202015Z--6006-5f73433372480ae8--de7ad80c0a9202cffabea12e9a9d940bcdd00aff9c1b830a2bab40c35984fdc2.js\n",
+      "failure_kind": "exception",
+      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/apps/archive_web_apps.py', '--capture-dir', '/home/runner/work/_temp/sonos-web-sxu0dpd2/captures', '--upload', '--repo', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
     }
   ],
-  "errors": [],
+  "errors": [
+    {
+      "step": "archive_web_apps",
+      "kind": "exception",
+      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/apps/archive_web_apps.py', '--capture-dir', '/home/runner/work/_temp/sonos-web-sxu0dpd2/captures', '--upload', '--repo', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
+    }
+  ],
   "pending": [],
-  "finished_at": "2026-12-06T17:53:12.884008+00:00",
-  "next_due": "2026-12-06T18:53:12.884008+00:00"
+  "finished_at": "2026-12-06T21:09:14.864091+00:00",
+  "next_due": "2026-12-06T22:09:14.864091+00:00"
 }
