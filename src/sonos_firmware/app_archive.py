@@ -77,13 +77,16 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
     backoff = RequestBackoff(document, repository)
     by_digest = {(row['family'], row['platform'], row['sha256']): row for row in records
                  if receipt_matches_repository(row, repository)}
+    def historical_assertion(candidate):
+        return (not candidate.get('current') and not candidate.get('archive_capture')
+                and isinstance(candidate.get('expected_sha256'), str)
+                and any(source.startswith(('homebrew-history:', 'winget-history:'))
+                        for source in candidate.get('sources', [])))
+
     def historical_match(candidate):
-        digest = candidate.get('expected_sha256')
-        if (candidate.get('current') or candidate.get('archive_capture') or
-                not isinstance(digest, str) or
-                not any(source.startswith(('homebrew-history:', 'winget-history:'))
-                        for source in candidate.get('sources', []))):
+        if not historical_assertion(candidate):
             return None
+        digest = candidate['expected_sha256']
         matching = [row for row in by_digest.values()
                     if row['platform'] == candidate['platform'] and row['sha256'] == digest.lower()]
         return next((row for row in matching if row['family'] == candidate['family']),
@@ -145,10 +148,21 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
                 # New evidence of changed bytes is new work, even at a known URL.
                 eligibility.pop(url)
                 observation['status'] = 'needs-refresh'
-        if observation['status'] == 'failed' and historical_match(observation['candidate']):
-            # Newly recovered immutable bytes are not subject to the
-            # mutable source URL's previous retry deadline.
+        candidate = observation['candidate']
+        location = urlsplit(candidate['url'])
+        if historical_match(candidate):
+            if observation['status'] != 'reconciled':
+                eligibility.pop(url, None)
+        elif (historical_assertion(candidate) and not observation.get('pending_publication')
+              and location.hostname in {'sonos.com', 'www.sonos.com'}
+              and '/redir/controller_software_' in location.path):
+            # A current-release pointer cannot authenticate old bytes.
+            observation.update(status='awaiting-source', revision=revision(candidate))
+            observation.pop('error', None)
+            gaps[url] = {**candidate, 'reason': 'historical checksum awaits a version-specific source'}
+        elif observation['status'] == 'awaiting-source':
             eligibility.pop(url, None)
+            observation['status'] = 'pending'
         if source.inspection_blocks_publication and needs_inspection(observation['candidate']) and observation.get('inspection_revision') != source.inspection_revision:
             eligibility.pop(url, None)
             observation['status'] = 'needs-refresh'
@@ -175,7 +189,7 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
                         discovery=receipt_path(discovery_reference or discovery, root), artifact_total=len(records),
                         artifacts=sorted(records, key=lambda row: (row['family'], row['platform'], row['version'], row['sha256'])),
                         gap_total=len(gaps), gaps=sorted(gaps.values(), key=lambda row: row['url']),
-                        status='partial' if incomplete or errors or pending else 'ok',
+                        status='partial' if incomplete or errors or pending or gaps else 'ok',
                         errors=errors, pending_total=pending,
                         not_found_total=sum(row['status'] == 'not-found' for row in observations.values()),
                         discovery_error_total=discovery_error_total,
@@ -234,7 +248,8 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
         host = capture_host(candidate['archive_capture']) if candidate.get('archive_capture') is not None else urlsplit(candidate['url']).hostname
         previous = observations[acquisition_id(candidate)]
         return (historical_match(candidate) is not None or
-                (host not in blocked and not backoff.paused(host)) or previous.get('pending_publication')
+                (previous['status'] != 'awaiting-source' and host not in blocked and not backoff.paused(host))
+                or previous.get('pending_publication')
                 or (previous.get('status') == 'preserved' and candidate.get('archive_capture') is not None))
     key = lambda row: (acquisition_id(row['candidate']), row['sha256'], row['release_asset'])
     recovery_jobs = [{'kind': 'recovery', 'row': row, 'key': ('recovery', *key(row))} for row in outstanding if inspected(row) or not source.inspection_blocks_publication]

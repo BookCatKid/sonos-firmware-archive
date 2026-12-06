@@ -343,6 +343,41 @@ class AppArchiveTests(unittest.TestCase):
         self.assertNotIn(historical_url, self.acquired)
         self.assertTrue(all(url == original['url'] for url in self.acquired))
 
+    def test_historical_checksums_wait_for_versioned_bytes_not_current_redirect(self):
+        redirect = 'https://www.sonos.com/en/redir/controller_software_mac2'
+        bodies = [b'old installer 15.2', b'old installer 15.3']
+        current = {**self.candidate('controller.dmg', current=True, platform='macos'),
+                   'url': redirect}
+        old = [{**current, 'current': False, 'version': version,
+                'acquisition_id': 'metadata:' + version,
+                'expected_sha256': hashlib.sha256(body).hexdigest(),
+                'sources': ['homebrew-history:' + version]}
+               for version, body in zip(('15.2', '15.3'), bodies, strict=True)]
+        self.data[redirect] = b'current installer'
+        stale = {'candidate': old[0], 'status': 'failed', 'error': 'checksum mismatch',
+                 'checked_at': NOW.isoformat(), 'next_attempt_at': (NOW+timedelta(days=7)).isoformat()}
+        self.receipt.write_text(json.dumps({'artifacts': [], 'gaps': [old[0]],
+            'source_observations': {'owner/repo': {old[0]['acquisition_id']: stale}}}))
+        first = self.run_archive([current, *old])
+        self.assertEqual(self.acquired, [redirect])
+        self.assertEqual(first['artifact_total'], 1)
+        self.assertEqual(first['gap_total'], 2)
+        self.assertEqual(first['errors'], [])
+        self.assertEqual(first['status'], 'partial')
+        observations = first['source_observations']['owner/repo']
+        self.assertEqual({observations[c['acquisition_id']]['status'] for c in old},
+                         {'awaiting-source'})
+
+        versioned = self.candidate('Sonos_15.2.dmg', platform='macos', version='15.2')
+        self.data[versioned['url']] = bodies[0]
+        self.run_archive([versioned], now=NOW+timedelta(hours=1))
+        final = self.run_archive([], now=NOW+timedelta(hours=2))
+        self.assertEqual(self.acquired, [redirect, versioned['url']])
+        self.assertEqual(final['errors'], [])
+        self.assertEqual([row['acquisition_id'] for row in final['gaps']], ['metadata:15.3'])
+        seen = final['source_observations']['owner/repo']
+        self.assertEqual(seen['metadata:15.2']['status'], 'reconciled')
+
     def test_missing_published_binary_does_not_reconcile_historical_checksum(self):
         original = self.candidate()
         first = self.run_archive([original])
