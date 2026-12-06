@@ -41,10 +41,19 @@ Scope: all errors in committed archive ledgers, including partial/successful wor
   - [x] Clear expired shared host failure history upon a successful source query. Test cooldown persistence and eventual resume, without reducing index coverage or changing completion receipts.
   - [x] Prove independent providers continue: a Common Crawl outage cannot disable Wayback, and a Wayback outage cannot disable Common Crawl. Cross-lane fixture tests pass.
   - [x] Replay offline against the actual 22,100-query desktop checkpoint: one simulated transport failure issued exactly one source request, retained all 22,100 query identities and all 4,693 previously completed query states.
+  - [x] Remove speculative historical directory cross-products. Retain every directory that actually yielded an installer (including one-off finds), plus live/previously productive firmware manifest directories. Desktop Common Crawl query states fell 23,010 → 1,430; mobile 5,460 → 650 recorded states (up to 1,040 after all four evidenced directories are checked); firmware Wayback directories 960 → 15, with every recorded capture identity preserved.
+  - [x] Stop refreshing already completed Common Crawl crawl snapshots every seven days. Discover newly published collections instead; retry incomplete queries independently.
+  - [x] Rewrite desktop, mobile, and firmware discovery checkpoints offline, retaining verified captures and removing obsolete failed query states without source requests.
   - [ ] Investigate remaining HTTP 400 queries separately against the source API; distinguish malformed requests/page boundaries from a server-side invalid-response condition.
-  - [ ] After deploying, inspect live query counts and cursor advancement; old failure records should clear only when their corresponding source queries succeed, never through manual suppression.
+  - [ ] After deploying, inspect live query counts and cursor advancement; verify that the new crawl-release-only schedule preserves future discoveries.
 - [ ] **5. Firmware discovery/acquisition (2,333 preservation items previously pending)** — Rebuild scoped frontier, retry legitimate sources, verify manifests/payloads and outstanding publication state. App Store crawl contamination was fixed locally.
-- [ ] **6. GPL discovery (approximately 43,000 AccessDenied observations)** — Separate expected absent versions from real failures, audit evidence and scan coverage. Verified-bundle extraction for 99 scanner failures was fixed locally.
+- [ ] **6. GPL discovery and binary scanning**
+  - [x] Prove most apparent failures are speculative negatives, not missing sources: 55,381 ordinary S3 `AccessDenied XML` responses after 55,421 numeric probes; 39 separately verified GPL indexes.
+  - [x] Stop repeatedly requesting unsupported numerical guesses. Preserve the numeric exploration cursor and remove obsolete per-key XML-denial observations; retain verified indexes, evidenced URLs, and inconclusive responses.
+  - [x] Remove redundant neighbor probing already covered by the continuing numeric frontier; refresh evidence-backed XML denials weekly rather than daily.
+  - [x] Regenerate the GPL discovery report without implying retained candidate records equal total probes. Discovery JSON shrank from 22.8 MB to ~114 KB, keeping 39 verified indexes and all 1,367 fully stream-verified published source archives.
+  - [ ] Verify the new numeric-cursor checkpoint resumes correctly in production; the old report's 2,289 binary-scanning pending inputs remains a separate downstream worker, with 106 outstanding against the most recently audited source pool.
+  - [ ] Differentiate truly absent newer releases from returned access challenges without relaxing content or signature verification.
 - [ ] **7. Release audit (575 missing claims, 87 duplicates, 15 unexplained bundles earlier)** — Reconcile historical bundles and standalone records without deleting evidence; rerun current audit. The 15 orphan web bundles were verified, and local recovery logic was added.
 
-Items #1–#4 have been investigated with evidence-backed fixes; archival source gaps remain open and must not be reported as completed. Review and ship verified changes in focused commits, then confirm production behavior before #5–#7.
+Items #1–#4 and #6 have evidence-backed fixes. Remaining source gaps and unverified production behavior stay open. Commit only the reviewed discovery/index cleanup, and evaluate the remaining workstreams independently.
