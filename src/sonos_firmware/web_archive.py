@@ -535,10 +535,12 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
             continue
         cleared_attention = False
         try:
+            # Only unvisited URLs from interrupted captures are resumable.
+            # Old HTTP failures and gated login-page chunks belong to their
+            # original deployment, not to the next authenticated build.
             pending_urls = list(dict.fromkeys(url for row in state['deployments']
                 if row['app'] == app and row.get('repository') == repository
-                for url in [*row.get('pending_urls', []), *(item['requested_url'] for item in row['resources']
-                                                          if item['outcome'] != 'captured')]))
+                for url in row.get('pending_urls', [])))
             if app == 'controller' and email and password:
                 from .web_auth import LoginRequired, capture_authenticated
                 retry = observations.get(app, {}).get('auth_retry', {})

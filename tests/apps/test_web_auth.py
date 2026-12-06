@@ -169,6 +169,38 @@ class ActionRequiredTests(unittest.TestCase):
     fetch = WebArchiveTests.fetch
     upload = WebArchiveTests.upload
     run_archive = WebArchiveTests.run_archive
+    def test_old_login_assets_are_not_carried_into_a_new_authenticated_capture(self):
+        from sonos_firmware.storage import atomic_json
+        previous = {
+            'repository': 'fresh/archive', 'app': 'controller',
+            'capture_id': 'public-old', 'captured_at': '2026-01-01T00:00:00+00:00',
+            'deployment_fingerprint': None, 'identity_complete': False,
+            'complete': False, 'public_capture_done': True,
+            'pending_urls': [], 'resources': [
+                {'requested_url': 'https://play.sonos.com/_next/static/chunks/old-login.js',
+                 'outcome': 'gated-or-redirected'},
+                {'requested_url': 'https://play.sonos.com/_next/static/chunks/old-version.js',
+                 'outcome': 'http-error'},
+            ],
+        }
+        atomic_json(self.receipt, {'schema_version': 1, 'deployments': [previous]})
+        observed = []
+        def authenticated(app, destination, capture_id, pending_urls, email, password):
+            observed.extend(pending_urls)
+            return web_archive.capture(app, destination, capture_id,
+                                       pending_urls=pending_urls,
+                                       fetcher=self.fetch, authenticated=True)
+        from sonos_firmware import web_auth
+        with patch.dict(os.environ, {'SONOS_WEB_EMAIL': 'fixture@example.org',
+                                     'SONOS_WEB_PASSWORD': 'not-real',
+                                     'EVENT': 'workflow_dispatch'}), \
+             patch.object(web_auth, 'capture_authenticated', side_effect=authenticated):
+            result = self.run_archive(('controller',))
+        self.assertEqual(observed, [])
+        new_capture = next(row for row in result['deployments'] if row['capture_id'] == 'fixture')
+        self.assertEqual(new_capture['gap_total'], 0)
+        self.assertTrue(new_capture['complete'])
+
     def test_actions_report_missing_credentials_without_exposing_login_data(self):
         with patch.dict(os.environ, {'GITHUB_ACTIONS': 'true',
                                      'GITHUB_REPOSITORY': 'fresh/archive',
