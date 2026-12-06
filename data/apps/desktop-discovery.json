@@ -1,95 +1,13 @@
 {
-  "status": "partial",
-  "errors": [
-    {
-      "source": "a2424111f10c6ece523948dbb68c4a410884e51f50ae3e8243eacdf44ac18538",
-      "error": "installer record has no URL"
-    },
-    {
-      "source": "5e5d8fd1649c17db111495745eba4e4416df101639f0d49206073ce39b32d8be",
-      "error": "installer record has no URL"
-    },
-    {
-      "source": "5bb5122fa867e23f332964e55e8f10d26fd3f5af75ca9f22831ac57fa537d577",
-      "error": "installer record has no URL"
-    },
-    {
-      "source": "f4c9497f912b58f180dc743016ae9bc091566d0a245a3da770b918103fc667e6",
-      "error": "installer record has no URL"
-    },
-    {
-      "source": "23398b0fd64d233be91d710b359e4bdc1621fe95c31f2a615b4a7f0a1210716b",
-      "error": "installer record has no URL"
-    },
-    {
-      "source": "d4fc6a14f2885e276a74042729ce93907a3745e82551bec23f32889cf3cd2c4d",
-      "error": "installer record has no URL"
-    },
-    {
-      "source": "69b8dc6e0797dca91d7113285985308bfc421e4c5b0d153381eac7a7a5fa031f",
-      "error": "installer record has no URL"
-    },
-    {
-      "source": "52d245c62c07674b756c3b1091584af085427ea49436ec9d5877eb07160b60fa",
-      "error": "installer record has no URL"
-    },
-    {
-      "source": "48a623c7aa36ba457aa7ab09c7809cb6501355d059c8fa234b819224d2b9cf92",
-      "error": "installer record has no URL"
-    },
-    {
-      "source": "e28750d5c33eae363b54361d0f408e712d642e9365bc748c389808210ecd0c39",
-      "error": "installer record has no URL"
-    }
-  ],
+  "status": "ok",
+  "errors": [],
   "package_history": {
-    "status": "partial",
-    "pending_total": 10,
-    "errors": [
-      {
-        "source": "a2424111f10c6ece523948dbb68c4a410884e51f50ae3e8243eacdf44ac18538",
-        "error": "installer record has no URL"
-      },
-      {
-        "source": "5e5d8fd1649c17db111495745eba4e4416df101639f0d49206073ce39b32d8be",
-        "error": "installer record has no URL"
-      },
-      {
-        "source": "5bb5122fa867e23f332964e55e8f10d26fd3f5af75ca9f22831ac57fa537d577",
-        "error": "installer record has no URL"
-      },
-      {
-        "source": "f4c9497f912b58f180dc743016ae9bc091566d0a245a3da770b918103fc667e6",
-        "error": "installer record has no URL"
-      },
-      {
-        "source": "23398b0fd64d233be91d710b359e4bdc1621fe95c31f2a615b4a7f0a1210716b",
-        "error": "installer record has no URL"
-      },
-      {
-        "source": "d4fc6a14f2885e276a74042729ce93907a3745e82551bec23f32889cf3cd2c4d",
-        "error": "installer record has no URL"
-      },
-      {
-        "source": "69b8dc6e0797dca91d7113285985308bfc421e4c5b0d153381eac7a7a5fa031f",
-        "error": "installer record has no URL"
-      },
-      {
-        "source": "52d245c62c07674b756c3b1091584af085427ea49436ec9d5877eb07160b60fa",
-        "error": "installer record has no URL"
-      },
-      {
-        "source": "48a623c7aa36ba457aa7ab09c7809cb6501355d059c8fa234b819224d2b9cf92",
-        "error": "installer record has no URL"
-      },
-      {
-        "source": "e28750d5c33eae363b54361d0f408e712d642e9365bc748c389808210ecd0c39",
-        "error": "installer record has no URL"
-      }
-    ]
+    "status": "ok",
+    "pending_total": 0,
+    "errors": []
   },
   "schema_version": 1,
-  "checked": "2026-12-06T00:59:14.091811+00:00",
+  "checked": "2026-12-06T03:45:14.467606+00:00",
   "sources": [
     "microsoft/winget-pkgs",
     "Homebrew/homebrew-cask",
@@ -1822,6 +1740,7 @@
       "sources": [
         "winget-history:manifests/s/Sonos/Controller/11.1/Sonos.Controller.installer.yaml:4bab5565b35c886fe8703f53979fe40d64cdf213",
         "winget-history:manifests/s/Sonos/Controller/11.1/Sonos.Controller.yaml:4f091720befc5da68fade595944adfa39a9157ba",
+        "winget-history:manifests/Sonos/Controller/11.1.yaml:ffe9528588328fb523c61fc01e19f5ae20d2d46a",
         "winget:Controller/11.1:4bab5565b35c886fe8703f53979fe40d64cdf213"
       ],
       "advertised_urls": [
@@ -4446,6 +4365,7 @@
       "sources": [
         "winget-history:manifests/s/Sonos/S1Controller/11.2/Sonos.S1Controller.installer.yaml:6cf8c99d0498190e002b21f40c09eba8b380f52b",
         "winget-history:manifests/s/Sonos/S1Controller/11.2/Sonos.S1Controller.yaml:a202656a0c75366e762689d7470b3eb8096643f7",
+        "winget-history:manifests/Sonos/S1Controller/11.2.yaml:214b4cde8892709d03169d022ae6ca925835ea2e",
         "winget:S1Controller/11.2:6cf8c99d0498190e002b21f40c09eba8b380f52b"
       ],
       "advertised_urls": [
@@ -4471,6 +4391,7 @@
       "sources": [
         "winget-history:manifests/s/Sonos/S1Controller/11.2.2/Sonos.S1Controller.installer.yaml:4c7f200ca418f147d12522e7f7e56ce8c5ec14c8",
         "winget-history:manifests/s/Sonos/S1Controller/11.2.2/Sonos.S1Controller.yaml:21c15a99abda08317a5bfe805ee6b94cf4173ec9",
+        "winget-history:manifests/Sonos/S1Controller/11.2.2.yaml:302f08fdea523e26ebadcf9c5fc82fd4122db5cf",
         "winget:S1Controller/11.2.2:4c7f200ca418f147d12522e7f7e56ce8c5ec14c8"
       ],
       "advertised_urls": [
@@ -4496,6 +4417,7 @@
       "sources": [
         "winget-history:manifests/s/Sonos/S1Controller/11.2.4/Sonos.S1Controller.installer.yaml:023c16be3df33f6277101343634e253b160154d9",
         "winget-history:manifests/s/Sonos/S1Controller/11.2.4/Sonos.S1Controller.yaml:3303c270a3eb182fe2f1625ab24d2017ec9ed5c4",
+        "winget-history:manifests/Sonos/S1Controller/11.2.4.yaml:6ff5b1ffaf3989e29a792380b458455109d14f91",
         "winget:S1Controller/11.2.4:023c16be3df33f6277101343634e253b160154d9"
       ],
       "advertised_urls": [
@@ -4521,6 +4443,7 @@
       "sources": [
         "winget-history:manifests/s/Sonos/S1Controller/11.2.6/Sonos.S1Controller.installer.yaml:b7adee70dd9972acf71e9235b40999c3e636a778",
         "winget-history:manifests/s/Sonos/S1Controller/11.2.6/Sonos.S1Controller.yaml:69329b013d3c114fe9e9e25b5e63051932858e34",
+        "winget-history:manifests/Sonos/S1Controller/11.2.6.yaml:52b884fed23da185e1b304bc9e6313ca1ef9ae4e",
         "winget:S1Controller/11.2.6:b7adee70dd9972acf71e9235b40999c3e636a778"
       ],
       "advertised_urls": [
@@ -7001,6 +6924,7 @@
       "sources": [
         "winget-history:manifests/s/Sonos/Controller/12.0/Sonos.Controller.installer.yaml:8c1b10bb777b83c9fa97db2e2c67a90ecae05c75",
         "winget-history:manifests/s/Sonos/Controller/12.0/Sonos.Controller.yaml:7ebdd9cdc2211ec7fec786bbbcf6e08fb31bffb5",
+        "winget-history:manifests/Sonos/Controller/12.0.yaml:1a73f809638cdc0ae0a46aa7c29414b170abe9e6",
         "winget:Controller/12.0:8c1b10bb777b83c9fa97db2e2c67a90ecae05c75"
       ],
       "advertised_urls": [
@@ -7026,6 +6950,7 @@
       "sources": [
         "winget-history:manifests/s/Sonos/Controller/12.0.1/Sonos.Controller.installer.yaml:b62bf2219acc2bc460e2721266ff17cef7acf200",
         "winget-history:manifests/s/Sonos/Controller/12.0.1/Sonos.Controller.yaml:39409b50882e5efa1783bab2b2e064d3dcd5729e",
+        "winget-history:manifests/Sonos/Controller/12.0.1.yaml:e7ec7f087b15a2e2cb7ae8cc6be01665f7f75f29",
         "winget:Controller/12.0.1:b62bf2219acc2bc460e2721266ff17cef7acf200"
       ],
       "advertised_urls": [
@@ -7051,6 +6976,7 @@
       "sources": [
         "winget-history:manifests/s/Sonos/Controller/12.1/Sonos.Controller.installer.yaml:9470c4684bf85e3a724c39cc12be0191b60a8ac8",
         "winget-history:manifests/s/Sonos/Controller/12.1/Sonos.Controller.yaml:d2cdd3812e372403ced18ce15f576fef9062209c",
+        "winget-history:manifests/Sonos/Controller/12.1.yaml:390b7312077d761d922ed91381e8d7cbdc9c63b2",
         "winget:Controller/12.1:9470c4684bf85e3a724c39cc12be0191b60a8ac8"
       ],
       "advertised_urls": [
@@ -7076,6 +7002,7 @@
       "sources": [
         "winget-history:manifests/s/Sonos/Controller/12.2.2/Sonos.Controller.installer.yaml:570ab0dc20f17d097a0da23095c48a2c5c1066dd",
         "winget-history:manifests/s/Sonos/Controller/12.2.2/Sonos.Controller.yaml:739d7261520763d72d6b861a3f16b7ef49e449da",
+        "winget-history:manifests/Sonos/Controller/12.2.2.yaml:526b516e3ff4e80a9b05899244ce71fc4de4d234",
         "winget:Controller/12.2.2:570ab0dc20f17d097a0da23095c48a2c5c1066dd"
       ],
       "advertised_urls": [
@@ -7101,6 +7028,7 @@
       "sources": [
         "winget-history:manifests/s/Sonos/Controller/13.0.0/Sonos.Controller.installer.yaml:8a9fcd5f61e413f5197dd48d53b9b8e6c31c002a",
         "winget-history:manifests/s/Sonos/Controller/13.0.0/Sonos.Controller.yaml:bd6755c5180aa9c7a717742c9a375d0f8b76a2d0",
+        "winget-history:manifests/Sonos/Controller/13.0.0.yaml:dab1eb2e7af1c816ba7d7caa141d09b7250c4920",
         "winget:Controller/13.0.0:8a9fcd5f61e413f5197dd48d53b9b8e6c31c002a"
       ],
       "advertised_urls": [
