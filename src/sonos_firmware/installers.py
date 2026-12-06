@@ -120,7 +120,7 @@ def acquire(candidate, destination, *, blocked=None, inspection_required=False):
     sources = [(candidate['url'], capture)] if capture is not None else [(candidate['url'], None)]
     # Older saved URL observations may offer a replay as a fallback. Explicit
     # timestamped acquisitions above always request that capture directly.
-    if capture is None:
+    if capture is None and not versioned_desktop(candidate):
         timestamp = candidate.get('wayback_timestamp')
         if not timestamp:
             timestamp = next((row.split(':', 2)[1] for row in candidate.get('sources', [])
@@ -364,6 +364,13 @@ def pivotable(record):
         for url in urls if url)
 
 
+def versioned_desktop(candidate):
+    url = candidate['url']
+    return (official_source(url) and candidate.get('platform') in {'macos', 'windows'}
+            and re.fullmatch(r'(?:Sonos_\d+[.]\d+-\d+|SonosDesktopController\d+|\d+[.]\d+-\d+-1-\d+)[.](?:dmg|exe)',
+                             Path(urlsplit(url).path).name, re.I) is not None)
+
+
 def source(*, refresh_hours=168, current_refresh_hours=6, default_platform='', paused_hosts=()):
     from .apk import inspect_official, inspection_revision
     mobile = default_platform == 'fireos-android-apk'
@@ -374,7 +381,8 @@ def source(*, refresh_hours=168, current_refresh_hours=6, default_platform='', p
                      inspection_revision=inspection_revision() if mobile else 'desktop-metadata-5',
                      inspect_if=None if mobile else pivotable,
                      inspection_blocks_publication=mobile,
-                     inspection_priority=None if mobile else desktop_inspection_priority)
+                     inspection_priority=None if mobile else desktop_inspection_priority,
+                     prefer_live=None if mobile else versioned_desktop)
 
 
 def _candidate(url, kind, *, advertised_by=None, source='public-archive-index'):

@@ -1,4 +1,5 @@
 """Independent installer discovery through exact replay and verified publication."""
+import hashlib
 import io
 import importlib.util
 import json
@@ -6,6 +7,7 @@ import plistlib
 import struct
 import tempfile
 import unittest
+import urllib.error
 import zipfile
 from datetime import timedelta
 from pathlib import Path
@@ -90,6 +92,7 @@ class InstallerHistoryTests(unittest.TestCase):
         self.responses = {}
         self.replays, self.live_requests, self.index_requests = [], [], []
         self.index_error = None
+        self.live_error = None
         self.addCleanup(patch.stopall)
         # These payloads model replay transport, not executable version resources.
         patch.object(installers, 'inspect_desktop', return_value={'desktop_metadata': {'app_version': '1.0'}}).start()
@@ -110,6 +113,8 @@ class InstallerHistoryTests(unittest.TestCase):
 
     def live(self, request, **kwargs):
         self.live_requests.append(request.full_url)
+        if self.live_error is not None:
+            raise urllib.error.HTTPError(request.full_url, self.live_error, 'test failure', {}, None)
         return Response(request.full_url, pe_installer(b'currently served bytes'))
 
     def open(self, request, **kwargs):
@@ -210,6 +215,84 @@ class InstallerHistoryTests(unittest.TestCase):
         self.assertTrue(all(row['sha256'] in row['release_asset'] for row in self.receipt()['artifacts']))
         self.assertTrue(all(row['acquisitions'][0]['archive_capture']['original_url'].startswith('http:')
                             for row in self.receipt()['artifacts']))
+
+    def test_versioned_live_installer_supersedes_historical_replay(self):
+        url = 'https://'+HOST+'/software/release/Sonos_57.21-50280.exe'
+        self.add('20200101000000', pe_installer(signed=True)[:-1], url)
+        self.add('20210101000000', pe_installer(b'other snapshot'), url)
+        result = self.run_history()
+        self.assertEqual(result['artifact_total'], 1)
+        self.assertEqual(result['status'], 'ok')
+        self.assertEqual(self.replays, [])
+        self.assertEqual(self.live_requests, [url])
+        self.assertEqual([row[3] for row in self.github.uploads], [pe_installer(b'currently served bytes')])
+        self.assertEqual(self.receipt()['artifacts'][0]['fetched_from'], url)
+        self.run_history(now=NOW+timedelta(days=1))
+        self.assertEqual(self.replays, [])
+        self.assertEqual(self.live_requests, [url])
+
+    def test_legacy_direct_receipt_remains_covered_after_replay_updates_artifact_url(self):
+        url = 'https://'+HOST+'/software/release/Sonos_57.21-50280.exe'
+        replay = self.add('20200101000000', pe_installer(b'historical'), url)
+        self.run_history()
+        receipt = self.receipt()
+        receipt['artifacts'][0]['fetched_from'] = replay
+        observations = receipt['source_observations']['owner/archive']
+        observations[url].pop('fetched_from')
+        del observations[next(key for key in observations if key.startswith('wayback:'))]
+        atomic_json(self.root/'data/apps/desktop-archive.json', receipt)
+        result = self.run_history(now=NOW+timedelta(days=1))
+        self.assertEqual(result['status'], 'ok')
+        self.assertEqual(self.replays, [])
+        self.assertEqual(self.live_requests, [url])
+
+    def test_versioned_installer_missing_at_sonos_can_use_wayback(self):
+        url = 'https://'+HOST+'/software/release/Sonos_57.21-50280.exe'
+        replay = self.add('20200101000000', pe_installer(b'historical'), url)
+        self.live_error = 404
+        result = self.run_history()
+        self.assertEqual(result['artifact_total'], 1)
+        self.assertEqual(result['status'], 'ok')
+        self.assertEqual(self.live_requests, [url])
+        self.assertEqual(self.replays, [replay])
+        self.assertEqual(self.receipt()['artifacts'][0]['fetched_from'], replay)
+
+    def test_clears_only_covered_replay_gaps_when_sonos_returns(self):
+        url = 'https://'+HOST+'/software/release/Sonos_57.21-50280.exe'
+        replay = self.add('20200101000000', pe_installer(signed=True)[:-1], url)
+        self.live_error = 404
+        self.assertTrue(self.run_history()['errors'])
+        self.live_error = None
+        self.assertEqual(self.run_history(now=NOW+timedelta(days=8))['status'], 'ok')
+        self.assertEqual(self.replays, [replay])
+        self.assertEqual(self.receipt()['gaps'], [])
+
+    def test_versioned_installer_waits_for_live_publication_instead_of_replaying(self):
+        url = 'https://'+HOST+'/software/release/Sonos_57.21-50280.exe'
+        self.add('20200101000000', pe_installer(b'historical'), url)
+        self.github.lose_upload_response = True
+        self.assertTrue(self.run_history()['errors'])
+        self.assertEqual(self.replays, [])
+        self.assertEqual(self.run_history(now=NOW+timedelta(hours=2))['artifact_total'], 1)
+        self.assertEqual(self.replays, [])
+        self.assertEqual(self.live_requests, [url])
+
+    def test_distinct_expected_checksum_can_still_use_a_versioned_replay(self):
+        url = 'https://'+HOST+'/software/release/Sonos_57.21-50280.exe'
+        body = pe_installer(b'separately documented historical rewrite')
+        replay = self.add('20200101000000', body, url)
+        root, discovery = self.root, self.root/'local-discovery.json'
+        capture = {'timestamp': '20200101000000', 'original_url': url.replace('https:', 'http:')}
+        atomic_json(discovery, {'status': 'ok', 'candidates': [{
+            **installers._candidate(url, 'desktop'), 'acquisition_id': 'historical-checksum',
+            'archive_capture': capture, 'expected_sha256': hashlib.sha256(body).hexdigest()
+        }]})
+        result = installers.preserve(installers.source(), discovery, root/'receipt.json',
+                                     'owner/archive', root=root)
+        self.assertEqual(result['artifact_total'], 2)
+        self.assertEqual(self.live_requests, [url])
+        self.assertEqual(self.replays, [replay])
+        self.assertEqual({row[3] for row in self.github.uploads}, {body, pe_installer(b'currently served bytes')})
 
     def test_lost_upload_response_recovers_without_replay_or_worker_payload(self):
         self.add('20200101000000', pe_installer(b'older installer'))

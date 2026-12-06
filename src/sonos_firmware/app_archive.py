@@ -17,6 +17,7 @@ from .retry import checkpoint, select, error_checkpoint, RequestBackoff
 from .storage import atomic_json, file_sha256
 from .archive_replay import capture_host
 from .deadline import winding_down
+from .source_urls import sonos_url
 
 
 @dataclass(frozen=True)
@@ -33,6 +34,7 @@ class AppSource:
     inspect_if: Callable[[dict], bool] | None = None
     inspection_blocks_publication: bool = True
     inspection_priority: Callable[[dict], object] | None = None
+    prefer_live: Callable[[dict], bool] | None = None
 
 
 def receipt_path(path: Path, root: Path) -> str:
@@ -133,8 +135,64 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
     discovery_error_total = len(incoming.get('errors', []))
     incomplete = incoming.get('status') in {'partial', 'incomplete', 'error', 'blocked', 'failed', 'unavailable'}
     candidates.update({acquisition_id(row): row for row in incoming.get('candidates', [])})
+    fallbacks = {}
+    if source.prefer_live:
+        for identity, candidate in list(candidates.items()):
+            if candidate.get('archive_capture') and source.prefer_live(candidate):
+                url = candidate['url']
+                fallbacks.setdefault(url, []).append(identity)
+                candidates.setdefault(url, {key: candidate[key] for key in
+                    ('url', 'family', 'platform', 'version', 'sources')})
     for url, candidate in candidates.items():
         observations.setdefault(url, {'status': 'pending'})['candidate'] = candidate
+
+    def live_record(url):
+        direct = observations[url]
+        candidate = direct['candidate']
+        if direct['status'] != 'preserved' or candidate.get('archive_capture'):
+            return None
+        known = by_digest.get((candidate['family'], candidate['platform'], direct.get('sha256')))
+        if not known:
+            return None
+        if fetched := direct.get('fetched_from'):
+            return known if sonos_url(fetched) else None
+        # Older observations did not record their final URL individually.
+        # A historical replay could overwrite the shared artifact's final URL,
+        # but an exact acquisition with no replay hint could only fetch live.
+        if any(acquisition_id(context) == url and not context.get('archive_capture')
+               and not context.get('wayback_timestamp')
+               and not any(hint.startswith('wayback-cdx:') for hint in context.get('sources', []))
+               for context in known.get('acquisitions', [])):
+            return known
+
+    def covered_replays(url):
+        known = live_record(url)
+        if known is None:
+            return
+        for identity in fallbacks.get(url, []):
+            row = observations[identity]
+            expected = row['candidate'].get('expected_sha256')
+            if expected and expected.lower() != known['sha256']:
+                continue
+            if row['status'] != 'preserved' and not row.get('pending_publication'):
+                row.update(status='covered-by-live')
+                row.pop('error', None)
+                gaps.pop(identity, None)
+
+    def replay_allowed(candidate):
+        url = candidate['url']
+        identity = acquisition_id(candidate)
+        if (not source.prefer_live or not candidate.get('archive_capture') or url not in fallbacks
+                or not source.prefer_live(candidate) or observations[identity].get('pending_publication')):
+            return True
+        if known := live_record(url):
+            expected = candidate.get('expected_sha256')
+            return bool(expected and expected.lower() != known['sha256'])
+        direct = observations[url]
+        return direct['status'] == 'not-found' or direct.get('failure_phase') == 'acquisition'
+
+    for url in fallbacks:
+        covered_replays(url)
     eligibility = {}
     for url, observation in observations.items():
         if observation.get('checked_at') is not None and observation['status'] != 'pending':
@@ -161,6 +219,9 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
             observation.pop('error', None)
             gaps[url] = {**candidate, 'reason': 'historical checksum awaits a version-specific source'}
         elif observation['status'] == 'awaiting-source':
+            eligibility.pop(url, None)
+            observation['status'] = 'pending'
+        if observation['status'] == 'covered-by-live' and replay_allowed(candidate):
             eligibility.pop(url, None)
             observation['status'] = 'pending'
         if source.inspection_blocks_publication and needs_inspection(observation['candidate']) and observation.get('inspection_revision') != source.inspection_revision:
@@ -236,10 +297,13 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
         observations[acquisition_id(candidate)] = {**checkpoint(previous, success=True, success_hours=hours), 'candidate': candidate,
                                          'revision': checked_revision,
                                          'status': 'needs-refresh' if changed else 'preserved', 'sha256': capture['sha256'],
+                                         'fetched_from': capture['fetched_from'],
                                          'release_asset': known['release_asset']}
         if capture.get('inspection_revision'):
             observations[acquisition_id(candidate)]['inspection_revision'] = capture['inspection_revision']
         gaps.pop(acquisition_id(candidate), None)
+        if acquisition_id(candidate) in fallbacks:
+            covered_replays(candidate['url'])
 
     save()
     outstanding = [row for row in document.get('unpublished_captures', []) if row.get('repository') == repository]
@@ -286,9 +350,11 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
         pivot = kinds.index(last_kind) + 1
         kinds = kinds[pivot:] + kinds[:pivot]
     groups = {'source': source_jobs, 'recovery': recovery_jobs, 'metadata': metadata_jobs}
-    chosen = [job for group in zip_longest(*(
-        select(groups[kind], jobs_due, key=lambda job: job['key']) for kind in kinds))
-        for job in group if job is not None]
+    due_jobs = {kind: select(groups[kind], jobs_due, key=lambda job: job['key']) for kind in kinds}
+    # A newly due Sonos download must run before any retry of its fallback.
+    due_jobs['source'].sort(key=lambda job: job['key'][1] not in fallbacks)
+    chosen = [job for group in zip_longest(*(due_jobs[kind] for kind in kinds))
+              for job in group if job is not None]
     save()
     with tempfile.TemporaryDirectory(prefix='sonos-app-archive-') as temporary:
         directory = Path(temporary)
@@ -344,7 +410,7 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
                     save()
             else:
                 candidate = job['row']
-                if backoff.paused('publication'):
+                if backoff.paused('publication') or not replay_allowed(candidate):
                     continue
                 url = candidate['url']
                 identity = acquisition_id(candidate)
@@ -448,11 +514,11 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
                         blocked.add(getattr(error, 'pause_host', host))
                     identity = acquisition_id(candidate)
                     not_found = (phase == 'acquisition' and not archived and
-                                 isinstance(error, urllib.error.HTTPError) and error.code == 404)
+                                 isinstance(error, urllib.error.HTTPError) and error.code in {404, 410})
                     observations[identity] = {**error_checkpoint(error, previous, negative=not_found),
                                          'candidate': candidate, 'revision': {**previous.get('revision', {}), **revision(candidate)},
-                                         'status': 'not-found' if not_found else 'failed',
-                                         **({'http_status': 404} if not_found else {'error': str(error)})}
+                                         'status': 'not-found' if not_found else 'failed', 'failure_phase': phase,
+                                         **({'http_status': error.code} if not_found else {'error': str(error)})}
                     if needs_inspection(candidate):
                         observations[identity]['inspection_revision'] = source.inspection_revision
                     if pending:
