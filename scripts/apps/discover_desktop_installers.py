@@ -163,8 +163,10 @@ def winget_candidates(target: dict) -> list[dict]:
                         raise ValueError('installer manifest has no installer records')
                     for installer in installers:
                         try:
-                            url = installer.get('InstallerUrl', document.get('InstallerUrl'))
-                            digest = installer.get('InstallerSha256', document.get('InstallerSha256'))
+                            url = (installer.get('InstallerUrl') or installer.get('Url')
+                                   or document.get('InstallerUrl') or document.get('Url'))
+                            digest = (installer.get('InstallerSha256') or installer.get('Sha256')
+                                      or document.get('InstallerSha256') or document.get('Sha256'))
                             if not isinstance(url, str) or not url:
                                 raise ValueError('installer record has no URL')
                             if digest is not None and (not isinstance(digest, str) or not re.fullmatch(r'[0-9a-fA-F]{64}', digest)):

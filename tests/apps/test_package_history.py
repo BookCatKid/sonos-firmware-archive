@@ -69,6 +69,21 @@ class ManifestHistoryTests(unittest.TestCase):
         self.assertFalse(any('releases' in endpoint for endpoint in self.requests))
 
 
+    def test_original_winget_yaml_with_url_and_sha256_is_preserved(self):
+        # Exact key names observed in microsoft/winget-pkgs' historical
+        # manifests/Sonos/Controller/11.1.yaml blob.
+        old = ('Id: Sonos.Controller\nVersion: 11.1\nInstallers:\n'
+               '  - Arch: x86\n    Url: '+URL+'\n    Sha256: '+('b'*64)+'\n')
+        self.objects['/git/blobs/installer'] = blob(old)
+        history = self.history()
+        rows = history.advance()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['url'], URL)
+        self.assertEqual(rows[0]['expected_sha256'], 'b'*64)
+        self.assertEqual(rows[0]['version'], '11.1')
+        self.assertEqual(history.state['errors'], [])
+        self.assertEqual(history.state['pending_total'], 0)
+
     def test_complete_history_scans_all_roots_and_preserves_manifest(self):
         self.pages[(VENDOR_PATH, 1)] = [commit('useful', 'before-root')]
         for index in range(40):

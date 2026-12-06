@@ -241,6 +241,59 @@ class AppArchiveTests(unittest.TestCase):
         self.assertEqual(len(self.github.uploads), 1)
 
 
+    def test_old_mutable_homebrew_url_reconciles_verified_sha_without_fake_download(self):
+        historical_url = 'https://www.sonos.com/en/redir/controller_software_mac2'
+        # The original file is already verified and published under an
+        # unclassified campaign family, as some production captures are.
+        original = self.candidate('Sonos_73.0-42060.dmg', family='unknown', platform='macos')
+        first = self.run_archive([original])
+        digest = first['artifacts'][0]['sha256']
+        old = {'url': historical_url, 'version': '15.5', 'family': 's2',
+               'platform': 'macos', 'expected_sha256': digest,
+               'acquisition_id': 'package-metadata:historic-commit',
+               'sources': ['homebrew-history:historic-commit:Casks/sonos.rb']}
+        self.data[old['acquisition_id']] = AssertionError('mutable URL must never be re-downloaded')
+        self.discovery.write_text(json.dumps({'candidates': [old]}))
+        self.receipt_data = json.loads(self.receipt.read_text())
+        self.receipt_data['source_observations']['owner/repo'][old['acquisition_id']] = {
+            'candidate': old, 'status': 'failed', 'error': 'installer SHA-256 does not match',
+            'checked_at': NOW.isoformat(),
+            'next_attempt_at': (NOW+timedelta(days=7)).isoformat()}
+        self.receipt_data['gaps'] = [{**old, 'reason': 'installer SHA-256 does not match'}]
+        self.receipt.write_text(json.dumps(self.receipt_data))
+        # The successful *different-source* publication is new evidence,
+        # so this metadata reconciliation must not wait seven days.
+        result = self.run_archive([old], now=NOW+timedelta(hours=2))
+        self.assertEqual(result['status'], 'ok')
+        self.assertEqual(self.acquired, [original['url']])
+        self.assertEqual(len(self.github.uploads), 1)
+        artifact = result['artifacts'][0]
+        self.assertEqual(artifact['family'], 'unknown')
+        self.assertEqual(artifact['source_urls'], [original['url']])
+        self.assertEqual(artifact['metadata_assertions'][0]['url'], historical_url)
+        self.assertEqual(artifact['metadata_assertions'][0]['expected_sha256'], digest)
+        self.assertEqual(result['source_observations']['owner/repo'][old['acquisition_id']]['status'],
+                         'reconciled')
+        self.assertEqual(result['gaps'], [])
+        again = self.run_archive([old], now=NOW+timedelta(days=8))
+        self.assertEqual(len(again['artifacts'][0]['metadata_assertions']), 1)
+        self.assertNotIn(historical_url, self.acquired)
+        self.assertTrue(all(url == original['url'] for url in self.acquired))
+
+    def test_missing_published_binary_does_not_reconcile_historical_checksum(self):
+        original = self.candidate()
+        first = self.run_archive([original])
+        digest = first['artifacts'][0]['sha256']
+        self.github.releases[('owner/repo', 'apps-windows')].clear()
+        old = self.candidate('historic.exe', expected_sha256=digest,
+            acquisition_id='package-metadata:historic',
+            sources=['winget-history:historic:manifests/Sonos/old.yaml'])
+        result = self.run_archive([old], now=NOW+timedelta(hours=2))
+        self.assertEqual(len(self.acquired), 1)
+        self.assertEqual(result['status'], 'partial')
+        self.assertEqual(result['source_observations']['owner/repo'][old['acquisition_id']]['status'], 'failed')
+        self.assertNotIn('metadata_assertions', result['artifacts'][0])
+
     def test_checksum_mismatch_does_not_claim_verified_publication(self):
         result = self.run_archive([self.candidate(expected_sha256='0' * 64)])
         self.assertEqual(result['artifact_total'], 0)

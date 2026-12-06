@@ -114,6 +114,16 @@ def acquire(candidate, destination, *, blocked=None, inspection_required=False):
                 fetched = response.geturl() if hasattr(response, 'geturl') else url
             if candidate['platform'] == 'fireos-android-apk' and not zipfile.is_zipfile(destination):
                 raise ValueError('downloaded installer is not a ZIP/APK')
+            if candidate['platform'] == 'macos':
+                # UDIF disk images end in a 512-byte 'koly' trailer. Exact
+                # HTTP 200/Content-Length and SHA-256 can still describe a
+                # perfectly preserved *truncated* server-side capture.
+                if destination.stat().st_size < 512:
+                    raise ValueError('installer disk image lacks a complete UDIF trailer')
+                with destination.open('rb') as disk:
+                    disk.seek(-512, 2)
+                    if disk.read(4) != b'koly':
+                        raise ValueError('installer disk image lacks a complete UDIF trailer')
             return fetched
         except Exception as error:
             destination.unlink(missing_ok=True)
@@ -164,8 +174,10 @@ def _inspect_desktop(path):
         # its own version, which must not become a release version.
         if numeric(info.get('CFBundleShortVersionString')) and str(identifier).lower().startswith('com.sonos.maccontroller'):
             metadata['app_version'] = info['CFBundleShortVersionString']
-        if not metadata.get('app_version') and not metadata.get('bundle_version'):
-            raise ValueError('installer plist has no Sonos application version')
+        # Actual Sonos controller DMGs can contain literal '??' version
+        # placeholders in an otherwise valid signed application bundle.
+        # Retain the real bundle identity without fabricating a version;
+        # campaign URLs and other independent sources may supply the build.
         return {'desktop_metadata': metadata}
     with tempfile.TemporaryDirectory(dir=path.parent, prefix='desktop-metadata-') as temporary:
         work = Path(temporary)

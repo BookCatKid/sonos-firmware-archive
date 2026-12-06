@@ -2,6 +2,7 @@
 import io
 import importlib.util
 import json
+import plistlib
 import tempfile
 import unittest
 import zipfile
@@ -106,9 +107,25 @@ class InstallerHistoryTests(unittest.TestCase):
         self.responses[replay] = (body, headers) if headers else body
         return replay
 
+    def test_sonos_controller_with_placeholder_versions_retains_verified_plist_identity(self):
+        body = plistlib.dumps({
+            'CFBundleIdentifier': 'com.sonos.macController',
+            'CFBundleVersion': '??.??',
+            'CFBundleShortVersionString': '??',
+        })
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary)/'archived-macos-installer.zip'
+            with zipfile.ZipFile(path,'w') as archive:
+                archive.writestr('Sonos/Sonos S1 Controller.app/Contents/Info.plist',body)
+            decoded = installers._inspect_desktop(path)['desktop_metadata']
+        self.assertEqual(decoded['bundle_id'],'com.sonos.macController')
+        self.assertEqual(decoded['bundle_version'],None)
+        self.assertNotIn('app_version',decoded)
+        self.assertEqual(decoded['plist_sha256'],__import__('hashlib').sha256(body).hexdigest())
+
     def test_preserved_campaign_installer_yields_a_pivot_context(self):
         campaign = 'https://'+HOST+'/software/tok3n/Sonos_90.0-67171.dmg'
-        self.add('20200101000000', b'dmg campaign fixture', campaign)
+        self.add('20200101000000', b'dmg campaign fixture'+b'koly'+bytes(508), campaign)
         with patch.object(installers, 'inspect_desktop',
                           return_value={'desktop_metadata': {'app_version': '17.2.0'}}) as inspect:
             self.run_history()
@@ -126,6 +143,17 @@ class InstallerHistoryTests(unittest.TestCase):
 
     def receipt(self, kind='desktop'):
         return json.loads((self.root/f'data/apps/{kind}-archive.json').read_text())
+
+    def test_truncated_http_200_dmg_does_not_publish_as_complete_installer(self):
+        campaign = 'https://'+HOST+'/software/tok3n/Sonos_90.0-67171.dmg'
+        self.add('20200101000000', b'\x78\xda' + bytes(1024*1024-2), campaign,
+                 headers={'Content-Type': 'application/octet-stream',
+                          'Content-Length': str(1024*1024)})
+        result = self.run_history()
+        self.assertEqual(result['artifact_total'], 0)
+        self.assertEqual(len(self.github.uploads), 0)
+        self.assertTrue(any('UDIF trailer' in gap.get('reason','') for gap in self.receipt()['gaps']))
+        self.assertEqual(result['status'], 'partial')
 
     def test_empty_archive_replays_every_variant_even_when_live_url_still_works(self):
         self.add('20200101000000', b'MZ older installer')
@@ -153,6 +181,25 @@ class InstallerHistoryTests(unittest.TestCase):
         self.assertEqual(len(self.replays), 1)
         self.assertFalse(list(self.root.rglob('*.exe')))
 
+
+    def test_wayback_apk_crawler_truncation_is_recorded_before_a_payload_download(self):
+        url = 'https://update-software.sonos.com/software/android/acr/SonosAndroidController1305.apk'
+        replay = self.add('20210422173744', b'not a complete archive', url, headers={
+            'Content-Type': 'application/vnd.android.package-archive',
+            'Content-Length': '1048576',
+            'X-Archive-Orig-Content-Length': '1048576',
+            'X-Archive-Orig-X-Crawler-Content-Length': '97181982',
+            'Memento-Datetime': 'Thu, 22 Apr 2021 17:37:44 GMT',
+        })
+        result = self.run_history('mobile')
+        self.assertEqual(result['artifact_total'], 0)
+        self.assertEqual(self.github.uploads, [])
+        self.assertIn(replay, self.replays)
+        failures = self.receipt('mobile')['gaps']
+        self.assertEqual(len(failures), 1)
+        self.assertEqual(failures[0]['url'], url)
+        self.assertIn('Wayback capture is truncated', failures[0]['reason'])
+        self.assertEqual(result['status'], 'partial')
 
     def test_mobile_capture_variants_share_the_same_publisher_and_validate_zip(self):
         url = URL.replace('.exe', '.apk')

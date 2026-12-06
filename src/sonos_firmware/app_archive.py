@@ -77,6 +77,17 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
     backoff = RequestBackoff(document, repository)
     by_digest = {(row['family'], row['platform'], row['sha256']): row for row in records
                  if receipt_matches_repository(row, repository)}
+    def historical_match(candidate):
+        digest = candidate.get('expected_sha256')
+        if (candidate.get('current') or candidate.get('archive_capture') or
+                not isinstance(digest, str) or
+                not any(source.startswith(('homebrew-history:', 'winget-history:'))
+                        for source in candidate.get('sources', []))):
+            return None
+        matching = [row for row in by_digest.values()
+                    if row['platform'] == candidate['platform'] and row['sha256'] == digest.lower()]
+        return next((row for row in matching if row['family'] == candidate['family']),
+                    matching[0] if matching else None)
     candidates = {url: row['candidate'] for url, row in observations.items() if row.get('candidate')}
     for row in records:
         for url in row.get('source_urls', []):
@@ -124,6 +135,10 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
                 # New evidence of changed bytes is new work, even at a known URL.
                 eligibility.pop(url)
                 observation['status'] = 'needs-refresh'
+        if observation['status'] == 'failed' and historical_match(observation['candidate']):
+            # Newly recovered immutable bytes are not subject to the
+            # mutable source URL's previous retry deadline.
+            eligibility.pop(url, None)
         if source.inspection_blocks_publication and needs_inspection(observation['candidate']) and observation.get('inspection_revision') != source.inspection_revision:
             eligibility.pop(url, None)
             observation['status'] = 'needs-refresh'
@@ -204,7 +219,8 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
     def selectable(candidate):
         host = capture_host(candidate['archive_capture']) if candidate.get('archive_capture') is not None else urlsplit(candidate['url']).hostname
         previous = observations[acquisition_id(candidate)]
-        return ((host not in blocked and not backoff.paused(host)) or previous.get('pending_publication')
+        return (historical_match(candidate) is not None or
+                (host not in blocked and not backoff.paused(host)) or previous.get('pending_publication')
                 or (previous.get('status') == 'preserved' and candidate.get('archive_capture') is not None))
     key = lambda row: (acquisition_id(row['candidate']), row['sha256'], row['release_asset'])
     recovery_jobs = [{'kind': 'recovery', 'row': row, 'key': ('recovery', *key(row))} for row in outstanding if inspected(row) or not source.inspection_blocks_publication]
@@ -319,6 +335,33 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
                             finish(pending, candidate, previous, remote)
                             save()
                             continue
+                    known_metadata = historical_match(candidate)
+                    if known_metadata:
+                        # A historical Homebrew/WinGet checksum names immutable
+                        # bytes, but its URL may redirect to today's release.
+                        # Verify the already-published exact binary and retain
+                        # metadata provenance without inventing a fetch from
+                        # the historical mutable URL.
+                        remote = verified_asset(repository, known_metadata['release_tag'],
+                            known_metadata['release_asset'], known_metadata['bytes'], known_metadata['sha256'])
+                        if not remote:
+                            raise ValueError('previously published installer for historical checksum is unavailable')
+                        evidence = {'acquisition_id': identity, 'url': url,
+                                    'expected_sha256': candidate['expected_sha256'].lower(),
+                                    'version': candidate.get('version'), 'family': candidate['family'],
+                                    'platform': candidate['platform'], 'sources': candidate.get('sources', [])}
+                        assertions = known_metadata.setdefault('metadata_assertions', [])
+                        if evidence not in assertions:
+                            assertions.append(evidence)
+                        observations[identity] = {**checkpoint(previous, success=True,
+                            success_hours=source.refresh_hours), 'candidate': candidate,
+                            'revision': revision(candidate), 'status': 'reconciled',
+                            'verification_basis': 'historical-checksum-and-verified-publication',
+                            'sha256': known_metadata['sha256'],
+                            'release_asset': known_metadata['release_asset']}
+                        gaps.pop(identity, None)
+                        save()
+                        continue
                     if archived and previous.get('status') == 'preserved':
                         known = by_digest.get((candidate['family'], candidate['platform'], previous.get('sha256')))
                         if known and verified_asset(repository, known['release_tag'], known['release_asset'], known['bytes'], known['sha256']):

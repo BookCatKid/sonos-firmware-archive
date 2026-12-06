@@ -83,6 +83,17 @@ def open_capture(original, capture, *, timeout=60, allowed=official_firmware_url
         date = response.headers.get('Memento-Datetime')
         if date and parsedate_to_datetime(date).astimezone(timezone.utc).strftime('%Y%m%d%H%M%S') != capture['timestamp']:
             raise ValueError('archive response identifies another capture date')
+        # Wayback may replay a 200 response with a self-consistent 1 MiB
+        # Content-Length even when the crawler recorded a much larger source.
+        # Compare original crawler and retained lengths before downloading;
+        # never treat a truncated snapshot as an intact historical installer.
+        crawler_size = response.headers.get('X-Archive-Orig-X-Crawler-Content-Length')
+        retained_size = response.headers.get('X-Archive-Orig-Content-Length')
+        original_encoding = response.headers.get('X-Archive-Orig-Content-Encoding')
+        if (not original_encoding and isinstance(crawler_size, str) and crawler_size.isdecimal()
+                and isinstance(retained_size, str) and retained_size.isdecimal()
+                and int(crawler_size) > int(retained_size)):
+            raise ValueError('Wayback capture is truncated: saved response is shorter than the original crawler length')
         if 'html' in response.headers.get('Content-Type', '').lower():
             raise ReplayPaused('archive returned an HTML page instead of firmware or manifest bytes')
         return response

@@ -111,7 +111,7 @@ class ManifestHistory:
         data = yaml.load(base64.b64decode(document['content']).decode(), Loader=yaml.BaseLoader)
         if not isinstance(data, dict):
             raise ValueError('invalid installer manifest')
-        installers = data.get('Installers', [data] if data.get('InstallerUrl') else [])
+        installers = data.get('Installers', [data] if data.get('InstallerUrl') or data.get('Url') else [])
         if not isinstance(installers, list):
             raise ValueError('invalid installer records')
         errors = []
@@ -119,11 +119,15 @@ class ManifestHistory:
             if not isinstance(installer, dict):
                 errors.append('invalid installer record')
                 continue
-            url = installer.get('InstallerUrl', data.get('InstallerUrl'))
+            # WinGet's earlier one-file YAML schema uses Url/Sha256; newer
+            # installer manifests use InstallerUrl/InstallerSha256.
+            url = (installer.get('InstallerUrl') or installer.get('Url')
+                   or data.get('InstallerUrl') or data.get('Url'))
             if not isinstance(url, str) or not url:
                 errors.append('installer record has no URL')
                 continue
-            digest = installer.get('InstallerSha256', data.get('InstallerSha256'))
+            digest = (installer.get('InstallerSha256') or installer.get('Sha256')
+                      or data.get('InstallerSha256') or data.get('Sha256'))
             if digest is not None and (not isinstance(digest, str) or len(digest) != 64 or
                                        any(c not in '0123456789abcdefABCDEF' for c in digest)):
                 errors.append('installer record has an invalid SHA-256')
