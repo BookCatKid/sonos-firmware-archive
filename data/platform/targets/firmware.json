@@ -4,7 +4,7 @@
   "provider": "firmware",
   "status": "failed",
   "executed": true,
-  "started_at": "2026-12-06T01:02:29.636234+00:00",
+  "started_at": "2026-12-06T03:49:59.025688+00:00",
   "steps": [
     {
       "name": "archive-historical-firmware",
@@ -19,14 +19,14 @@
       "exit_code": 1,
       "output_tail": "{\n  \"encrypted_upd_packages\": 723,\n  \"unidentified_encrypted_packages\": 0,\n  \"missing_upd_section_manifests\": 0,\n  \"plaintext_upd_packages\": 25,\n  \"unique_recipients\": 34\n}\nprepared recipients=9; unavailable recipients=25\nno preserved packages are pending decryption\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 149, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 130, in main\n    extract_firmware(args.root, args.work_dir, args.repository)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 77, in extract_firmware\n    raise RuntimeError(f'firmware inventory reported {len(inventory[\"errors\"])} failed operations')\nRuntimeError: firmware inventory reported 13 failed operations\n",
       "failure_kind": "exception",
-      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'extract-firmware', '--work-dir', '/home/runner/work/_temp/sonos-firmware-sih349gd/extract', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
+      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'extract-firmware', '--work-dir', '/home/runner/work/_temp/sonos-firmware-u70kaeo8/extract', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
     }
   ],
   "errors": [
     {
       "step": "extract-firmware",
       "kind": "exception",
-      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'extract-firmware', '--work-dir', '/home/runner/work/_temp/sonos-firmware-sih349gd/extract', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
+      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'extract-firmware', '--work-dir', '/home/runner/work/_temp/sonos-firmware-u70kaeo8/extract', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
     }
   ],
   "pending": [
@@ -35,6 +35,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-06T01:04:43.822565+00:00",
-  "next_due": "2026-12-06T02:04:43.822565+00:00"
+  "finished_at": "2026-12-06T03:52:06.260035+00:00",
+  "next_due": "2026-12-06T04:52:06.260035+00:00"
 }
