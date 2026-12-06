@@ -10,7 +10,7 @@ from .deadline import winding_down
 from .archive_replay import replay_url, open_capture, canonical_source, capture_host
 from .archive_index import paused_index_hosts
 from .crawl import PACKAGE, landing_url
-from .discovery import Candidate, official_firmware_url, parse_manifest
+from .discovery import Candidate, android_store_link, official_firmware_url, parse_manifest
 from .firmware_archive import acquisition_state, archive_candidates, document_name, register_document, document_publication
 from .releases import verified_asset, publication_receipt, download_verified
 from .release_series import ReleaseSeries
@@ -39,6 +39,10 @@ def remember_manifest(frontier, manifest):
             pending.append(origin)
 
     def accepted(url):
+        if android_store_link(url):
+            # Market intents are app-listing evidence, not firmware downloads.
+            metadata.setdefault('store_links', []).append(url)
+            return None
         try:
             return canonical_source(url)
         except ValueError:
@@ -80,6 +84,8 @@ def remember_manifest(frontier, manifest):
             continue
         if url not in pending:
             pending.append(url)
+    if metadata.get('store_links'):
+        metadata['store_links'] = sorted(set(metadata['store_links']))
     metadata['unresolved_links'] = unresolved
 
 

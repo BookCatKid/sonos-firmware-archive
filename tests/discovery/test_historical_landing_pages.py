@@ -32,6 +32,35 @@ class HistoricalLandingPageTests(unittest.TestCase):
         self.assertEqual([row['url'] for row in state['candidates']], [PAYLOAD])
         self.assertEqual(state['candidates'][0]['historical_manifests'][0]['manifest_url'], MANIFEST)
 
+    def test_android_market_intents_are_recorded_as_store_evidence_not_missing_firmware(self):
+        from sonos_firmware.discovery import parse_manifest
+        market = 'market://details?id=com.sonos.acr2'
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / 'update.upm'
+            path.write_text('<update_manifest version="1.1"><image is_store="1">'
+                            +market+'</image></update_manifest>')
+            metadata, candidates = parse_manifest(path, source_url=MANIFEST)
+            self.assertEqual(candidates, [])
+            self.assertEqual(metadata['store_links'], [market])
+            self.assertEqual(metadata['landing_links'], [])
+            old = self.manifest()
+            old['metadata']['landing_links'].append(market)
+            state = {}
+            history.remember_manifest(state, old)
+            self.assertEqual(old['metadata']['store_links'], [market])
+            self.assertEqual(old['metadata']['unresolved_links'], [])
+            self.assertNotIn(market, state['pending_manifest_urls'])
+            self.assertNotIn(market, [row['url'] for row in state['candidates']])
+            receipt = Path(temporary) / 'data/discovery/historical-manifest-acquisition.json'
+            atomic_json(receipt, {'sources': {'fresh/archive': {'capture': {
+                'status': 'preserved', 'url': MANIFEST, 'manifest': old,
+                'next_attempt_at': '9999-01-01T00:00:00+00:00'}}}})
+            result = history.archive_manifests(Path(temporary), Path(temporary)/'work',
+                                               'fresh/archive', {}, paused=True)
+            self.assertFalse(result['errors'])
+            self.assertEqual(json.loads(receipt.read_text())['sources']['fresh/archive']
+                             ['capture']['manifest']['metadata']['store_links'], [market])
+
     def test_unknown_historical_links_remain_in_saved_metadata_and_errors(self):
         manifest = self.manifest()
         outside = 'https://outside.test/download.html'

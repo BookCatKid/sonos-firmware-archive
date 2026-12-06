@@ -89,6 +89,41 @@ class ReleaseSeriesTests(unittest.TestCase):
         self.assertFalse(self.github.releases)
 
 
+    def test_transient_missing_inventory_never_creates_duplicate_shards(self):
+        self.github.releases[(self.repo, self.base)] = {}
+        self.github.releases[(self.repo, self.base + '-part-2')] = {}
+        self.series._tags = [self.base, self.base + '-part-2']
+        original = self.github.assets
+        def missing(repo, tag):
+            if tag == self.base:
+                raise subprocess.CalledProcessError(1, ['gh', 'api'],
+                                                    stderr='GitHub secondary rate limit')
+            return original(repo, tag)
+        with patch.object(releases, 'remote_assets', side_effect=missing):
+            with self.assertRaisesRegex(OSError, 'cannot safely publish'):
+                self.series.publish(*self.capture())
+        self.assertEqual(self.github.uploads, [])
+        self.assertEqual(set(tag for owner, tag in self.github.releases),
+                         {self.base, self.base + '-part-2'})
+
+    def test_confirmed_duplicate_in_later_shard_is_still_reused(self):
+        self.github.releases[(self.repo, self.base)] = {}
+        later = self.base + '-part-2'
+        path, proof = self.capture()
+        self.github.releases[(self.repo, later)] = {path.name: {
+            'size': proof['bytes'], 'digest': 'sha256:' + proof['sha256'],
+            'browser_download_url': f'https://github.com/{self.repo}/releases/download/{later}/{path.name}'}}
+        self.series._tags = [self.base, later]
+        original = self.github.assets
+        def missing(repo, tag):
+            if tag == self.base:
+                raise subprocess.CalledProcessError(1, ['gh', 'api'], stderr='secondary limit')
+            return original(repo, tag)
+        with patch.object(releases, 'remote_assets', side_effect=missing):
+            recovered = self.series.publish(path, proof)
+        self.assertEqual(recovered['release_tag'], later)
+        self.assertFalse(self.github.uploads)
+
     def test_changed_local_bytes_are_rejected_before_any_network_access(self):
         path, capture = self.capture()
         path.write_bytes(b'changed')

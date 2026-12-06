@@ -18,7 +18,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .releases import ensure_release, verified_asset, publication_receipt
+from .releases import verified_asset, publication_receipt
 from .release_series import ReleaseSeries
 from .storage import atomic_json
 from .deadline import winding_down
@@ -311,8 +311,6 @@ def capture(
 def upload_capture(document: dict, metadata: Path, repository: str, *, known=()) -> None:
     config = APPS[document["app"]]
     document['repository'] = repository
-    ensure_release(repository, config["release_tag"], config["title"],
-                   "Account-free web deployment resources, verified by SHA-256.")
     capture_dir = metadata.parent
     paths = {
         item["release_asset"]: capture_dir / item["file"]
@@ -432,9 +430,26 @@ def _save_receipt(path, state, repository):
     pending = [row for row in state.get('pending_captures', []) if row['repository'] == repository]
     errors = [{'app': app, 'error': row.get('error', 'incomplete web capture')}
               for app, row in observations.items() if row['status'] != 'published']
+    # A successful public crawl does not prove that the controller application
+    # behind login has been captured. Use the latest capture per application,
+    # rather than counting historical gated snapshots as current blockers.
+    latest = {}
+    for deployment in state.get('deployments', []):
+        if deployment.get('repository') == repository:
+            app = deployment['app']
+            if app not in latest or deployment['captured_at'] > latest[app]['captured_at']:
+                latest[app] = deployment
+    coverage = {app: {'complete': row.get('complete') is True,
+                      'capture_id': row['capture_id'],
+                      'scope': ('authenticated' if row.get('boundary', '').startswith('Authenticated')
+                                else 'public'),
+                      'captured_total': row.get('captured_total', 0),
+                      'gap_total': row.get('gap_total', 0)}
+                for app, row in sorted(latest.items())}
     state.update(updated=datetime.now(timezone.utc).isoformat(), repository=repository,
-                 pending_total=len(pending), errors=errors,
-                 status='partial' if pending or errors or state.get('user_actions') else 'ok')
+                 pending_total=len(pending), errors=errors, coverage=coverage,
+                 status='partial' if (pending or errors or state.get('user_actions') or
+                                     any(not row['complete'] for row in coverage.values())) else 'ok')
     atomic_json(path, state)
 
 
@@ -495,8 +510,6 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
                                key=lambda row: (row['app'], row['capture_id'])):
             try:
                 config = APPS[document['app']]
-                ensure_release(repository, document['release_tag'], config['title'],
-                               'Account-free web deployment resources, verified by SHA-256.')
                 captures = [item for item in document['resources'] if item.get('release_asset')]
                 paths = []
                 for item in captures:

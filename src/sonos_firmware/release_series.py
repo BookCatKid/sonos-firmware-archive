@@ -71,8 +71,12 @@ class ReleaseSeries:
         if path.name != name or name in {'', '.', '..'}:
             raise ValueError('release asset name must be a basename')
         if self._tags is None:
-            self._tags = sorted({self.base_tag, *(tag for tag in matching_tags(
-                self.repository, self.base_tag) if self._ordinal(tag))}, key=self._ordinal)
+            try:
+                tags = matching_tags(self.repository, self.base_tag)
+            except subprocess.CalledProcessError as error:
+                raise OSError('GitHub Release tag listing is unavailable') from error
+            self._tags = sorted({self.base_tag, *(tag for tag in tags if self._ordinal(tag))},
+                                key=self._ordinal)
         # Search every partition before choosing free space. A lost response may
         # have stored this name in a later partition even if an earlier has room.
         for tag in self._tags:
@@ -81,13 +85,14 @@ class ReleaseSeries:
             except Exception as error:
                 if getattr(error, 'code', None) in {403, 429, 503}:
                     raise
-                # Preserve fresh evidence elsewhere when one older release
-                # cannot be reconciled. Report that uncertainty to the caller;
-                # an unavailable partition never counts as empty or verified.
                 self._unavailable[tag] = error
                 continue
             if remote is not None:
                 return self._proof(tag, path, capture, remote)
+        if self._unavailable:
+            # An unknown older partition may already contain these exact bytes.
+            # Never create a new shard from a partially observed Release series.
+            raise OSError('GitHub Release inventories are incomplete; cannot safely publish')
         return None
 
     def publish(self, path, capture):

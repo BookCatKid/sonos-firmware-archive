@@ -47,7 +47,9 @@ class FakeGitHub:
         repo = command[command.index('--repo') + 1]
         tag, operation = command[3], command[2]
         if operation == 'view':
-            return SimpleNamespace(returncode=0 if (repo, tag) in self.releases else 1)
+            exists = (repo, tag) in self.releases
+            return SimpleNamespace(returncode=0 if exists else 1,
+                                   stderr='' if exists else 'release not found')
         if operation == 'create':
             self.releases[(repo, tag)] = {}
         elif operation == 'upload':

@@ -222,11 +222,13 @@ class WebArchiveTests(unittest.TestCase):
         # The deployment itself was never captured: no identity, so not complete.
         self.assertFalse(deployment['complete'])
         self.assertFalse(deployment['identity_complete'])
+        self.assertFalse(result['coverage']['controller']['complete'])
+        self.assertEqual(result['coverage']['controller']['scope'], 'public')
         # But nothing retryable remains, so the worker finished what it can do.
         self.assertEqual(deployment['gated_total'], 1)
         self.assertEqual(deployment['actionable_gap_total'], 0)
         self.assertTrue(deployment['public_capture_done'])
-        self.assertEqual(result['status'], 'ok')
+        self.assertEqual(result['status'], 'partial')
 
     def test_login_html_returned_for_a_script_does_not_become_that_script(self):
         entry = web.APPS['pro']['entry_url']
@@ -265,6 +267,24 @@ class WebArchiveTests(unittest.TestCase):
         self.assertEqual(self.uploads, uploads)
         self.assertNotIn(str(self.root), self.receipt.read_text())
         self.assertEqual(result['status'], 'ok')
+
+    def test_latest_authenticated_deployment_resolves_earlier_public_coverage_gap(self):
+        from sonos_firmware.storage import atomic_json
+        old = {'repository': 'fresh/archive', 'app': 'controller',
+               'capture_id': 'public', 'captured_at': '2026-10-01T00:00:00+00:00',
+               'complete': False, 'identity_complete': False, 'captured_total': 4,
+               'gap_total': 90, 'boundary': 'Public deployment bytes only'}
+        current = {**old, 'capture_id': 'authenticated',
+                   'captured_at': '2026-12-06T00:00:00+00:00',
+                   'identity_complete': True, 'complete': True,
+                   'captured_total': 171, 'gap_total': 0,
+                   'boundary': 'Authenticated static deployment assets only'}
+        atomic_json(self.receipt, {'schema_version': 1, 'deployments': [old, current]})
+        state = __import__('json').loads(self.receipt.read_text())
+        web._save_receipt(self.receipt, state, 'fresh/archive')
+        self.assertEqual(state['status'], 'ok')
+        self.assertEqual(state['coverage']['controller']['scope'], 'authenticated')
+        self.assertTrue(state['coverage']['controller']['complete'])
 
     def test_programming_error_fails_immediately_without_running_another_app(self):
         captured = []

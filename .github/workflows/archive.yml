@@ -151,11 +151,17 @@ jobs:
           receipt = Path('data/apps/web-app-archive.json')
           state = json.loads(receipt.read_text()) if receipt.exists() else {}
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              print('### Sonos web authentication', file=summary)
+              print('### Sonos web coverage', file=summary)
+              for app, record in state.get('coverage', {}).items():
+                  complete = 'complete' if record['complete'] else 'incomplete'
+                  print(f"- **{app}**: {complete} ({record['scope']} capture, "
+                        f"{record['captured_total']} assets, {record['gap_total']} gaps)",
+                        file=summary)
               for action in state.get('user_actions', []):
                   print(f"- **Action required:** {action['action']} ({action['reason']})", file=summary)
               if not state.get('user_actions'):
-                  print('No account action currently required.', file=summary)
+                  print('No account action currently required. Incomplete coverage still needs investigation.',
+                        file=summary)
           PYCODE
       - name: Retain discovery observations
         if: always()

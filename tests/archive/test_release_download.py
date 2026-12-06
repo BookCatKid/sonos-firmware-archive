@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -72,6 +73,47 @@ class ReleaseDownloadTests(unittest.TestCase):
                     releases.download_verified(self.receipt(b'new bytes'), target, 'owner/repo')
             process.assert_not_called()
             self.assertEqual(target.read_bytes(), b'original')
+
+
+class ReleaseCreationTests(unittest.TestCase):
+    def command(self, status, message=''):
+        return subprocess.CompletedProcess(['gh'], status, '', message)
+
+    def test_existing_release_does_not_trigger_creation(self):
+        with patch.object(releases.subprocess, 'run', return_value=self.command(0)) as run:
+            releases.ensure_release('owner/archive', 'existing', 'Existing', 'Existing')
+        run.assert_called_once()
+        self.assertEqual(run.call_args.args[0][:4], ['gh', 'release', 'view', 'existing'])
+
+    def test_missing_release_is_created(self):
+        with patch.object(releases.subprocess, 'run', side_effect=[
+            self.command(1, 'release not found'), self.command(0)]) as run:
+            releases.ensure_release('owner/archive', 'new', 'New release', 'Note')
+        self.assertEqual(run.call_count, 2)
+        self.assertEqual(run.call_args.args[0][:4], ['gh', 'release', 'create', 'new'])
+
+    def test_rate_limit_is_never_a_reason_to_create_an_existing_release(self):
+        for error in ('HTTP 403: You have exceeded a secondary rate limit',
+                      'HTTP 429: rate limit exceeded', 'HTTP 503: service unavailable'):
+            with self.subTest(error=error), patch.object(releases.subprocess, 'run',
+                return_value=self.command(1, error)) as run:
+                with self.assertRaises(OSError):
+                    releases.ensure_release('owner/archive', 'existing', 'Existing', 'Note')
+                run.assert_called_once()
+
+    def test_unknown_lookup_failure_is_not_mistaken_for_absence(self):
+        with patch.object(releases.subprocess, 'run',
+                          return_value=self.command(1, 'authentication rejected')) as run:
+            with self.assertRaises(subprocess.CalledProcessError):
+                releases.ensure_release('owner/archive', 'unknown', 'Name', 'Note')
+            run.assert_called_once()
+
+    def test_racing_release_creation_is_reconciled_against_actual_release(self):
+        with patch.object(releases.subprocess, 'run', side_effect=[
+            self.command(1, 'release not found'),
+            self.command(1, 'tag_name already exists'), self.command(0)]) as run:
+            releases.ensure_release('owner/archive', 'existing', 'Existing', 'Note')
+        self.assertEqual(run.call_count, 3)
 
 
 class AnonymousReadThrottleTests(unittest.TestCase):

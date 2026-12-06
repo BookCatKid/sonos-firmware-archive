@@ -13,7 +13,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 from .storage import atomic_json, file_sha256 as _sha256
 from .deadline import winding_down
@@ -64,6 +64,13 @@ def host_counterpart(candidate: Candidate) -> Candidate | None:
     return Candidate(candidate.version, candidate.package_model, url, 'host-counterpart', candidate.filename)
 
 
+def android_store_link(url: str) -> bool:
+    """An Android marketplace intent, not a fetchable firmware/download URL."""
+    parsed = urlsplit(url)
+    return (parsed.scheme == 'market' and parsed.netloc == 'details' and not parsed.path
+            and bool(parse_qs(parsed.query).get('id', [''])[0]))
+
+
 def parse_manifest(path: str | Path, source_url: str | None = None) -> tuple[dict, list[Candidate]]:
     # Some historical mirrors preserved a complete XML document but truncated
     # the trailing signature comment. Parse only through the signed document's
@@ -83,6 +90,7 @@ def parse_manifest(path: str | Path, source_url: str | None = None) -> tuple[dic
     candidates: dict[str, Candidate] = {}
     warnings: list[str] = []
     landing_links = []
+    store_links = []
     if root.get("version") not in {"1", "1.1"}:
         warnings.append(f"unrecognized manifest version: {root.get('version')}")
 
@@ -105,7 +113,8 @@ def parse_manifest(path: str | Path, source_url: str | None = None) -> tuple[dic
         url = (image.text or "").strip()
         if image.get('is_store') == '1':
             if url:
-                landing_links.append(_secure(resolve(url)))
+                link = _secure(resolve(url))
+                (store_links if android_store_link(link) else landing_links).append(link)
             continue
         if url.split("?", 1)[0].endswith(".upm"):
             continue
@@ -141,6 +150,7 @@ def parse_manifest(path: str | Path, source_url: str | None = None) -> tuple[dic
         "default_version": default_version,
         "warnings": sorted(set(warnings)),
         'landing_links': sorted(set(landing_links)),
+        'store_links': sorted(set(store_links)),
         "manifest_links": sorted({resolve((e.text or "").strip())
             for e in root.iter() if (e.text or "").strip().split("?", 1)[0].endswith(".upm")}),
     }

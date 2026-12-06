@@ -156,11 +156,28 @@ def receipt_matches_repository(record: dict, repository: str) -> bool:
 
 
 def ensure_release(repository: str, tag: str, title: str, notes: str) -> None:
-    exists = subprocess.run(['gh', 'release', 'view', tag, '--repo', repository],
-                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
-    if not exists:
-        subprocess.run(['gh', 'release', 'create', tag, '--repo', repository,
-                        '--title', title, '--notes', notes], check=True)
+    """Create only a confirmed missing release; a throttled lookup is not absence."""
+    def checked(command):
+        result = subprocess.run(command, capture_output=True, text=True)
+        if result.returncode and any(term in (result.stderr or '').lower() for term in
+            ('rate limit', 'http 429', 'http 502', 'http 503', 'http 504',
+             'timed out', 'connection reset', 'temporarily unavailable')):
+            raise OSError('GitHub Release API is temporarily unavailable')
+        return result
+
+    view = ['gh', 'release', 'view', tag, '--repo', repository]
+    result = checked(view)
+    if result.returncode == 0:
+        return
+    if 'release not found' not in (result.stderr or '').lower():
+        raise subprocess.CalledProcessError(result.returncode, view, stderr=result.stderr)
+    create = ['gh', 'release', 'create', tag, '--repo', repository,
+              '--title', title, '--notes', notes]
+    result = checked(create)
+    if result.returncode:
+        if 'already exists' in (result.stderr or '').lower() and checked(view).returncode == 0:
+            return  # Another worker created this release between our lookup and creation.
+        raise subprocess.CalledProcessError(result.returncode, create, stderr=result.stderr)
 
 
 def verified_asset(repository: str, tag: str, name: str, size: int, digest: str, *, inventory=None) -> dict | None:
