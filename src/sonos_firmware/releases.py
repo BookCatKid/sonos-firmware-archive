@@ -23,6 +23,10 @@ USER_AGENT = "sonos-firmware-archive/1"
 AUTHENTICATED_FALLBACK_STATUSES = frozenset({403, 429})
 
 
+class ReleaseDownloadUnavailable(OSError):
+    """A verified source could not be fetched from GitHub at this time."""
+
+
 def public_release(repository: str, tag: str) -> dict:
     request = urllib.request.Request(
         f"https://api.github.com/repos/{repository}/releases/tags/{tag}",
@@ -303,7 +307,11 @@ def download_verified(source, destination, repository):
                         raise ValueError('release asset exceeds its preservation receipt size')
                     time.sleep(.1)
                 if process.returncode:
-                    raise subprocess.CalledProcessError(process.returncode, command)
+                    # A failed GitHub download is source unavailability, not an
+                    # internal decoder error. Callers checkpoint it and retry
+                    # without discarding other verified package work.
+                    raise ReleaseDownloadUnavailable(
+                        f'GitHub Release download unavailable: {source["release_tag"]}/{name}')
             finally:
                 if process.poll() is None:
                     process.kill()

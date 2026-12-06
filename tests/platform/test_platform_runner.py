@@ -343,6 +343,44 @@ class ExtractionCheckpointTests(unittest.TestCase):
             self.assertTrue(any(row.get('step') == 'extract-firmware' for row in report['errors']))
             self.assertFalse((work / 'keys').exists())
 
+    def test_temporary_inventory_download_failure_keeps_target_partial(self):
+        from unittest.mock import patch
+        from sonos_firmware.platform.tasks import extract_firmware
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = root/'data'
+            data.mkdir()
+            (data/'catalog.json').write_text(json.dumps({'packages': [], 'raw_images': []}))
+            work = root/'worker'
+            error = {'package_id': 'archived-source', 'kind': 'source-unavailable',
+                     'error': 'GitHub Release download unavailable'}
+            with patch('sonos_firmware.platform.tasks.subprocess.run'), \
+                 patch('sonos_firmware.platform.tasks.inventory_preserved',
+                       return_value={'pending': 1, 'errors': [error], 'status': 'partial'}):
+                extract_firmware(root, work, 'owner/repo')
+            report = json.loads((work/'extraction.json').read_text())
+            self.assertEqual(report['status'], 'partial')
+            self.assertEqual(report['inventory']['errors'], [error])
+            self.assertFalse((work/'keys').exists())
+
+    def test_inventory_decoder_failure_still_fails_target(self):
+        from unittest.mock import patch
+        from sonos_firmware.platform.tasks import extract_firmware
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = root/'data'
+            data.mkdir()
+            (data/'catalog.json').write_text(json.dumps({'packages': [], 'raw_images': []}))
+            work = root/'worker'
+            with patch('sonos_firmware.platform.tasks.subprocess.run'), \
+                 patch('sonos_firmware.platform.tasks.inventory_preserved',
+                       return_value={'pending': 1, 'errors': [
+                           {'package_id': 'source', 'error': 'invalid filesystem decoder'}],
+                           'status': 'partial'}):
+                with self.assertRaisesRegex(RuntimeError, 'inventory reported'):
+                    extract_firmware(root, work, 'owner/repo')
+            self.assertEqual(json.loads((work/'extraction.json').read_text())['status'], 'failed')
+
     def test_setup_error_stops_before_decryption_or_publication(self):
         from unittest.mock import patch
         from sonos_firmware.platform.tasks import extract_firmware

@@ -64,6 +64,19 @@ class ReleaseDownloadTests(unittest.TestCase):
                 if running:
                     self.assertTrue(processes[0].killed)
 
+    def test_failed_github_download_is_retryable_source_unavailability(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary)/'source.bin'
+            def unavailable(command, **kwargs):
+                process = self.process(command, b'incomplete')
+                process.returncode = 1
+                return process
+            with patch.object(releases.subprocess, 'Popen', side_effect=unavailable):
+                with self.assertRaisesRegex(releases.ReleaseDownloadUnavailable, 'GitHub Release download unavailable: -literal-tag'):
+                    releases.download_verified(self.receipt(b'correct'), target, 'owner/archive')
+            self.assertFalse(target.exists())
+            self.assertEqual(list(Path(temporary).iterdir()), [])
+
     def test_an_existing_different_capture_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as temporary:
             target = Path(temporary)/'source.bin'

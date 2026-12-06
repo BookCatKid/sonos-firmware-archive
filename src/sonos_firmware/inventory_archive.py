@@ -8,7 +8,8 @@ import tempfile
 from .deadline import winding_down
 from . import firmware_inventory, extract, cramfs, upd, catalog
 from .keyring import recipient_key_path
-from .releases import publish_verified, verified_asset, publication_receipt, download_verified
+from .releases import (ReleaseDownloadUnavailable, publish_verified, verified_asset,
+                       publication_receipt, download_verified)
 from .retry import checkpoint, select
 from .storage import atomic_json, file_sha256
 
@@ -201,7 +202,8 @@ def inventory_preserved(root, work, repository, key_directory, *, acquire=None, 
                 published += 1
         except Exception as error:
             observations[identity] = {**checkpoint(observations.get(identity)), 'status': 'failed', 'revision': revision}
-            errors.append({'package_id': identity, 'error': str(error)})
+            errors.append({'package_id': identity, 'error': str(error),
+                           **({'kind': 'source-unavailable'} if isinstance(error, ReleaseDownloadUnavailable) else {})})
         save()
     remaining = sum(observations.get(row['id'], {}).get('status') != 'published' or
                     observations.get(row['id'], {}).get('revision') != contexts[row['id']][1] for row in packages)

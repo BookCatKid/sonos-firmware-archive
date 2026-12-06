@@ -73,12 +73,12 @@ def extract_firmware(root, work, repository):
             published.append(receipt.stem)
 
         inventory = inventory_preserved(root, work / 'inventories', repository, keys)
-        if inventory['errors']:
+        if any(error.get('kind') != 'source-unavailable' for error in inventory['errors']):
             raise RuntimeError(f'firmware inventory reported {len(inventory["errors"])} failed operations')
         report = json.loads(report_path.read_text()) if report_path.exists() else {'schema_version': 1}
         report['inventory'] = inventory
         report['published'] = published
-        if inventory['pending']:
+        if inventory['pending'] or inventory['errors']:
             report['status'] = 'partial'
         write_json(report_path, report)
     except Exception as error:

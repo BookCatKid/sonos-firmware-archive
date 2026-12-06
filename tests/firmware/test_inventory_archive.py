@@ -92,6 +92,27 @@ class InventoryArchiveTests(unittest.TestCase):
             self.assertNotIn('inventory', rows[first['id']])
             self.assertIn('inventory', rows[second['id']])
 
+    def test_unavailable_github_source_preserves_independent_inventory_work(self):
+        from sonos_firmware.releases import ReleaseDownloadUnavailable
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            first, _ = self.source(root, 'one')
+            second, body = self.source(root, 'two')
+            def acquire(package, path, repo):
+                if package['id'] == first['id']:
+                    raise ReleaseDownloadUnavailable('GitHub Release download unavailable')
+                path.write_bytes(body)
+            with patch.object(inventory, 'publish_verified', return_value={'url': 'https://github.com/fixture/asset'}):
+                result = run_inventory(root, root/'worker', 'owner/repo', root/'keys',
+                                       acquire=acquire, work_units=2)
+            self.assertEqual(result['published'], 1)
+            self.assertTrue(result['pending'])
+            self.assertEqual(result['errors'], [{'package_id': first['id'],
+                                                  'error': 'GitHub Release download unavailable',
+                                                  'kind': 'source-unavailable'}])
+            catalog = json.loads((root/'data/catalog.json').read_text())['packages']
+            self.assertTrue(any(row['id'] == second['id'] and row.get('inventory') for row in catalog))
+
     def test_lost_upload_response_recovers_without_source_or_keys(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
