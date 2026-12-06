@@ -11,8 +11,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import mimetypes
-import os
 import re
 import tarfile
 import urllib.parse
@@ -119,14 +117,9 @@ def allowed_asset(url: str, host: str) -> bool:
     ))
 
 
-def safe_asset_name(capture_id: str, url: str, digest: str) -> str:
-    parsed = urllib.parse.urlsplit(url)
-    basename = Path(parsed.path).name or "index.html"
-    stem, suffix = os.path.splitext(basename)
-    if not suffix:
-        suffix = mimetypes.guess_extension("application/octet-stream") or ".bin"
-    stem = re.sub(r"[^A-Za-z0-9._-]+", "_", stem)[:90]
-    return f"{capture_id}--{stem}--{digest}{suffix.lower()}"
+def safe_asset_name(url: str, digest: str) -> str:
+    suffix = Path(urllib.parse.urlsplit(url).path).suffix.lower() or '.bin'
+    return f"{digest}{suffix}"
 
 
 def classify(result: dict) -> str:
@@ -211,7 +204,7 @@ def capture(
                         urllib.parse.urlsplit(result['final_url']).scheme == 'https' and
                         urllib.parse.urlsplit(result['final_url']).netloc == host)
         if outcome == "captured" or public_shell:
-            name = safe_asset_name(capture_id, result['final_url'] if public_shell else url, digest)
+            name = safe_asset_name(result['final_url'] if public_shell else url, digest)
             if public_shell:
                 record['evidence_type'] = 'public-login-page'
                 if name.endswith('.bin'):
@@ -278,10 +271,11 @@ def capture(
     bundle = capture_dir.with_name(capture_dir.name + '.tar.gz')
     with tarfile.open(bundle, "w:gz") as archive:
         archive.add(capture_dir, arcname=f"sonos-{app}-{capture_id}")
+    bundle_sha256 = file_sha256(bundle)
     document["bundle"] = {
         "file": str(bundle), "bytes": bundle.stat().st_size,
-        "sha256": file_sha256(bundle),
-        "release_asset": f"sonos-{app}-{capture_id}--complete.tar.gz",
+        "sha256": bundle_sha256,
+        "release_asset": f"sonos-{app}-{bundle_sha256}--complete.tar.gz",
     }
     metadata.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
     return document, metadata
@@ -322,6 +316,26 @@ def upload_capture(document: dict, metadata: Path, repository: str) -> None:
     metadata.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
     if series.errors:
         raise RuntimeError('web publication has unreconciled release inventories: '+str(series.errors))
+
+
+def already_preserved(document: dict, deployments: list[dict], repository: str) -> bool:
+    """Skip new bundles when all observed bodies have verified publications."""
+    if not document['public_capture_done']:
+        return False
+    observed = {(row['requested_url'], row['sha256'], row['outcome'])
+                for row in document['resources'] if row.get('file')}
+    if not observed:
+        return False
+    for prior in deployments:
+        if (prior.get('repository') != repository or prior['app'] != document['app']
+                or prior.get('deployment_fingerprint') != document['deployment_fingerprint']
+                or not prior.get('public_capture_done')):
+            continue
+        published = {(row['requested_url'], row['sha256'], row['outcome'])
+                     for row in prior['resources'] if row.get('status') == 'verified'}
+        if observed <= published:
+            return True
+    return False
 
 
 def update_receipt(path: Path, deployments: list[dict]) -> dict:
@@ -488,8 +502,9 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
                                                           if item['outcome'] != 'captured')]))
             document, metadata = capture(app, destination, capture_id, pending_urls=pending_urls)
             document['repository'] = repository
-            document['bundle']['release_asset'] = (
-                f"sonos-{app}-{document['capture_id']}--{document['bundle']['sha256']}--complete.tar.gz")
+            if already_preserved(document, state['deployments'], repository):
+                print(f"{app}: unchanged; no new release assets")
+                continue
             _stage_bundle(document, metadata)
             state.setdefault('pending_captures', []).append(receipt_capture(document))
             observations[app] = {'status': 'pending', **checkpoint(observations.get(app))}
@@ -529,17 +544,7 @@ def main() -> int:
         if args.app != document["app"]:
             parser.error("--app must match the retained capture metadata")
         if args.capture_id:
-            document["capture_id"] = args.capture_id
-            for item in document["resources"]:
-                if item.get("file"):
-                    item["release_asset"] = safe_asset_name(
-                        args.capture_id, item["requested_url"], item["sha256"]
-                    )
-        bundle = document["bundle"]
-        bundle["release_asset"] = (
-            f"sonos-{document['app']}-{args.capture_id or document['capture_id']}--"
-            f"{bundle['sha256']}--complete.tar.gz"
-        )
+            parser.error("--capture-id cannot change a retained capture")
         upload_capture(document, args.resume_metadata, args.repo)
         result = update_receipt(args.receipt, [document])
         print(f"{document['app']}: resumed captured={document['captured_total']} gaps={document['gap_total']}")

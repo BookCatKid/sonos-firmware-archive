@@ -39,8 +39,7 @@ from sonos_firmware.releases import public_release
 ROOT = Path(__file__).resolve().parents[2]
 USER_AGENT = "sonos-firmware-archive/1"
 
-# A bundle is the only asset that carries the capture's own metadata. Its name
-# embeds the capture ID twice-over through the sonos-<app>-<capture>-- prefix.
+# Bundle filenames identify their content; the capture timestamp is in JSON.
 BUNDLE_SUFFIX = "--complete.tar.gz"
 
 
@@ -61,17 +60,14 @@ def release_assets(repository: str, tag: str) -> list[dict]:
     return [asset for page in json.loads(output) for asset in page]
 
 
-def bundle_capture_id(name: str, app: str) -> str | None:
+def bundle_digest(name: str, app: str) -> str | None:
     prefix = f"sonos-{app}-"
     if not name.startswith(prefix) or not name.endswith(BUNDLE_SUFFIX):
         return None
-    remainder = name[len(prefix):-len(BUNDLE_SUFFIX)]
-    capture_id, _, digest = remainder.partition("--")
-    if not capture_id or not capture_id[0].isdigit():
+    digest = name[len(prefix):-len(BUNDLE_SUFFIX)]
+    if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
         return None
-    if digest and (len(digest) != 12 or any(char not in "0123456789abcdef" for char in digest)):
-        return None
-    return capture_id
+    return digest
 
 
 def read_capture_document(url: str) -> dict:
@@ -206,22 +202,23 @@ def reconcile(state: dict, *, repository: str, run_url: str, app_names=None, dry
             continue
         documents, older = [], []
         for name, asset in sorted(assets.items()):
-            capture_id = bundle_capture_id(name, app)
-            if capture_id is None:
+            digest = bundle_digest(name, app)
+            if digest is None:
                 continue
             if (app, name) in accounted:
-                report["skipped"].append({"app": app, "capture_id": capture_id, "bundle": name,
+                report["skipped"].append({"app": app, "bundle": name,
                                           "reason": "bundle already recorded"})
                 continue
             try:
+                if (asset.get('digest') or '').removeprefix('sha256:') != digest:
+                    raise ValueError(f"bundle {name} digest disagrees with its filename")
                 document = read_capture_document(asset["browser_download_url"])
-                if document.get("capture_id") != capture_id:
-                    raise ValueError(f"bundle name says {capture_id} but capture.json says {document.get('capture_id')}")
                 recovered = recover_capture(document, assets, app=app, tag=tag,
                                             repository=repository, run_url=run_url, bundle_name=name)
             except Exception as error:
                 report["errors"].append({"app": app, "release_tag": tag, "asset": name, "error": str(error)})
                 continue
+            capture_id = recovered['document']['capture_id']
             identity = (app, recovered["document"]["deployment_fingerprint"])
             entry = {"app": app, "capture_id": capture_id,
                      "resources": recovered["resources"], "bundle": name}

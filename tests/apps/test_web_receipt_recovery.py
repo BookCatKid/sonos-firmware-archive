@@ -41,7 +41,7 @@ def document(capture_id='20260101T000000Z', *, app='pro', resources=2, publish=T
         'identity_complete': True, 'resource_total': resources, 'captured_total': resources,
         'gap_total': 0, 'release_tag': TAG, 'resources': rows, 'pending_urls': [], 'complete': True,
         'bundle': {'file': f'{capture_id}.tar.gz', 'bytes': 123, 'sha256': 'b'*64,
-                   'release_asset': f'sonos-{app}-{capture_id}--complete.tar.gz'},
+                   'release_asset': f"sonos-{app}-{'b'*64}--complete.tar.gz"},
     }
     if publish:
         for item in [*rows, result['bundle']]:
@@ -117,6 +117,13 @@ class WebReceiptRecoveryTests(unittest.TestCase):
         with self.error, self.reader:
             report = reconcile.reconcile(state, repository=REPO, run_url=RUN, app_names=['pro'])
         return state, report
+
+    def test_mismatched_bundle_filename_digest_cannot_recover_a_capture(self):
+        self.assets[self.document['bundle']['release_asset']]['digest'] = 'sha256:'+'a'*64
+        state, report = self.recover()
+        self.assertEqual(state['deployments'], [])
+        self.assertEqual(len(report['errors']), 1)
+        self.assertIn('disagrees with its filename', report['errors'][0]['error'])
 
     def test_a_capture_whose_bundle_proves_publication_is_restored(self):
         state, report = self.recover()

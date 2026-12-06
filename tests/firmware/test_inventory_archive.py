@@ -114,6 +114,48 @@ class InventoryArchiveTests(unittest.TestCase):
             self.assertEqual(result['pending'], 0)
             self.assertEqual(validate_catalog(root), [])
 
+    def test_compatible_decoder_keeps_intact_inventories_but_retries_failures(self):
+        from sonos_firmware.firmware_inventory import inventory_package
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            good, good_bytes = self.source(root, 'good')
+            bad, bad_bytes = self.source(root, 'bad')
+            bodies = {good['id']: good_bytes, bad['id']: bad_bytes}
+            def acquire(package, destination, repository):
+                destination.write_bytes(bodies[package['id']])
+            def build(source, directory, keys):
+                result = inventory_package(source, directory, keys)
+                if source.stem == bad['id']:
+                    result['complete'] = False
+                    result['errors'] = [{'section_index': 0, 'type': 'FixtureFailure',
+                                         'message': 'missing device metadata'}]
+                return result
+            with patch.object(inventory, 'publish_verified', return_value={'url': 'https://github.com/fixture/asset'}), \
+                 patch.object(inventory, 'decoder_revision', return_value='first'):
+                result = run_inventory(root, root/'work', 'owner/repo', root/'keys',
+                                       acquire=acquire, build=build)
+            self.assertEqual(result['published'], 2)
+            self.assertEqual(len(result['errors']), 1)
+            state_path = root/'data/discovery/firmware-inventories.json'
+            state = json.loads(state_path.read_text())
+            journal = state['repositories']['owner/repo']
+            journal['compatible_decoder_revisions'] = {'second': ['first']}
+            atomic_json(state_path, state)
+            attempted = []
+            def acquire_retry(package, destination, repository):
+                attempted.append(package['id'])
+                acquire(package, destination, repository)
+            with patch.object(inventory, 'publish_verified', return_value={'url': 'https://github.com/fixture/asset'}), \
+                 patch.object(inventory, 'decoder_revision', return_value='second'):
+                result = run_inventory(root, root/'work', 'owner/repo', root/'keys',
+                                       acquire=acquire_retry)
+            self.assertEqual(attempted, [bad['id']])
+            self.assertEqual(result['published'], 1)
+            self.assertEqual(result['errors'], [])
+            updated = json.loads(state_path.read_text())['repositories']['owner/repo']['packages']
+            self.assertEqual(updated[good['id']]['revision']['decoder_revision'], 'first')
+            self.assertEqual(updated[bad['id']]['revision']['decoder_revision'], 'second')
+
     def test_changed_decoder_or_new_key_makes_a_new_inventory_eligible(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

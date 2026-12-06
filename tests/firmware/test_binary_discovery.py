@@ -28,13 +28,13 @@ class BinaryDiscoveryTests(unittest.TestCase):
             source.update(outcome='captured', file='bodies/controller.js', status=200)
             bundled = self.source(bundle, 'sonos-pro-20261123T000000Z--complete.tar.gz')
             atomic_json(root/'data/apps/web-app-archive.json', {'deployments': [{
-                'app': 'pro', 'capture_id': '20261123T000000Z',
+                'app': 'pro', 'capture_id': '20261123T000050Z',
                 'release_tag': 'apps-fixture', 'bundle': bundled,
                 'resources': [source]
             }]})
             sources = preserved_sources(root, 'owner/repo')
             self.assertEqual(len(sources), 1)
-            self.assertEqual(sources[0]['sources'][0]['member'], member)
+            self.assertNotIn('member', sources[0]['sources'][0])
             self.assertEqual(sources[0]['sources'][0]['bundle'], bundled)
             acquired = []
             def acquire(record, path, repo):
@@ -67,10 +67,12 @@ class BinaryDiscoveryTests(unittest.TestCase):
                 'release_tag': 'apps-fixture', 'bundle': bundled,
                 'resources': [source]
             }]})
-            with self.assertRaisesRegex(ValueError, 'size'):
-                discover_preserved(root, root/'worker', 'owner/repo',
-                    acquire=lambda record,path,repo: path.write_bytes(bundle))
-            self.assertFalse((root/'data/gpl/live/binary-evidence.json').exists())
+            result = discover_preserved(root, root/'worker', 'owner/repo',
+                acquire=lambda record,path,repo: path.write_bytes(bundle))
+            self.assertEqual(result['status'], 'partial')
+            self.assertEqual(result['pending_total'], 1)
+            self.assertEqual(result['scans'], {})
+            self.assertIn('lacks the recorded resource bytes', result['errors'][0]['error'])
 
     def test_archive_alias_is_used_even_when_only_the_binary_named_source_is_available(self):
         import tarfile
@@ -179,6 +181,32 @@ class BinaryDiscoveryTests(unittest.TestCase):
             acquire.assert_not_called()
             self.assertEqual(len(retry['errors']), 1)
 
+
+    def test_scanner_cache_is_reused_when_only_acquisition_code_changes(self):
+        from sonos_firmware import gpl_archive, gpl_binary_evidence
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            body = self.apk()
+            asset = self.source(body)
+            self.publish_receipts(root, [asset])
+            scanner = hashlib.sha256(Path(gpl_binary_evidence.__file__).read_bytes() +
+                                     Path(gpl_archive.__file__).read_bytes()).hexdigest()
+            old_revision = 'old-acquisition-code'
+            checkpoint = {'schema_version': 1, 'scans': {},
+                'revisions': {old_revision: {'scanner': scanner}},
+                'repositories': {'owner/repo': {asset['sha256']: {
+                    'status': 'scanned', 'revision': old_revision, 'bytes_scanned': len(body)}}}}
+            atomic_json(root / 'data/gpl/live/binary-evidence.json', checkpoint)
+            no_network = Mock(side_effect=AssertionError('unchanged scanner should reuse scan'))
+            result = discover_preserved(root, root/'work', 'owner/repo', acquire=no_network)
+            self.assertEqual(result['attempted_this_run'], 0)
+            self.assertEqual(result['pending_total'], 0)
+            no_network.assert_not_called()
+            checkpoint['revisions'][old_revision]['scanner'] = '0' * 64
+            atomic_json(root / 'data/gpl/live/binary-evidence.json', checkpoint)
+            result = discover_preserved(root, root/'work', 'owner/repo',
+                                        acquire=lambda _, path, repo: path.write_bytes(body))
+            self.assertEqual(result['attempted_this_run'], 1)
 
     def test_wrong_verified_source_digest_fails_as_integrity_invariant(self):
         with tempfile.TemporaryDirectory() as temporary:

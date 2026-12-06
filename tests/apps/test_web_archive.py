@@ -105,6 +105,62 @@ class WebArchiveTests(unittest.TestCase):
             self.assertEqual(capture['repository'], 'fresh/archive')
 
 
+    def test_unchanged_capture_does_not_duplicate_bodies_or_bundle(self):
+        first = self.run_archive()
+        first_receipt = self.receipt.read_bytes()
+        previous_uploads = list(self.uploads)
+        prior = first['deployments'][0]
+        self.assertTrue(all(row['release_asset'] == row['sha256'] + '.js'
+            for row in prior['resources'] if row['requested_url'].endswith('.js')))
+        self.assertEqual(prior['bundle']['release_asset'],
+                         f"sonos-pro-{prior['bundle']['sha256']}--complete.tar.gz")
+        repeated = web.archive_apps(('pro',), self.root/'worker', self.receipt,
+                                    'fresh/archive', capture_id='another-capture', upload=True)
+        self.assertEqual(self.uploads, previous_uploads)
+        self.assertEqual(self.receipt.read_bytes(), first_receipt)
+        self.assertEqual(repeated['deployments'][0]['capture_id'], prior['capture_id'])
+
+    def test_reusing_identical_bytes_at_another_url_only_uploads_once(self):
+        self.run_archive()
+        baseline = len(self.uploads)
+        entry = web.APPS['pro']['entry_url']
+        def fetch(url):
+            result = self.fetch(url)
+            if url == entry:
+                result['body'] = (b'<html><script src="/_next/static/app.js"></script>'
+                                  b'<script src="/_next/static/second.js"></script></html>')
+            return result
+        with patch.object(web, 'fetch', side_effect=fetch):
+            result = web.archive_apps(('pro',), self.root/'worker', self.receipt,
+                                      'fresh/archive', capture_id='new-page', upload=True)
+        deployment = next(x for x in result['deployments'] if x['capture_id'] == 'new-page')
+        scripts = [x for x in deployment['resources'] if x['requested_url'].endswith('.js')]
+        self.assertEqual(len(scripts), 2)
+        self.assertEqual(scripts[0]['release_asset'], scripts[1]['release_asset'])
+        self.assertEqual(scripts[0]['release_url'], scripts[1]['release_url'])
+        # Only the changed index body and one new bundle need uploading.
+        self.assertEqual(len(self.uploads) - baseline, 2)
+
+    def test_changed_resource_bytes_are_preserved_under_a_new_hash(self):
+        first = self.run_archive()
+        original_js = next(x['release_asset'] for x in first['deployments'][0]['resources']
+                           if x['requested_url'].endswith('.js'))
+        baseline = len(self.uploads)
+        def fetch(url):
+            result = self.fetch(url)
+            if url.endswith('.js'):
+                result['body'] = b'window.fixture=2;'
+            return result
+        with patch.object(web, 'fetch', side_effect=fetch):
+            result = web.archive_apps(('pro',), self.root/'worker', self.receipt,
+                                      'fresh/archive', capture_id='changed-script', upload=True)
+        changed = next(x for x in result['deployments'][0]['resources']
+                       if x['requested_url'].endswith('.js') and x['sha256'] != hashlib.sha256(b'window.fixture=1;').hexdigest())
+        self.assertNotEqual(changed['release_asset'], original_js)
+        self.assertEqual(changed['release_asset'], changed['sha256']+'.js')
+        self.assertEqual(len(self.uploads) - baseline, 2)
+        self.assertIn(original_js, self.github.releases[('fresh/archive', web.APPS['pro']['release_tag'])])
+
     def test_public_login_shell_and_its_scripts_are_preserved_without_claiming_controller_access(self):
         entry = web.APPS['controller']['entry_url']
         script = entry+'_next/static/public-login.js'

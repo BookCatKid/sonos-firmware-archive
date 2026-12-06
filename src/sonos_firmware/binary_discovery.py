@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .deadline import winding_down
-from . import gpl_binary_evidence
+from . import gpl_archive, gpl_binary_evidence
 from .releases import download_verified
 from .retry import checkpoint, select
 from .storage import atomic_json, file_sha256
@@ -26,7 +26,7 @@ def preserved_sources(root, repository, errors=None):
     sources = {}
     errors = errors if errors is not None else []
 
-    def add(row, provenance, inherited_tag=None, *, container=None, member=None):
+    def add(row, provenance, inherited_tag=None, *, container=None):
         digest, size, name = row.get('sha256'), row.get('bytes'), row.get('release_asset')
         tag = row.get('release_tag') or inherited_tag
         if (not isinstance(digest, str) or len(digest) != 64 or any(c not in '0123456789abcdef' for c in digest)
@@ -43,12 +43,8 @@ def preserved_sources(root, repository, errors=None):
         publication = {'release_tag': tag, 'release_asset': name, 'sha256': digest, 'bytes': size,
                        'metadata': provenance}
         if container is not None:
-            if (not isinstance(member, str) or not member or
-                    Path(member).is_absolute() or '..' in Path(member).parts):
-                raise ValueError('captured web member has an unsafe archive path')
-            publication.update(bundle={key: container[key] for key in
-                               ('release_tag', 'release_asset', 'sha256', 'bytes')},
-                               member=member)
+            publication['bundle'] = {key: container[key] for key in
+                                     ('release_tag', 'release_asset', 'sha256', 'bytes')}
         group = sources.setdefault(digest, {'sha256': digest, 'sources': []})
         if publication not in group['sources']:
             group['sources'].append(publication)
@@ -93,9 +89,7 @@ def preserved_sources(root, repository, errors=None):
                 # Older web captures published their response bodies only inside
                 # complete bundles. Do not invent standalone Release assets.
                 if all(container.get(key) for key in ('release_tag', 'release_asset', 'sha256', 'bytes')):
-                    member = f"sonos-{deployment['app']}-{deployment['capture_id']}/{resource['file']}"
-                    add(resource, provenance, deployment.get('release_tag'),
-                        container=container, member=member)
+                    add(resource, provenance, deployment.get('release_tag'), container=container)
         for package in rows(document, 'packages'):
             if package.get('artifact_status') == 'preserved':
                 inventory = package.get('inventory', {}).get('publications', {}).get('bundle', {})
@@ -116,17 +110,24 @@ def acquire_embedded(source, destination, repository, acquire, cache):
     cache.mkdir(parents=True, exist_ok=True)
     archive_path = cache / (bundle['sha256'] + '.tar.gz')
     acquire(bundle, archive_path, repository)
-    with tarfile.open(archive_path, 'r:gz') as archive:
-        try:
-            member = archive.getmember(source['member'])
-        except KeyError as error:
-            raise ValueError('published web bundle lacks its recorded capture member') from error
-        if not member.isfile() or member.size != source['bytes']:
-            raise ValueError('web capture member type or size contradicts its receipt')
-        with archive.extractfile(member) as reader, destination.open('xb') as writer:
-            shutil.copyfileobj(reader, writer, 1024 * 1024)
-    if file_sha256(destination) != source['sha256']:
-        raise ValueError('web capture member SHA-256 contradicts its receipt')
+    # A bundle can contain captures with different internal paths. Its content,
+    # not an inferred filename, identifies the independently verified source.
+    try:
+        with tarfile.open(archive_path, 'r:gz') as archive:
+            for member in archive:
+                if not member.isfile() or member.size != source['bytes']:
+                    continue
+                with archive.extractfile(member) as reader:
+                    digest = hashlib.sha256()
+                    for block in iter(lambda: reader.read(1024 * 1024), b''):
+                        digest.update(block)
+                if digest.hexdigest() == source['sha256']:
+                    with archive.extractfile(member) as reader, destination.open('xb') as writer:
+                        shutil.copyfileobj(reader, writer, 1024 * 1024)
+                    return
+    except tarfile.TarError as error:
+        raise OSError('verified web bundle is not a readable tar archive') from error
+    raise FileNotFoundError('verified web bundle lacks the recorded resource bytes')
 
 
 def discover_preserved(root, work, repository, *, acquire=download_verified, scan=None):
@@ -137,12 +138,14 @@ def discover_preserved(root, work, repository, *, acquire=download_verified, sca
     records = document.setdefault('repositories', {}).setdefault(repository, {})
     errors = []
     sources = preserved_sources(root, repository, errors)
-    digest = hashlib.sha256(Path(__file__).read_bytes() +
-                            Path(gpl_binary_evidence.__file__).read_bytes()).hexdigest()
-    settings = {'decoder': digest}
+    scanner_digest = hashlib.sha256(Path(gpl_binary_evidence.__file__).read_bytes() +
+                                    Path(gpl_archive.__file__).read_bytes()).hexdigest()
+    settings = {'scanner': scanner_digest}
     revision = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
-    document.setdefault('revisions', {})[revision] = settings
-    eligible = {key: row for key, row in records.items() if row.get('revision') == revision}
+    revisions = document.setdefault('revisions', {})
+    revisions[revision] = settings
+    compatible = {key for key, value in revisions.items() if value.get('scanner') == scanner_digest}
+    eligible = {key: row for key, row in records.items() if row.get('revision') in compatible}
     for key, row in list(eligible.items()):
         if row.get('status') == 'scanned':
             eligible[key] = {**row, 'next_attempt_at': '9999-01-01T00:00:00+00:00'}
@@ -164,7 +167,7 @@ def discover_preserved(root, work, repository, *, acquire=download_verified, sca
                     found.setdefault(version, set()).add(label)
         document['version_evidence'] = {key: sorted(value) for key, value in sorted(found.items())}
         pending = sum(records.get(row['sha256'], {}).get('status') != 'scanned' or
-                      records.get(row['sha256'], {}).get('revision') != revision for row in sources)
+                      records.get(row['sha256'], {}).get('revision') not in compatible for row in sources)
         failures = [{'sha256': row['sha256'], 'error': records[row['sha256']].get('error')}
                     for row in sources if records.get(row['sha256'], {}).get('status') == 'failed']
         document.update(updated=datetime.now(timezone.utc).isoformat(), repository=repository,
@@ -191,7 +194,7 @@ def discover_preserved(root, work, repository, *, acquire=download_verified, sca
                         next_source = (next_source + 1) % len(locations)
                         payload = Path(temporary)/source['release_asset']
                         try:
-                            if 'member' in source:
+                            if 'bundle' in source:
                                 acquire_embedded(source, payload, repository, acquire, Path(bundle_cache))
                             else:
                                 acquire(source, payload, repository)

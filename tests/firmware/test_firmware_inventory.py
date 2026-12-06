@@ -61,6 +61,8 @@ class ExecutableInventoryTests(unittest.TestCase):
             source = root/'model.upd'
             source.write_bytes(section(4, 0, b'hsqs fixture'))
             def decoder(command, **kwargs):
+                if '-lln' in command:
+                    return inventory.subprocess.CompletedProcess(command, 0, stdout='')
                 directory = Path(command[command.index('-d')+1])
                 directory.mkdir()
                 (directory/'tool').write_bytes(elf_fixture(64, 'little', 183))
@@ -72,6 +74,49 @@ class ExecutableInventoryTests(unittest.TestCase):
             entries = {row['path']: row for row in report['sections'][0]['filesystem']['entries']}
             self.assertEqual(entries['tool']['elf']['architecture'], 'AArch64')
             self.assertNotIn('elf', entries['external'])
+
+    def test_squashfs_device_inodes_are_preserved_without_creating_nodes(self):
+        import tarfile
+        from unittest.mock import patch
+        from sonos_firmware import firmware_inventory as inventory
+        from tests.firmware.test_upd import section
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / 'device.upd'
+            source.write_bytes(section(4, 0, b'hsqs fixture'))
+            observed_excludes = []
+            listing = ("crw-r----- 0/0                   5,  1 2023-03-07 13:38 squashfs-root/dev/console\n"
+                       "brw-rw---- 42/7                 252, 10 2023-03-07 13:38 squashfs-root/dev/dm-10\n")
+            def decoder(command, **kwargs):
+                if '-lln' in command:
+                    return inventory.subprocess.CompletedProcess(command, 0, stdout=listing)
+                self.assertIn('-exclude-file', command)
+                exclude = Path(command[command.index('-exclude-file')+1])
+                observed_excludes.extend(exclude.read_text().splitlines())
+                directory = Path(command[command.index('-d')+1])
+                (directory / 'dev').mkdir(parents=True)
+                (directory / 'init').write_bytes(b'init')
+                return inventory.subprocess.CompletedProcess(command, 0)
+            with patch.object(inventory.subprocess, 'run', side_effect=decoder):
+                report = extract_package(source, root / 'out')
+            self.assertTrue(report['complete'], report['errors'])
+            self.assertEqual(observed_excludes, ['dev/console', 'dev/dm-10'])
+            entries = {row['path']: row for row in report['sections'][0]['filesystem']['entries']}
+            self.assertEqual(entries['dev/console']['mode'], 0o640)
+            self.assertEqual(entries['dev/console']['device_type'], 'character')
+            self.assertEqual((entries['dev/console']['major'], entries['dev/console']['minor']), (5, 1))
+            self.assertEqual(entries['dev/dm-10']['mode'], 0o660)
+            self.assertEqual((entries['dev/dm-10']['uid'], entries['dev/dm-10']['gid']), (42, 7))
+            self.assertFalse((root/'out/device-section-00-rootfs-files/dev/console').exists())
+            atomic_json(root / 'out/inventory.json', report)
+            bundle(root/'out', root/'device.tar.xz')
+            with tarfile.open(root/'device.tar.xz') as archive:
+                char = archive.getmember('device-section-00-rootfs-files/dev/console')
+                block = archive.getmember('device-section-00-rootfs-files/dev/dm-10')
+                self.assertTrue(char.ischr())
+                self.assertTrue(block.isblk())
+                self.assertEqual((char.devmajor, char.devminor, char.mode), (5, 1, 0o640))
+                self.assertEqual((block.devmajor, block.devminor, block.uid, block.gid), (252, 10, 42, 7))
 
     def test_malformed_elf_header_is_reported_without_losing_extracted_bytes(self):
         import tarfile

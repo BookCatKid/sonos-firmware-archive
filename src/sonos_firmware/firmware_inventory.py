@@ -5,9 +5,11 @@ import bz2
 import io
 import json
 import lzma
+import re
 import shutil
 import stat
 import struct
+import tempfile
 import subprocess
 import tarfile
 import zlib
@@ -195,12 +197,61 @@ def _unpack_cramfs(payload, directory):
             'entries': sorted(entries, key=lambda row: row['path'])}
 
 
+_SQUASHFS_DEVICE = re.compile(
+    r'(?P<kind>[bc])(?P<permissions>[rwxstST-]{9})\s+'
+    r'(?P<uid>\d+)/(?P<gid>\d+)\s+(?P<major>\d+),\s*(?P<minor>\d+)\s+'
+    r'\S+\s+\S+\s+squashfs-root/(?P<path>.+)'
+)
+
+
+def _squashfs_devices(component):
+    """Read device inode metadata without asking an unprivileged worker to mknod."""
+    listing = subprocess.run(['unsquashfs', '-lln', str(component)],
+                             capture_output=True, text=True, check=True)
+    devices = []
+    for line in (listing.stdout or '').splitlines():
+        if not line.startswith(('b', 'c')):
+            continue
+        match = _SQUASHFS_DEVICE.fullmatch(line)
+        if not match:
+            raise ValueError(f'unrecognized SquashFS device listing: {line}')
+        fields = match.groupdict()
+        path = PurePosixPath(fields['path'])
+        if path.is_absolute() or '..' in path.parts or not path.parts:
+            raise ValueError(f'unsafe SquashFS device path: {path}')
+        permissions = fields['permissions']
+        mode = sum((1 << (8 - index)) for index, char in enumerate(permissions)
+                   if char in 'rwxst')
+        mode |= stat.S_ISUID if permissions[2] in 'sS' else 0
+        mode |= stat.S_ISGID if permissions[5] in 'sS' else 0
+        mode |= stat.S_ISVTX if permissions[8] in 'tT' else 0
+        devices.append({'path': path.as_posix(), 'type': 'special',
+                        'device_type': 'block' if fields['kind'] == 'b' else 'character',
+                        'major': int(fields['major']), 'minor': int(fields['minor']),
+                        'uid': int(fields['uid']), 'gid': int(fields['gid']), 'mode': mode})
+    return devices
+
+
 def _unpack_squashfs(component, directory):
-    command = ['unsquashfs', '-no-progress', '-no-xattrs', '-d', str(directory), str(component)]
-    subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    devices = _squashfs_devices(component)
+    directory.parent.mkdir(parents=True, exist_ok=True)
+    command = ['unsquashfs', '-no-progress', '-no-xattrs']
+    with tempfile.TemporaryDirectory(dir=directory.parent) as temporary:
+        if devices:
+            exclusions = Path(temporary) / 'devices.txt'
+            exclusions.write_text('\n'.join(row['path'] for row in devices) + '\n')
+            command.extend(['-exclude-file', str(exclusions)])
+        command.extend(['-d', str(directory), str(component)])
+        result = subprocess.run(command, capture_output=True, text=True)
+        if result.returncode:
+            raise ValueError(f'SquashFS extraction failed ({result.returncode}): {result.stderr[-2000:]}')
     if not directory.is_dir():
         raise ValueError('filesystem decoder produced no tree')
     manifest = filesystem_manifest(directory)
+    seen = {row['path'] for row in manifest['entries']}
+    if any(row['path'] in seen for row in devices):
+        raise ValueError('excluded SquashFS device was unexpectedly extracted')
+    manifest['entries'] = sorted([*manifest['entries'], *devices], key=lambda row: row['path'])
     manifest['format'] = 'squashfs'
     for record in manifest['entries']:
         if record['type'] == 'file':
@@ -306,9 +357,10 @@ def inventory_package(source, directory, keys=None, *, store_sections=False):
 
 
 def bundle(directory, destination):
-    """Bundle regular data reproducibly and retain original firmware modes."""
+    """Bundle file bytes and preserved firmware inode metadata without privileges."""
     modes = {}
     owners = {}
+    devices = []
     manifest = directory / 'inventory.json'
     if manifest.exists():
         report = json.loads(manifest.read_text())
@@ -318,6 +370,8 @@ def bundle(directory, destination):
                 name = prefix.rstrip('/') if entry['path'] == '.' else prefix + entry['path']
                 modes[name] = entry['mode']
                 owners[name] = (entry.get('uid', 0), entry.get('gid', 0))
+                if entry.get('device_type'):
+                    devices.append((name, entry))
     with tarfile.open(destination, 'w:xz', preset=0) as archive:
         for path in sorted(directory.rglob('*')):
             if path.resolve() == destination.resolve():
@@ -332,3 +386,10 @@ def bundle(directory, destination):
                     archive.addfile(info, stream)
             else:
                 archive.addfile(info)
+        for name, entry in sorted(devices):
+            info = tarfile.TarInfo(name)
+            info.type = tarfile.BLKTYPE if entry['device_type'] == 'block' else tarfile.CHRTYPE
+            info.mode = entry['mode']
+            info.uid, info.gid = entry['uid'], entry['gid']
+            info.devmajor, info.devminor = entry['major'], entry['minor']
+            archive.addfile(info)

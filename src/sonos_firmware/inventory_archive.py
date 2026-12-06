@@ -59,12 +59,26 @@ def inventory_preserved(root, work, repository, key_directory, *, acquire=None, 
                 row.get('artifact_status') == 'preserved' and row.get('artifact_type') == 'upd']
     contexts = {}
     errors = []
+    # A narrowly scoped decoder correction need not republish inventories
+    # whose same-source, same-key extraction was already complete as analyzed.
+    compatible = set(journal.get('compatible_decoder_revisions', {}).get(decoder_revision(), []))
+    intact = {(row['package_id'], json.dumps(row['revision'], sort_keys=True))
+              for row in captures.values() if row.get('status') == 'published'
+              and not row.get('analysis_errors')}
     for package in packages:
         identity = package['id']
         try:
             if not identity or Path(identity).name != identity or identity in {'.', '..'}:
                 raise ValueError('inventory package ID must be a basename')
-            contexts[identity] = _context(root, package, key_directory)
+            keys, revision = _context(root, package, key_directory)
+            prior = observations.get(identity, {})
+            earlier = prior.get('revision', {})
+            if (prior.get('status') == 'published' and earlier.get('decoder_revision') in compatible
+                    and (identity, json.dumps(earlier, sort_keys=True)) in intact
+                    and {k: v for k, v in earlier.items() if k != 'decoder_revision'} ==
+                        {k: v for k, v in revision.items() if k != 'decoder_revision'}):
+                revision = earlier
+            contexts[identity] = keys, revision
         except Exception as error:
             errors.append({'package_id': identity, 'error': str(error)})
     packages = [row for row in packages if row['id'] in contexts]
