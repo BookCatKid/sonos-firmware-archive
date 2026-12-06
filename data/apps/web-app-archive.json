@@ -44039,7 +44039,7 @@
       "repository": "BookCatKid/sonos-firmware-archive"
     }
   ],
-  "updated": "2026-12-06T22:55:36.334749+00:00",
+  "updated": "2026-12-06T22:59:51.903309+00:00",
   "deployment_total": 19,
   "observations": {
     "BookCatKid/sonos-firmware-archive": {
@@ -47314,5 +47314,21 @@
       "error": "incomplete web capture"
     }
   ],
-  "status": "partial"
+  "status": "partial",
+  "coverage": {
+    "controller": {
+      "complete": false,
+      "capture_id": "20261206T201925Z",
+      "scope": "public",
+      "captured_total": 5,
+      "gap_total": 94
+    },
+    "pro": {
+      "complete": true,
+      "capture_id": "20261206T175024Z",
+      "scope": "public",
+      "captured_total": 77,
+      "gap_total": 0
+    }
+  }
 }
