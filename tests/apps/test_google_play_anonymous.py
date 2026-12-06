@@ -68,6 +68,24 @@ class AnonymousPlayTests(unittest.TestCase):
         AnonymousPlay(self.config, request=self.request).details(self.package)
         self.assertEqual(len(self.calls), 5)
 
+    def test_delivery_statuses_preserve_the_exact_protobuf_rejection_reason(self):
+        # Independently verified by decompiling GPlayApi 4.0.0 AAR:
+        # AnonymousDeliveryApi.resolve maps statuses 2/9, 3 and 7 separately.
+        errors = {2: 'GooglePlayAnonymousAppNotSupported',
+                  3: 'GooglePlayAnonymousAppNotPurchased',
+                  7: 'GooglePlayAnonymousAppRemoved',
+                  9: 'GooglePlayAnonymousAppNotSupported',
+                  4: 'GooglePlayAnonymousDeliveryStatus4'}
+        for status, reason in errors.items():
+            with self.subTest(status=status):
+                self.delivery = self.b(1, self.b(21, self.v(1, status)))
+                client = AnonymousPlay(self.config, request=self.request)
+                with self.assertRaisesRegex(StoreError, reason) as caught:
+                    client.delivery(self.package, 123)
+                self.assertEqual(caught.exception.delivery_status, status)
+                self.assertIsNone(caught.exception.status_code)
+                self.assertTrue(self.responses[-1].close.called)
+
     def test_rate_limit_retains_timing_and_closes_response_without_saving_session(self):
         response = Mock(status_code=429, headers={'Retry-After': '7200'})
         request = Mock(return_value=closing(response))

@@ -25,9 +25,12 @@ def store_apps(root):
 
 
 class StoreError(RuntimeError):
-    def __init__(self, kind, *, status_code=None, retry_after=None, observed_version_code=None):
+    def __init__(self, kind, *, status_code=None, retry_after=None, observed_version_code=None,
+                 delivery_status=None):
         super().__init__(kind)
         self.status_code = status_code
+        self.delivery_status = (delivery_status if type(delivery_status) is int
+                                and 0 <= delivery_status < 256 else None)
         self.observed_version_code = (str(observed_version_code) if
             str(observed_version_code).isdecimal() and int(observed_version_code) > 0 else None)
         try:

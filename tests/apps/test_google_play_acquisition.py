@@ -159,6 +159,22 @@ class PlaySweepTests(unittest.TestCase):
         self.assertEqual(state['attempts'][0]['status'], 'archived')
         self.assertEqual(state['pending_total'], 0)
 
+    def test_delivery_rejection_status_is_recorded_without_signed_urls(self):
+        def rejected(command, **kwargs):
+            result = Path(command[command.index('--result')+1])
+            result.write_text(json.dumps({'errors': [{
+                'error': 'GooglePlayAnonymousAppNotPurchased',
+                'delivery_status': 3, 'status_code': None}]}))
+            return types.SimpleNamespace(returncode=1, stdout='redacted')
+        self.run_sweep(rejected)
+        state = json.loads(self.ledger.read_text())
+        self.assertEqual(len(state['attempts']), 2)
+        self.assertEqual({item['delivery_status'] for item in state['attempts']}, {3})
+        self.assertEqual({item['error'] for item in state['attempts']},
+                         {'GooglePlayAnonymousAppNotPurchased'})
+        self.assertEqual(state['failed_total'], 2)
+        self.assertEqual(state['pending_total'], 2)
+
     def test_long_cooldown_survives_worker_exit_and_blocks_other_profile_requests(self):
         def throttled(*args):
             raise StoreError('RateLimitedError', status_code=429, retry_after=900)

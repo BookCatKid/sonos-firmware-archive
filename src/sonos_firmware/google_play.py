@@ -158,6 +158,12 @@ class AnonymousPlay:
             raise StoreError('InvalidGooglePlayVersionCode')
         raw = self._read('GET', '/fdfe/delivery', headers=self._headers(),
                          params={'doc': package, 'vc': str(version_code), 'ot': '1'})
-        if _first_int(_navigate(raw, 1, 21), 1) != 1:
-            raise StoreError('GooglePlayAnonymousDeliveryUnavailable')
+        status = _first_int(_navigate(raw, 1, 21), 1)
+        if status != 1:
+            # Verified against compiled GPlayApi 4.0.0 AnonymousDeliveryApi:
+            # 2/9 unsupported, 3 not purchased, 7 removed. Other statuses
+            # remain distinct, instead of claiming they are all unavailable.
+            reason = {2: 'AppNotSupported', 3: 'AppNotPurchased',
+                      7: 'AppRemoved', 9: 'AppNotSupported'}.get(status, f'DeliveryStatus{status}')
+            raise StoreError('GooglePlayAnonymous'+reason, delivery_status=status)
         return _parse_delivery(raw)

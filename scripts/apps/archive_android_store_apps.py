@@ -246,6 +246,7 @@ def main() -> int:
                 errors.append({'package': package, 'error': str(sanitized),
                                'status_code': getattr(sanitized, 'status_code', None),
                                'observed_version_code': getattr(sanitized, 'observed_version_code', None),
+                               'delivery_status': getattr(sanitized, 'delivery_status', None),
                                'retry_after': getattr(sanitized, 'retry_after', None)})
                 print(f'FAILED {package}: {sanitized}', flush=True)
     document = json.loads(args.receipt.read_text()) if args.receipt.exists() else {}

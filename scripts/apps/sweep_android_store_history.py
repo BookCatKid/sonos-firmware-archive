@@ -392,6 +392,10 @@ def main() -> int:
                 throttled = next((error for error in source_errors if error.get('status_code') == 429
                                   or error.get('retry_after') is not None), None)
                 if completed.returncode:
+                    status = next((error.get('delivery_status') for error in source_errors
+                                   if error.get('delivery_status') is not None), None)
+                    if status is not None:
+                        record['delivery_status'] = status
                     record['error'] = ('; '.join(error['error'] for error in source_errors) if source_errors else
                                        ('GooglePlayAcquisitionFailed' if args.source == 'google-play-direct' else completed.stdout[-4000:]))
                     if throttled:
