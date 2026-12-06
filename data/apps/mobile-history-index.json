@@ -989,23 +989,23 @@
       "consecutive_failures": 12,
       "next_attempt_at": "2026-12-06T19:16:00.833589+00:00"
     },
-    "update-beta.sonos.com": {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-beta.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "HTTP Error 503: Service Unavailable",
-      "http_status": 503,
-      "checked_at": "2026-12-06T00:59:06.191280+00:00",
-      "consecutive_failures": 2,
-      "next_attempt_at": "2026-12-06T02:59:06.191280+00:00"
+    "update-stage.sonos.com": {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "<urlopen error timed out>",
+      "http_status": null,
+      "checked_at": "2026-12-06T05:00:42.855823+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-06T06:00:42.855823+00:00"
     }
   },
   "index_retry": {},
   "completed_hosts": [
-    "update-software.sonos.com",
-    "update-stage.sonos.com"
+    "update-beta.sonos.com",
+    "update-software.sonos.com"
   ],
   "pending_hosts": [
     "sonos.com",
-    "update-beta.sonos.com"
+    "update-stage.sonos.com"
   ],
   "status": "partial",
   "observations": [
@@ -1015,74 +1015,14 @@
       "more_pages": false
     },
     {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-beta.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
       "records": 0,
       "more_pages": false
     },
     {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fflfowmpo%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 1,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Ff6888596-b334-4cbb-aec7-137a5976d9ba%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 1,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2F5dbcd956-e255-443d-8c39-257488c85973%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 1,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fc7cf5010-c7ef-4651-bf72-aa5741b7a4c0%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
       "records": 0,
       "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2017-04-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2026-43-index?url=update-software.sonos.com%2Fsoftware%2F31cb6d88-9f81-463d-8118-5b35be99f345%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2026-39-index?url=update-software.sonos.com%2Fsoftware%2Fgjocspcx%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2015-18-index?url=update-software.sonos.com%2Fsoftware%2F350bc1a2-7d6b-4d61-bb6a-62fbd8719c9b%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2015-18-index?url=update-software.sonos.com%2Fsoftware%2F513aeedc-cea7-4e87-b4df-ee3c3301a4f2%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2024-18-index?url=update-beta.sonos.com%2Fsoftware%2Fd278c50f-723f-494c-aab7-b3760c35ac96%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2024-18-index?url=update-beta.sonos.com%2Fsoftware%2F8c19852f-4ac8-45ca-91bd-a50c4c9e9aca%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2017-43-index?url=update-software.sonos.com%2Fsoftware%2F7cab555f-d2a9-4222-bac4-c57c0b08e525%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
     }
   ],
   "errors": [
@@ -1095,12 +1035,12 @@
       "next_attempt_at": "2026-12-06T19:16:00.833589+00:00"
     },
     {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-beta.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "HTTP Error 503: Service Unavailable",
-      "http_status": 503,
-      "checked_at": "2026-12-06T00:59:06.191280+00:00",
-      "consecutive_failures": 2,
-      "next_attempt_at": "2026-12-06T02:59:06.191280+00:00"
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "<urlopen error timed out>",
+      "http_status": null,
+      "checked_at": "2026-12-06T05:00:42.855823+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-06T06:00:42.855823+00:00"
     },
     {
       "url": "https://web.archive.org/cdx/search/cdx?url=update-beta.sonos.com%2Fsoftware%2F76c26d7b-8406-4bcc-ba6a-fda233a64235%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -1860,9 +1800,9 @@
       "http_status": null
     },
     {
-      "checked_at": "2026-12-05T02:00:03.574048+00:00",
-      "consecutive_failures": 10,
-      "next_attempt_at": "2026-12-06T02:00:03.574048+00:00",
+      "checked_at": "2026-12-06T05:00:50.499606+00:00",
+      "consecutive_failures": 11,
+      "next_attempt_at": "2026-12-07T05:00:50.499606+00:00",
       "status": "failed",
       "error": "HTTP Error 502: Bad Gateway",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
@@ -1882,17 +1822,6 @@
       "http_status": 503
     },
     {
-      "next_page": 7,
-      "pages": 9,
-      "status": "failed",
-      "checked_at": "2026-12-05T10:56:07.984510+00:00",
-      "consecutive_failures": 5,
-      "next_attempt_at": "2026-12-06T02:56:07.984510+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
-      "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index",
-      "http_status": 504
-    },
-    {
       "next_page": 0,
       "pages": 1,
       "status": "failed",
@@ -1907,12 +1836,12 @@
       "next_page": 3,
       "pages": 8,
       "status": "failed",
-      "checked_at": "2026-12-05T10:56:28.493743+00:00",
-      "consecutive_failures": 5,
-      "next_attempt_at": "2026-12-06T02:56:28.493743+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
+      "checked_at": "2026-12-06T05:00:53.020656+00:00",
+      "consecutive_failures": 6,
+      "next_attempt_at": "2026-12-07T05:00:53.020656+00:00",
+      "error": "HTTP Error 503: Service Temporarily Unavailable",
       "url": "https://index.commoncrawl.org/CC-MAIN-2023-23-index",
-      "http_status": 504
+      "http_status": 503
     },
     {
       "next_page": 0,
@@ -13481,23 +13410,23 @@
         "consecutive_failures": 12,
         "next_attempt_at": "2026-12-06T19:16:00.833589+00:00"
       },
-      "update-beta.sonos.com": {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-beta.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "HTTP Error 503: Service Unavailable",
-        "http_status": 503,
-        "checked_at": "2026-12-06T00:59:06.191280+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-06T02:59:06.191280+00:00"
+      "update-stage.sonos.com": {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "error": "<urlopen error timed out>",
+        "http_status": null,
+        "checked_at": "2026-12-06T05:00:42.855823+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-06T06:00:42.855823+00:00"
       }
     },
     "index_retry": {},
     "completed_hosts": [
-      "update-software.sonos.com",
-      "update-stage.sonos.com"
+      "update-beta.sonos.com",
+      "update-software.sonos.com"
     ],
     "pending_hosts": [
       "sonos.com",
-      "update-beta.sonos.com"
+      "update-stage.sonos.com"
     ],
     "status": "partial",
     "observations": [
@@ -13507,7 +13436,7 @@
         "more_pages": false
       },
       {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-beta.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
         "records": 0,
         "more_pages": false
       }
@@ -13522,12 +13451,12 @@
         "next_attempt_at": "2026-12-06T19:16:00.833589+00:00"
       },
       {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-beta.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "HTTP Error 503: Service Unavailable",
-        "http_status": 503,
-        "checked_at": "2026-12-06T00:59:06.191280+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-06T02:59:06.191280+00:00"
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "error": "<urlopen error timed out>",
+        "http_status": null,
+        "checked_at": "2026-12-06T05:00:42.855823+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-06T06:00:42.855823+00:00"
       }
     ]
   },
@@ -15844,9 +15773,9 @@
         "next_attempt_at": "2026-12-12T01:59:54.394810+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2024-10-index|update-beta.sonos.com/": {
-        "checked_at": "2026-12-05T02:00:03.574048+00:00",
-        "consecutive_failures": 10,
-        "next_attempt_at": "2026-12-06T02:00:03.574048+00:00",
+        "checked_at": "2026-12-06T05:00:50.499606+00:00",
+        "consecutive_failures": 11,
+        "next_attempt_at": "2026-12-07T05:00:50.499606+00:00",
         "status": "failed",
         "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
@@ -15962,15 +15891,9 @@
         "next_attempt_at": "2026-12-11T19:30:55.564817+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2023-40-index|sonos.com/": {
-        "next_page": 7,
+        "next_page": 8,
         "pages": 9,
-        "status": "failed",
-        "checked_at": "2026-12-05T10:56:07.984510+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-06T02:56:07.984510+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index",
-        "http_status": 504
+        "status": "pending"
       },
       "https://index.commoncrawl.org/CC-MAIN-2023-40-index|update-software.sonos.com/": {
         "next_page": 2,
@@ -16035,12 +15958,12 @@
         "next_page": 3,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-05T10:56:28.493743+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-06T02:56:28.493743+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-06T05:00:53.020656+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-07T05:00:53.020656+00:00",
+        "error": "HTTP Error 503: Service Temporarily Unavailable",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-23-index",
-        "http_status": 504
+        "http_status": 503
       },
       "https://index.commoncrawl.org/CC-MAIN-2023-23-index|update-software.sonos.com/": {
         "next_page": 0,
@@ -18117,7 +18040,7 @@
         "next_attempt_at": "2026-12-11T07:20:07.201131+00:00"
       }
     },
-    "next_query": 257,
+    "next_query": 281,
     "query_revision": "fecdb4a7ac83d849fd2982c1e08e2f0cfceeefb6d12aa5e057d6db633be917aa",
     "query_specs": {
       "sonos.com/": "6eeef3835ef677e91f36074bc70e3ad009929623662d97de9a2fe9bdc4a79b24",
@@ -18618,9 +18541,9 @@
         "http_status": null
       },
       {
-        "checked_at": "2026-12-05T02:00:03.574048+00:00",
-        "consecutive_failures": 10,
-        "next_attempt_at": "2026-12-06T02:00:03.574048+00:00",
+        "checked_at": "2026-12-06T05:00:50.499606+00:00",
+        "consecutive_failures": 11,
+        "next_attempt_at": "2026-12-07T05:00:50.499606+00:00",
         "status": "failed",
         "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
@@ -18640,17 +18563,6 @@
         "http_status": 503
       },
       {
-        "next_page": 7,
-        "pages": 9,
-        "status": "failed",
-        "checked_at": "2026-12-05T10:56:07.984510+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-06T02:56:07.984510+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index",
-        "http_status": 504
-      },
-      {
         "next_page": 0,
         "pages": 1,
         "status": "failed",
@@ -18665,12 +18577,12 @@
         "next_page": 3,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-05T10:56:28.493743+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-06T02:56:28.493743+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-06T05:00:53.020656+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-07T05:00:53.020656+00:00",
+        "error": "HTTP Error 503: Service Temporarily Unavailable",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-23-index",
-        "http_status": 504
+        "http_status": 503
       },
       {
         "next_page": 0,
@@ -19253,18 +19165,18 @@
     ],
     "observations": [
       {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
+        "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
         "records": 0,
         "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2017-04-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 0,
-        "more_pages": false
       }
     ],
     "pending_queries": 109,
-    "status": "partial"
+    "status": "partial",
+    "host_retry": {
+      "checked_at": "2026-12-06T05:00:53.020706+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-06T06:00:53.020706+00:00"
+    }
   },
   "wayback_directories": {
     "schema_version": 2,
@@ -19663,7 +19575,14 @@
         "next_attempt_at": "2026-12-06T02:09:42.084175+00:00"
       }
     },
-    "index_retry": {},
+    "index_retry": {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-beta.sonos.com%2Fsoftware%2F76c26d7b-8406-4bcc-ba6a-fda233a64235%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "HTTP Error 503: Service Unavailable",
+      "http_status": 503,
+      "checked_at": "2026-12-05T19:26:06.770956+00:00",
+      "consecutive_failures": 11,
+      "next_attempt_at": "2026-12-06T19:26:06.770956+00:00"
+    },
     "completed_hosts": [
       "https://update-software.sonos.com/software/5dbcd956-e255-443d-8c39-257488c85973/",
       "https://update-software.sonos.com/software/c7cf5010-c7ef-4651-bf72-aa5741b7a4c0/",
@@ -19707,28 +19626,7 @@
       "https://update-stage.sonos.com/firmware/swgen/2/latest/"
     ],
     "status": "partial",
-    "observations": [
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fflfowmpo%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 1,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Ff6888596-b334-4cbb-aec7-137a5976d9ba%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 1,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2F5dbcd956-e255-443d-8c39-257488c85973%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 1,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fc7cf5010-c7ef-4651-bf72-aa5741b7a4c0%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      }
-    ],
+    "observations": [],
     "errors": [
       {
         "url": "https://web.archive.org/cdx/search/cdx?url=update-beta.sonos.com%2Fsoftware%2F76c26d7b-8406-4bcc-ba6a-fda233a64235%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -71824,45 +71722,14 @@
         "http_status": null
       }
     ],
-    "observations": [
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2026-43-index?url=update-software.sonos.com%2Fsoftware%2F31cb6d88-9f81-463d-8118-5b35be99f345%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2026-39-index?url=update-software.sonos.com%2Fsoftware%2Fgjocspcx%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2015-18-index?url=update-software.sonos.com%2Fsoftware%2F350bc1a2-7d6b-4d61-bb6a-62fbd8719c9b%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2015-18-index?url=update-software.sonos.com%2Fsoftware%2F513aeedc-cea7-4e87-b4df-ee3c3301a4f2%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2024-18-index?url=update-beta.sonos.com%2Fsoftware%2Fd278c50f-723f-494c-aab7-b3760c35ac96%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2024-18-index?url=update-beta.sonos.com%2Fsoftware%2F8c19852f-4ac8-45ca-91bd-a50c4c9e9aca%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2017-43-index?url=update-software.sonos.com%2Fsoftware%2F7cab555f-d2a9-4222-bac4-c57c0b08e525%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      }
-    ],
+    "observations": [],
     "pending_queries": 1164,
-    "status": "partial"
+    "status": "partial",
+    "host_retry": {
+      "checked_at": "2026-12-06T05:00:53.020706+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-06T06:00:53.020706+00:00"
+    }
   },
   "wayback_exact": {
     "schema_version": 2,
@@ -72297,7 +72164,14 @@
         "next_attempt_at": "2026-12-05T20:49:32.686193+00:00"
       }
     },
-    "index_retry": {},
+    "index_retry": {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-beta.sonos.com%2Fsoftware%2F76c26d7b-8406-4bcc-ba6a-fda233a64235%2F&matchType=prefix&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "HTTP Error 503: Service Unavailable",
+      "http_status": 503,
+      "checked_at": "2026-12-05T19:26:06.770956+00:00",
+      "consecutive_failures": 11,
+      "next_attempt_at": "2026-12-06T19:26:06.770956+00:00"
+    },
     "completed_hosts": [
       "https://update-beta.sonos.com/software/542ce839-0855-4d1a-ba48-9454ee1df149/Sonos_89.00.49.apk",
       "https://update-software.sonos.com/software/07426258-6f57-4f28-923e-8d72e41e686a/Sonos_91.01.11.apk",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-06T04:58:43.334706+00:00",
+  "updated": "2026-12-06T05:00:53.068398+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 48,
   "gap_total": 50,
@@ -67,7 +67,7 @@
         "length": "1045173"
       },
       "reason": "Common Crawl capture is truncated or has a non-200 original status",
-      "checked_at": "2026-12-05T01:45:21.437771+00:00"
+      "checked_at": "2026-12-06T04:59:15.820196+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1221.apk",
@@ -7959,9 +7959,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "commoncrawl:710ae74846f122073119c3f1819d95685fd4e30107e2895f1c34ff0d46943851": {
-        "checked_at": "2026-12-05T01:45:21.437771+00:00",
-        "consecutive_failures": 6,
-        "next_attempt_at": "2026-12-06T01:45:21.437771+00:00",
+        "checked_at": "2026-12-06T04:59:15.820196+00:00",
+        "consecutive_failures": 7,
+        "next_attempt_at": "2026-12-07T04:59:15.820196+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1206.apk",
           "family": "legacy",
@@ -7990,9 +7990,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk": {
-        "checked_at": "2026-12-05T19:15:15.455865+00:00",
+        "checked_at": "2026-12-06T04:59:26.934638+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-06T01:15:15.455865+00:00",
+        "next_attempt_at": "2026-12-06T10:59:26.934638+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk",
           "family": "s2",
@@ -8048,12 +8048,12 @@
     {
       "phase": "discovery",
       "error": {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-beta.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "HTTP Error 503: Service Unavailable",
-        "http_status": 503,
-        "checked_at": "2026-12-06T00:59:06.191280+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-06T02:59:06.191280+00:00"
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "error": "<urlopen error timed out>",
+        "http_status": null,
+        "checked_at": "2026-12-06T05:00:42.855823+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-06T06:00:42.855823+00:00"
       }
     },
     {
@@ -9053,9 +9053,9 @@
     {
       "phase": "discovery",
       "error": {
-        "checked_at": "2026-12-05T02:00:03.574048+00:00",
-        "consecutive_failures": 10,
-        "next_attempt_at": "2026-12-06T02:00:03.574048+00:00",
+        "checked_at": "2026-12-06T05:00:50.499606+00:00",
+        "consecutive_failures": 11,
+        "next_attempt_at": "2026-12-07T05:00:50.499606+00:00",
         "status": "failed",
         "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
@@ -9081,20 +9081,6 @@
     {
       "phase": "discovery",
       "error": {
-        "next_page": 7,
-        "pages": 9,
-        "status": "failed",
-        "checked_at": "2026-12-05T10:56:07.984510+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-06T02:56:07.984510+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index",
-        "http_status": 504
-      }
-    },
-    {
-      "phase": "discovery",
-      "error": {
         "next_page": 0,
         "pages": 1,
         "status": "failed",
@@ -9112,12 +9098,12 @@
         "next_page": 3,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-05T10:56:28.493743+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-06T02:56:28.493743+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-06T05:00:53.020656+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-07T05:00:53.020656+00:00",
+        "error": "HTTP Error 503: Service Temporarily Unavailable",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-23-index",
-        "http_status": 504
+        "http_status": 503
       }
     },
     {
