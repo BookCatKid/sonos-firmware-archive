@@ -74,6 +74,61 @@ class SitemapTests(unittest.TestCase):
 
 
 class SitemapPrioritizationTests(unittest.TestCase):
+
+    def test_numeric_frontier_does_not_retry_negative_keys_or_store_its_denials(self):
+        from argparse import Namespace
+        from sonos_firmware.gpl_archive import candidates
+        self.assertEqual(candidates({'7.2'}, evidence={'22.13': {'first-party-link'}}),
+                         [{'version': '22.13', 'priority': 0, 'evidence': ['first-party-link']}])
+        spec = importlib.util.spec_from_file_location('gpl_compact_discovery',
+            ROOT / 'scripts/gpl/archive_gpl_direct.py')
+        archive = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(archive)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            old = {'schema_version': 1,
+                   'candidates': {
+                     '0.0': {'state': 'access-denied', 'reason': 'AccessDenied XML',
+                             'priority': 2, 'evidence': []},
+                     '1.0': {'state': 'access-denied', 'reason': 'AccessDenied XML',
+                             'priority': 2, 'evidence': []},
+                     '7.2': {'state': 'verified', 'priority': -1,
+                             'checked_at': '2026-12-05T00:00:00+00:00',
+                             'next_attempt_at': '2030-01-01T00:00:00+00:00',
+                             'evidence': ['saved-gpl-index'],
+                             'observed_links': [{'url': 'archived-gpl-file'}],
+                             'index_snapshots': [{'sha256': 'a'*64}]}},
+                   'exploration': {'policy': 'continuing-numeric-frontier',
+                                   'next_ordinal': 2, 'next_saved': False}}
+            (root / 'discovery.json').write_text(json.dumps(old))
+            args = Namespace(output=root, recheck=False, delay=0, binary=[])
+            checked_urls = []
+            def response(url):
+                checked_urls.append(url)
+                return HttpResult(403, b'<Error><Code>AccessDenied</Code></Error>',
+                                  'application/xml', url)
+            with patch.object(archive, 'offline_candidates', return_value={}), \
+                 patch.object(archive, 'get_page', side_effect=response), \
+                 patch.object(archive, 'pause'), \
+                 patch.object(archive, 'winding_down', side_effect=lambda: bool(checked_urls)):
+                self.assertEqual(archive.discover(args), 0)
+            first = json.loads((root / 'discovery.json').read_text())
+            self.assertEqual(set(first['candidates']), {'7.2'})
+            self.assertNotIn('observed_links', first['candidates']['7.2'])
+            self.assertNotIn('index_snapshots', first['candidates']['7.2'])
+            self.assertEqual(checked_urls, ['https://www.sonos.com/documents/gpl/0.1/gpl.html'])
+            self.assertEqual(first['exploration']['next_ordinal'], 3)
+            checked_urls.clear()
+            with patch.object(archive, 'offline_candidates', return_value={}), \
+                 patch.object(archive, 'get_page', side_effect=response), \
+                 patch.object(archive, 'pause'), \
+                 patch.object(archive, 'winding_down', side_effect=lambda: bool(checked_urls)):
+                self.assertEqual(archive.discover(args), 0)
+            second = json.loads((root / 'discovery.json').read_text())
+            self.assertEqual(second['exploration']['next_ordinal'], 4)
+            self.assertEqual(set(second['candidates']), {'7.2'})
+            self.assertEqual(checked_urls, ['https://www.sonos.com/documents/gpl/2.0/gpl.html'])
+
     def test_discovery_prioritizes_live_site_evidence_without_claiming_verification(self):
         from argparse import Namespace
         spec = importlib.util.spec_from_file_location('archive_gpl_site_priority', ROOT / 'scripts/gpl/archive_gpl_direct.py')
@@ -102,3 +157,7 @@ class SitemapPrioritizationTests(unittest.TestCase):
             self.assertEqual(discovery['priority'], 0)
             self.assertEqual(discovery['state'], 'access-denied')
             self.assertEqual(discovery['evidence'], ['https://www.sonos.com/documents/gpl/22.13/gpl.html'])
+            from datetime import datetime, timedelta
+            self.assertGreaterEqual(datetime.fromisoformat(discovery['next_attempt_at']) -
+                                    datetime.fromisoformat(discovery['checked_at']),
+                                    timedelta(days=7))

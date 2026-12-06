@@ -63,15 +63,8 @@ def _capture(row, index_url, allowed=official):
 
 
 def _observations(records):
-    result = {}
-    for url, row in records.items():
-        captures = dict(row.get('captures', {}))
-        if not captures and row.get('timestamp') and row.get('digest'):
-            legacy = {key: row[key] for key in ('timestamp', 'digest', 'index_url') if key in row}
-            identity = hashlib.sha256(json.dumps([url, legacy], sort_keys=True).encode()).hexdigest()
-            captures[identity] = legacy
-        result[url] = {**row, 'captures': captures}
-    return result
+    return {url: {**row, 'captures': dict(row.get('captures', {}))}
+            for url, row in records.items()}
 
 
 def _remember(entries, artifacts, original, capture, extensions):
@@ -104,87 +97,97 @@ def paused_index_hosts(index):
 
 def discover_archives(previous, fetch=fetch_index, *, seed_urls=(), roots=None,
                       extensions=('upm', 'upd'), match_type=None, allowed=official):
-    """Combine independent indexes behind one capture/publication contract."""
+    """Search domains and only historically productive installer directories."""
     from .commoncrawl import discover
     from .source_urls import sonos_url
-    retained = previous.get('wayback_directories', previous.get('wayback_exact', {})).get('query_roots', {})
+
     urls = [*seed_urls, *previous.get('query_seeds', []),
-            *previous.get('entries', {}), *previous.get('artifacts', {}),
-            *retained]
+            *previous.get('entries', {}), *previous.get('artifacts', {})]
     if roots is None:
-        # Keep the domain-wide search while learning narrower host searches
-        # from our own first-party observations. No version URL list is used.
         roots = {'sonos.com': 'sonos.com/'}
         for url in [*urls, *('https://'+root for root in previous.get('query_roots', {}).values())]:
             if isinstance(url, str) and url.startswith('http://'):
                 url = 'https://'+url[7:]
-            if sonos_url(url):
+            if isinstance(url, str) and sonos_url(url):
                 host = urlsplit(url).hostname
                 roots.setdefault(host, host+'/')
         match_type = match_type or 'domain'
-    directory_roots = {}
-    for url in [*retained, *urls]:
-        if isinstance(url, str) and url.startswith('http://'):
-            url = 'https://'+url[7:]
-        if (isinstance(url, str) and sonos_url(url) and
-                (urlsplit(url).path.endswith('/') or
-                 urlsplit(url).path.lower().endswith(tuple('.'+extension for extension in extensions)))):
-            parsed = urlsplit(url)
-            directory = parsed.path.rsplit('/', 1)[0]+'/'
-            source = urlunsplit(('https', parsed.hostname, directory, '', ''))
-            directory_roots.setdefault(source, source.removeprefix('https://'))
-    def provider_state(name, provider):
-        fallback = previous if name == 'wayback' else previous.get(name.replace('_directories', '_exact'), {})
-        state = dict(previous.get(name, fallback))
-        if name.endswith('_directories') and name not in previous:
-            state.pop('next_host', None)
-            state.pop('next_query', None)
+
+    def state(name, provider):
+        current = dict(previous.get(name, {}))
         for field in ('entries', 'artifacts'):
-            records = {}
-            for url, row in _observations(previous.get(field, {})).items():
-                captures = {identity: capture for identity, capture in row.get('captures', {}).items()
-                            if capture.get('provider', 'wayback') == provider}
-                if captures or (provider == 'wayback' and not row.get('captures')):
-                    records[url] = {**row, 'captures': captures}
-            state[field] = records
-        return state
-    configuration = {'extensions': list(extensions), 'match_type': match_type or 'prefix',
-                     'source_match_type': 'prefix'}
-    def traverse(provider, implementation, cooldown, **arguments):
-        states = [provider_state(provider, provider), provider_state(provider+'_directories', provider)]
-        for index in range(2 if directory_roots else 1):
-            deadlines = [state.get(cooldown, {}) for state in states]
-            if provider == 'wayback':
-                deadlines.append(previous.get('wayback_exact', {}).get('index_retry', {}))
-            shared = max(deadlines,
-                         key=lambda row: row.get('next_attempt_at', ''))
-            if shared:
-                for state in states:
-                    state[cooldown] = shared
-            if provider == 'commoncrawl':
-                collections = {key: value for state in states for key, value in state.get('collections', {}).items()}
-                registry = max((state.get('registry', {}) for state in states),
-                               key=lambda row: row.get('checked_at', ''))
-                for state in states:
-                    state.update(collections=collections, registry=registry)
-            settings = {**arguments, 'roots': directory_roots, 'match_type': 'prefix'} if index else arguments
-            states[index] = implementation(states[index], **settings)
-        return states
-    wayback, wayback_directories = traverse('wayback', lambda state, **kw: discover_sources(state, fetch=fetch, **kw),
-                                     'index_retry', roots=roots, extensions=extensions, match_type=match_type or 'prefix',
-                                     allowed=allowed)
-    commoncrawl, commoncrawl_directories = traverse('commoncrawl', lambda state, **kw: discover(state, fetch, **kw),
-        'host_retry', roots=roots, extensions=extensions, allowed=allowed,
-        match_type=match_type or 'prefix')
-    # Directory discovery can time out while an exact URL query still works.
-    # Retain that independent route over our own observations, with its own
-    # continuation and retry state. A server cooldown still applies to both.
-    normalized = [url.replace('http://', 'https://', 1) for url in urls if isinstance(url, str)]
-    exact_roots = {url: url.removeprefix('https://') for url in normalized
-                   if sonos_url(url) and
+            current[field] = {url: {**row, 'captures': {
+                key: cap for key, cap in row.get('captures', {}).items()
+                if cap.get('provider', 'wayback') == provider}}
+                for url, row in _observations(previous.get(field, {})).items()
+                if any(cap.get('provider', 'wayback') == provider
+                       for cap in row.get('captures', {}).values())}
+        return current
+
+    wayback = discover_sources(state('wayback', 'wayback'), fetch=fetch, roots=roots,
+                               extensions=extensions, match_type=match_type or 'prefix', allowed=allowed)
+    # Only search protocol 'latest' directories and paths where Wayback already
+    # discovered a manifest. Firmware campaign folders from guessed URLs are
+    # not evidence that a directory search can find further firmware.
+    manifest_roots = {}
+    if {'upm', 'upd'} & set(extensions):
+        for url in [*seed_urls, *previous.get('query_seeds', [])]:
+            if isinstance(url, str) and sonos_url(url) and urlsplit(url).path.endswith('/latest/update.upm'):
+                parsed = urlsplit(url)
+                root = parsed.hostname + parsed.path.rsplit('/', 1)[0] + '/'
+                manifest_roots['https://' + root] = root
+        for field in ('entries', 'artifacts'):
+            for entry in previous.get(field, {}).values():
+                for cap in entry.get('captures', {}).values():
+                    if cap.get('provider', 'wayback') != 'wayback':
+                        continue
+                    query = parse_qs(urlsplit(cap.get('index_url', '')).query)
+                    if query.get('matchType') == ['prefix'] and query.get('url'):
+                        root = query['url'][0]
+                        if sonos_url('https://' + root):
+                            manifest_roots['https://' + root] = root
+    if manifest_roots:
+        directory_state = state('wayback_directories', 'wayback')
+        if wayback.get('index_retry'):
+            directory_state['index_retry'] = wayback['index_retry']
+        wayback_directories = discover_sources(directory_state, fetch=fetch,
+                             roots=manifest_roots, extensions=extensions, match_type='prefix', allowed=allowed)
+    else:
+        wayback_directories = {'status': 'ok', 'errors': [], 'observations': []}
+    commoncrawl = discover(state('commoncrawl', 'commoncrawl'), fetch, roots=roots,
+                           extensions=extensions, allowed=allowed, match_type=match_type or 'prefix')
+
+    # Don't multiply every firmware release folder by every collection.
+    # Retain every directory that actually yielded an installer, even one.
+    observed = {}
+    for url, row in previous.get('artifacts', {}).items():
+        for capture in row.get('captures', {}).values():
+            if capture.get('provider') != 'commoncrawl':
+                continue
+            query = parse_qs(urlsplit(capture.get('index_url', '')).query)
+            if query.get('matchType') == ['prefix'] and query.get('url'):
+                observed.setdefault(query['url'][0], set()).add(url)
+    directories = {'https://'+root: root for root, found in sorted(observed.items()) if found}
+    if directories:
+        directory_state = state('commoncrawl_directories', 'commoncrawl')
+        directory_state.update(collections=commoncrawl.get('collections', {}),
+                               registry=commoncrawl.get('registry', {}))
+        retry = max((directory_state.get('host_retry', {}), commoncrawl.get('host_retry', {})),
+                    key=lambda row: row.get('next_attempt_at', ''))
+        if retry:
+            directory_state['host_retry'] = retry
+        commoncrawl_directories = discover(directory_state, fetch, roots=directories,
+                                           extensions=extensions, allowed=allowed, match_type='prefix')
+    else:
+        commoncrawl_directories = {'status': 'ok', 'errors': [], 'observations': [],
+                                   'queries': {}, 'query_roots': {}, 'pending_queries': 0}
+
+    # Exact Wayback queries have recovered many otherwise inaccessible captures.
+    exact_roots = {url: url.removeprefix('https://') for url in urls
+                   if isinstance(url, str) and sonos_url(url) and
                    urlsplit(url).path.lower().endswith(tuple('.'+ext for ext in extensions))}
-    exact = provider_state('wayback_exact', 'wayback')
-    cooldown = max((s.get('index_retry', {}) for s in (wayback, wayback_directories)),
+    exact = state('wayback_exact', 'wayback')
+    cooldown = max((wayback.get('index_retry', {}), wayback_directories.get('index_retry', {})),
                    key=lambda row: row.get('next_attempt_at', ''))
     if cooldown:
         exact['index_retry'] = cooldown
@@ -192,26 +195,28 @@ def discover_archives(previous, fetch=fetch_index, *, seed_urls=(), roots=None,
         exact = discover_sources(exact, fetch=fetch, roots=exact_roots,
                                  extensions=extensions, allowed=allowed, match_type='exact')
     else:
-        exact = {**exact, 'observations': [], 'errors': [], 'status': 'ok'}
+        exact.update(status='ok', errors=[], observations=[])
+
     results = (wayback, wayback_directories, commoncrawl, commoncrawl_directories, exact)
     merged = {}
     for field in ('entries', 'artifacts'):
-        records = _observations(previous.get(field, {}))
-        for provider in results:
-            for url, row in provider.get(field, {}).items():
-                prior = records.get(url, {})
-                records[url] = {**prior, **row, 'captures': {**prior.get('captures', {}), **row.get('captures', {})}}
-        merged[field] = records
-    cursors = lambda state: {key: value for key, value in state.items() if key not in {'entries', 'artifacts'}}
+        rows = _observations(previous.get(field, {}))
+        for result in results:
+            for url, row in result.get(field, {}).items():
+                prior = rows.get(url, {})
+                rows[url] = {**prior, **row, 'captures': {
+                    **prior.get('captures', {}), **row.get('captures', {})}}
+        merged[field] = rows
+    cursor = lambda lane: {key: value for key, value in lane.items()
+                           if key not in {'entries', 'artifacts'}}
     return {**wayback, **merged, 'query_roots': roots,
-            'wayback': cursors(wayback), 'commoncrawl': cursors(commoncrawl),
-            'wayback_directories': cursors(wayback_directories), 'commoncrawl_directories': cursors(commoncrawl_directories),
-            'wayback_exact': cursors(exact),
-            'query_configuration': configuration,
-            'observations': [row for result in results for row in result.get('observations', [])],
-            'errors': [row for result in results for row in result.get('errors', [])],
-            'status': 'ok' if all(result['status'] == 'ok' for result in
-                                (results if directory_roots else (wayback, commoncrawl))) else 'partial'}
+            'wayback': cursor(wayback),
+            **({'wayback_directories': cursor(wayback_directories)} if manifest_roots else {}),
+            'commoncrawl': cursor(commoncrawl), 'commoncrawl_directories': cursor(commoncrawl_directories),
+            'wayback_exact': cursor(exact),
+            'observations': [row for lane in results for row in lane.get('observations', [])],
+            'errors': [row for lane in results for row in lane.get('errors', [])],
+            'status': 'ok' if all(lane['status'] == 'ok' for lane in results) else 'partial'}
 
 
 def discover_sources(previous, fetch=fetch_index, *, roots=None,
@@ -235,14 +240,7 @@ def discover_sources(previous, fetch=fetch_index, *, roots=None,
     compatible = previous.get('schema_version') == 2 and previous.get('query_revision') == query_revision
     query_specs = {host: hashlib.sha256(json.dumps([root, suffixes, match_type, query_policy]).encode()).hexdigest()
                    for host, root in roots.items()}
-    legacy_hosts = (set(previous.get('cursors', {})) | set(previous.get('completed_hosts', [])) |
-                    set(previous.get('pending_hosts', [])))
-    legacy_roots = previous.get('query_roots') or {
-        host: root for host, root in roots.items() if host in legacy_hosts}
-    legacy_compatible = previous.get('schema_version') == 2 and previous.get('query_revision') == hashlib.sha256(
-        json.dumps([list(legacy_roots.items()), suffixes, match_type, query_policy]).encode()).hexdigest()
     unchanged = {host for host in roots if compatible or
-                 (legacy_compatible and legacy_roots.get(host) == roots[host]) or
                  previous.get('query_specs', {}).get(host) == query_specs[host]}
     # New roots must not restart unrelated pagination. Changed query semantics
     # invalidate only the affected cursor; observations remain available.
@@ -252,7 +250,8 @@ def discover_sources(previous, fetch=fetch_index, *, roots=None,
     completed = set(previous.get('completed_hosts', [])) & unchanged
     # Reset continuation tokens after filter changes, but a retry deadline for
     # the same literal source query remains binding across those changes.
-    retry_compatible = unchanged | {host for host, root in roots.items() if legacy_roots.get(host) == root}
+    retry_compatible = unchanged | {host for host, root in roots.items()
+                                    if previous.get('query_roots', {}).get(host) == root}
     retries = {host: value for host, value in previous.get('retries', {}).items() if host in retry_compatible}
     # Provider throttles apply even when the set of source queries changes.
     index_retry = previous.get('index_retry', {})

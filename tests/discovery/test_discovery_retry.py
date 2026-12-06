@@ -159,7 +159,7 @@ class GPLRetryTests(unittest.TestCase):
             self.assertTrue(state['pending_versions'])
 
 
-    def test_failed_version_recovers_without_recheck_flag(self):
+    def test_evidenced_version_recovers_after_earlier_speculative_denial(self):
         module = load('archive_gpl_direct')
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -170,10 +170,17 @@ class GPLRetryTests(unittest.TestCase):
                 discover_until_wind_down(module, args)
                 discover_until_wind_down(module, args)
                 self.assertEqual(fetch.call_count, 2)
+            state = json.loads((args.output / 'discovery.json').read_text())
+            self.assertEqual(state['candidates'], {})
+            self.assertEqual(state['exploration']['next_ordinal'], 2)
+            # New first-party evidence is different from blindly retrying an
+            # ordinary S3 missing-key response. It must be checked immediately.
             with patch.object(module, 'ROOT', root), patch.object(module, 'pause'), \
-                 patch.object(module, 'get_page', return_value=page()), \
+                 patch.object(module, 'offline_candidates', return_value={'0.0': {index_url('0.0')}}), \
+                 patch.object(module, 'get_page', return_value=page('0.0')) as fetch, \
                  patch.object(retry, '_now', return_value=NOW + timedelta(hours=2)):
                 discover_until_wind_down(module, args)
+                fetch.assert_called_once_with(index_url('0.0'))
             self.assertIn('0.0', module.live_catalog(args.output)['releases'])
             state = json.loads((args.output / 'discovery.json').read_text())
             self.assertEqual(state['candidates']['0.0']['consecutive_failures'], 0)

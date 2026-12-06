@@ -78,15 +78,61 @@ class CommonCrawlIndexTests(unittest.TestCase):
             if urlsplit(url).hostname == 'web.archive.org':
                 return [['timestamp', 'original', 'digest'], ['20200101000000', unseen, 'fixture']]
             return {'pages': 1} if 'showNumPages' in query else [indexed(url=unseen)]
+        # Only a directory already proven to contain multiple installer URLs
+        # justifies another historical search. Arbitrary firmware directories
+        # and speculative sibling paths must not produce an index cross-product.
+        prior = {'artifacts': {f'https://update.sonos.com/software/known-{i}.exe':
+            {'captures': {str(i): {'provider': 'commoncrawl', 'timestamp': '20190101000000',
+                'digest': 'known', 'original_url': f'https://update.sonos.com/software/known-{i}.exe',
+                'index_url': A+'?url=update.sonos.com/software/&matchType=prefix'}}}
+            for i in range(2)}}
         seeds = [f'https://update.sonos.com/software/known-{i}.exe?profile={i}' for i in range(1000)]
         with patch.object(retry, '_now', return_value=NOW):
-            result = scan_archives({}, fetch=fetch, seed_urls=seeds,
+            result = scan_archives(prior, fetch=fetch, seed_urls=seeds,
                 extensions=('exe',), allowed=installers.official_source)
-        self.assertEqual(len(result['wayback_directories']['query_roots']), 1)
+        self.assertNotIn('wayback_directories', result)
         self.assertEqual(len(result['commoncrawl_directories']['query_roots']), 1)
         self.assertIn(unseen, result['artifacts'])
-        self.assertEqual(len(result['artifacts'][unseen]['captures']), 2)
+        self.assertEqual(len(result['artifacts'][unseen]['captures']), 1)
+        # One archive-only URL already proves a directory can yield distinct
+        # records that broad domain searches missed. Do not require two hits.
+        prior['artifacts'].pop('https://update.sonos.com/software/known-1.exe')
+        with patch.object(retry, '_now', return_value=NOW):
+            one = scan_archives(prior, fetch=fetch, seed_urls=seeds,
+                                extensions=('exe',), allowed=installers.official_source)
+        self.assertEqual(len(one['commoncrawl_directories']['query_roots']), 1)
+        self.assertIn(unseen, one['artifacts'])
 
+
+    def test_unproductive_firmware_directory_queries_are_discarded_without_losing_captures(self):
+        # A known Wayback capture does not prove that Common Crawl ever
+        # indexed another installer in that firmware campaign directory.
+        source = 'https://update.sonos.com/firmware/Prod/one/example.exe'
+        obsolete = 'update.sonos.com/firmware/Prod/one/'
+        observed = {'timestamp': '20200101000000', 'digest': 'saved',
+                    'index_url': 'https://web.archive.org/cdx?url='+obsolete+'&matchType=exact',
+                    'original_url': source}
+        previous = {'artifacts': {source: {'captures': {'saved': observed}}},
+                    'wayback_directories': {'query_roots': {'obsolete': obsolete}},
+                    'commoncrawl_directories': {
+                        'query_roots': {'obsolete': obsolete},
+                        'queries': {A+'|'+obsolete: {'status': 'failed',
+                            'error': 'Remote end closed connection without response'}}}}
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if url == cc.REGISTRY:
+                return [{'cdx-api': A}]
+            return {'pages': 0} if 'showNumPages' in url else []
+        with patch.object(retry, '_now', return_value=NOW):
+            result = scan_archives(previous, fetch=fetch, seed_urls=[source],
+                                   extensions=('exe',), allowed=installers.official_source)
+        self.assertEqual(result['artifacts'][source]['captures']['saved'], observed)
+        self.assertNotIn('wayback_directories', result)
+        self.assertEqual(result['commoncrawl_directories']['queries'], {})
+        self.assertFalse(any('matchType=prefix' in url for url in calls))
+        self.assertTrue(any('matchType=domain' in url for url in calls))
+        self.assertEqual(result['errors'], [])
 
     def test_provider_rate_limit_blocks_directory_queries_and_survives_lane_rotation(self):
         requests = []
@@ -105,7 +151,7 @@ class CommonCrawlIndexTests(unittest.TestCase):
             third = scan_archives(second, fetch=fetch, steps=1,
                 extensions=('exe',), allowed=installers.official_source)
         self.assertEqual(requests, [])
-        self.assertEqual(third['wayback_directories']['index_retry'], first['wayback']['index_retry'])
+        self.assertEqual(third['wayback']['index_retry'], first['wayback']['index_retry'])
 
 
     def test_unavailable_commoncrawl_host_does_not_bombard_other_queries(self):
@@ -190,7 +236,7 @@ class CommonCrawlIndexTests(unittest.TestCase):
         self.assertTrue(any(row['timestamp'] == '20200101000000'
                             for row in state['artifacts'][SOURCE]['captures'].values()))
         self.assertTrue(state['commoncrawl']['host_retry']['next_attempt_at'])
-        self.assertIn('host_retry', state['commoncrawl_directories'])
+        self.assertNotIn('host_retry', state['commoncrawl_directories'])
         self.assertEqual(len([url for url in calls if url.startswith(A)]), 1)
         self.assertTrue(any(url.startswith('https://web.archive.org/') for url in calls))
 
@@ -250,6 +296,38 @@ class CommonCrawlIndexTests(unittest.TestCase):
         self.assertEqual(sum(url == cc.REGISTRY for url in calls), 1)
         self.assertTrue(any(url.startswith(A) and parse_qs(urlsplit(url).query).get('page') == ['1'] for url in calls))
 
+
+    def test_completed_historical_crawls_stay_finished_and_new_collections_are_queried(self):
+        calls = []
+        current = [A]
+        def fetch(url):
+            calls.append(url)
+            if url == cc.REGISTRY:
+                return [{'cdx-api': name} for name in current]
+            return {'pages': 0} if 'showNumPages' in url else []
+        roots = {'sonos.com': 'sonos.com/'}
+        first = scan_cc({}, fetch, now=NOW, roots=roots,
+                        extensions=('exe',), allowed=installers.official_source)
+        self.assertEqual(first['status'], 'ok')
+        calls.clear()
+        current.append(B)
+        later = scan_cc(first, fetch, now=NOW+timedelta(days=8), roots=roots,
+                        extensions=('exe',), allowed=installers.official_source)
+        self.assertEqual(later['status'], 'ok')
+        self.assertFalse(any(url.startswith(A) for url in calls))
+        self.assertTrue(any(url.startswith(B) for url in calls))
+        self.assertEqual(len(later['queries']), 2)
+        calls.clear()
+        unchanged = scan_cc(later, fetch, now=NOW+timedelta(days=30), roots=roots,
+                            extensions=('exe',), allowed=installers.official_source)
+        self.assertEqual(unchanged['status'], 'ok')
+        self.assertFalse(any(url.startswith((A, B)) for url in calls))
+        calls.clear()
+        changed_filter = scan_cc(unchanged, fetch, now=NOW+timedelta(days=31), roots=roots,
+                                 extensions=('exe', 'dmg'), allowed=installers.official_source)
+        self.assertEqual(changed_filter['status'], 'ok')
+        self.assertTrue(any(url.startswith(A) for url in calls))
+        self.assertTrue(any(url.startswith(B) for url in calls))
 
     def test_malformed_page_retains_valid_rows_and_retries_same_page(self):
         bad = True

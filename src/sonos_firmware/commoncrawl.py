@@ -176,14 +176,7 @@ def discover(previous, fetch, *, roots, extensions, allowed, match_type=None):
         match_type or ('domain' if root == 'sonos.com/' else 'prefix'), 'server-default-page-size']).encode()).hexdigest()
         for root in roots.values()}
     if previous.get('query_revision') != revision:
-        legacy_values = {key.partition('|')[2] for key in state['queries']}
-        legacy_roots = previous.get('query_roots') or {
-            name: root for name, root in roots.items() if root in legacy_values}
-        legacy_values = set(legacy_roots.values())
-        legacy_compatible = previous.get('query_revision') == hashlib.sha256(json.dumps(
-            [list(legacy_roots.items()), list(extensions), match_type]).encode()).hexdigest()
         unchanged = {root for root in query_specs if
-                     (legacy_compatible and root in legacy_values) or
                      previous.get('query_specs', {}).get(root) == query_specs[root]}
         state['queries'] = {key: row for key, row in state['queries'].items()
                             if key.partition('|')[2] in unchanged}
@@ -206,16 +199,16 @@ def discover(previous, fetch, *, roots, extensions, allowed, match_type=None):
         position += 1
         identity = endpoint+'|'+root
         prior = state['queries'].get(identity, {})
-        if identity in visited or not due(prior):
+        if identity in visited or prior.get('status') == 'complete' or not due(prior):
             visited.add(identity)
             continue
         query = {'url': root, 'matchType': match_type or ('domain' if root == 'sonos.com/' else 'prefix'),
                  'output': 'json',
                  'filter': ['=status:200', '~url:(?i).*[.]('+'|'.join(re.escape(ext) for ext in extensions)+')([?].*)?$']}
         try:
-            page = prior.get('next_page', 0) if prior.get('status') != 'complete' else 0
+            page = prior.get('next_page', 0)
             total = prior.get('pages')
-            if total is None or prior.get('status') == 'complete':
+            if total is None:
                 count_url = endpoint+'?'+urlencode({**query, 'showNumPages': 'true'}, doseq=True)
                 count = _query(fetch, count_url, count=True)
                 total = count.get('pages') if isinstance(count, dict) else None
@@ -246,7 +239,7 @@ def discover(previous, fetch, *, roots, extensions, allowed, match_type=None):
             complete = page+1 >= total
             state['queries'][identity] = {'next_page': page+1, 'pages': total,
                 'status': 'complete' if complete else 'pending',
-                **(checkpoint(prior, success=True, success_hours=168) if complete else {})}
+                **({'checked_at': datetime.now(timezone.utc).isoformat()} if complete else {})}
             observations.append({'url': url, 'records': len(rows), 'more_pages': not complete})
             state.pop('host_retry', None)
             if complete:
@@ -263,8 +256,8 @@ def discover(previous, fetch, *, roots, extensions, allowed, match_type=None):
     state.update(query_revision=revision, query_specs=query_specs, query_roots=dict(roots),
                  next_query=position % len(jobs) if jobs else 0, entries=entries, artifacts=artifacts)
     errors.extend(row for row in [state.get('registry', {}), *state['queries'].values()] if row.get('error'))
-    pending = sum(state['queries'].get(endpoint+'|'+root, {}).get('status') != 'complete' or
-                  due(state['queries'].get(endpoint+'|'+root, {})) for endpoint, root in jobs)
+    pending = sum(state['queries'].get(endpoint+'|'+root, {}).get('status') != 'complete'
+                  for endpoint, root in jobs)
     state.update(errors=errors, observations=observations, pending_queries=pending,
                  status='partial' if errors or pending or not jobs else 'ok')
     return state

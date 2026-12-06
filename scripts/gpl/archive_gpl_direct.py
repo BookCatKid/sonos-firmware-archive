@@ -95,12 +95,24 @@ def discover(args: argparse.Namespace) -> int:
                     f"binary:{report['filename']}:{location.get('entry') or '<raw>'}:"
                     f"{location['offset']}:{location['format']}")
     state = load_json(output / "discovery.json", {"schema_version": 1, "candidates": {}})
-    checked = state["candidates"]
+    # The ordinal cursor records completed numeric exploration. The tens of
+    # thousands of ordinary S3 AccessDenied XML responses are not distinct
+    # archival assets and need neither duplicate receipts nor repeated probes.
+    def speculative_denial(row):
+        return (row.get('state') == 'access-denied' and
+                row.get('reason') == 'AccessDenied XML' and not row.get('evidence'))
+    tracked = ('version', 'url', 'state', 'reason', 'http_status', 'checked_at',
+               'next_attempt_at', 'consecutive_failures', 'priority', 'evidence')
+    checked = {version: {key: row[key] for key in tracked if key in row}
+               for version, row in state['candidates'].items() if not speculative_denial(row)}
+    state['candidates'] = checked
     # Saved verified indexes are observations to refresh, not a release list
     # required before discovery. New versions still come from evidence/grammar.
     for version in sorted(known):
-        checked.setdefault(version, {k: v for k, v in catalog['releases'][version].items() if k != 'links'})
-    pending = dict(state.get('pending_versions', {}))
+        checked.setdefault(version, {key: catalog['releases'][version][key]
+                                     for key in tracked if key in catalog['releases'][version]})
+    pending = {version: item for version, item in state.get('pending_versions', {}).items()
+               if item.get('evidence')}
     for item in candidates(known, evidence=evidence):
         version = item['version']
         if version not in checked:
@@ -142,7 +154,7 @@ def discover(args: argparse.Namespace) -> int:
             version = version_at(ordinal)
             ordinal += 1
             if version not in checked and version not in pending:
-                yield {'version': version, 'priority': 2, 'evidence': []}
+                yield {'version': version, 'priority': 2, 'evidence': [], 'ordinal': ordinal - 1}
 
     pending_items = iter(todo)
 
@@ -169,15 +181,20 @@ def discover(args: argparse.Namespace) -> int:
         except (OSError, ValueError) as error:
             record = {"version": version, "url": index_url(version), "checked_at": timestamp(),
                       "state": "network-error", "reason": str(error)}
-        record.update(artifact_checkpoint(record, checked.get(version), success_hours=168))
+        record.update(artifact_checkpoint(record, checked.get(version), success_hours=168,
+                                          negative=(record['state'] == 'access-denied' and
+                                                    record.get('reason') == 'AccessDenied XML')))
         if record['state'] not in {'verified', 'not-served', 'access-denied'} or (
             record['state'] == 'access-denied' and record.get('reason') != 'AccessDenied XML'
         ):
             errors.append({'version': version, 'state': record['state'], 'reason': record.get('reason')})
         record["priority"] = item["priority"]
         record["evidence"] = item["evidence"]
-        checked[version] = {key: value for key, value in record.items() if key != "links"}
+        checked[version] = {key: record[key] for key in tracked if key in record}
         pending.pop(version, None)
+        if speculative_denial(record) and 'ordinal' in item:
+            cursor = max(cursor, item['ordinal'] + 1)
+            checked.pop(version)
         total += 1
         print(f"{total}: {version} {record['state']} HTTP {record.get('http_status', 'n/a')}", flush=True)
         if record["state"] == "verified":
@@ -440,7 +457,8 @@ def archive(args: argparse.Namespace) -> int:
 def report(args: argparse.Namespace) -> int:
     catalog = live_catalog(args.output)
     receipts = load_json(args.output / "artifacts.json", {"artifacts": {}})["artifacts"]
-    discovery = load_json(args.output / "discovery.json", {"candidates": {}})["candidates"]
+    discovery_state = load_json(args.output / "discovery.json", {"candidates": {}})
+    discovery = discovery_state["candidates"]
     site = load_json(args.output / "site-evidence.json", {"sitemaps": {}, "version_evidence": {}, "related_pages": []})
     binary = load_json(args.output / "binary-evidence.json", {"scans": {}, "version_evidence": {}})
     scanned_inputs = dict(binary.get('scans', {}))
@@ -492,7 +510,8 @@ def report(args: argparse.Namespace) -> int:
                "full_compressed_stream_verified_source_archives": verified_sources,
                "published_source_archives_awaiting_full_stream_verification": published_sources - verified_sources,
                "release_coverage": release_coverage,
-               "candidate_checks": len(discovery),
+               "retained_candidate_records": len(discovery),
+               "numeric_frontier_next_ordinal": discovery_state.get("exploration", {}).get("next_ordinal", 0),
                "site_sitemaps_checked": len(site["sitemaps"]),
                "site_sitemaps_valid_xml": sum(item.get("state") == "verified-xml" for item in site["sitemaps"].values()),
                "site_linked_gpl_versions": sorted(site["version_evidence"], key=lambda s: tuple(map(int, s.split(".")))),

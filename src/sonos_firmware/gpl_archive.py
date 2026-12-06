@@ -264,21 +264,11 @@ def version_at(index):
 
 
 def candidates(known: set[str], *, evidence: dict[str, set[str]] | None = None) -> list[dict]:
-    """Prioritize observed releases and neighbors; stream speculative work separately."""
-    evidence = evidence or {}
-    adjacent = set()
-    for version in known:
-        major, minor = version_key(valid_version(version))
-        for pair in ((major, minor-1), (major, minor+1), (major-1, minor), (major+1, minor)):
-            if min(pair) >= 0:
-                adjacent.add(f'{pair[0]}.{pair[1]}')
-    records = {version: {'version': version, 'priority': 1, 'evidence': []}
-               for version in adjacent if version not in known}
-    for version, sources in evidence.items():
-        valid_version(version)
-        if version not in known:
-            records[version] = {'version': version, 'priority': 0, 'evidence': sorted(sources)}
-    return sorted(records.values(), key=lambda item: (item["priority"], version_key(item["version"])))
+    """Prioritize independently evidenced versions; numeric exploration is separate."""
+    records = [{'version': version, 'priority': 0, 'evidence': sorted(sources)}
+               for version, sources in (evidence or {}).items()
+               if valid_version(version) not in known]
+    return sorted(records, key=lambda item: version_key(item['version']))
 
 
 def capture_response(version: str, response: HttpResult, output: Path) -> dict:
@@ -331,12 +321,12 @@ def verify_artifact(path: Path, kind: str) -> tuple[bool, str, int]:
         return False, f"invalid-archive:{type(error).__name__}", 0
 
 
-def artifact_checkpoint(result: dict, prior: dict | None = None, *, success_hours=24) -> dict:
+def artifact_checkpoint(result: dict, prior: dict | None = None, *, success_hours=24, negative=False) -> dict:
     """Keep HTTP retry timing when a download crosses the JSON receipt seam."""
     if result.get('published') or result.get('state') == 'verified':
         return checkpoint(prior, success=True, success_hours=success_hours)
     return error_checkpoint(SimpleNamespace(retry_after=result.get('retry_after')), prior,
-                            negative=result.get('http_status') == 404)
+                            negative=negative or result.get('http_status') == 404)
 
 
 def download_artifact(
