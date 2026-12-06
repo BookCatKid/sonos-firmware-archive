@@ -3,6 +3,7 @@ import io
 import importlib.util
 import json
 import plistlib
+import struct
 import tempfile
 import unittest
 import zipfile
@@ -37,6 +38,27 @@ def apk(body):
     return output.getvalue()
 
 
+def pe_installer(payload=b'', *, pe32_plus=False, signed=False):
+    """Synthetic PE with a raw section, optional overlay and certificate table."""
+    start, raw_start, raw_size = 64, 512, 512
+    opt_size = 240 if pe32_plus else 224
+    opt_start = start + 24
+    binary = bytearray(raw_start + raw_size)
+    binary[:2] = b'MZ'
+    struct.pack_into('<I', binary, 60, start)
+    struct.pack_into('<4sHH12xH', binary, start, b'PE\0\0', 0x8664 if pe32_plus else 0x14c, 1, opt_size)
+    struct.pack_into('<H', binary, opt_start, 0x20b if pe32_plus else 0x10b)
+    struct.pack_into('<II', binary, opt_start+opt_size+16, raw_size, raw_start)
+    directory_start = opt_start + (112 if pe32_plus else 96)
+    struct.pack_into('<I', binary, directory_start-4, 16)
+    binary.extend(payload)
+    if signed:
+        binary.extend(bytes((-len(binary)) % 8))
+        struct.pack_into('<II', binary, directory_start+4*8, len(binary), 16)
+        binary.extend(struct.pack('<IHH8s', 16, 0x200, 2, b'test'))
+    return bytes(binary)
+
+
 class InstallerHistoryTests(unittest.TestCase):
     def test_current_discovery_seeds_index_search_without_any_prior_publication(self):
         atomic_json(self.root/'data/apps/desktop-discovery.json', {'candidates': [{'url': URL}]})
@@ -46,7 +68,7 @@ class InstallerHistoryTests(unittest.TestCase):
         self.assertIn(URL, index.call_args.kwargs['seed_urls'])
 
     def test_history_receipt_references_durable_index_instead_of_worker_discovery_file(self):
-        self.add('20200101000000', b'MZ historical fixture')
+        self.add('20200101000000', pe_installer(b'historical fixture'))
         self.run_history()
         receipt = json.loads((self.root/'data/apps/desktop-archive.json').read_text())
         self.assertEqual(receipt['discovery'], 'data/apps/desktop-history-index.json')
@@ -88,7 +110,7 @@ class InstallerHistoryTests(unittest.TestCase):
 
     def live(self, request, **kwargs):
         self.live_requests.append(request.full_url)
-        return Response(request.full_url, b'MZ currently served bytes')
+        return Response(request.full_url, pe_installer(b'currently served bytes'))
 
     def open(self, request, **kwargs):
         self.replays.append(request.full_url)
@@ -155,22 +177,42 @@ class InstallerHistoryTests(unittest.TestCase):
         self.assertTrue(any('UDIF trailer' in gap.get('reason','') for gap in self.receipt()['gaps']))
         self.assertEqual(result['status'], 'partial')
 
+    def test_truncated_http_200_exe_with_version_metadata_does_not_publish(self):
+        first_megabyte = 1024*1024
+        full = pe_installer(bytes(first_megabyte), signed=True)
+        self.add('20200101000000', full[:first_megabyte], headers={
+            'Content-Type': 'application/octet-stream', 'Content-Length': str(first_megabyte)})
+        self.add('20210101000000', full)
+        result = self.run_history()
+        self.assertEqual(result['artifact_total'], 1)
+        self.assertEqual([row[3] for row in self.github.uploads], [full])
+        self.assertTrue(any('certificate table' in gap.get('reason','') for gap in self.receipt()['gaps']))
+
+    def test_pe32_plus_truncated_section_fails_but_complete_unsigned_installer_passes(self):
+        full = pe_installer(pe32_plus=True)
+        self.add('20200101000000', full[:-1])
+        self.add('20210101000000', full)
+        result = self.run_history()
+        self.assertEqual(result['artifact_total'], 1)
+        self.assertEqual([row[3] for row in self.github.uploads], [full])
+        self.assertTrue(any('section' in gap.get('reason','') for gap in self.receipt()['gaps']))
+
     def test_empty_archive_replays_every_variant_even_when_live_url_still_works(self):
-        self.add('20200101000000', b'MZ older installer')
-        self.add('20210101000000', b'MZ newer installer')
+        self.add('20200101000000', pe_installer(b'older installer'))
+        self.add('20210101000000', pe_installer(b'newer installer'))
         self.assertEqual(self.github.releases, {})
         result = self.run_history()
         self.assertEqual(result['status'], 'ok')
         self.assertEqual(result['artifact_total'], 2)
         self.assertEqual(self.live_requests, [])
         self.assertEqual(len(self.github.uploads), 2)
-        self.assertEqual({row[3] for row in self.github.uploads}, {b'MZ older installer', b'MZ newer installer'})
+        self.assertEqual({row[3] for row in self.github.uploads}, {pe_installer(b'older installer'), pe_installer(b'newer installer')})
         self.assertTrue(all(row['sha256'] in row['release_asset'] for row in self.receipt()['artifacts']))
         self.assertTrue(all(row['acquisitions'][0]['archive_capture']['original_url'].startswith('http:')
                             for row in self.receipt()['artifacts']))
 
     def test_lost_upload_response_recovers_without_replay_or_worker_payload(self):
-        self.add('20200101000000', b'MZ older installer')
+        self.add('20200101000000', pe_installer(b'older installer'))
         self.github.lose_upload_response = True
         self.assertEqual(self.run_history()['artifact_total'], 0)
         self.responses.clear()

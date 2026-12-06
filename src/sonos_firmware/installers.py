@@ -4,6 +4,7 @@ import re
 import shutil
 import hashlib
 import plistlib
+import struct
 import subprocess
 import tempfile
 import urllib.error
@@ -73,6 +74,44 @@ def release_for(candidate):
     return 'apps-'+family_name+'-'+platform, f'Sonos {family_name} {platform} installers'
 
 
+def _check_pe_extent(path, size):
+    """Reject bytes missing from the on-disk sections or certificate table.
+
+    The certificate directory stores a file offset, not a virtual address
+    (Microsoft PE/COFF specification). A readable version resource does not
+    prove that the installer payload later in the executable was captured.
+    """
+    with path.open('rb') as executable:
+        dos = executable.read(64)
+        if len(dos) != 64 or dos[:2] != b'MZ':
+            raise ValueError('installer is missing a complete DOS header')
+        executable.seek(struct.unpack_from('<I', dos, 60)[0])
+        header = executable.read(24)
+        if len(header) != 24 or header[:4] != b'PE\0\0':
+            raise ValueError('installer is missing a complete PE header')
+        sections = struct.unpack_from('<H', header, 6)[0]
+        opt_size = struct.unpack_from('<H', header, 20)[0]
+        optional = executable.read(opt_size)
+        magic = optional[:2]
+        directories = {b'\x0b\x01': 96, b'\x0b\x02': 112}.get(magic)
+        if directories is None or len(optional) != opt_size or opt_size < directories:
+            raise ValueError('installer is missing a complete PE optional header')
+        for _ in range(sections):
+            section = executable.read(40)
+            if len(section) != 40:
+                raise ValueError('installer has a truncated PE section table')
+            length, offset = struct.unpack_from('<II', section, 16)
+            if length and offset + length > size:
+                raise ValueError('installer has a truncated PE section')
+        if struct.unpack_from('<I', optional, directories-4)[0] > 4:
+            entry = directories + 4*8
+            if entry + 8 > opt_size:
+                raise ValueError('installer has a truncated PE certificate directory')
+            offset, length = struct.unpack_from('<II', optional, entry)
+            if length and offset + length > size:
+                raise ValueError('installer has a truncated PE certificate table')
+
+
 def acquire(candidate, destination, *, blocked=None, inspection_required=False):
     if inspection_required and not all(shutil.which(tool) for tool in ('java', 'javac')):
         raise ValueError('APKInspectionUnavailable: Java and javac are required before downloading APKs')
@@ -114,6 +153,8 @@ def acquire(candidate, destination, *, blocked=None, inspection_required=False):
                 fetched = response.geturl() if hasattr(response, 'geturl') else url
             if candidate['platform'] == 'fireos-android-apk' and not zipfile.is_zipfile(destination):
                 raise ValueError('downloaded installer is not a ZIP/APK')
+            if candidate['platform'] == 'windows':
+                _check_pe_extent(destination, size)
             if candidate['platform'] == 'macos':
                 # UDIF disk images end in a 512-byte 'koly' trailer. Exact
                 # HTTP 200/Content-Length and SHA-256 can still describe a

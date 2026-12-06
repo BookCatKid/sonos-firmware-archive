@@ -445,7 +445,10 @@ class CommonCrawlReplayTests(unittest.TestCase):
 
 
     def test_native_capture_bootstraps_the_actual_installer_publisher(self):
-        data, capture = warc()
+        from tests.apps.test_installer_history import pe_installer
+
+        body = pe_installer(b'Common Crawl installer payload')
+        data, capture = warc(body)
         github = FakeGitHub()
         index = {'status': 'ok', 'errors': [], 'artifacts': {SOURCE: {'captures': {'native': capture}}}}
         with tempfile.TemporaryDirectory() as temporary:
@@ -457,7 +460,7 @@ class CommonCrawlReplayTests(unittest.TestCase):
                 opener.return_value.open.return_value = Response(data, capture)
                 result = installers.archive_history(root, root/'work', 'fresh/archive', 'desktop', )
             self.assertEqual(result['artifact_total'], 1)
-            self.assertEqual(github.uploads[0][3], b'MZ synthetic installer')
+            self.assertEqual(github.uploads[0][3], body)
             receipt = json.loads((root/'data/apps/desktop-archive.json').read_text())
             observed = receipt['artifacts'][0]['acquisitions'][0]
             self.assertEqual(observed['acquisition_id'], 'commoncrawl:native')
