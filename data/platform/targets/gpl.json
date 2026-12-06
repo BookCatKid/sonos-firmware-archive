@@ -4,7 +4,7 @@
   "provider": "gpl",
   "status": "failed",
   "executed": true,
-  "started_at": "2026-12-06T17:49:55.965265+00:00",
+  "started_at": "2026-12-06T20:19:24.864569+00:00",
   "steps": [
     {
       "name": "scan-preserved-binaries",
@@ -12,17 +12,17 @@
       "exit_code": 1,
       "output_tail": "Traceback (most recent call last):\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/binary_discovery.py\", line 121, in acquire_embedded\n    member = archive.getmember(source['member'])\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/tarfile.py\", line 2133, in getmember\n    raise KeyError(\"filename %r not found\" % name)\nKeyError: \"filename 'sonos-pro-20260921T010656Z/bodies/20260921T010511Z--index--cfc6ac9e05d4.html' not found\"\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 149, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 144, in main\n    report = discover_preserved(args.root, args.work_dir, args.repository)\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/binary_discovery.py\", line 195, in discover_preserved\n    acquire_embedded(source, payload, repository, acquire, Path(bundle_cache))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/binary_discovery.py\", line 123, in acquire_embedded\n    raise ValueError('published web bundle lacks its recorded capture member') from error\nValueError: published web bundle lacks its recorded capture member\n",
       "failure_kind": "exception",
-      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'scan-preserved-binaries', '--work-dir', '/home/runner/work/_temp/sonos-gpl-lpmr6k19/binary-scan', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
+      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'scan-preserved-binaries', '--work-dir', '/home/runner/work/_temp/sonos-gpl-_wiu0k_s/binary-scan', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
     }
   ],
   "errors": [
     {
       "step": "scan-preserved-binaries",
       "kind": "exception",
-      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'scan-preserved-binaries', '--work-dir', '/home/runner/work/_temp/sonos-gpl-lpmr6k19/binary-scan', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
+      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'scan-preserved-binaries', '--work-dir', '/home/runner/work/_temp/sonos-gpl-_wiu0k_s/binary-scan', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
     }
   ],
   "pending": [],
-  "finished_at": "2026-12-06T17:49:58.615216+00:00",
-  "next_due": "2026-12-06T18:49:58.615216+00:00"
+  "finished_at": "2026-12-06T20:19:27.376323+00:00",
+  "next_due": "2026-12-06T21:19:27.376323+00:00"
 }
