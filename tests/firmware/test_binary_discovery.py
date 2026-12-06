@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from sonos_firmware.binary_discovery import discover_preserved, preserved_sources
+from sonos_firmware.binary_discovery import discover_preserved, preserved_sources, scanner_revision
 from sonos_firmware.storage import atomic_json
 
 
@@ -162,8 +162,7 @@ class BinaryDiscoveryTests(unittest.TestCase):
             body = self.apk()
             asset = self.source(body)
             self.publish_receipts(root, [asset])
-            scanner = hashlib.sha256(Path(gpl_binary_evidence.__file__).read_bytes() +
-                                     Path(gpl_archive.__file__).read_bytes()).hexdigest()
+            scanner = scanner_revision()
             old_revision = 'old-acquisition-code'
             checkpoint = {'schema_version': 1, 'scans': {},
                 'revisions': {old_revision: {'scanner': scanner}},
@@ -171,7 +170,12 @@ class BinaryDiscoveryTests(unittest.TestCase):
                     'status': 'scanned', 'revision': old_revision, 'bytes_scanned': len(body)}}}}
             atomic_json(root / 'data/gpl/live/binary-evidence.json', checkpoint)
             no_network = Mock(side_effect=AssertionError('unchanged scanner should reuse scan'))
-            result = discover_preserved(root, root/'work', 'owner/repo', acquire=no_network)
+            with patch.object(gpl_archive, '__file__', '/nonexistent/gpl_archive.py'):
+                self.assertEqual(scanner_revision(), scanner)
+                result = discover_preserved(root, root/'work', 'owner/repo', acquire=no_network)
+            import re
+            with patch.object(gpl_archive, 'VERSION_RE', re.compile(r'^[0-9]+$')):
+                self.assertNotEqual(scanner_revision(), scanner)
             self.assertEqual(result['attempted_this_run'], 0)
             self.assertEqual(result['pending_total'], 0)
             no_network.assert_not_called()

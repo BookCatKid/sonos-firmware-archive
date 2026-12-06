@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import inspect
 import json
 import subprocess
 import tempfile
@@ -93,6 +94,14 @@ def preserved_sources(root, repository, errors=None):
 
 
 
+def scanner_revision():
+    """Only scanner logic and its real helpers invalidate completed scans."""
+    return hashlib.sha256(Path(gpl_binary_evidence.__file__).read_bytes() +
+                          inspect.getsource(gpl_archive.valid_version).encode() +
+                          gpl_archive.VERSION_RE.pattern.encode() +
+                          inspect.getsource(file_sha256).encode()).hexdigest()
+
+
 def discover_preserved(root, work, repository, *, acquire=download_verified, scan=None):
     path = root/'data/gpl/live/binary-evidence.json'
     document = _load(path, {'schema_version': 1, 'scans': {}, 'version_evidence': {}, 'repositories': {}})
@@ -101,8 +110,7 @@ def discover_preserved(root, work, repository, *, acquire=download_verified, sca
     records = document.setdefault('repositories', {}).setdefault(repository, {})
     errors = []
     sources = preserved_sources(root, repository, errors)
-    scanner_digest = hashlib.sha256(Path(gpl_binary_evidence.__file__).read_bytes() +
-                                    Path(gpl_archive.__file__).read_bytes()).hexdigest()
+    scanner_digest = scanner_revision()
     settings = {'scanner': scanner_digest}
     revision = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
     revisions = document.setdefault('revisions', {})
