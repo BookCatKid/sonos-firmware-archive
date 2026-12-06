@@ -2,6 +2,8 @@
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import math
+import urllib.error
+from http.client import IncompleteRead
 
 
 def _now(now=None):
@@ -54,6 +56,18 @@ def retry_after_seconds(error, *, now=None):
         return None
     return max(0, (after-now).total_seconds())
 
+
+
+def index_host_unavailable(error):
+    """Pause an unavailable index host, not independent source providers."""
+    status = getattr(error, 'code', getattr(error, 'status_code', None))
+    if status is not None:
+        return status in {403, 429, 503} or retry_after_seconds(error) is not None
+    # A broad prefix can time out while narrower queries still work.
+    if isinstance(error, TimeoutError) or isinstance(getattr(error, 'reason', None), TimeoutError):
+        return False
+    return (isinstance(error, (urllib.error.URLError, ConnectionError, IncompleteRead))
+            or retry_after_seconds(error) is not None)
 
 def error_checkpoint(error, prior=None, *, now=None, negative=False):
     """Use a server's Retry-After when supplied; otherwise retain backoff."""

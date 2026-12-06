@@ -6,12 +6,13 @@ import ssl
 import urllib.error
 import urllib.request
 from dataclasses import asdict
+from http.client import HTTPException
 from urllib.parse import urlencode, unquote_plus, urlsplit, urlunsplit, parse_qs
 
 from .crawl import official, PACKAGE
 from .discovery import USER_AGENT, Candidate
 from .deadline import winding_down
-from .retry import error_checkpoint, due, retry_after_seconds
+from .retry import error_checkpoint, due, index_host_unavailable
 
 def fetch_index(url):
     try:
@@ -260,7 +261,7 @@ def discover_sources(previous, fetch=fetch_index, *, roots=None,
         for host, value in roots.items():
             if host in retry_compatible and root == value and error.get('next_attempt_at'):
                 retries.setdefault(host, error)
-        if error.get('http_status') in {403, 429} and error.get('next_attempt_at') and not index_retry:
+        if error.get('http_status') in {403, 429, 503} and error.get('next_attempt_at') and not index_retry:
             index_retry = error
     observations = []
     errors = []
@@ -317,14 +318,14 @@ def discover_sources(previous, fetch=fetch_index, *, roots=None,
                 completed.add(host)
                 finished_this_run.add(host)
             observations.append({'url': url, 'records': max(0, len(rows) - 1), 'more_pages': bool(resume)})
-        except Exception as error:
+        except (OSError, ValueError, HTTPException) as error:
             finished_this_run.add(host)
             completed.discard(host)
             retries[host] = {'url': url, 'error': str(error), 'http_status': getattr(error, 'code', None),
                              **error_checkpoint(error, retries.get(host))}
             if isinstance(error, urllib.error.HTTPError):
                 error.close()
-            if getattr(error, 'code', None) in (403, 429) or retry_after_seconds(error) is not None:
+            if index_host_unavailable(error):
                 index_retry = retries[host]
                 break
     errors.extend(retries.values())

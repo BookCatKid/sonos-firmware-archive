@@ -1,5 +1,6 @@
 """Independent index traversal and exact archive replay through real publication."""
 import gzip
+import hashlib
 import io
 import json
 import tempfile
@@ -107,6 +108,125 @@ class CommonCrawlIndexTests(unittest.TestCase):
         self.assertEqual(third['wayback_directories']['index_retry'], first['wayback']['index_retry'])
 
 
+    def test_unavailable_commoncrawl_host_does_not_bombard_other_queries(self):
+        roots = {'sonos.com': 'sonos.com/', 'firmware': 'update.sonos.com/software/'}
+        allowed = installers.official_source
+        for error_type in (429, 503, 'connection-reset'):
+            with self.subTest(error_type=error_type):
+                calls = []
+                offline = True
+                def fetch(url):
+                    calls.append(url)
+                    if url == cc.REGISTRY:
+                        return [{'cdx-api': A}, {'cdx-api': B}]
+                    if offline:
+                        if error_type == 'connection-reset':
+                            raise ConnectionResetError('index host closed the connection')
+                        raise urllib.error.HTTPError(url, error_type, 'index temporarily unavailable', {}, None)
+                    return {'pages': 0} if 'showNumPages' in url else []
+                first = scan_cc({}, fetch, now=NOW, roots=roots,
+                                extensions=('exe',), allowed=allowed)
+                self.assertEqual(len([url for url in calls if url != cc.REGISTRY]), 1)
+                self.assertEqual(first['pending_queries'], 4)
+                self.assertEqual(sum(r.get('status') == 'failed' for r in first['queries'].values()), 1)
+                self.assertTrue(first['host_retry']['next_attempt_at'])
+                calls.clear()
+                second = scan_cc(first, fetch, now=NOW + timedelta(minutes=30),
+                                 roots=roots, extensions=('exe',), allowed=allowed)
+                self.assertEqual(calls, [])
+                self.assertEqual(second['pending_queries'], 4)
+                offline = False
+                calls.clear()
+                third = scan_cc(second, fetch, now=NOW+timedelta(hours=2),
+                                roots=roots, extensions=('exe',), allowed=allowed)
+                self.assertEqual(third['pending_queries'], 0)
+                self.assertEqual(third['status'], 'ok')
+                self.assertNotIn('host_retry', third)
+                self.assertEqual(sum(r['status'] == 'complete' for r in third['queries'].values()), 4)
+
+    def test_bad_gateway_and_bad_request_remain_query_specific_not_shared_host_outage(self):
+        roots = {'broken': 'update.sonos.com/software/', 'good': 'sonos.com/'}
+        calls = []
+        def fetch(url):
+            if url == cc.REGISTRY:
+                return [{'cdx-api': A}]
+            calls.append(url)
+            if parse_qs(urlsplit(url).query).get('url') == ['update.sonos.com/software/']:
+                raise urllib.error.HTTPError(url, 400, 'bad query', {}, None)
+            return {'pages': 0} if 'showNumPages' in url else []
+        for status_code in (400, 502, 504):
+            with self.subTest(status_code=status_code):
+                calls.clear()
+                def fetch_error(url):
+                    try:
+                        return fetch(url)
+                    except urllib.error.HTTPError as error:
+                        error.close()
+                        raise urllib.error.HTTPError(url, status_code, 'query unavailable', {}, None) from None
+                result = scan_cc({}, fetch_error, now=NOW, roots=roots,
+                                 extensions=('exe',), allowed=installers.official_source)
+                self.assertEqual(len(calls), 2)
+                self.assertNotIn('host_retry', result)
+                self.assertEqual(result['pending_queries'], 1)
+                self.assertEqual(sorted(row.get('status') for row in result['queries'].values()),
+                                 ['complete', 'failed'])
+
+    def test_commoncrawl_outage_does_not_block_wayback_or_independent_archive(self):
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if url == cc.REGISTRY:
+                return [{'cdx-api': A}]
+            if url.startswith(A):
+                raise urllib.error.HTTPError(url, 503, 'index unavailable', {}, None)
+            if url.startswith('https://web.archive.org/'):
+                return [['timestamp', 'original', 'digest'],
+                        ['20200101000000', SOURCE, 'INDEPENDENTCAPTURE']]
+            self.fail(url)
+        with patch.object(retry, '_now', return_value=NOW):
+            state = scan_archives({}, fetch, seed_urls=[SOURCE],
+                                  extensions=('exe',), allowed=installers.official_source)
+        self.assertIn(SOURCE, state['artifacts'])
+        self.assertTrue(any(row['timestamp'] == '20200101000000'
+                            for row in state['artifacts'][SOURCE]['captures'].values()))
+        self.assertTrue(state['commoncrawl']['host_retry']['next_attempt_at'])
+        self.assertIn('host_retry', state['commoncrawl_directories'])
+        self.assertEqual(len([url for url in calls if url.startswith(A)]), 1)
+        self.assertTrue(any(url.startswith('https://web.archive.org/') for url in calls))
+
+    def test_wayback_host_failure_does_not_block_commoncrawl_provider(self):
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if url == cc.REGISTRY:
+                return [{'cdx-api': A}]
+            if url.startswith('https://web.archive.org/'):
+                raise urllib.error.HTTPError(url, 503, 'wayback service unavailable', {}, None)
+            return {'pages': 0} if 'showNumPages' in url else []
+        with patch.object(retry, '_now', return_value=NOW):
+            state = scan_archives({}, fetch, seed_urls=[SOURCE],
+                                  extensions=('exe',), allowed=installers.official_source)
+        self.assertTrue(state['wayback']['index_retry']['next_attempt_at'])
+        self.assertTrue(state['commoncrawl']['queries'])
+        self.assertEqual(set(row['status'] for row in state['commoncrawl']['queries'].values()),
+                         {'complete'})
+        self.assertTrue(any(url.startswith(A) for url in calls))
+
+    def test_programming_error_is_not_recorded_as_upstream_unavailability(self):
+        def fetch(url):
+            if url == cc.REGISTRY:
+                return [{'cdx-api': A}]
+            raise TypeError('broken index adapter')
+        with self.assertRaisesRegex(TypeError, 'broken index adapter'):
+            scan_cc({}, fetch, now=NOW,
+                    roots={'sonos.com': 'sonos.com/'}, extensions=('exe',),
+                    allowed=installers.official_source)
+        with self.assertRaisesRegex(TypeError, 'broken index adapter'):
+            archive_index.discover_sources({}, fetch=lambda url: (_ for _ in ()).throw(
+                TypeError('broken index adapter')),
+                roots={'sonos.com': 'sonos.com/'}, extensions=('exe',),
+                allowed=installers.official_source)
+
     def test_collection_and_page_cursors_resume_without_download_lists_or_line_limits(self):
         calls = []
         def fetch(url):
@@ -199,6 +319,31 @@ class CommonCrawlReplayTests(unittest.TestCase):
                 self.assertEqual(body, b'MZ synthetic installer')
                 self.assertEqual(int(headers['Content-Length']), len(body))
 
+
+    def test_old_arc_without_warc_digest_verifies_index_and_original_length(self):
+        import base64
+        body = b'MZ exact binary contents with original SHA-1 evidence'
+        def arc_capture(declared_length=None):
+            original_length = len(body) if declared_length is None else declared_length
+            headers = (b'HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\n'
+                       b'Content-Length: '+str(original_length).encode()+b'\r\n\r\n')
+            payload = headers+body
+            arc = (f'{SOURCE} 0.0.0.0 20200101000000 application/octet-stream {len(payload)}\n'.encode()
+                   + payload + b'\n')
+            encoded = gzip.compress(arc)
+            digest = base64.b32encode(hashlib.sha1(body).digest()).decode().rstrip('=')
+            capture = {'provider': 'commoncrawl', 'timestamp': '20200101000000',
+                       'original_url': SOURCE, 'filename': 'crawl-002/example.arc.gz',
+                       'offset': '99', 'length': str(len(encoded)), 'digest': digest}
+            return encoded, capture
+        full, record = arc_capture()
+        result, _ = self.replay(full, record)
+        self.assertEqual(result, body)
+        with self.assertRaisesRegex(ValueError, 'index and record payload digests differ'):
+            self.replay(full, {**record, 'digest': 'WRONGSHA1HASH'})
+        partial, record = arc_capture(declared_length=len(body)+50)
+        with self.assertRaisesRegex(ValueError, 'original Content-Length'):
+            self.replay(partial, record)
 
     def test_wrong_record_identity_timestamp_truncation_and_digest_are_rejected(self):
         examples = [warc(source=SOURCE.replace('Sonos.exe', 'another.exe')),

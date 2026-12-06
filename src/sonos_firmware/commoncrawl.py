@@ -1,6 +1,7 @@
 """Common Crawl collection discovery and exact WARC/ARC capture retrieval."""
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import re
@@ -9,12 +10,13 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from email.message import Message
+from http.client import HTTPException
 from urllib.parse import urlencode, urlsplit
 from urllib.response import addinfourl
 
 from .discovery import USER_AGENT
 from .deadline import winding_down
-from .retry import checkpoint, due, error_checkpoint, retry_after_seconds
+from .retry import checkpoint, due, error_checkpoint, index_host_unavailable
 
 REGISTRY = 'https://index.commoncrawl.org/collinfo.json'
 
@@ -105,11 +107,21 @@ def open_capture(original, capture, *, allowed, timeout=60):
                 raise ValueError('Common Crawl capture is truncated or has a non-200 original status')
             expected = capture.get('digest', '')
             recorded = record.rec_headers.get_header('WARC-Payload-Digest') or ''
-            if expected and expected != '-' and expected.upper().removeprefix('SHA1:') != recorded.upper().removeprefix('SHA1:'):
+            if recorded and expected and expected != '-' and expected.upper().removeprefix('SHA1:') != recorded.upper().removeprefix('SHA1:'):
                 raise ValueError('Common Crawl index and record payload digests differ')
+            # ARC files do not carry WARC-Payload-Digest. Reconstruct the
+            # index's SHA-1 from the exact captured body before checking
+            # HTTP completeness, rather than falsely reporting a mismatch.
+            hasher = hashlib.sha1() if not recorded and expected and expected != '-' else None
             stream = record.content_stream()
             while chunk := stream.read(1024*1024):
                 output.write(chunk)
+                if hasher is not None:
+                    hasher.update(chunk)
+            if hasher is not None:
+                observed = base64.b32encode(hasher.digest()).decode('ascii').rstrip('=')
+                if expected.upper().removeprefix('SHA1:') != observed:
+                    raise ValueError('Common Crawl index and record payload digests differ')
             if getattr(record.raw_stream, 'limit', 0) != 0:
                 raise ValueError('truncated Common Crawl response record')
             declared = record.http_headers.get_header('Content-Length')
@@ -151,12 +163,12 @@ def discover(previous, fetch, *, roots, extensions, allowed, match_type=None):
                     raise ValueError('Common Crawl registry advertised an unsupported index endpoint')
                 state['collections'][endpoint] = item.get('id', parsed.path)
             state['registry'] = checkpoint(registry, success=True, success_hours=168)
-        except Exception as error:
+        except (OSError, ValueError, HTTPException) as error:
             state['registry'] = {**error_checkpoint(error, registry), 'error': str(error), 'url': REGISTRY,
                                  'http_status': getattr(error, 'code', None)}
             if isinstance(error, urllib.error.HTTPError):
                 error.close()
-            if getattr(error, 'code', None) in {403, 429} or retry_after_seconds(error) is not None:
+            if index_host_unavailable(error):
                 state['host_retry'] = error_checkpoint(error, state.get('host_retry'))
     entries, artifacts = _observations(previous.get('entries', {})), _observations(previous.get('artifacts', {}))
     revision = hashlib.sha256(json.dumps([list(roots.items()), list(extensions), match_type, 'server-default-page-size']).encode()).hexdigest()
@@ -236,15 +248,16 @@ def discover(previous, fetch, *, roots, extensions, allowed, match_type=None):
                 'status': 'complete' if complete else 'pending',
                 **(checkpoint(prior, success=True, success_hours=168) if complete else {})}
             observations.append({'url': url, 'records': len(rows), 'more_pages': not complete})
+            state.pop('host_retry', None)
             if complete:
                 visited.add(identity)
-        except Exception as error:
+        except (OSError, ValueError, HTTPException) as error:
             visited.add(identity)
             state['queries'][identity] = {**prior, **error_checkpoint(error, prior), 'status': 'failed',
                 'error': str(error), 'url': endpoint, 'http_status': getattr(error, 'code', None)}
             if isinstance(error, urllib.error.HTTPError):
                 error.close()
-            if getattr(error, 'code', None) in {403, 429} or retry_after_seconds(error) is not None:
+            if index_host_unavailable(error):
                 state['host_retry'] = error_checkpoint(error, state.get('host_retry'))
                 break
     state.update(query_revision=revision, query_specs=query_specs, query_roots=dict(roots),
