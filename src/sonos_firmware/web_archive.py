@@ -17,7 +17,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .releases import ensure_release
+from .releases import ensure_release, verified_asset, publication_receipt
 from .release_series import ReleaseSeries
 from .storage import atomic_json
 from .deadline import winding_down
@@ -270,7 +270,7 @@ def capture(
     return document, metadata
 
 
-def upload_capture(document: dict, metadata: Path, repository: str) -> None:
+def upload_capture(document: dict, metadata: Path, repository: str, *, known=()) -> None:
     config = APPS[document["app"]]
     document['repository'] = repository
     ensure_release(repository, config["release_tag"], config["title"],
@@ -281,10 +281,24 @@ def upload_capture(document: dict, metadata: Path, repository: str) -> None:
         for item in document["resources"] if item.get("file")
     }
     captures = [item for item in document["resources"] if item.get("release_asset")]
-    series = ReleaseSeries(repository, config['release_tag'], config['title'],
-                           'Account-free deployment snapshots and exact public capture bodies.')
-    proofs = series.publish_collection([(paths[item['release_asset']], item) for item in captures])
     for item in captures:
+        prior = next((resource for deployment in known
+                      if deployment.get('repository') == repository and deployment['app'] != document['app']
+                      for resource in deployment['resources']
+                      if resource.get('status') == 'verified' and
+                      (resource.get('sha256'), resource.get('release_asset')) ==
+                      (item['sha256'], item['release_asset'])), None)
+        if prior:
+            remote = verified_asset(repository, prior['release_tag'], prior['release_asset'],
+                                    item['bytes'], item['sha256'])
+            if remote:
+                item.update(publication_receipt(repository, prior['release_tag'],
+                                                prior['release_asset'], item, remote))
+    missing = [item for item in captures if item.get('status') != 'verified']
+    series = ReleaseSeries(repository, config['release_tag'], config['title'],
+                           'Account-free web deployment resources, verified by SHA-256.')
+    proofs = series.publish_collection([(paths[item['release_asset']], item) for item in missing])
+    for item in missing:
         item.update(proofs[item['release_asset']])
     metadata.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
     if series.errors:
@@ -292,7 +306,7 @@ def upload_capture(document: dict, metadata: Path, repository: str) -> None:
 
 
 def already_preserved(document: dict, deployments: list[dict], repository: str) -> bool:
-    """Skip new bundles when all observed bodies have verified publications."""
+    """Skip unchanged captures when their bodies already have verified publications."""
     if not document['public_capture_done']:
         return False
     observed = {(row['requested_url'], row['sha256'], row['outcome'])
@@ -478,7 +492,7 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
             observations[app] = {'status': 'pending', **checkpoint(observations.get(app))}
             save()
             if upload:
-                upload_capture(document, metadata, repository)
+                upload_capture(document, metadata, repository, known=state['deployments'])
                 document = promote(document)
             complete = document['public_capture_done'] and upload
             observations[app] = {**checkpoint(observations.get(app), success=complete, success_hours=1),
@@ -513,7 +527,8 @@ def main() -> int:
             parser.error("--app must match the retained capture metadata")
         if args.capture_id:
             parser.error("--capture-id cannot change a retained capture")
-        upload_capture(document, args.resume_metadata, args.repo)
+        known = json.loads(args.receipt.read_text()).get('deployments', []) if args.receipt.exists() else []
+        upload_capture(document, args.resume_metadata, args.repo, known=known)
         result = update_receipt(args.receipt, [document])
         print(f"{document['app']}: resumed captured={document['captured_total']} gaps={document['gap_total']}")
         return 0

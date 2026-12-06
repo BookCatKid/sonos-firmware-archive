@@ -161,6 +161,18 @@ class WebArchiveTests(unittest.TestCase):
         self.assertEqual(len(self.uploads) - baseline, 1)
         self.assertIn(original_js, self.github.releases[('fresh/archive', web.APPS['pro']['release_tag'])])
 
+    def test_identical_content_is_reused_across_web_apps(self):
+        self.run_archive(('controller',))
+        before = list(self.uploads)
+        pro = web.archive_apps(('pro',), self.root/'worker', self.receipt,
+                               'fresh/archive', capture_id='another-capture', upload=True)
+        self.assertEqual(self.uploads, before)
+        self.assertEqual(len(pro['deployments']), 2)
+        pro_capture = next(row for row in pro['deployments'] if row['app'] == 'pro')
+        self.assertTrue(all(row['release_tag'] == web.APPS['controller']['release_tag']
+                            for row in pro_capture['resources'] if row.get('status') == 'verified'))
+        self.assertNotIn('bundle', pro_capture)
+
     def test_public_login_shell_and_its_scripts_are_preserved_without_claiming_controller_access(self):
         entry = web.APPS['controller']['entry_url']
         script = entry+'_next/static/public-login.js'
