@@ -2,25 +2,20 @@
   "schema_version": 1,
   "target": "web",
   "provider": "web",
-  "status": "partial",
+  "status": "ok",
   "executed": true,
-  "started_at": "2026-12-06T23:00:59.206055+00:00",
+  "started_at": "2026-12-06T23:12:53.970273+00:00",
   "steps": [
     {
       "name": "archive_web_apps",
-      "status": "partial",
+      "status": "ok",
       "exit_code": 0,
-      "output_tail": "gh: API rate limit exceeded for installation. If you reach out to GitHub Support for help, please include the request ID FC10:20768D:1C803EE:501D603:6B15E92B and timestamp 2026-12-06 23:00:59 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)\ngh: API rate limit exceeded for installation. If you reach out to GitHub Support for help, please include the request ID FC14:36BB76:2DBF106:81F0013:6B15E945 and timestamp 2026-12-06 23:01:25 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)\npro: unchanged; no new release assets\n",
-      "source_status": "partial"
+      "output_tail": "controller: captured=171 gaps=0\npro: unchanged; no new release assets\n",
+      "source_status": "ok"
     }
   ],
   "errors": [],
-  "pending": [
-    {
-      "step": "archive_web_apps",
-      "reason": "source reports incomplete work"
-    }
-  ],
-  "finished_at": "2026-12-06T23:01:38.138039+00:00",
-  "next_due": "2026-12-07T00:01:38.138039+00:00"
+  "pending": [],
+  "finished_at": "2026-12-06T23:18:27.892456+00:00",
+  "next_due": "2026-12-07T00:18:27.892456+00:00"
 }
