@@ -2675,7 +2675,7 @@
   ],
   "external_origin_extras": [],
   "unexplained_extras": [],
-  "status": "ok",
+  "status": "partial",
   "document_recovery": {
     "observations": {},
     "request_backoff": {
@@ -2688,5 +2688,10 @@
     "errors": [],
     "pending": 0,
     "status": "ok"
+  },
+  "deferred_at": "2026-12-06T22:53:27.402522+00:00",
+  "source_error": {
+    "source": "github-releases",
+    "error": "gh: API rate limit exceeded for installation. If you reach out to GitHub Support for help, please include the request ID F808:EB8DB:1CCBF67:510C7E8:6B15E767 and timestamp 2026-12-06 22:53:27 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
   }
 }
