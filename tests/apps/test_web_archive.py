@@ -19,12 +19,14 @@ class WebArchiveTests(unittest.TestCase):
         self.receipt = self.root/'data/apps/web-app-archive.json'
         self.github = FakeGitHub()
         self.uploads = []
+        self.stored_bytes = {}
         self.lose_response = False
         for mocked in (
             patch.object(releases, 'remote_assets', side_effect=self.github.assets),
             patch.object(releases.subprocess, 'run', side_effect=self.github.command),
             patch.object(releases, 'public_release', side_effect=lambda repo, tag: {'id': tag}),
             patch.object(releases, 'upload_streaming', side_effect=self.upload),
+            patch.object(web, 'download_verified', side_effect=self.download),
             patch.object(release_series, 'matching_tags', side_effect=self.github.matching_tags),
             patch.object(releases.time, 'sleep'),
             patch.object(web, 'fetch', side_effect=self.fetch),
@@ -37,10 +39,18 @@ class WebArchiveTests(unittest.TestCase):
         return {'requested_url': url, 'final_url': url, 'status': 200, 'redirects': [],
                 'headers': {'content-type': 'text/html' if url.endswith('/') else 'application/javascript'}, 'body': body}
 
+    def download(self, source, destination, repository):
+        body = self.stored_bytes[(repository, source['release_tag'], source['release_asset'])]
+        self.assertEqual(len(body), source['bytes'])
+        self.assertEqual(hashlib.sha256(body).hexdigest(), source['sha256'])
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(body)
+
     def upload(self, repository, tag, name, path):
         if len(self.github.releases[(repository, tag)]) >= 1000:
             raise subprocess.CalledProcessError(1, 'upload', stderr='file_count limited to 1000 assets per release')
         body = path.read_bytes()
+        self.stored_bytes[(repository, tag, name)] = body
         self.github.releases[(repository, tag)][name] = {
             'size': len(body), 'digest': 'sha256:'+hashlib.sha256(body).hexdigest(),
             'browser_download_url': f'https://github.com/{repository}/releases/download/{tag}/{name}'}
@@ -81,7 +91,8 @@ class WebArchiveTests(unittest.TestCase):
             result = web.archive_apps(('pro',), self.root/'empty-worker', self.receipt, 'fresh/archive',
                                       capture_id='fixture', upload=True)
         self.assertEqual(result['status'], 'ok')
-        self.assertEqual(self.uploads, uploads)
+        self.assertEqual(self.uploads[:len(uploads)], uploads)
+        self.assertEqual(len(self.uploads), 3)
         self.assertTrue(all(row['release_tag'] == tag+'-part-2'
             for row in [*result['deployments'][0]['resources'], result['deployments'][0]['bundle']]))
 
@@ -225,7 +236,8 @@ class WebArchiveTests(unittest.TestCase):
                                       capture_id='fixture', upload=True)
         self.assertEqual(len(result['deployments']), 1)
         self.assertEqual(result['pending_total'], 0)
-        self.assertEqual(self.uploads, uploads)
+        self.assertEqual(self.uploads[:len(uploads)], uploads)
+        self.assertEqual(len(self.uploads), 3)
         self.assertNotIn(str(self.root), self.receipt.read_text())
         self.assertEqual(result['status'], 'ok')
 
@@ -247,6 +259,78 @@ class WebArchiveTests(unittest.TestCase):
         receipt = json.loads(self.receipt.read_text())
         self.assertEqual(len(receipt['pending_captures']), 1)
         self.assertEqual(receipt['deployments'], [])
+
+    def test_published_bundle_recovers_missing_resources_on_fresh_worker(self):
+        def interrupt_after_bundle(repository, tag, name, path):
+            if name.endswith('complete.tar.gz'):
+                return self.upload(repository, tag, name, path)
+            raise OSError('worker interrupted after saving the complete bundle')
+        with patch.object(releases, 'upload_streaming', side_effect=interrupt_after_bundle):
+            first = self.run_archive()
+        self.assertEqual(first['status'], 'partial')
+        self.assertEqual(len(first['pending_captures']), 1)
+        self.assertEqual(len(self.uploads), 1)
+        self.assertTrue(self.uploads[0].endswith('complete.tar.gz'))
+        with patch.object(web, 'capture', side_effect=AssertionError('must not recapture')):
+            result = web.archive_apps(('pro',), self.root/'fresh-worker', self.receipt,
+                                      'fresh/archive', capture_id='fixture', upload=True)
+        self.assertEqual(result['status'], 'ok')
+        self.assertEqual(result['pending_total'], 0)
+        self.assertEqual(len(result['deployments']), 1)
+        self.assertTrue(all(row['status'] == 'verified'
+                            for row in [*result['deployments'][0]['resources'],
+                                        result['deployments'][0]['bundle']]))
+        self.assertEqual(len(self.uploads), 3)
+
+    def test_verified_bundle_cannot_satisfy_a_wrong_resource_receipt(self):
+        import json
+        from sonos_firmware.storage import atomic_json
+        def interrupt_after_bundle(repository, tag, name, path):
+            if name.endswith('complete.tar.gz'):
+                return self.upload(repository, tag, name, path)
+            raise OSError('stopped after publishing bundle')
+        with patch.object(releases, 'upload_streaming', side_effect=interrupt_after_bundle):
+            self.run_archive()
+        state = json.loads(self.receipt.read_text())
+        state['pending_captures'][0]['resources'][0]['sha256'] = '0' * 64
+        atomic_json(self.receipt, state)
+        with patch.object(web, 'capture', side_effect=AssertionError('must not recapture')):
+            with self.assertRaisesRegex(ValueError, 'verified web bundle lacks recorded resource bytes'):
+                web.archive_apps(('pro',), self.root/'new-worker', self.receipt,
+                                 'fresh/archive', capture_id='fixture', upload=True)
+        self.assertEqual(len(json.loads(self.receipt.read_text())['pending_captures']), 1)
+
+    def test_missing_bytes_from_an_earlier_worker_do_not_abort_new_capture(self):
+        def interrupt_before_bundle(repository, tag, name, path):
+            raise OSError('previous worker was interrupted before bundle publication')
+        with patch.object(releases, 'upload_streaming', side_effect=interrupt_before_bundle):
+            first = self.run_archive()
+        self.assertEqual(first['status'], 'partial')
+        self.assertEqual(len(first['pending_captures']), 1)
+        original = first['pending_captures'][0]
+        # The older uploader could publish some bodies before its bundle.
+        prior_body = next(row for row in original['resources'] if row.get('release_asset'))
+        self.upload('fresh/archive', web.APPS['pro']['release_tag'], prior_body['release_asset'],
+                    self.root/'worker'/'pro'/'fixture'/prior_body['file'])
+        verified_before = set(self.uploads)
+        self.assertEqual(len(verified_before), 1)
+
+        # Exactly as in CI, the next runner has none of the original scratch
+        # bodies. The missing unpublished asset cannot be called verified.
+        recovered = web.archive_apps(('pro', 'controller'), self.root/'new-worker',
+                                     self.receipt, 'fresh/archive',
+                                     capture_id='replacement', upload=True)
+        self.assertEqual(recovered['pending_total'], 1)
+        self.assertEqual(recovered['status'], 'partial')
+        self.assertIn('unpublished capture bytes unavailable',
+                      recovered['pending_captures'][0]['error'])
+        self.assertEqual(recovered['pending_captures'][0]['bundle']['sha256'],
+                         original['bundle']['sha256'])
+        self.assertEqual({row['app'] for row in recovered['deployments']},
+                         {'pro', 'controller'})
+        self.assertTrue(all(row['bundle']['status'] == 'verified'
+                            for row in recovered['deployments']))
+        self.assertEqual(verified_before & set(self.uploads), verified_before)
 
     def test_retry_uploads_retained_missing_assets_without_recapturing(self):
         def fail_bundle(repository, tag, name, path):

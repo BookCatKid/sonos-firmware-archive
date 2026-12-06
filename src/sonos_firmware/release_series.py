@@ -142,9 +142,14 @@ class ReleaseSeries:
             proof = self.reconcile(name, capture)
             if proof:
                 proofs[name] = proof
-            elif (path.name != name or not path.is_file() or path.stat().st_size != capture['bytes'] or
+            elif not path.is_file():
+                # A previous CI worker's scratch files cannot survive a restart.
+                # Keep the unpublished capture pending without treating absent
+                # source bytes as a violated integrity invariant.
+                raise FileNotFoundError('unpublished capture bytes unavailable: '+name)
+            elif (path.name != name or path.stat().st_size != capture['bytes'] or
                   file_sha256(path) != capture['sha256']):
-                raise ValueError('capture missing or does not match its receipt: '+name)
+                raise ValueError('capture does not match its receipt: '+name)
         for name, (path, capture) in expected.items():
             if name not in proofs:
                 proofs[name] = self.publish(path, capture)

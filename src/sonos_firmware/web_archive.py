@@ -18,7 +18,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .releases import ensure_release
+from .releases import download_verified, ensure_release
 from .release_series import ReleaseSeries
 from .storage import atomic_json, file_sha256
 from .deadline import winding_down
@@ -307,7 +307,7 @@ def upload_capture(document: dict, metadata: Path, repository: str) -> None:
         for item in document["resources"] if item.get("file")
     }
     paths[document['bundle']['release_asset']] = Path(document['bundle']['file'])
-    captures = [item for item in document["resources"] if item.get("release_asset")] + [document["bundle"]]
+    captures = [document['bundle']] + [item for item in document['resources'] if item.get('release_asset')]
     series = ReleaseSeries(repository, config['release_tag'], config['title'],
                            'Account-free deployment snapshots and exact public capture bodies.')
     proofs = series.publish_collection([(paths[item['release_asset']], item) for item in captures])
@@ -443,6 +443,48 @@ def _mark_published(state, document, repository):
     return result
 
 
+def _restore_published_bundle(document, paths, series, repository):
+    """Restore lost worker files only from a hash-verified published bundle."""
+    missing = [(path, item) for path, item in paths if not path.is_file()]
+    if not missing:
+        return
+    proof = series.reconcile(document['bundle']['release_asset'], document['bundle'])
+    if proof is None:
+        return
+    bundle_path = next(path for path, item in paths if item is document['bundle'])
+    if bundle_path.is_file() and (bundle_path.stat().st_size != proof['bytes'] or
+                                  file_sha256(bundle_path) != proof['sha256']):
+        raise ValueError('retained web bundle contradicts its publication receipt')
+    download_verified(proof, bundle_path, repository)
+    needed = {(item['sha256'], item['bytes']) for path, item in missing
+              if item is not document['bundle']}
+    needed_sizes = {size for _, size in needed}
+    with tarfile.open(bundle_path, 'r:gz') as archive:
+        bodies = {}
+        for member in archive:
+            if not member.isfile() or member.size not in needed_sizes:
+                continue
+            digest = hashlib.sha256()
+            with archive.extractfile(member) as reader:
+                for block in iter(lambda: reader.read(1024 * 1024), b''):
+                    digest.update(block)
+            identity = (digest.hexdigest(), member.size)
+            if identity in needed:
+                bodies[identity] = member
+        for path, item in missing:
+            if item is document['bundle']:
+                continue
+            member = bodies.get((item['sha256'], item['bytes']))
+            if member is None:
+                raise ValueError('verified web bundle lacks recorded resource bytes')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with archive.extractfile(member) as reader, path.open('xb') as writer:
+                for block in iter(lambda: reader.read(1024 * 1024), b''):
+                    writer.write(block)
+            if file_sha256(path) != item['sha256']:
+                raise ValueError('restored web body contradicts its receipt')
+
+
 def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upload=False):
     """Discover, capture and checkpoint independent sites from empty archive state."""
     def load():
@@ -469,7 +511,7 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
                 config = APPS[document['app']]
                 ensure_release(repository, document['release_tag'], config['title'],
                                'Account-free web deployment capture recovery.')
-                captures = [item for item in document['resources'] if item.get('release_asset')] + [document['bundle']]
+                captures = [document['bundle']] + [item for item in document['resources'] if item.get('release_asset')]
                 paths = []
                 for item in captures:
                     if item is document['bundle']:
@@ -481,6 +523,7 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
                     paths.append((path, item))
                 series = ReleaseSeries(repository, config['release_tag'], config['title'],
                                        'Account-free web deployment capture recovery.')
+                _restore_published_bundle(document, paths, series, repository)
                 proofs = series.publish_collection(paths)
                 for item in captures:
                     item.update(proofs[item['release_asset']])
