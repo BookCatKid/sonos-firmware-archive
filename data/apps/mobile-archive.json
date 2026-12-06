@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-06T21:13:38.703272+00:00",
-  "discovery": "data/apps/mobile-discovery.json",
+  "updated": "2026-12-06T21:29:02.699664+00:00",
+  "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 48,
-  "gap_total": 50,
+  "gap_total": 45,
   "gaps": [
     {
       "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1201.apk",
@@ -152,22 +152,6 @@
       },
       "reason": "Common Crawl capture is truncated or has a non-200 original status",
       "checked_at": "2026-12-06T21:09:00.856203+00:00"
-    },
-    {
-      "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1305.apk",
-      "family": "legacy",
-      "platform": "fireos-android-apk",
-      "version": "1305",
-      "sources": [
-        "firmware-observation:data/discovery/firmware-frontier.json",
-        "public-archive-index"
-      ],
-      "current": false,
-      "http_status": 404,
-      "content_length": null,
-      "etag": null,
-      "reason": "HTTP Error 404: Not Found",
-      "checked_at": "2026-12-03T18:08:46.226175+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1305.apk",
@@ -966,66 +950,6 @@
       },
       "reason": "Common Crawl capture is truncated or has a non-200 original status",
       "checked_at": "2026-12-06T21:09:00.635094+00:00"
-    },
-    {
-      "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk",
-      "family": "s2",
-      "platform": "fireos-android-apk",
-      "version": "unknown",
-      "sources": [
-        "firmware-observation:data/discovery/firmware-frontier.json"
-      ],
-      "current": false,
-      "http_status": 404,
-      "content_length": null,
-      "etag": null,
-      "reason": "HTTP Error 404: Not Found",
-      "checked_at": "2026-12-04T06:02:56.242251+00:00"
-    },
-    {
-      "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk",
-      "family": "s2",
-      "platform": "fireos-android-apk",
-      "version": "unknown",
-      "sources": [
-        "firmware-observation:data/discovery/firmware-frontier.json"
-      ],
-      "current": false,
-      "http_status": 404,
-      "content_length": null,
-      "etag": null,
-      "reason": "HTTP Error 404: Not Found",
-      "checked_at": "2026-12-04T06:02:56.395314+00:00"
-    },
-    {
-      "url": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-arm64-v8a.apk",
-      "family": "s2",
-      "platform": "fireos-android-apk",
-      "version": "unknown",
-      "sources": [
-        "firmware-observation:data/discovery/firmware-frontier.json"
-      ],
-      "current": false,
-      "http_status": 404,
-      "content_length": null,
-      "etag": null,
-      "reason": "HTTP Error 404: Not Found",
-      "checked_at": "2026-12-03T18:10:50.818634+00:00"
-    },
-    {
-      "url": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-armeabi-v7a.apk",
-      "family": "s2",
-      "platform": "fireos-android-apk",
-      "version": "unknown",
-      "sources": [
-        "firmware-observation:data/discovery/firmware-frontier.json"
-      ],
-      "current": false,
-      "http_status": 404,
-      "content_length": null,
-      "etag": null,
-      "reason": "HTTP Error 404: Not Found",
-      "checked_at": "2026-12-03T18:10:51.389215+00:00"
     }
   ],
   "artifacts": [
@@ -5653,9 +5577,9 @@
           "wayback_timestamp": "20210422173744",
           "http_status": 404
         },
-        "status": "failed",
-        "error": "HTTP Error 404: Not Found",
-        "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
+        "status": "not-found",
+        "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496",
+        "http_status": 404
       },
       "wayback:50c6295c518bda57cb5b60ca967a91ee377382432fbaa75c3267db690d53470d": {
         "checked_at": "2026-12-03T18:04:47.586182+00:00",
@@ -7000,9 +6924,9 @@
           "version": "unknown",
           "http_status": 404
         },
-        "status": "failed",
-        "error": "HTTP Error 404: Not Found",
-        "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
+        "status": "not-found",
+        "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496",
+        "http_status": 404
       },
       "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk": {
         "checked_at": "2026-12-04T06:02:56.395314+00:00",
@@ -7025,9 +6949,9 @@
           "version": "unknown",
           "http_status": 404
         },
-        "status": "failed",
-        "error": "HTTP Error 404: Not Found",
-        "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
+        "status": "not-found",
+        "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496",
+        "http_status": 404
       },
       "https://update-software.sonos.com/software/nvasc21FQF/Sonos_78.1-51030_64bit.apk": {
         "checked_at": "2026-12-03T18:10:10.906232+00:00",
@@ -7218,9 +7142,9 @@
           "version": "unknown",
           "http_status": 404
         },
-        "status": "failed",
-        "error": "HTTP Error 404: Not Found",
-        "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
+        "status": "not-found",
+        "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496",
+        "http_status": 404
       },
       "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-armeabi-v7a.apk": {
         "checked_at": "2026-12-03T18:10:51.389215+00:00",
@@ -7243,9 +7167,9 @@
           "version": "unknown",
           "http_status": 404
         },
-        "status": "failed",
-        "error": "HTTP Error 404: Not Found",
-        "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
+        "status": "not-found",
+        "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496",
+        "http_status": 404
       },
       "commoncrawl:be5e5bbf4eb766ade32e519f4c702ad7fce72d4947798f81a592f91925cad811": {
         "checked_at": "2026-12-06T21:09:00.856203+00:00",
@@ -8035,10 +7959,6 @@
   "status": "partial",
   "errors": [
     {
-      "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1305.apk",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
       "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1206.apk",
       "error": "Wayback capture is truncated: saved response is shorter than the original crawler length",
       "acquisition_id": "wayback:b72e8ee19087a87260a3c710ecdcb8509a7faf1c2b9c48f239bac01f25403371"
@@ -8147,22 +8067,6 @@
       "url": "https://update-software.sonos.com/software/ziyilgwh/Sonos_70.3-35094_32bit.apk",
       "error": "Wayback capture is truncated: saved response is shorter than the original crawler length",
       "acquisition_id": "wayback:b8c60ab154cebe37359fec1953d689e8e5eb535f4560e42c849d09b6e93bc9aa"
-    },
-    {
-      "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-arm64-v8a.apk",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-armeabi-v7a.apk",
-      "error": "HTTP Error 404: Not Found"
     },
     {
       "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1303.apk",
@@ -8281,9 +8185,11 @@
     }
   ],
   "pending_total": 0,
-  "discovery_status": "ok",
-  "attempted_this_run": 44,
+  "discovery_status": "partial",
+  "attempted_this_run": 0,
   "added_this_run": 0,
   "unpublished_captures": [],
-  "last_job_kind": "source"
+  "last_job_kind": "source",
+  "not_found_total": 5,
+  "discovery_error_total": 1117
 }

@@ -107,18 +107,28 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
             identity = acquisition_id(candidate)
             candidates.setdefault(identity, candidate)
             observations.setdefault(identity, {'candidate': candidate, 'status': 'pending'})
-    for url, gap in gaps.items():
+    for url, gap in list(gaps.items()):
         candidate = {**gap, 'platform': gap.get('platform', source.default_platform)}
         candidates.setdefault(url, candidate)
         observations.setdefault(url, {'candidate': candidate, 'status': 'failed',
                                       'checked_at': gap.get('checked_at', ''), 'error': gap.get('reason')})
+    # A direct 404 is negative availability evidence, not a failed installer
+    # acquisition. Retain its URL, provenance and retry deadline in observations.
+    for identity, observation in observations.items():
+        if (observation.get('status') == 'failed' and
+                observation.get('error') == 'HTTP Error 404: Not Found' and
+                not observation['candidate'].get('archive_capture')):
+            observation['status'] = 'not-found'
+            observation['http_status'] = 404
+            observation.pop('error', None)
+            gaps.pop(identity, None)
     # Never drop an earlier lead when a partial discovery report omits it.
     incoming = json.loads(discovery.read_text()) if discovery.exists() else {
         'status': 'unavailable', 'errors': ['discovery file unavailable; resuming saved observations']}
-    discovery_errors = incoming.get('errors', [])
+    # The discovery ledger owns individual failed index queries; copying
+    # thousands of them into each installer archive doubles their footprint.
+    discovery_error_total = len(incoming.get('errors', []))
     incomplete = incoming.get('status') in {'partial', 'incomplete', 'error', 'blocked', 'failed', 'unavailable'}
-    if incomplete and not discovery_errors:
-        discovery_errors = [incoming.get('error') or 'discovery reported incomplete work']
     candidates.update({acquisition_id(row): row for row in incoming.get('candidates', [])})
     for url, candidate in candidates.items():
         observations.setdefault(url, {'status': 'pending'})['candidate'] = candidate
@@ -146,12 +156,13 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
     attempted = added = 0
 
     def save():
-        errors = [{'phase': 'discovery', 'error': error} for error in discovery_errors]
-        errors.extend({'phase': 'installer-metadata', 'sha256': row['sha256'], 'error': error}
-                      for row in records for error in (row.get('verification') or {}).get('discovery_errors', []))
+        errors = [{'phase': 'installer-metadata', 'sha256': row['sha256'], 'error': error}
+                  for row in records for error in (row.get('verification') or {}).get('discovery_errors', [])]
         errors.extend({'phase': 'installer-metadata', 'sha256': digest, 'error': value.get('error')}
                       for digest, value in document.get('metadata_observations', {}).get(repository, {}).items()
-                      if value.get('status') == 'failed')
+                      if value.get('status') == 'failed' and not any(
+                          row['sha256'] == digest and (row.get('verification') or {}).get('discovery_errors')
+                          for row in records))
         errors.extend({'url': row['candidate']['url'], 'error': row.get('error'),
                        **({'acquisition_id': identity} if identity != row['candidate']['url'] else {})}
                       for identity, row in observations.items() if row['status'] == 'failed')
@@ -164,7 +175,10 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
                         discovery=receipt_path(discovery_reference or discovery, root), artifact_total=len(records),
                         artifacts=sorted(records, key=lambda row: (row['family'], row['platform'], row['version'], row['sha256'])),
                         gap_total=len(gaps), gaps=sorted(gaps.values(), key=lambda row: row['url']),
-                        status='partial' if errors or pending else 'ok', errors=errors, pending_total=pending,
+                        status='partial' if incomplete or errors or pending else 'ok',
+                        errors=errors, pending_total=pending,
+                        not_found_total=sum(row['status'] == 'not-found' for row in observations.values()),
+                        discovery_error_total=discovery_error_total,
                         discovery_status=incoming.get('status', 'ok'),
                         attempted_this_run=attempted, added_this_run=added)
         atomic_json(receipt, document)
@@ -418,14 +432,20 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
                     if backoff.failed(getattr(error, 'pause_host', host) if phase == 'acquisition' else 'publication', error) and phase == 'acquisition':
                         blocked.add(getattr(error, 'pause_host', host))
                     identity = acquisition_id(candidate)
-                    observations[identity] = {**error_checkpoint(error, previous, negative=isinstance(error, urllib.error.HTTPError) and error.code == 404),
+                    not_found = (phase == 'acquisition' and not archived and
+                                 isinstance(error, urllib.error.HTTPError) and error.code == 404)
+                    observations[identity] = {**error_checkpoint(error, previous, negative=not_found),
                                          'candidate': candidate, 'revision': {**previous.get('revision', {}), **revision(candidate)},
-                                         'status': 'failed', 'error': str(error)}
+                                         'status': 'not-found' if not_found else 'failed',
+                                         **({'http_status': 404} if not_found else {'error': str(error)})}
                     if needs_inspection(candidate):
                         observations[identity]['inspection_revision'] = source.inspection_revision
                     if pending:
                         observations[identity]['pending_publication'] = pending
-                    gaps[identity] = {**candidate, 'reason': str(error), 'checked_at': observations[identity]['checked_at']}
+                    if not_found:
+                        gaps.pop(identity, None)
+                    else:
+                        gaps[identity] = {**candidate, 'reason': str(error), 'checked_at': observations[identity]['checked_at']}
                     if isinstance(error, urllib.error.HTTPError):
                         error.close()
                 save()

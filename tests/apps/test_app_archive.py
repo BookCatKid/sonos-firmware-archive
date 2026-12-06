@@ -119,6 +119,69 @@ class AppArchiveTests(unittest.TestCase):
         self.assertEqual(len(self.github.uploads), 1)
         self.assertEqual(result['artifacts'][0]['sha256'], hashlib.sha256(self.github.uploads[0][3]).hexdigest())
 
+    def test_direct_404_is_negative_evidence_not_a_failed_archive(self):
+        candidate = self.candidate('speculative-sibling.exe', sources=['derived-cross-platform'])
+        self.data[candidate['url']] = urllib.error.HTTPError(candidate['url'], 404, 'Not Found', {}, None)
+        first = self.run_archive([candidate])
+        self.assertEqual(first['status'], 'ok')
+        self.assertEqual(first['errors'], [])
+        self.assertEqual(first['gap_total'], 0)
+        self.assertEqual(first['not_found_total'], 1)
+        observed = first['source_observations']['owner/repo'][candidate['url']]
+        self.assertEqual(observed['status'], 'not-found')
+        self.assertEqual(observed['http_status'], 404)
+        self.assertNotIn('error', observed)
+        second = self.run_archive(now=NOW+timedelta(days=6))
+        self.assertEqual(second['attempted_this_run'], 0)
+        self.data.pop(candidate['url'])
+        recovered = self.run_archive(now=NOW+timedelta(days=8))
+        self.assertEqual(recovered['artifact_total'], 1)
+        self.assertEqual(recovered['not_found_total'], 0)
+        self.assertEqual(recovered['status'], 'ok')
+
+    def test_existing_404_gaps_migrate_to_negative_observations_without_losing_urls(self):
+        candidate = self.candidate('missing.exe', sources=['derived-cross-platform'])
+        previous = {**candidate, 'reason': 'HTTP Error 404: Not Found',
+                    'checked_at': NOW.isoformat()}
+        recorded = {'schema_version': 1, 'artifacts': [], 'gaps': [previous],
+                    'source_observations': {'owner/repo': {candidate['url']: {
+                        'candidate': candidate, 'status': 'failed',
+                        'error': 'HTTP Error 404: Not Found',
+                        'checked_at': NOW.isoformat(),
+                        'next_attempt_at': (NOW+timedelta(days=7)).isoformat()}}}}
+        self.receipt.write_text(json.dumps(recorded))
+        first = self.run_archive([candidate], now=NOW+timedelta(days=1))
+        self.assertEqual(first['attempted_this_run'], 0)
+        self.assertEqual(first['not_found_total'], 1)
+        self.assertEqual(first['errors'], [])
+        self.assertEqual(first['gaps'], [])
+        self.assertEqual(first['source_observations']['owner/repo'][candidate['url']]['candidate']['url'],
+                         candidate['url'])
+        self.assertEqual(first['source_observations']['owner/repo'][candidate['url']]['next_attempt_at'],
+                         recorded['source_observations']['owner/repo'][candidate['url']]['next_attempt_at'])
+
+    def test_archived_404_is_not_a_negative_direct_source_observation(self):
+        candidate = self.candidate('archived.exe', acquisition_id='wayback:fixture',
+                                   archive_capture={'provider': 'wayback'})
+        self.data['wayback:fixture'] = urllib.error.HTTPError(candidate['url'], 404, 'Not Found', {}, None)
+        result = self.run_archive([candidate])
+        self.assertEqual(result['gap_total'], 1)
+        self.assertEqual(result['not_found_total'], 0)
+        self.assertEqual(result['source_observations']['owner/repo']['wayback:fixture']['status'],
+                         'failed')
+
+    def test_discovery_lookup_failures_are_not_duplicated_in_the_archive(self):
+        self.discovery.write_text(json.dumps({'status': 'partial', 'errors': [
+            {'url': 'https://index.commoncrawl.org/fixture-1', 'error': 'HTTP 503'},
+            {'url': 'https://index.commoncrawl.org/fixture-2', 'error': 'timeout'}],
+            'candidates': []}))
+        result = self.run_archive()
+        self.assertEqual(result['status'], 'partial')
+        self.assertEqual(result['discovery_status'], 'partial')
+        self.assertEqual(result['discovery_error_total'], 2)
+        self.assertEqual(result['errors'], [])
+        self.assertEqual(result['pending_total'], 0)
+
     def test_source_retry_after_survives_restart_and_defers_new_urls_on_the_same_host(self):
         first, peer = self.candidate(), self.candidate('peer.exe')
         self.data[first['url']] = urllib.error.HTTPError(first['url'], 429, 'retry later', {'Retry-After': '75'}, None)
