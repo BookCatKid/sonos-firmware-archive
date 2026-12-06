@@ -31,7 +31,12 @@ def is_due(root, target, now=None):
         return True
     value = json.loads(path.read_text())
     next_due = value.get('next_due')
-    return not next_due or datetime.fromisoformat(next_due) <= (now or datetime.now(timezone.utc))
+    if not next_due:
+        return True
+    due = datetime.fromisoformat(next_due)
+    if value.get('status') != 'ok' and (finished := value.get('finished_at')):
+        due = max(due, datetime.fromisoformat(finished) + timedelta(hours=target.retry_hours))
+    return due <= (now or datetime.now(timezone.utc))
 
 
 def plan(target, root, repository, options=None, provider_map=None):
@@ -85,7 +90,7 @@ def run(target, root, repository, *, environment=None, options=None, provider_ma
         if report['status'] == 'ok' and report['pending']:
             report['status'] = 'partial'
         report['finished_at'] = finished.isoformat()
-        interval = target.interval_hours if report['status'] == 'ok' else min(1, target.interval_hours)
+        interval = target.interval_hours if report['status'] == 'ok' else target.retry_hours
         report['next_due'] = (finished + timedelta(hours=interval)).isoformat()
         atomic_json(state_path(root, target), report)
         if report_path:

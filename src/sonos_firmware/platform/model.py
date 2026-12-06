@@ -14,6 +14,11 @@ class Target:
     capabilities: tuple[str, ...] = ()
     options: dict = field(default_factory=dict)
     lock: str | None = None
+    retry_interval_hours: float = 1
+
+    @property
+    def retry_hours(self):
+        return min(self.retry_interval_hours, self.interval_hours)
 
     @classmethod
     def from_dict(cls, item):
@@ -25,6 +30,8 @@ class Target:
             raise ValueError('target names must contain only lowercase letters, digits and hyphens')
         if target.interval_hours <= 0:
             raise ValueError('target interval must be positive')
+        if not target.retry_interval_hours > 0:
+            raise ValueError('target retry interval must be positive')
         for path in target.metadata:
             parts = Path(path).parts
             if Path(path).is_absolute() or '..' in parts or not parts or parts[0] != 'data':

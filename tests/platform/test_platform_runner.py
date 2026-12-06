@@ -100,6 +100,34 @@ class RunnerTests(unittest.TestCase):
             self.assertTrue(is_due(root, target, now=finished+timedelta(hours=24)))
 
 
+    def test_slow_retry_cadence_applies_to_existing_and_new_partial_reports(self):
+        from datetime import datetime, timedelta, timezone
+        from sonos_firmware.platform.runner import is_due, state_path
+        target = self.target(interval_hours=168, retry_interval_hours=24)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            finished = datetime(2026, 1, 1, tzinfo=timezone.utc)
+            state = state_path(root, target)
+            state.parent.mkdir(parents=True)
+            state.write_text(json.dumps({'status': 'partial', 'finished_at': finished.isoformat(),
+                'next_due': (finished+timedelta(hours=1)).isoformat()}))
+            self.assertFalse(is_due(root, target, now=finished+timedelta(hours=23)))
+            self.assertTrue(is_due(root, target, now=finished+timedelta(hours=24)))
+
+            def provider(context):
+                return [Step('audit', ('fixture',), report=str(context.work/'audit.json'))]
+
+            def execute(step, context, environment):
+                Path(step.report).write_text(json.dumps({'status': 'partial'}))
+                return 0, 'GitHub inventory deferred'
+
+            report = run(target, root, 'owner/repo', environment={'GITHUB_ACTIONS': 'true'},
+                         provider_map={'fixture': provider}, execute=execute)
+            self.assertEqual(report['status'], 'partial')
+            self.assertEqual(datetime.fromisoformat(report['next_due']) -
+                             datetime.fromisoformat(report['finished_at']), timedelta(hours=24))
+
+
     def test_partial_source_exit_is_resumable_without_failing_following_steps(self):
         def provider(context):
             return [Step('incomplete', ('fixture',), report=str(context.work/'source.json')),
