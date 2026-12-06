@@ -117,6 +117,12 @@ def allowed_asset(url: str, host: str) -> bool:
     ))
 
 
+def web_asset_links(result: dict) -> set[str]:
+    path = urllib.parse.urlsplit(result['final_url']).path.lower()
+    return discover_urls(result['final_url'], result['body'],
+                         quoted_relative=not path.endswith(('.js', '.mjs', '.cjs')))
+
+
 def safe_asset_name(url: str, digest: str) -> str:
     suffix = Path(urllib.parse.urlsplit(url).path).suffix.lower() or '.bin'
     return f"{digest}{suffix}"
@@ -232,11 +238,11 @@ def capture(
             record["file"] = str(relative)
             record["release_asset"] = name
             if is_text(result["headers"]):
-                for found in sorted(discover_urls(result["final_url"], result["body"])):
+                for found in sorted(web_asset_links(result)):
                     if allowed_asset(found, host) and found not in seen:
                         queue.append(found)
         if outcome == 'authenticated-shell' and is_text(result['headers']):
-            for found in sorted(discover_urls(result['final_url'], result['body'])):
+            for found in sorted(web_asset_links(result)):
                 if allowed_asset(found, host) and found not in seen:
                     queue.append(found)
         resources.append(record)

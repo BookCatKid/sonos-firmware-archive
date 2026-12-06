@@ -102,7 +102,7 @@ def _join(base, raw):
         return raw
 
 
-def discover_urls(base_url: str, body: bytes) -> set[str]:
+def discover_urls(base_url: str, body: bytes, *, quoted_relative=True) -> set[str]:
     text = body.decode("utf-8", errors="replace")
     parsed = _Links()
     try:
@@ -152,9 +152,11 @@ def discover_urls(base_url: str, body: bytes) -> set[str]:
             if raw.startswith(('./', '../', '/', 'https://', 'http://')):
                 found.add(_join(base_url, raw))
     # Download pages also advertise literal locations inside inline scripts.
+    # Compiled JS bundles can use quoted relative paths as module identifiers
+    # instead of URLs (for example Turbopack's bundled localization maps).
     suffixes = '|'.join(re.escape(ext.removeprefix('.')) for ext in ('.upm', *PAYLOAD_SUFFIXES))
     for raw in re.findall(rf'''["']((?:https?://|//|\./|\.\./|/)[^"'<>\s]+|[^"'<>\s]+\.(?:{suffixes})(?:\?[^"'<>\s]*)?)["']''', text, re.I):
-        if '${' not in raw:
+        if '${' not in raw and (quoted_relative or not raw.startswith(('./', '../'))):
             found.add(_join(base_url, unescape(raw.replace('\\/', '/').replace('\\u0026', '&'))))
     found = {url.split('#', 1)[0] for url in found
              if "${" not in url and url.lower().startswith(('http://', 'https://'))}

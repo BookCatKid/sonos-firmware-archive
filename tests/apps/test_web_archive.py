@@ -141,6 +141,31 @@ class WebArchiveTests(unittest.TestCase):
         # Identical JavaScript at different URLs is not uploaded again.
         self.assertEqual(len(self.uploads) - baseline, 1)
 
+    def test_bundled_locale_module_ids_are_not_discovered_as_web_assets(self):
+        entry = web.APPS['controller']['entry_url']
+        chunk = entry + '_next/static/chunks/compiled.js'
+        module = entry + '_next/static/chunks/actual-module.js'
+        js = (b'var modules=(0,loader.b)({'
+              b'"../locales/en-US/login.json":()=>e.A(857818),'
+              b'"./locales/fr-FR/settings.json":()=>e.A(875313)});'
+              b'import("./actual-module.js");')
+        requests = []
+        def fetch(url):
+            requests.append(url)
+            result = self.fetch(url)
+            if url == entry:
+                result['body'] = b'<script src="/_next/static/chunks/compiled.js"></script>'
+            elif url == chunk:
+                result['body'] = js
+            return result
+        with patch.object(web, 'fetch', side_effect=fetch):
+            document = self.run_archive(('controller',))['deployments'][0]
+        self.assertEqual(document['gap_total'], 0)
+        self.assertIn(chunk, requests)
+        self.assertIn(module, requests)
+        self.assertFalse(any('/locales/' in url for url in requests))
+        self.assertEqual(document['captured_total'], len(requests))
+
     def test_changed_resource_bytes_are_preserved_under_a_new_hash(self):
         first = self.run_archive()
         original_js = next(x['release_asset'] for x in first['deployments'][0]['resources']
