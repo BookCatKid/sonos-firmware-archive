@@ -172,8 +172,28 @@ class PlaySweepTests(unittest.TestCase):
         self.assertEqual({item['delivery_status'] for item in state['attempts']}, {3})
         self.assertEqual({item['error'] for item in state['attempts']},
                          {'GooglePlayAnonymousAppNotPurchased'})
-        self.assertEqual(state['failed_total'], 2)
+        self.assertEqual(state['failed_total'], 0)
+        self.assertEqual(state['unavailable_total'], 2)
         self.assertEqual(state['pending_total'], 2)
+        self.assertEqual(state['archived_total'], 0)
+        self.assertTrue(all(item['next_attempt_at'] == (self.clock.current+timedelta(days=7)).isoformat()
+                            for item in state['attempts']))
+        self.clock.current += timedelta(days=1)
+        self.run_sweep(Mock(side_effect=AssertionError('negative delivery is not due')))
+
+    def test_wrong_version_is_unavailable_but_the_offered_version_remains_a_lead(self):
+        def mismatch(command, **kwargs):
+            Path(command[command.index('--result')+1]).write_text(json.dumps({'errors': [{
+                'error': 'GooglePlayVersionMismatch: requested 123, returned 999',
+                'observed_version_code': '999'}]}))
+            return types.SimpleNamespace(returncode=1, stdout='redacted')
+        self.run_sweep(mismatch)
+        state = json.loads(self.ledger.read_text())
+        self.assertEqual(state['unavailable_total'], 2)
+        self.assertEqual(state['archived_total'], 0)
+        self.assertEqual({item['version_selector'] for item in state['pending_selectors']}, {'123', '999'})
+        self.assertTrue(all(item['next_attempt_at'] == (self.clock.current+timedelta(days=7)).isoformat()
+                            for item in state['attempts']))
 
     def test_long_cooldown_survives_worker_exit_and_blocks_other_profile_requests(self):
         def throttled(*args):

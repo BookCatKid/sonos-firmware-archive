@@ -204,6 +204,7 @@ def main() -> int:
                      pending_selectors=pending, attempt_total=len(attempts),
                      archived_total=sum(row['status'] == 'archived' for row in attempts),
                      failed_total=sum(row['status'] == 'failed' for row in attempts),
+                     unavailable_total=sum(row['status'] == 'unavailable' for row in attempts),
                      discovery_errors=errors, pending_total=len(pending),
                      status='partial' if errors or pending or state.get('sdk_index', {}).get('error') or
                          any(row.get('error') for row in discovery.values()) else 'ok')
@@ -375,11 +376,17 @@ def main() -> int:
                                     '--variant', job['variant']]
                 completed = run_acquisition(command, cwd=ROOT)
                 result = json.loads(result_path.read_text()) if result_path.exists() else {}
-                record = {**job, **retry.checkpoint(attempted.get(key), success=completed.returncode == 0),
+                source_errors = result.get('errors', [])
+                unavailable = (args.source == 'google-play-direct' and completed.returncode != 0
+                    and bool(source_errors) and all(
+                        error.get('delivery_status') in {2, 3, 7, 9} or error.get('observed_version_code')
+                        for error in source_errors))
+                record = {**job, **retry.checkpoint(attempted.get(key), success=completed.returncode == 0,
+                                                   negative=unavailable),
                           'checked': datetime.now(timezone.utc).isoformat(),
                           'exit_code': completed.returncode,
-                          'status': 'archived' if completed.returncode == 0 else 'failed'}
-                source_errors = result.get('errors', [])
+                          'status': 'archived' if completed.returncode == 0 else
+                                    'unavailable' if unavailable else 'failed'}
                 if args.source == 'google-play-direct':
                     for error in source_errors:
                         offered = error.get('observed_version_code')
