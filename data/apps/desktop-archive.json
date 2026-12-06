@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-06T23:08:59.751547+00:00",
+  "updated": "2026-12-06T23:10:42.258936+00:00",
   "discovery": "data/apps/desktop-history-index.json",
   "artifact_total": 253,
   "artifacts": [
@@ -283,6 +283,19 @@
           "content_length": 12192408,
           "etag": "\"39d8fc77611feaa32e4ba0af5a87e631-2\""
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:37f8784952952b1611d49517639dc8781d446992b71d7e7cb4bfe39675393bed",
+          "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController42.dmg",
+          "expected_sha256": "91c4d7568e34c74406efdd7ed9678a83cded4e61b61fb657242fe53fc492bc9d",
+          "version": "4.2",
+          "family": "legacy",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:40184ad948cb6b09dc6e3c28b4edd424674e9473:Casks/sonos.rb"
+          ]
+        }
       ]
     },
     {
@@ -391,6 +404,19 @@
           "wayback_timestamp": "20140421095911",
           "wayback_digest": "4RXTFTTK3KVKMJQIUV57DR4TVY4YQXMD"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:efb452d700d9142923e1170b940d8a4ca7619c87c0d0a3c0b7d62880c59a39c0",
+          "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController43.dmg",
+          "expected_sha256": "4e8027da6efa047fefd39b234f9917503b0bd994093775da6f08ce9cf6faef4a",
+          "version": "4.3",
+          "family": "legacy",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:07d631af5e7d1a5e170ca0307a600cab3f334ca5:Casks/sonos.rb"
+          ]
+        }
       ]
     },
     {
@@ -481,6 +507,20 @@
           "http_status": 200,
           "content_length": 11506959,
           "etag": "\"90a86076ed185632440178eb23f6aab6-2\""
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:8eeb34baced86f850c51e2079cbdc341adea51e4658530ab115930d4d339850b",
+          "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController50.dmg",
+          "expected_sha256": "cd38c3247f16580d2af3d2cb5a9a96ea3652e910bae4526957c05f4d7a9a62e2",
+          "version": "5.0",
+          "family": "legacy",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:5db3aa677117e29d3a09d0259213255b57f89772:Casks/sonos.rb",
+            "homebrew-history:60a3d827154b8b564f086b505b34f05bfb99340a:Casks/sonos.rb"
+          ]
         }
       ]
     },
@@ -574,6 +614,21 @@
           "http_status": 200,
           "content_length": 12215665,
           "etag": "\"62f31a2636fd7a753ba17c909e2e14df-2\""
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:5fdb8939c5b623d017c863a839f5087bd4ed5a61ed32dd2718622aae1f787548",
+          "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController51.dmg",
+          "expected_sha256": "8a54102eb13879bd361624fa013279aecd27888b9575e19d60985dd029635d8a",
+          "version": "5.1",
+          "family": "legacy",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:898d954bededff33cdfa7a9846f51c8d7fd97d2b:Casks/sonos.rb",
+            "homebrew-history:ae9793b963a81ebd8552967dce3e08e9cb72c740:Casks/sonos.rb",
+            "homebrew-history:9a02a7e0fa4157a71c9c240c368175523d72ca36:Casks/sonos.rb"
+          ]
         }
       ]
     },
@@ -3737,6 +3792,22 @@
           },
           "wayback_timestamp": "20250813211052",
           "wayback_digest": "YI25O63W3NGZXKPJ4YGFM63JDF2DXSL2"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:c3d090aac9bb209370dcf98043d0e0a80d149eaf1235e02ce008c20336f7a1d4",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController111.exe",
+          "expected_sha256": "62ff280cacde781211d9723c2a7bf9c1858678ae1ae648c2c576107d267eb3a9",
+          "version": "11.1",
+          "family": "legacy",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/11.1/Sonos.Controller.installer.yaml:4bab5565b35c886fe8703f53979fe40d64cdf213",
+            "winget-history:manifests/s/Sonos/Controller/11.1/Sonos.Controller.yaml:4f091720befc5da68fade595944adfa39a9157ba",
+            "winget-history:manifests/Sonos/Controller/11.1.yaml:ffe9528588328fb523c61fc01e19f5ae20d2d46a",
+            "winget:Controller/11.1:4bab5565b35c886fe8703f53979fe40d64cdf213"
+          ]
         }
       ]
     },
@@ -6962,7 +7033,22 @@
           "plist_sha256": "4773ee372c5dd5c6b0d8989339e7b7411fef27df5588c04aace5a592dfe7a02c"
         }
       },
-      "inspection_revision": "desktop-metadata-5"
+      "inspection_revision": "desktop-metadata-5",
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:e2b987401b4930873f07d412c91a785247fba9cdaf718daaea3417918aa8320c",
+          "url": "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg",
+          "expected_sha256": "e65db06684aab6cd70d1b638ebcc28ba04dedd24e63802775543ed680377da19",
+          "version": "57.21-50280",
+          "family": "s1",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:1057c8e9cbb533e03cb28953c396189c30481c7b:Casks/s/sonos-s1-controller.rb",
+            "homebrew-history:831af44bebe5c06bfc5023e609cf3c0513ee9826:Casks/s/sonos-s1-controller.rb",
+            "homebrew-history:fb50a1d5174b3c44c18651d96437be100592f59e:Casks/s/sonos-s1-controller.rb"
+          ]
+        }
+      ]
     },
     {
       "family": "s1",
@@ -7179,7 +7265,22 @@
           "plist_sha256": "672af75059c6213e01809b04c2159eb03cb7ef4699dec41f2a157a55e7ddd17e"
         }
       },
-      "inspection_revision": "desktop-metadata-5"
+      "inspection_revision": "desktop-metadata-5",
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:4459c4ca52045d74d356e1d573e095dd7e5063454299f2959bffca9a98847dc9",
+          "url": "https://update-software.sonos.com/software/72ynP0v9lu/Sonos_57.22-59130.dmg",
+          "expected_sha256": "18d8e7f79db9ab0951846d8f1c94d4a92cf3e6426f94dc7ee40a552a349f8443",
+          "version": "57.22-59130",
+          "family": "s1",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:d2031840358b5dcee7ae99dcc4e1a7cc7061c609:Casks/s/sonos-s1-controller.rb",
+            "homebrew-history:d0edd5008fb5179ead428ee4bb47c1927cca384b:Casks/s/sonos-s1-controller.rb",
+            "homebrew-history:b2e7ad4eda252310e5a7f2d324c556d597dfb2fc:Casks/s/sonos-s1-controller.rb"
+          ]
+        }
+      ]
     },
     {
       "family": "s1",
@@ -7400,6 +7501,19 @@
           "wayback_timestamp": "20250818090132",
           "wayback_digest": "TKF2VLL7WNL66FTOYJS7XPBGCCEOLNRL"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:c8f9fed1bd908811942773fbcda29c085cc1cbb5496be3b619c8937fed885634",
+          "url": "https://update-software.sonos.com/software/yNhAXS5QQR/Sonos_57.22-67080.dmg",
+          "expected_sha256": "7bbcb1bb2c6f6b147e916c72858955c3b055595dc81b02b05d8ede9c1a47cf21",
+          "version": "57.22-67080",
+          "family": "s1",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:807ad67ca5e7ed16c4146106cb522122e6a1a45d:Casks/s/sonos-s1-controller.rb"
+          ]
+        }
       ]
     },
     {
@@ -7562,6 +7676,19 @@
           },
           "wayback_timestamp": "20251209161922",
           "wayback_digest": "NDSTMT7JHMYO6LKCR2PFMRSGUC63PQEO"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:11a400dd4813c0579d5193da735e868897761a382f2e685b18d94088455136d7",
+          "url": "https://update-software.sonos.com/software/mEHO1buPlR/Sonos_57.22-71190.dmg",
+          "expected_sha256": "5793fddf23276cb8930396001f37fbaf5624222e3f3cd914204bcebb49855b2c",
+          "version": "57.22-71190",
+          "family": "s1",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:b25118597f75133febcbf0cd1bd7a279237c6363:Casks/s/sonos-s1-controller.rb"
+          ]
         }
       ]
     },
@@ -7758,6 +7885,20 @@
           "http_status": 200,
           "content_length": 49054481,
           "etag": "\"96ec24880ad319ac1cc464ee15aca06d-6\""
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:2a2f7727739c5abae98273fc33ab902188594ae65368d3b27744a46ae37084ab",
+          "url": "https://update-software.sonos.com/software/DILU1Q33hC/Sonos_57.23-74170.dmg",
+          "expected_sha256": "3f3495441881b7767d1724aeabed595aa053cdf4780b156dbece56943f023377",
+          "version": "57.23-74170",
+          "family": "s1",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:4a8173137a60a3a3bcab04ec58056e6ea878605c:Casks/s/sonos-s1-controller.rb",
+            "homebrew-history:6772780335c7a23c07d0b740a4271d11fdf535cc:Casks/s/sonos-s1-controller.rb"
+          ]
         }
       ]
     },
@@ -8714,6 +8855,22 @@
           "content_length": 39244856,
           "etag": "\"f1c0e5f80030be72b6bbcfce7d568148-5\""
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:20a5cb91af996b7b181a9bd9aab99439b991e5fdf4b0016b15bfe710363cd083",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController112.exe",
+          "expected_sha256": "0662d22698d1b798e3a817960b45bf614160518ef59c958efa2272cf4583611c",
+          "version": "11.2",
+          "family": "s1",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/S1Controller/11.2/Sonos.S1Controller.installer.yaml:6cf8c99d0498190e002b21f40c09eba8b380f52b",
+            "winget-history:manifests/s/Sonos/S1Controller/11.2/Sonos.S1Controller.yaml:a202656a0c75366e762689d7470b3eb8096643f7",
+            "winget-history:manifests/Sonos/S1Controller/11.2.yaml:214b4cde8892709d03169d022ae6ca925835ea2e",
+            "winget:S1Controller/11.2:6cf8c99d0498190e002b21f40c09eba8b380f52b"
+          ]
+        }
       ]
     },
     {
@@ -8920,6 +9077,22 @@
           "content_length": 38115264,
           "etag": "\"f4a74529470131d2484612ef5d31e98e-5\""
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:90a3e51103a6e959204acd24a8711e7beda3c1c0724653c8f2cde4c29b17bbb0",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1122.exe",
+          "expected_sha256": "a748b16cb43eb3c64435816f24b6dc3819ce062abf5dbd841ed132733d4b8090",
+          "version": "11.2.2",
+          "family": "s1",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/S1Controller/11.2.2/Sonos.S1Controller.installer.yaml:4c7f200ca418f147d12522e7f7e56ce8c5ec14c8",
+            "winget-history:manifests/s/Sonos/S1Controller/11.2.2/Sonos.S1Controller.yaml:21c15a99abda08317a5bfe805ee6b94cf4173ec9",
+            "winget-history:manifests/Sonos/S1Controller/11.2.2.yaml:302f08fdea523e26ebadcf9c5fc82fd4122db5cf",
+            "winget:S1Controller/11.2.2:4c7f200ca418f147d12522e7f7e56ce8c5ec14c8"
+          ]
+        }
       ]
     },
     {
@@ -9085,6 +9258,22 @@
           },
           "wayback_timestamp": "20221213212321",
           "wayback_digest": "M5P4E3INISGQQSPKIOZ4GDCVX2TQJL7X"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:95319c0eac89ae4c08c0c4b5a57b7ac1e4bfff36e0171ea5df3e633352cc1d54",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1124.exe",
+          "expected_sha256": "5df497b809f69c437483b6291c3a1427bfd8898aaa77623396a95afaf8bd0a20",
+          "version": "11.2.4",
+          "family": "s1",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/S1Controller/11.2.4/Sonos.S1Controller.installer.yaml:023c16be3df33f6277101343634e253b160154d9",
+            "winget-history:manifests/s/Sonos/S1Controller/11.2.4/Sonos.S1Controller.yaml:3303c270a3eb182fe2f1625ab24d2017ec9ed5c4",
+            "winget-history:manifests/Sonos/S1Controller/11.2.4.yaml:6ff5b1ffaf3989e29a792380b458455109d14f91",
+            "winget:S1Controller/11.2.4:023c16be3df33f6277101343634e253b160154d9"
+          ]
         }
       ]
     },
@@ -9330,6 +9519,22 @@
           "http_status": 200,
           "content_length": 38302000,
           "etag": "\"78cfb275cb02755d4423926375d868f3-5\""
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:73ee3c74f0d7a32519eff6bc57eecaae4972fcada0b7497dc31d729398669daf",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1126.exe",
+          "expected_sha256": "614ca005275ca9893bc6f7dc769b48457068721ab2e952adeb1abc94fc3e48f5",
+          "version": "11.2.6",
+          "family": "s1",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/S1Controller/11.2.6/Sonos.S1Controller.installer.yaml:b7adee70dd9972acf71e9235b40999c3e636a778",
+            "winget-history:manifests/s/Sonos/S1Controller/11.2.6/Sonos.S1Controller.yaml:69329b013d3c114fe9e9e25b5e63051932858e34",
+            "winget-history:manifests/Sonos/S1Controller/11.2.6.yaml:52b884fed23da185e1b304bc9e6313ca1ef9ae4e",
+            "winget:S1Controller/11.2.6:b7adee70dd9972acf71e9235b40999c3e636a778"
+          ]
         }
       ]
     },
@@ -9938,6 +10143,20 @@
           "wayback_timestamp": "20251127122607",
           "wayback_digest": "WIWVFEUOEZCCVA7ZFCYOC2DJ7WVWDZPU"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:3c843c02b3f4626a7b601e5274d627db90c57a617c24e82d9babfd3015a4b03d",
+          "url": "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.exe",
+          "expected_sha256": "8f2bff45fed2e8ace52b029d5b9bac374c44b592d1afdc6fa1cef798830477e0",
+          "version": "57.21.50280",
+          "family": "s1",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/S1Controller/57.21.50280/Sonos.S1Controller.installer.yaml:a20f35c57d01c25e247594cc82f8520356551483",
+            "winget:S1Controller/57.21.50280:a20f35c57d01c25e247594cc82f8520356551483"
+          ]
+        }
       ]
     },
     {
@@ -10304,6 +10523,20 @@
           "content_length": 37953416,
           "etag": "\"b44cac9793ab1a1db6fffe70c9c3f587-5\""
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:10edd11877b1c99a5b34dfa42b18700dec726ceae7695a91c71582c46898c20a",
+          "url": "https://update-software.sonos.com/software/72ynP0v9lu/Sonos_57.22-59130.exe",
+          "expected_sha256": "dd26a2fd6cb3084ff3dcc90c7a37b179e43542ba4caeae2dc99b7820c5e98501",
+          "version": "57.22.59130",
+          "family": "s1",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/S1Controller/57.22.59130/Sonos.S1Controller.installer.yaml:509840f88a3d6fecd4e1a48d8d97c6f9292f3151",
+            "winget:S1Controller/57.22.59130:509840f88a3d6fecd4e1a48d8d97c6f9292f3151"
+          ]
+        }
       ]
     },
     {
@@ -10519,6 +10752,20 @@
           "content_length": 37954624,
           "etag": "\"35337c89ec8c055d3c49cdd06c4c7063-5\""
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:70be8fe689bff39e785372a159544bbca6787f8210c736e75cb100ca7ed1435a",
+          "url": "https://update-software.sonos.com/software/NUPz7mPXln/Sonos_57.22-68080.exe",
+          "expected_sha256": "8e5c5929b23acdf7ff63982f9e5a2b9508c8e513e7a2c6a07ad54919909bf30f",
+          "version": "57.22.68080",
+          "family": "s1",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/S1Controller/57.22.68080/Sonos.S1Controller.installer.yaml:19f0ef8ef1769b00efe3018bc5b04286aca6fd45",
+            "winget:S1Controller/57.22.68080:19f0ef8ef1769b00efe3018bc5b04286aca6fd45"
+          ]
+        }
       ]
     },
     {
@@ -10638,6 +10885,20 @@
           },
           "wayback_timestamp": "20260302162517",
           "wayback_digest": "DOOQM7Y5ZF5ZI6ZUO6CKWDMBKIJTZGZ6"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:709d4038aa1fcb4b08b78b8499245b7968686fa9a33436ba982c3001292bcb16",
+          "url": "https://update-software.sonos.com/software/mEHO1buPlR/Sonos_57.22-71190.exe",
+          "expected_sha256": "4dfe77785aa98f640430ddf9d4acd6766337bbbf95d65450265b420e72229c34",
+          "version": "57.22.71190",
+          "family": "s1",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/S1Controller/57.22.71190/Sonos.S1Controller.installer.yaml:1669216c7c00b6a49f27e37f0c2e69fa4e92caf2",
+            "winget:S1Controller/57.22.71190:1669216c7c00b6a49f27e37f0c2e69fa4e92caf2"
+          ]
         }
       ]
     },
@@ -10995,6 +11256,21 @@
           "wayback_timestamp": "20260324152647",
           "wayback_digest": "RKLEVQUBU436WLFSMUUWJMQ5K3WRCUJD"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:380a8637f386f053ee074bb935aada91175cfdb3439e3128e53e6bfe438609f7",
+          "url": "https://update-software.sonos.com/software/DILU1Q33hC/Sonos_57.23-74170.exe",
+          "expected_sha256": "3f055bfb194403890875a9d6042aafe708d81e0da9d54cd9ea698d81982569be",
+          "version": "57.23.74170",
+          "family": "s1",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/S1Controller/57.23.74170/Sonos.S1Controller.installer.yaml:7c1a695f313b91c78c8410f98abf449cb98143e3",
+            "winget-history:manifests/s/Sonos/S1Controller/57.23.74170/Sonos.S1Controller.installer.yaml:2c2814c69a5e70d4b6fcb09be9b8cd192f85ef7e",
+            "winget:S1Controller/57.23.74170:7c1a695f313b91c78c8410f98abf449cb98143e3"
+          ]
+        }
       ]
     },
     {
@@ -11200,6 +11476,20 @@
           "http_status": 200,
           "content_length": 37763680,
           "etag": "\"6edda7938d103cd5340596b71fb8fde6-5\""
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:4ffdc0fbc94d047c8dc69e4d429657743e236e64be5f626aca6c2b256c20731d",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController11213.exe",
+          "expected_sha256": "1d59d04d044fe7052db2b4d5f5b51a100bbe433b908b9111384d46ece7c8681e",
+          "version": "57.9.23010",
+          "family": "s1",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/S1Controller/57.9.23010/Sonos.S1Controller.installer.yaml:4ee26740087f3b43d1606533bd8bc648bd21953e",
+            "winget:S1Controller/57.9.23010:4ee26740087f3b43d1606533bd8bc648bd21953e"
+          ]
         }
       ]
     },
@@ -12298,6 +12588,17 @@
           "sources": [
             "homebrew-history:bfd5811327d8f30cd1ca5b875250c24be07a27cf:Casks/s/sonos.rb"
           ]
+        },
+        {
+          "acquisition_id": "package-metadata:f93a483b066f74a4a2649a7810943997aa30d0c39a8d6e947c9ca8b58174c4b5",
+          "url": "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg",
+          "expected_sha256": "cac8a5f9e13c2959bd2dff239a8576c40c2fb84afa7f412ac393dabf7b120461",
+          "version": "80.1-55014",
+          "family": "s2",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:9f94e0973d52ca78fe4f458bdc2ed2acd0a77567:Casks/s/sonos.rb"
+          ]
         }
       ]
     },
@@ -12449,6 +12750,19 @@
           "content_length": 63011869,
           "etag": "\"49ee4927e9005648b41848fa6cb858e9-8\""
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:f9f09996cd61022e8325cb58005ea20a0fb25cac2f884bb5712c61428b8d38ed",
+          "url": "https://update-software.sonos.com/software/R3MV5bKh64/Sonos_81.1-58074.dmg",
+          "expected_sha256": "9eac889a38810a321fcffc6c23b0481474b1480576e23bba5d01d026eac5f6d7",
+          "version": "81.1-58074",
+          "family": "s2",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:d81b6c2a4db8fd466dcc88e2515a4182b2cc8f81:Casks/s/sonos.rb"
+          ]
+        }
       ]
     },
     {
@@ -12527,6 +12841,19 @@
           "http_status": 200,
           "content_length": 63011642,
           "etag": "\"26cc2979eea506312017a9e08c1039fb-8\""
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:fcda1f59da14c3c0b075ff94bfd0f1e1e461068ee1d4bbf1983a29e361a0a0a6",
+          "url": "https://update-software.sonos.com/software/tNGSLOBaIg/Sonos_82.2-59204.dmg",
+          "expected_sha256": "ae795723d93e432557b42998e4f9db81067a4c8c8790fc9835769e19c1a86be0",
+          "version": "82.2-59204",
+          "family": "s2",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:ac0458add818d3a31334e68b165fd709666ead07:Casks/s/sonos.rb"
+          ]
         }
       ]
     },
@@ -12647,6 +12974,19 @@
           "wayback_timestamp": "20250127094054",
           "wayback_digest": "G2GG32IVIXKCU5FISXYA5I2FR7CCDZ3I"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:6092351bc3a7e72eba5140ec01959a0bfb03e4cda3f919c1094f922a931d42e8",
+          "url": "https://update-software.sonos.com/software/BMh6lQokUO/Sonos_82.3-60160.dmg",
+          "expected_sha256": "48465557d4432517c2dcb34ef7da2a1be45301173537a4dbf9240fe32243af3f",
+          "version": "82.3-60160",
+          "family": "s2",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:203bb45cec5360463bc40ee9f91290c840a69f72:Casks/s/sonos.rb"
+          ]
+        }
       ]
     },
     {
@@ -12751,6 +13091,20 @@
           "wayback_timestamp": "20250313005019",
           "wayback_digest": "JPXQ2IQFPNDP2ILHSPC3Z7WJZZMP3ZKH"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:88c77daeb179a70c4218c18588fda6a7d14822e80244bd1156f7a700114c398a",
+          "url": "https://update-software.sonos.com/software/m4BvN2Mx7s/Sonos_83.1-61210.dmg",
+          "expected_sha256": "659e02edf693b3191c25dad6a9c73b1654f38337b21cf707ef921c3bf6c9b6a4",
+          "version": "83.1-61210",
+          "family": "s2",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:f4c832d599c1a360bdf00a0fc157fa4a43b2e1c2:Casks/s/sonos.rb",
+            "homebrew-history:9482e54ede66c6cc977ede7066190cb51dde7761:Casks/s/sonos.rb"
+          ]
+        }
       ]
     },
     {
@@ -12852,6 +13206,19 @@
           "wayback_timestamp": "20250404143228",
           "wayback_digest": "WU24F4LK47KJC32HC32LAGBBAAJ5YJCO"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:b320c52b0d167002bdb09b561bedf2b6dab9a3e1cf61de58c56f644d8bf1fdbd",
+          "url": "https://update-software.sonos.com/software/20BaICzCKO/Sonos_84.1-63110.dmg",
+          "expected_sha256": "9cf3dc666edb0d7a4c30555170fb84727fbe62d82415bfd16e35379d38d73b50",
+          "version": "84.1-63110",
+          "family": "s2",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:20c7754666b5de6cd98d291946bd57fa78c3de5a:Casks/s/sonos.rb"
+          ]
+        }
       ]
     },
     {
@@ -12930,6 +13297,19 @@
           "http_status": 200,
           "content_length": 63014291,
           "etag": "\"35c25c8e07d87df871bb5ce9e0f7a713-8\""
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:370f6132f439d918295ee0495442fdbcf3e26acc8ec0fd01724d288e0e6928b4",
+          "url": "https://update-software.sonos.com/software/6aE5Z4LEEK/Sonos_85.0-64200.dmg",
+          "expected_sha256": "1b8322ddeb1240989594775f1944f72f5bf363495fa909f5cfb3cb34f885858c",
+          "version": "85.0-64200",
+          "family": "s2",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:9852867ed19f9a6379e02a03124186cfab5147a2:Casks/s/sonos.rb"
+          ]
         }
       ]
     },
@@ -13128,6 +13508,21 @@
           "wayback_timestamp": "20260526094100",
           "wayback_digest": "UNXHVVUOUNR3IYNPQCH26LNZUQU236WV"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:f2ce1d98a25e1d3a7fc2810eb8657abdd2d6b20dc5989dcf7516b82c0e31dc97",
+          "url": "https://update-software.sonos.com/software/ZethjbGivZ/Sonos_90.0-67171.dmg",
+          "expected_sha256": "248703bb6ec9ad4753363a6d3b7bd1145184af42d1e4ade62d213a4ffed21942",
+          "version": "90.0-67171",
+          "family": "s2",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:4a8173137a60a3a3bcab04ec58056e6ea878605c:Casks/s/sonos.rb",
+            "homebrew-history:5aaba4db37f38037b7df2174776b21c0a337f708:Casks/s/sonos.rb",
+            "homebrew-history:c6502e10bc6e9a3e9b3d4b8e0bc2a6af52b47c85:Casks/s/sonos.rb"
+          ]
+        }
       ]
     },
     {
@@ -13231,6 +13626,20 @@
           },
           "wayback_timestamp": "20260627013544",
           "wayback_digest": "LOPYLSKFFXPAE25XDJGN562GKNOC7KLP"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:290a66870b5af86461098f8b042beb1bfa7060b34c95ec13ee590798619bad15",
+          "url": "https://update-software.sonos.com/software/rT0797IawE/Sonos_90.0-77070.dmg",
+          "expected_sha256": "3a3cc74fa35e79e0499e67712ee70cc3eb51836d00970b2139cb131fc20b4cf1",
+          "version": "90.0-77070",
+          "family": "s2",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:dcbd49c015dd05fdf45758b875f57888eb82efe7:Casks/s/sonos.rb",
+            "homebrew-history:4a3dc508e03ee06dcdc012b81f72f6f7d6fcc6df:Casks/s/sonos.rb"
+          ]
         }
       ]
     },
@@ -13350,6 +13759,19 @@
           },
           "wayback_timestamp": "20260913184545",
           "wayback_digest": "H225RXKA4J7233LHIUIHWLMBKCI5A4QM"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:96dc901ee80b8fce30121bd41afb9c871f922e1efeacaa0398f10bbd288ccd2b",
+          "url": "https://update-software.sonos.com/software/HBVQeC4A1l/Sonos_90.0-79210.dmg",
+          "expected_sha256": "f088496273b6c524f3a59ec02453bad39236e5b0b5793068e1ef547f1f255272",
+          "version": "90.0-79210",
+          "family": "s2",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:df3dae8567bb4387cb884aad451b1d1f66912474:Casks/s/sonos.rb"
+          ]
         }
       ]
     },
@@ -13472,6 +13894,20 @@
           "http_status": 200,
           "content_length": 71830690,
           "etag": "\"a78fdb04b70e0dddf818b1779ae40397-9\""
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:9e1df2478c439eeb03c687eda0adeafb13141c2060e3e8b8bd74bd6822b616ed",
+          "url": "https://update-software.sonos.com/software/7GphjB3HVD/Sonos_90.0-81181.dmg",
+          "expected_sha256": "f4c49635cb06cf615c2b3bebd35fbf3e3abeb7a38dbc4c5519784070c0dcdc3b",
+          "version": "90.0-81181",
+          "family": "s2",
+          "platform": "macos",
+          "sources": [
+            "homebrew-history:0009fd084f132f970f160568ee6e0fe7918bd028:Casks/s/sonos.rb",
+            "homebrew-history:5c5c43f02c81978c7f02d4a3807a0b8b7ef5dab6:Casks/s/sonos.rb"
+          ]
         }
       ]
     },
@@ -14458,6 +14894,22 @@
           "wayback_timestamp": "20230617154236",
           "wayback_digest": "QZKKNIOZBQNA5EFO5JP7UIO7QX4SKQKQ"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:8f946bb1797d55ad438b7c719659e3b03d5fe3e3d5440b113cf920b9a1392654",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController120.exe",
+          "expected_sha256": "d557193e96e71d498ef408508846b8a5256816f10568fc642e8389fafc5b1a56",
+          "version": "12.0",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/12.0/Sonos.Controller.installer.yaml:8c1b10bb777b83c9fa97db2e2c67a90ecae05c75",
+            "winget-history:manifests/s/Sonos/Controller/12.0/Sonos.Controller.yaml:7ebdd9cdc2211ec7fec786bbbcf6e08fb31bffb5",
+            "winget-history:manifests/Sonos/Controller/12.0.yaml:1a73f809638cdc0ae0a46aa7c29414b170abe9e6",
+            "winget:Controller/12.0:8c1b10bb777b83c9fa97db2e2c67a90ecae05c75"
+          ]
+        }
       ]
     },
     {
@@ -14662,6 +15114,22 @@
           "wayback_timestamp": "20251127120336",
           "wayback_digest": "26UQ77Z3X2NKAHTKRQPL6WEGHPW2SPDV"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:34199248e097fecdbf50c24f4f062aafca1df1c3e701120e9ace9c64c5151e41",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1201.exe",
+          "expected_sha256": "2854e067218598198a8a099d484268f9f4c976d1e730220702863fca94582544",
+          "version": "12.0.1",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/12.0.1/Sonos.Controller.installer.yaml:b62bf2219acc2bc460e2721266ff17cef7acf200",
+            "winget-history:manifests/s/Sonos/Controller/12.0.1/Sonos.Controller.yaml:39409b50882e5efa1783bab2b2e064d3dcd5729e",
+            "winget-history:manifests/Sonos/Controller/12.0.1.yaml:e7ec7f087b15a2e2cb7ae8cc6be01665f7f75f29",
+            "winget:Controller/12.0.1:b62bf2219acc2bc460e2721266ff17cef7acf200"
+          ]
+        }
       ]
     },
     {
@@ -14811,6 +15279,22 @@
           },
           "wayback_timestamp": "20221213212319",
           "wayback_digest": "EAALRBLYQ2WQYX27Z5UNP3EEA5MO5BF3"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:04c1469eaad80d361dee47236d03583fe84ff4ef3bf8f368dd34677f4e4a27d2",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController121.exe",
+          "expected_sha256": "bbd3629ad1e13b4783af391b176014f163852385eda00b0356d02b4f30cbf171",
+          "version": "12.1",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/12.1/Sonos.Controller.installer.yaml:9470c4684bf85e3a724c39cc12be0191b60a8ac8",
+            "winget-history:manifests/s/Sonos/Controller/12.1/Sonos.Controller.yaml:d2cdd3812e372403ced18ce15f576fef9062209c",
+            "winget-history:manifests/Sonos/Controller/12.1.yaml:390b7312077d761d922ed91381e8d7cbdc9c63b2",
+            "winget:Controller/12.1:9470c4684bf85e3a724c39cc12be0191b60a8ac8"
+          ]
         }
       ]
     },
@@ -14979,6 +15463,22 @@
           },
           "wayback_timestamp": "20251127120405",
           "wayback_digest": "ET2MLJV63PB5BS7YV5BL6DVVSACILLE2"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:148fa2804533fad50768e3d5489de3667254c34045d0c8f3749fa9af2d325098",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1222.exe",
+          "expected_sha256": "047b9e93f24ccacecd8baf29931fcc177ee797e302e7a0b84fffb549800e9431",
+          "version": "12.2.2",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/12.2.2/Sonos.Controller.installer.yaml:570ab0dc20f17d097a0da23095c48a2c5c1066dd",
+            "winget-history:manifests/s/Sonos/Controller/12.2.2/Sonos.Controller.yaml:739d7261520763d72d6b861a3f16b7ef49e449da",
+            "winget-history:manifests/Sonos/Controller/12.2.2.yaml:526b516e3ff4e80a9b05899244ce71fc4de4d234",
+            "winget:Controller/12.2.2:570ab0dc20f17d097a0da23095c48a2c5c1066dd"
+          ]
         }
       ]
     },
@@ -15184,6 +15684,22 @@
           "wayback_timestamp": "20251127120534",
           "wayback_digest": "WTP67NGXMONWWDXZYF7TWYYNSUG6UO4M"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:6f099de3f9f7f179b1af6054f6ff180a5f1c97fdb9815391c3601d3a4de2ae98",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController130.exe",
+          "expected_sha256": "69890655251b1c3ac69696a02153162375e596e014ddb21fe28e0926b4490d80",
+          "version": "13.0.0",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/13.0.0/Sonos.Controller.installer.yaml:8a9fcd5f61e413f5197dd48d53b9b8e6c31c002a",
+            "winget-history:manifests/s/Sonos/Controller/13.0.0/Sonos.Controller.yaml:bd6755c5180aa9c7a717742c9a375d0f8b76a2d0",
+            "winget-history:manifests/Sonos/Controller/13.0.0.yaml:dab1eb2e7af1c816ba7d7caa141d09b7250c4920",
+            "winget:Controller/13.0.0:8a9fcd5f61e413f5197dd48d53b9b8e6c31c002a"
+          ]
+        }
       ]
     },
     {
@@ -15368,6 +15884,20 @@
           "wayback_timestamp": "20250807102802",
           "wayback_digest": "5EYC3VUOKP56ZV24UYTFRZYSLM2CBEOF"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:5159aff5f978e7f464c371387b5a18d85be8d33d56f8ba52f789220e5c7cf3e2",
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1341.exe",
+          "expected_sha256": "6f9ce7a3841725ebabb4adeea0be0fbc77c0ac4e78517f4e479662b71fa5aecd",
+          "version": "66.4.23300",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/66.4.23300/Sonos.Controller.installer.yaml:1d9690a5a2484c83399448aea4f3de276d045d36",
+            "winget:Controller/66.4.23300:1d9690a5a2484c83399448aea4f3de276d045d36"
+          ]
+        }
       ]
     },
     {
@@ -15542,6 +16072,20 @@
           "wayback_timestamp": "20251127120553",
           "wayback_digest": "2XSCK46CATMXLYUHPCXS7QAOD7GJPGCV"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:e0388c9b2bcb1b468e15be04361cf4a0f7d2fc368e699a3b8efd2c41ff63371c",
+          "url": "https://update-software.sonos.com/software/imaqiycw/Sonos_70.1-34112.exe",
+          "expected_sha256": "033f4bb13dfe2cccc6d8b00ed78ee6c24aa42649ca20de43698d243863f7eb2e",
+          "version": "70.1.34112",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/70.1.34112/Sonos.Controller.installer.yaml:53717c46400fe49705d4fb84b246fc1b140c878d",
+            "winget:Controller/70.1.34112:53717c46400fe49705d4fb84b246fc1b140c878d"
+          ]
+        }
       ]
     },
     {
@@ -15715,6 +16259,20 @@
           },
           "wayback_timestamp": "20251127044016",
           "wayback_digest": "TNTI667UUWMMKQDFFYKBGC4OXNIU2SWA"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:4166cede52ade37266c04cb785fe8a55db2c6d0dff2ab829e0bb8393264a0cf8",
+          "url": "https://update-software.sonos.com/software/epqbkaso/Sonos_70.3-35070.exe",
+          "expected_sha256": "92b51e70a449156e3195621c07dd1bbb0dd4fdc007cbc84ac4b73451f4cf66b9",
+          "version": "70.3.35070",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/70.3.35070/Sonos.Controller.installer.yaml:51153548738655ba1d865b81a31e20f786b90911",
+            "winget:Controller/70.3.35070:51153548738655ba1d865b81a31e20f786b90911"
+          ]
         }
       ]
     },
@@ -16153,6 +16711,20 @@
           "wayback_timestamp": "20251127120601",
           "wayback_digest": "62MYXXAMRWHJEA2UTZ6JV7WWHPRLGOIX"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:fd1e5debddea7aa5a8f6f28974a4cd001989a1913c11e5a58a2d7fb36ccb1071",
+          "url": "https://update-software.sonos.com/software/nAtvycichO/Sonos_79.0-52294.exe",
+          "expected_sha256": "540a642aca3f97b7ac70aa564217ff399b90487d3d907b5714c55449b6e78e2e",
+          "version": "79.0.52294",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/79.0.52294/Sonos.Controller.installer.yaml:e8c7f7c294dac25cd535307f99dcda8800795d45",
+            "winget:Controller/79.0.52294:e8c7f7c294dac25cd535307f99dcda8800795d45"
+          ]
+        }
       ]
     },
     {
@@ -16309,6 +16881,20 @@
           "wayback_timestamp": "20251127120625",
           "wayback_digest": "W74D5XHMQ6NGO5LABHP6FMESTNCADQBR"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:8277b00954b66882f1bf2426c0dc2be29900dbeca6255c9e110402a5cfe911cd",
+          "url": "https://update-software.sonos.com/software/6T0nrTOYJg/Sonos_79.1-53290.exe",
+          "expected_sha256": "8feed0243f49b3140e567e75f7fcf16f0e8297a0a5363dc263447848d40b8c37",
+          "version": "79.1.53290",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/79.1.53290/Sonos.Controller.installer.yaml:2f4e127b695d5ecbd5e5bb34dffc8aadd6312760",
+            "winget:Controller/79.1.53290:2f4e127b695d5ecbd5e5bb34dffc8aadd6312760"
+          ]
+        }
       ]
     },
     {
@@ -16463,6 +17049,20 @@
           "wayback_timestamp": "20251127044110",
           "wayback_digest": "4PHYWPFKDH4GE2A3LT3XZNJWIYD3AL56"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:1fc9926d71b40908ac2ee88d4cce743744aeb104da57197bd0c7b785754e3288",
+          "url": "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.exe",
+          "expected_sha256": "9f9385e54ef9eaf62044d10a2d4b4af129897565419810398cca1941a4fe69fb",
+          "version": "80.1.55014",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/80.1.55014/Sonos.Controller.installer.yaml:081d2c30969277b725268671fa4bfa7fce03c3c7",
+            "winget:Controller/80.1.55014:081d2c30969277b725268671fa4bfa7fce03c3c7"
+          ]
+        }
       ]
     },
     {
@@ -16582,6 +17182,20 @@
           },
           "wayback_timestamp": "20251127120641",
           "wayback_digest": "ERPUX4ND7HX5D3LWJNMC75IWTO5TBUVJ"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:3aac8545881dbc446456505a0523435b67d848e38c0a64b45820cd106394e97c",
+          "url": "https://update-software.sonos.com/software/R3MV5bKh64/Sonos_81.1-58074.exe",
+          "expected_sha256": "2777c625b27a7eb9f9b27a4f263e8d1da5e3eceb388d179bfcb4130330ca9e64",
+          "version": "81.1.58074",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/81.1.58074/Sonos.Controller.installer.yaml:2d780d96ad57600e38f223960a5344a91304893d",
+            "winget:Controller/81.1.58074:2d780d96ad57600e38f223960a5344a91304893d"
+          ]
         }
       ]
     },
@@ -16756,6 +17370,20 @@
           },
           "wayback_timestamp": "20251127120709",
           "wayback_digest": "OLTV36MDFK4EDTARA5VFVZDDV2ITTDXD"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:6dd34ccf0d7471e069378fe40162c09964643003265545599fb2bc12ae1fa953",
+          "url": "https://update-software.sonos.com/software/tNGSLOBaIg/Sonos_82.2-59204.exe",
+          "expected_sha256": "9a24ca3d0917f9d32e16ceb89558da1a80103cc27ff24fc1b3ad8779bd4f20dd",
+          "version": "82.2.59204",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/82.2.59204/Sonos.Controller.installer.yaml:ef632cb2d2c13442afb860b44a43117253608f9c",
+            "winget:Controller/82.2.59204:ef632cb2d2c13442afb860b44a43117253608f9c"
+          ]
         }
       ]
     },
@@ -16949,6 +17577,20 @@
           "wayback_timestamp": "20251127120741",
           "wayback_digest": "PUYQEBQG6ZLQXXKB5CKN4D7B2TXEAMOU"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:5308b1d4d23998f1f47a51cd0a5e58358c9e8cc902369872032d7acd8bdedf5e",
+          "url": "https://update-software.sonos.com/software/BMh6lQokUO/Sonos_82.3-60160.exe",
+          "expected_sha256": "ad0bbc069e992d0b36f3b01f97e84165253527414f88c98933e1c32d710dbbbd",
+          "version": "82.3.60160",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/82.3.60160/Sonos.Controller.installer.yaml:6853bcd1bc373445a0f87c0461bebd2ce185a61a",
+            "winget:Controller/82.3.60160:6853bcd1bc373445a0f87c0461bebd2ce185a61a"
+          ]
+        }
       ]
     },
     {
@@ -17106,6 +17748,21 @@
           },
           "wayback_timestamp": "20251127120802",
           "wayback_digest": "FWW7XQWUC6DAJC56QNL65KFUIHZD2IMN"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:580293d4dae11af846649a7c8ebdebe0592d4f7232f26782041210695ef2eb51",
+          "url": "https://update-software.sonos.com/software/m4BvN2Mx7s/Sonos_83.1-61210.exe",
+          "expected_sha256": "d3dcbfb41537ff8dd953430ea0d54dbce05167b67ff7d3c53a0db3d5ea273be1",
+          "version": "83.1.61210",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/83.1.61210/Sonos.Controller.installer.yaml:fb3344909b73f3ece979defce8db97af880a8e47",
+            "winget-history:manifests/s/Sonos/Controller/83.1.61130/Sonos.Controller.installer.yaml:4cdd79f0d7ebfaf6a2b92072b75422518c24a8f9",
+            "winget:Controller/83.1.61210:fb3344909b73f3ece979defce8db97af880a8e47"
+          ]
         }
       ]
     },
@@ -17281,6 +17938,20 @@
           "wayback_timestamp": "20251127120829",
           "wayback_digest": "OL3J7JGVXBV3D2UMCUKUF4L5QCQBONBL"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:f179f17fcb74288bca127e78e35edaa77c07e7daeb9e07bdd2ea4cd07cb118d7",
+          "url": "https://update-software.sonos.com/software/20BaICzCKO/Sonos_84.1-63110.exe",
+          "expected_sha256": "32cb1aa032ff288e98ed51b0f531efc3d9c0c5aa2a0626135a40ec69b7d0c362",
+          "version": "84.1.63110",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/84.1.63110/Sonos.Controller.installer.yaml:ef8f534352065861f3e3c34a3eb72f6f205d8e2f",
+            "winget:Controller/84.1.63110:ef8f534352065861f3e3c34a3eb72f6f205d8e2f"
+          ]
+        }
       ]
     },
     {
@@ -17455,6 +18126,20 @@
           "wayback_timestamp": "20251127044217",
           "wayback_digest": "GGJTDOXG5IIAO2ONMZV6FMU66C3XZUJ6"
         }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:b82827837c0c6cb739aa821edb4d4f5a6b5c411e5951f8db4fb4974421fba5ca",
+          "url": "https://update-software.sonos.com/software/6aE5Z4LEEK/Sonos_85.0-64200.exe",
+          "expected_sha256": "9ebae60536b74ed97066744bbd4eb75335cf28e498fd410c6f69a8174651d2cf",
+          "version": "85.0.64200",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/85.0.64200/Sonos.Controller.installer.yaml:46dbe12b2ebd6e592cc512a1b6dd28361fd14c0e",
+            "winget:Controller/85.0.64200:46dbe12b2ebd6e592cc512a1b6dd28361fd14c0e"
+          ]
+        }
       ]
     },
     {
@@ -17592,6 +18277,20 @@
           },
           "wayback_timestamp": "20250807102806",
           "wayback_digest": "TY6EA7LALBIO5AT7REVUF2IFO7JVRL5Q"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:71d3b64951fe0dc01b1ca0c4a1ad2f20a5c128ff30415e7ce87fea20ed0b6c41",
+          "url": "https://update-software.sonos.com/software/ZethjbGivZ/Sonos_90.0-67171.exe",
+          "expected_sha256": "c10067768acbd78eb022027a7f4096a6de551acfeb997c79d56cbf36cf94863e",
+          "version": "90.0.67171",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/90.0.67171/Sonos.Controller.installer.yaml:ae051a1ed6b4f15d2cc2120451ff5d6b90bf9237",
+            "winget:Controller/90.0.67171:ae051a1ed6b4f15d2cc2120451ff5d6b90bf9237"
+          ]
         }
       ]
     },
@@ -17732,6 +18431,21 @@
           },
           "wayback_timestamp": "20250823180736",
           "wayback_digest": "TTWT2ERAC2CGU5NMGIDQYKVSKLU62KAR"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:9c610c1102e9c9f77d98ea93e9113bcf02bf9f7ec4e3c0b7d543bdbe7717afaa",
+          "url": "https://update-software.sonos.com/software/Lp7WoQPkxr/Sonos_90.0-67300.exe",
+          "expected_sha256": "1a90fb565d9a2d077af52441d1f66312ca134a4732ad0c084587f72bdc4e14d0",
+          "version": "90.0.67300",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/90.0.67300/Sonos.Controller.installer.yaml:7643e05802bc4d537d65274144e174d6ca277c93",
+            "winget-history:manifests/s/Sonos/Controller/90.0.67300/Sonos.Controller.installer.yaml:e9fd474e7a0e515dc8985d715b915bea306239dd",
+            "winget:Controller/90.0.67300:7643e05802bc4d537d65274144e174d6ca277c93"
+          ]
         }
       ]
     },
@@ -17906,6 +18620,20 @@
           },
           "wayback_timestamp": "20260526094100",
           "wayback_digest": "2FAP54OTHBZHZGEMRI464P6SBVHQ7C3P"
+        }
+      ],
+      "metadata_assertions": [
+        {
+          "acquisition_id": "package-metadata:c7f7193090f184eedef01104ee1ba756fd579d121f7c7a7789fa7d3379a5a0f5",
+          "url": "https://update-software.sonos.com/software/y0RcLefNNu/Sonos_90.0-68190.exe",
+          "expected_sha256": "a5876796498a24241b5a4e94e5f9e3fe8dd50de79d573e9ca75bf25c9494768f",
+          "version": "90.0.68190",
+          "family": "s2",
+          "platform": "windows",
+          "sources": [
+            "winget-history:manifests/s/Sonos/Controller/90.0.68190/Sonos.Controller.installer.yaml:b570e0bd3238498d7ea655935d38f1655c4f152e",
+            "winget:Controller/90.0.68190:b570e0bd3238498d7ea655935d38f1655c4f152e"
+          ]
         }
       ]
     },
@@ -26110,9 +26838,9 @@
         "release_asset": "SonosDesktopController41--b5bbd072740dc04270204acd2ffbe82adb684a1aa1d1f909595d0956ed329aee.dmg"
       },
       "package-metadata:37f8784952952b1611d49517639dc8781d446992b71d7e7cb4bfe39675393bed": {
-        "checked_at": "2026-12-03T18:05:48.900431+00:00",
+        "checked_at": "2026-12-06T23:10:20.761426+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:05:48.900431+00:00",
+        "next_attempt_at": "2026-12-13T23:10:20.761426+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -26143,7 +26871,8 @@
           "content_length": 12192408,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "91c4d7568e34c74406efdd7ed9678a83cded4e61b61fb657242fe53fc492bc9d",
         "release_asset": "SonosDesktopController42--91c4d7568e34c74406efdd7ed9678a83cded4e61b61fb657242fe53fc492bc9d.dmg"
       },
@@ -26188,9 +26917,9 @@
         "release_asset": "SonosDesktopController42--91c4d7568e34c74406efdd7ed9678a83cded4e61b61fb657242fe53fc492bc9d.dmg"
       },
       "package-metadata:efb452d700d9142923e1170b940d8a4ca7619c87c0d0a3c0b7d62880c59a39c0": {
-        "checked_at": "2026-12-03T18:05:53.356165+00:00",
+        "checked_at": "2026-12-06T23:10:20.973650+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:05:53.356165+00:00",
+        "next_attempt_at": "2026-12-13T23:10:20.973650+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -26221,14 +26950,15 @@
           "content_length": 11249887,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "4e8027da6efa047fefd39b234f9917503b0bd994093775da6f08ce9cf6faef4a",
         "release_asset": "SonosDesktopController43--4e8027da6efa047fefd39b234f9917503b0bd994093775da6f08ce9cf6faef4a.dmg"
       },
       "package-metadata:8eeb34baced86f850c51e2079cbdc341adea51e4658530ab115930d4d339850b": {
-        "checked_at": "2026-12-03T18:05:55.179426+00:00",
+        "checked_at": "2026-12-06T23:10:21.309130+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:05:55.179426+00:00",
+        "next_attempt_at": "2026-12-13T23:10:21.309130+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -26260,14 +26990,15 @@
           "content_length": 11506959,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "cd38c3247f16580d2af3d2cb5a9a96ea3652e910bae4526957c05f4d7a9a62e2",
         "release_asset": "SonosDesktopController50--cd38c3247f16580d2af3d2cb5a9a96ea3652e910bae4526957c05f4d7a9a62e2.dmg"
       },
       "package-metadata:5fdb8939c5b623d017c863a839f5087bd4ed5a61ed32dd2718622aae1f787548": {
-        "checked_at": "2026-12-03T18:05:56.535561+00:00",
+        "checked_at": "2026-12-06T23:10:21.542052+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:05:56.535561+00:00",
+        "next_attempt_at": "2026-12-13T23:10:21.542052+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -26300,14 +27031,15 @@
           "content_length": 12215665,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "8a54102eb13879bd361624fa013279aecd27888b9575e19d60985dd029635d8a",
         "release_asset": "SonosDesktopController51--8a54102eb13879bd361624fa013279aecd27888b9575e19d60985dd029635d8a.dmg"
       },
       "package-metadata:c3d090aac9bb209370dcf98043d0e0a80d149eaf1235e02ce008c20336f7a1d4": {
-        "checked_at": "2026-12-03T18:05:57.454894+00:00",
+        "checked_at": "2026-12-06T23:10:22.074386+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:05:57.454894+00:00",
+        "next_attempt_at": "2026-12-13T23:10:22.074386+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -26341,7 +27073,8 @@
           "content_length": 39263320,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "62ff280cacde781211d9723c2a7bf9c1858678ae1ae648c2c576107d267eb3a9",
         "release_asset": "SonosDesktopController111--62ff280cacde.exe"
       },
@@ -26643,9 +27376,9 @@
         "release_asset": "57.19-46310-1-4--fab37ffd1c8a818375b476e398d8e46c7455b8c4fbf4c184a34de88ee2dd935e.dmg"
       },
       "package-metadata:e2b987401b4930873f07d412c91a785247fba9cdaf718daaea3417918aa8320c": {
-        "checked_at": "2026-12-03T18:06:04.463080+00:00",
+        "checked_at": "2026-12-06T23:10:22.557541+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:06:04.463080+00:00",
+        "next_attempt_at": "2026-12-13T23:10:22.557541+00:00",
         "candidate": {
           "family": "s1",
           "platform": "macos",
@@ -26678,10 +27411,10 @@
           "content_length": 49028536,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "e65db06684aab6cd70d1b638ebcc28ba04dedd24e63802775543ed680377da19",
-        "release_asset": "Sonos_57.21-50280--e65db06684aa.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_57.21-50280--e65db06684aa.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/57.22-59130-v11.15-72ynP0v9lu-GA-2/57.22-59130-1-4.dmg": {
         "checked_at": "2026-12-03T18:06:06.358794+00:00",
@@ -26717,9 +27450,9 @@
         "release_asset": "Sonos_57.22-59130--18d8e7f79db9.dmg"
       },
       "package-metadata:4459c4ca52045d74d356e1d573e095dd7e5063454299f2959bffca9a98847dc9": {
-        "checked_at": "2026-12-03T18:06:11.873721+00:00",
+        "checked_at": "2026-12-06T23:10:22.726966+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:06:11.873721+00:00",
+        "next_attempt_at": "2026-12-13T23:10:22.726966+00:00",
         "candidate": {
           "family": "s1",
           "platform": "macos",
@@ -26752,10 +27485,10 @@
           "content_length": 49055471,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "18d8e7f79db9ab0951846d8f1c94d4a92cf3e6426f94dc7ee40a552a349f8443",
-        "release_asset": "Sonos_57.22-59130--18d8e7f79db9.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_57.22-59130--18d8e7f79db9.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/57.22-65130-v11.15.3-2TxNp6BQia-SP-5/57.22-65130-1-4.dmg": {
         "checked_at": "2026-12-03T18:06:13.627919+00:00",
@@ -26824,9 +27557,9 @@
         "release_asset": "Sonos_57.22-67080--7bbcb1bb2c6f.dmg"
       },
       "package-metadata:c8f9fed1bd908811942773fbcda29c085cc1cbb5496be3b619c8937fed885634": {
-        "checked_at": "2026-12-03T18:06:14.528085+00:00",
+        "checked_at": "2026-12-06T23:10:22.937491+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:06:14.528085+00:00",
+        "next_attempt_at": "2026-12-13T23:10:22.937491+00:00",
         "candidate": {
           "family": "s1",
           "platform": "macos",
@@ -26857,10 +27590,10 @@
           "content_length": 49053384,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "7bbcb1bb2c6f6b147e916c72858955c3b055595dc81b02b05d8ede9c1a47cf21",
-        "release_asset": "Sonos_57.22-67080--7bbcb1bb2c6f.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_57.22-67080--7bbcb1bb2c6f.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/57.22-68080-v11.15.6-NUPz7mPXln-SP-8/57.22-68080-1-4.dmg": {
         "checked_at": "2026-12-03T18:06:16.109199+00:00",
@@ -26895,9 +27628,9 @@
         "release_asset": "57.22-68080-1-4--e5b4ac4aa2bada46cdb377a8c4fbb72bfa76f7666c92deb873dbe3c9388a35d2.dmg"
       },
       "package-metadata:11a400dd4813c0579d5193da735e868897761a382f2e685b18d94088455136d7": {
-        "checked_at": "2026-12-03T18:06:16.663153+00:00",
+        "checked_at": "2026-12-06T23:10:23.242445+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:06:16.663153+00:00",
+        "next_attempt_at": "2026-12-13T23:10:23.242445+00:00",
         "candidate": {
           "family": "s1",
           "platform": "macos",
@@ -26928,10 +27661,10 @@
           "content_length": 49054093,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "5793fddf23276cb8930396001f37fbaf5624222e3f3cd914204bcebb49855b2c",
-        "release_asset": "Sonos_57.22-71190--5793fddf2327.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_57.22-71190--5793fddf2327.dmg"
       },
       "https://update-software.sonos.com/software/NUPz7mPXln/Sonos_57.22-68080.dmg": {
         "checked_at": "2026-12-03T18:08:20.177804+00:00",
@@ -26997,9 +27730,9 @@
         "release_asset": "Sonos_57.23-74170--3f3495441881.dmg"
       },
       "package-metadata:2a2f7727739c5abae98273fc33ab902188594ae65368d3b27744a46ae37084ab": {
-        "checked_at": "2026-12-03T18:06:19.390691+00:00",
+        "checked_at": "2026-12-06T23:10:23.429790+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:06:19.390691+00:00",
+        "next_attempt_at": "2026-12-13T23:10:23.429790+00:00",
         "candidate": {
           "family": "s1",
           "platform": "macos",
@@ -27031,10 +27764,10 @@
           "content_length": 49054481,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "3f3495441881b7767d1724aeabed595aa053cdf4780b156dbece56943f023377",
-        "release_asset": "Sonos_57.23-74170--3f3495441881.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_57.23-74170--3f3495441881.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/57.23-80060-v11.16.2-9tmT45qD4t-SP-1/57.23-80060-1-4.dmg": {
         "checked_at": "2026-12-03T18:06:19.786211+00:00",
@@ -27169,9 +27902,9 @@
         "release_asset": "SonosDesktopController11213--9cdb5a758be0.dmg"
       },
       "package-metadata:20a5cb91af996b7b181a9bd9aab99439b991e5fdf4b0016b15bfe710363cd083": {
-        "checked_at": "2026-12-03T18:06:24.650132+00:00",
+        "checked_at": "2026-12-06T23:10:23.894955+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:06:24.650132+00:00",
+        "next_attempt_at": "2026-12-13T23:10:23.894955+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -27205,14 +27938,15 @@
           "content_length": 39244856,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "0662d22698d1b798e3a817960b45bf614160518ef59c958efa2272cf4583611c",
         "release_asset": "SonosDesktopController112--0662d22698d1.exe"
       },
       "package-metadata:90a3e51103a6e959204acd24a8711e7beda3c1c0724653c8f2cde4c29b17bbb0": {
-        "checked_at": "2026-12-03T18:06:25.011208+00:00",
+        "checked_at": "2026-12-06T23:10:24.372085+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:06:25.011208+00:00",
+        "next_attempt_at": "2026-12-13T23:10:24.372085+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -27246,14 +27980,15 @@
           "content_length": 38115264,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "a748b16cb43eb3c64435816f24b6dc3819ce062abf5dbd841ed132733d4b8090",
         "release_asset": "SonosDesktopController1122--a748b16cb43e.exe"
       },
       "package-metadata:95319c0eac89ae4c08c0c4b5a57b7ac1e4bfff36e0171ea5df3e633352cc1d54": {
-        "checked_at": "2026-12-03T18:06:25.956885+00:00",
+        "checked_at": "2026-12-06T23:10:24.547777+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:06:25.956885+00:00",
+        "next_attempt_at": "2026-12-13T23:10:24.547777+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -27287,14 +28022,15 @@
           "content_length": 38162208,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "5df497b809f69c437483b6291c3a1427bfd8898aaa77623396a95afaf8bd0a20",
         "release_asset": "SonosDesktopController1124--5df497b809f6.exe"
       },
       "package-metadata:73ee3c74f0d7a32519eff6bc57eecaae4972fcada0b7497dc31d729398669daf": {
-        "checked_at": "2026-12-03T18:06:27.183619+00:00",
+        "checked_at": "2026-12-06T23:10:24.727119+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:06:27.183619+00:00",
+        "next_attempt_at": "2026-12-13T23:10:24.727119+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -27328,7 +28064,8 @@
           "content_length": 38302000,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "614ca005275ca9893bc6f7dc769b48457068721ab2e952adeb1abc94fc3e48f5",
         "release_asset": "SonosDesktopController1126--614ca005275c.exe"
       },
@@ -27432,9 +28169,9 @@
         "release_asset": "57.19-46310-1-3--a66567aa4820d721e5bf89e20ad2b7c465a739943e063076bbf77cbfd6614848.exe"
       },
       "package-metadata:3c843c02b3f4626a7b601e5274d627db90c57a617c24e82d9babfd3015a4b03d": {
-        "checked_at": "2026-12-03T18:08:21.101126+00:00",
+        "checked_at": "2026-12-06T23:10:24.960021+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:08:21.101126+00:00",
+        "next_attempt_at": "2026-12-13T23:10:24.960021+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -27466,10 +28203,10 @@
           "content_length": 37953840,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "8f2bff45fed2e8ace52b029d5b9bac374c44b592d1afdc6fa1cef798830477e0",
-        "release_asset": "Sonos_57.21-50280--8f2bff45fed2.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_57.21-50280--8f2bff45fed2.exe"
       },
       "https://update-firmware.sonos.com/firmware/Prod/57.22-59130-v11.15-72ynP0v9lu-GA-2/57.22-59130-1-3.exe": {
         "checked_at": "2026-12-03T18:08:22.065733+00:00",
@@ -27603,9 +28340,9 @@
         "release_asset": "Sonos_57.22-68080--8e5c5929b23a.exe"
       },
       "package-metadata:10edd11877b1c99a5b34dfa42b18700dec726ceae7695a91c71582c46898c20a": {
-        "checked_at": "2026-12-03T18:08:28.250782+00:00",
+        "checked_at": "2026-12-06T23:10:25.321730+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:08:28.250782+00:00",
+        "next_attempt_at": "2026-12-13T23:10:25.321730+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -27637,15 +28374,15 @@
           "content_length": 37953416,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "dd26a2fd6cb3084ff3dcc90c7a37b179e43542ba4caeae2dc99b7820c5e98501",
-        "release_asset": "Sonos_57.22-59130--dd26a2fd6cb3.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_57.22-59130--dd26a2fd6cb3.exe"
       },
       "package-metadata:70be8fe689bff39e785372a159544bbca6787f8210c736e75cb100ca7ed1435a": {
-        "checked_at": "2026-12-03T18:08:29.252469+00:00",
+        "checked_at": "2026-12-06T23:10:25.537721+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:08:29.252469+00:00",
+        "next_attempt_at": "2026-12-13T23:10:25.537721+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -27677,15 +28414,15 @@
           "content_length": 37954624,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "8e5c5929b23acdf7ff63982f9e5a2b9508c8e513e7a2c6a07ad54919909bf30f",
-        "release_asset": "Sonos_57.22-68080--8e5c5929b23a.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_57.22-68080--8e5c5929b23a.exe"
       },
       "package-metadata:709d4038aa1fcb4b08b78b8499245b7968686fa9a33436ba982c3001292bcb16": {
-        "checked_at": "2026-12-03T18:08:30.333246+00:00",
+        "checked_at": "2026-12-06T23:10:25.735128+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:08:30.333246+00:00",
+        "next_attempt_at": "2026-12-13T23:10:25.735128+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -27717,10 +28454,10 @@
           "content_length": 37947768,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "4dfe77785aa98f640430ddf9d4acd6766337bbbf95d65450265b420e72229c34",
-        "release_asset": "Sonos_57.22-71190--4dfe77785aa9.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_57.22-71190--4dfe77785aa9.exe"
       },
       "https://update-firmware.sonos.com/firmware/Prod/57.23-74170-v11.16.1-DILU1Q33hC-GA-1/57.23-74170-1-3.exe": {
         "checked_at": "2026-12-03T18:08:31.451810+00:00",
@@ -27818,9 +28555,9 @@
         "release_asset": "Sonos_57.23-83121--907f218e537d.exe"
       },
       "package-metadata:380a8637f386f053ee074bb935aada91175cfdb3439e3128e53e6bfe438609f7": {
-        "checked_at": "2026-12-03T18:08:33.700174+00:00",
+        "checked_at": "2026-12-06T23:10:25.897104+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:08:33.700174+00:00",
+        "next_attempt_at": "2026-12-13T23:10:25.897104+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -27853,10 +28590,10 @@
           "content_length": 37946736,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "3f055bfb194403890875a9d6042aafe708d81e0da9d54cd9ea698d81982569be",
-        "release_asset": "Sonos_57.23-74170--3f055bfb1944.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_57.23-74170--3f055bfb1944.exe"
       },
       "package-metadata:854ea5eea32343eaaf1fafdba6324b4658a002a1a5a9d529f40c38cf638e9b57": {
         "checked_at": "2026-12-06T17:50:17.323913+00:00",
@@ -27965,9 +28702,9 @@
         "release_asset": "SonosDesktopController11213--1d59d04d044f.exe"
       },
       "package-metadata:4ffdc0fbc94d047c8dc69e4d429657743e236e64be5f626aca6c2b256c20731d": {
-        "checked_at": "2026-12-03T18:08:39.896343+00:00",
+        "checked_at": "2026-12-06T23:10:26.327012+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:08:39.896343+00:00",
+        "next_attempt_at": "2026-12-13T23:10:26.327012+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -27999,7 +28736,8 @@
           "content_length": 37763680,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "1d59d04d044fe7052db2b4d5f5b51a100bbe433b908b9111384d46ece7c8681e",
         "release_asset": "SonosDesktopController11213--1d59d04d044f.exe"
       },
@@ -28037,8 +28775,7 @@
           "content_length": 71829492,
           "http_status": 200
         },
-        "status": "failed",
-        "error": "installer SHA-256 does not match the discovery checksum"
+        "status": "awaiting-source"
       },
       "package-metadata:a7fbdbe5be36d378122f8e4d2fbb5a15a53fea4ca56c2d38d6d6edfbad96dfdb": {
         "checked_at": "2026-12-06T03:45:15.208682+00:00",
@@ -28113,8 +28850,7 @@
           "content_length": 71829492,
           "http_status": 200
         },
-        "status": "failed",
-        "error": "installer SHA-256 does not match the discovery checksum"
+        "status": "awaiting-source"
       },
       "package-metadata:b72650130ddce1694091e22b77f1315ee0bc94f2d3be8c20ce07f97d82a71a42": {
         "checked_at": "2026-12-06T20:54:02.482026+00:00",
@@ -28150,8 +28886,7 @@
           "content_length": 71829492,
           "http_status": 200
         },
-        "status": "failed",
-        "error": "installer SHA-256 does not match the discovery checksum"
+        "status": "awaiting-source"
       },
       "package-metadata:39d67e4c18b873a7021fb286280a8061e1788bdcafa10d7b41a1e314bab16e6a": {
         "checked_at": "2026-12-06T03:45:15.814585+00:00",
@@ -28266,8 +29001,7 @@
           "content_length": 71829492,
           "http_status": 200
         },
-        "status": "failed",
-        "error": "installer SHA-256 does not match the discovery checksum"
+        "status": "awaiting-source"
       },
       "package-metadata:b7ede2e9e901bbba458f7055415a00f8ac5471f944b2abaeb8a72892d56960bc": {
         "checked_at": "2026-12-06T20:54:03.559483+00:00",
@@ -28303,8 +29037,7 @@
           "content_length": 71829492,
           "http_status": 200
         },
-        "status": "failed",
-        "error": "installer SHA-256 does not match the discovery checksum"
+        "status": "awaiting-source"
       },
       "package-metadata:8e6cce194a8a9bf4bdde1548b6ce7d24fcf08c51b24d90b8cf26bcf8b147efe4": {
         "checked_at": "2026-12-06T20:54:04.245530+00:00",
@@ -28341,8 +29074,7 @@
           "content_length": 71829492,
           "http_status": 200
         },
-        "status": "failed",
-        "error": "installer SHA-256 does not match the discovery checksum"
+        "status": "awaiting-source"
       },
       "package-metadata:e80ccc272802290d191c529c1f85edfa54e86fb82604f049a63c5fd55f85d67e": {
         "checked_at": "2026-12-06T03:45:16.488651+00:00",
@@ -28579,9 +29311,9 @@
         "release_asset": "Sonos_80.1-55014--cac8a5f9e13c.dmg"
       },
       "package-metadata:f93a483b066f74a4a2649a7810943997aa30d0c39a8d6e947c9ca8b58174c4b5": {
-        "checked_at": "2026-12-03T18:09:20.598133+00:00",
+        "checked_at": "2026-12-06T23:10:26.836083+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:20.598133+00:00",
+        "next_attempt_at": "2026-12-13T23:10:26.836083+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -28612,15 +29344,15 @@
           "content_length": 63011667,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "cac8a5f9e13c2959bd2dff239a8576c40c2fb84afa7f412ac393dabf7b120461",
-        "release_asset": "Sonos_80.1-55014--cac8a5f9e13c.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_80.1-55014--cac8a5f9e13c.dmg"
       },
       "package-metadata:f9f09996cd61022e8325cb58005ea20a0fb25cac2f884bb5712c61428b8d38ed": {
-        "checked_at": "2026-12-03T18:09:21.789206+00:00",
+        "checked_at": "2026-12-06T23:10:27.067087+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:21.789206+00:00",
+        "next_attempt_at": "2026-12-13T23:10:27.067087+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -28651,15 +29383,15 @@
           "content_length": 63011869,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "9eac889a38810a321fcffc6c23b0481474b1480576e23bba5d01d026eac5f6d7",
-        "release_asset": "Sonos_81.1-58074--9eac889a3881.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_81.1-58074--9eac889a3881.dmg"
       },
       "package-metadata:fcda1f59da14c3c0b075ff94bfd0f1e1e461068ee1d4bbf1983a29e361a0a0a6": {
-        "checked_at": "2026-12-03T18:09:22.954245+00:00",
+        "checked_at": "2026-12-06T23:10:27.402705+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:22.954245+00:00",
+        "next_attempt_at": "2026-12-13T23:10:27.402705+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -28690,15 +29422,15 @@
           "content_length": 63011642,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "ae795723d93e432557b42998e4f9db81067a4c8c8790fc9835769e19c1a86be0",
-        "release_asset": "Sonos_82.2-59204--ae795723d93e.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_82.2-59204--ae795723d93e.dmg"
       },
       "package-metadata:6092351bc3a7e72eba5140ec01959a0bfb03e4cda3f919c1094f922a931d42e8": {
-        "checked_at": "2026-12-03T18:09:24.248525+00:00",
+        "checked_at": "2026-12-06T23:10:27.633781+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:24.248525+00:00",
+        "next_attempt_at": "2026-12-13T23:10:27.633781+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -28729,15 +29461,15 @@
           "content_length": 62982507,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "48465557d4432517c2dcb34ef7da2a1be45301173537a4dbf9240fe32243af3f",
-        "release_asset": "Sonos_82.3-60160--48465557d443.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_82.3-60160--48465557d443.dmg"
       },
       "package-metadata:88c77daeb179a70c4218c18588fda6a7d14822e80244bd1156f7a700114c398a": {
-        "checked_at": "2026-12-03T18:09:25.614342+00:00",
+        "checked_at": "2026-12-06T23:10:27.872529+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:25.614342+00:00",
+        "next_attempt_at": "2026-12-13T23:10:27.872529+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -28769,15 +29501,15 @@
           "content_length": 63012390,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "659e02edf693b3191c25dad6a9c73b1654f38337b21cf707ef921c3bf6c9b6a4",
-        "release_asset": "Sonos_83.1-61210--659e02edf693.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_83.1-61210--659e02edf693.dmg"
       },
       "package-metadata:b320c52b0d167002bdb09b561bedf2b6dab9a3e1cf61de58c56f644d8bf1fdbd": {
-        "checked_at": "2026-12-03T18:09:27.121448+00:00",
+        "checked_at": "2026-12-06T23:10:28.082160+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:27.121448+00:00",
+        "next_attempt_at": "2026-12-13T23:10:28.082160+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -28808,15 +29540,15 @@
           "content_length": 63011014,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "9cf3dc666edb0d7a4c30555170fb84727fbe62d82415bfd16e35379d38d73b50",
-        "release_asset": "Sonos_84.1-63110--9cf3dc666edb.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_84.1-63110--9cf3dc666edb.dmg"
       },
       "package-metadata:370f6132f439d918295ee0495442fdbcf3e26acc8ec0fd01724d288e0e6928b4": {
-        "checked_at": "2026-12-03T18:09:28.251295+00:00",
+        "checked_at": "2026-12-06T23:10:28.415666+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:28.251295+00:00",
+        "next_attempt_at": "2026-12-13T23:10:28.415666+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -28847,15 +29579,15 @@
           "content_length": 63014291,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "1b8322ddeb1240989594775f1944f72f5bf363495fa909f5cfb3cb34f885858c",
-        "release_asset": "Sonos_85.0-64200--1b8322ddeb12.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_85.0-64200--1b8322ddeb12.dmg"
       },
       "package-metadata:f2ce1d98a25e1d3a7fc2810eb8657abdd2d6b20dc5989dcf7516b82c0e31dc97": {
-        "checked_at": "2026-12-03T18:09:29.588402+00:00",
+        "checked_at": "2026-12-06T23:10:28.647465+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:29.588402+00:00",
+        "next_attempt_at": "2026-12-13T23:10:28.647465+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -28888,15 +29620,15 @@
           "content_length": 63021038,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "248703bb6ec9ad4753363a6d3b7bd1145184af42d1e4ade62d213a4ffed21942",
-        "release_asset": "Sonos_90.0-67171--248703bb6ec9.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_90.0-67171--248703bb6ec9.dmg"
       },
       "package-metadata:290a66870b5af86461098f8b042beb1bfa7060b34c95ec13ee590798619bad15": {
-        "checked_at": "2026-12-03T18:09:30.938249+00:00",
+        "checked_at": "2026-12-06T23:10:28.854489+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:30.938249+00:00",
+        "next_attempt_at": "2026-12-13T23:10:28.854489+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -28928,15 +29660,15 @@
           "content_length": 63196467,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "3a3cc74fa35e79e0499e67712ee70cc3eb51836d00970b2139cb131fc20b4cf1",
-        "release_asset": "Sonos_90.0-77070--3a3cc74fa35e.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_90.0-77070--3a3cc74fa35e.dmg"
       },
       "package-metadata:96dc901ee80b8fce30121bd41afb9c871f922e1efeacaa0398f10bbd288ccd2b": {
-        "checked_at": "2026-12-03T18:09:32.055137+00:00",
+        "checked_at": "2026-12-06T23:10:29.087473+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:32.055137+00:00",
+        "next_attempt_at": "2026-12-13T23:10:29.087473+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -28967,15 +29699,15 @@
           "content_length": 71832943,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "f088496273b6c524f3a59ec02453bad39236e5b0b5793068e1ef547f1f255272",
-        "release_asset": "Sonos_90.0-79210--f088496273b6.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_90.0-79210--f088496273b6.dmg"
       },
       "package-metadata:9e1df2478c439eeb03c687eda0adeafb13141c2060e3e8b8bd74bd6822b616ed": {
-        "checked_at": "2026-12-03T18:09:33.298633+00:00",
+        "checked_at": "2026-12-06T23:10:29.806920+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:33.298633+00:00",
+        "next_attempt_at": "2026-12-13T23:10:29.806920+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -29007,10 +29739,10 @@
           "content_length": 71830690,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "f4c49635cb06cf615c2b3bebd35fbf3e3abeb7a38dbc4c5519784070c0dcdc3b",
-        "release_asset": "Sonos_90.0-81181--f4c49635cb06.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_90.0-81181--f4c49635cb06.dmg"
       },
       "package-metadata:0551a46a3a19ec52e79d166cf19ae4d9d990b442241e727e73972251a320afa7": {
         "checked_at": "2026-12-06T17:50:12.843259+00:00",
@@ -29159,9 +29891,9 @@
         "release_asset": "controller_software_mac--20244698b45bb8cd14d2cd5ade4aa322ec518e77c2da23abd256c3a2dd9f7f3e"
       },
       "package-metadata:8f946bb1797d55ad438b7c719659e3b03d5fe3e3d5440b113cf920b9a1392654": {
-        "checked_at": "2026-12-03T18:09:36.360625+00:00",
+        "checked_at": "2026-12-06T23:10:30.566285+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:36.360625+00:00",
+        "next_attempt_at": "2026-12-13T23:10:30.566285+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29195,14 +29927,15 @@
           "content_length": 38365400,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "d557193e96e71d498ef408508846b8a5256816f10568fc642e8389fafc5b1a56",
         "release_asset": "SonosDesktopController120--d557193e96e7.exe"
       },
       "package-metadata:34199248e097fecdbf50c24f4f062aafca1df1c3e701120e9ace9c64c5151e41": {
-        "checked_at": "2026-12-03T18:09:37.349835+00:00",
+        "checked_at": "2026-12-06T23:10:31.353498+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:37.349835+00:00",
+        "next_attempt_at": "2026-12-13T23:10:31.353498+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29236,14 +29969,15 @@
           "content_length": 38368000,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "2854e067218598198a8a099d484268f9f4c976d1e730220702863fca94582544",
         "release_asset": "SonosDesktopController1201--2854e0672185.exe"
       },
       "package-metadata:04c1469eaad80d361dee47236d03583fe84ff4ef3bf8f368dd34677f4e4a27d2": {
-        "checked_at": "2026-12-03T18:09:38.349013+00:00",
+        "checked_at": "2026-12-06T23:10:32.118772+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:38.349013+00:00",
+        "next_attempt_at": "2026-12-13T23:10:32.118772+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29277,14 +30011,15 @@
           "content_length": 44067296,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "bbd3629ad1e13b4783af391b176014f163852385eda00b0356d02b4f30cbf171",
         "release_asset": "SonosDesktopController121--bbd3629ad1e1.exe"
       },
       "package-metadata:148fa2804533fad50768e3d5489de3667254c34045d0c8f3749fa9af2d325098": {
-        "checked_at": "2026-12-03T18:09:39.474684+00:00",
+        "checked_at": "2026-12-06T23:10:32.898781+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:39.474684+00:00",
+        "next_attempt_at": "2026-12-13T23:10:32.898781+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29318,14 +30053,15 @@
           "content_length": 44127416,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "047b9e93f24ccacecd8baf29931fcc177ee797e302e7a0b84fffb549800e9431",
         "release_asset": "SonosDesktopController1222--047b9e93f24c.exe"
       },
       "package-metadata:6f099de3f9f7f179b1af6054f6ff180a5f1c97fdb9815391c3601d3a4de2ae98": {
-        "checked_at": "2026-12-03T18:09:40.532406+00:00",
+        "checked_at": "2026-12-06T23:10:33.623804+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:40.532406+00:00",
+        "next_attempt_at": "2026-12-13T23:10:33.623804+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29359,14 +30095,15 @@
           "content_length": 47252112,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "69890655251b1c3ac69696a02153162375e596e014ddb21fe28e0926b4490d80",
         "release_asset": "SonosDesktopController130--69890655251b.exe"
       },
       "package-metadata:5159aff5f978e7f464c371387b5a18d85be8d33d56f8ba52f789220e5c7cf3e2": {
-        "checked_at": "2026-12-03T18:09:41.814303+00:00",
+        "checked_at": "2026-12-06T23:10:34.400253+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:41.814303+00:00",
+        "next_attempt_at": "2026-12-13T23:10:34.400253+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29398,14 +30135,15 @@
           "content_length": 52539320,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "6f9ce7a3841725ebabb4adeea0be0fbc77c0ac4e78517f4e479662b71fa5aecd",
         "release_asset": "SonosDesktopController1341--6f9ce7a38417.exe"
       },
       "package-metadata:e0388c9b2bcb1b468e15be04361cf4a0f7d2fc368e699a3b8efd2c41ff63371c": {
-        "checked_at": "2026-12-03T18:09:42.839624+00:00",
+        "checked_at": "2026-12-06T23:10:35.259197+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:42.839624+00:00",
+        "next_attempt_at": "2026-12-13T23:10:35.259197+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29437,15 +30175,15 @@
           "content_length": 56580528,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "033f4bb13dfe2cccc6d8b00ed78ee6c24aa42649ca20de43698d243863f7eb2e",
-        "release_asset": "Sonos_70.1-34112--033f4bb13dfe.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_70.1-34112--033f4bb13dfe.exe"
       },
       "package-metadata:4166cede52ade37266c04cb785fe8a55db2c6d0dff2ab829e0bb8393264a0cf8": {
-        "checked_at": "2026-12-03T18:09:43.865732+00:00",
+        "checked_at": "2026-12-06T23:10:36.107558+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:43.865732+00:00",
+        "next_attempt_at": "2026-12-13T23:10:36.107558+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29477,15 +30215,15 @@
           "content_length": 57199264,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "92b51e70a449156e3195621c07dd1bbb0dd4fdc007cbc84ac4b73451f4cf66b9",
-        "release_asset": "Sonos_70.3-35070--92b51e70a449.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_70.3-35070--92b51e70a449.exe"
       },
       "package-metadata:fd1e5debddea7aa5a8f6f28974a4cd001989a1913c11e5a58a2d7fb36ccb1071": {
-        "checked_at": "2026-12-03T18:09:45.099603+00:00",
+        "checked_at": "2026-12-06T23:10:36.814821+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:45.099603+00:00",
+        "next_attempt_at": "2026-12-13T23:10:36.814821+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29517,15 +30255,15 @@
           "content_length": 57494280,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "540a642aca3f97b7ac70aa564217ff399b90487d3d907b5714c55449b6e78e2e",
-        "release_asset": "Sonos_79.0-52294--540a642aca3f.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_79.0-52294--540a642aca3f.exe"
       },
       "package-metadata:8277b00954b66882f1bf2426c0dc2be29900dbeca6255c9e110402a5cfe911cd": {
-        "checked_at": "2026-12-03T18:09:46.315314+00:00",
+        "checked_at": "2026-12-06T23:10:37.541664+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:46.315314+00:00",
+        "next_attempt_at": "2026-12-13T23:10:37.541664+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29557,15 +30295,15 @@
           "content_length": 57518304,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "8feed0243f49b3140e567e75f7fcf16f0e8297a0a5363dc263447848d40b8c37",
-        "release_asset": "Sonos_79.1-53290--8feed0243f49.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_79.1-53290--8feed0243f49.exe"
       },
       "package-metadata:1fc9926d71b40908ac2ee88d4cce743744aeb104da57197bd0c7b785754e3288": {
-        "checked_at": "2026-12-03T18:09:47.417158+00:00",
+        "checked_at": "2026-12-06T23:10:38.420414+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:47.417158+00:00",
+        "next_attempt_at": "2026-12-13T23:10:38.420414+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29597,15 +30335,15 @@
           "content_length": 57526488,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "9f9385e54ef9eaf62044d10a2d4b4af129897565419810398cca1941a4fe69fb",
-        "release_asset": "Sonos_80.1-55014--9f9385e54ef9.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_80.1-55014--9f9385e54ef9.exe"
       },
       "package-metadata:3aac8545881dbc446456505a0523435b67d848e38c0a64b45820cd106394e97c": {
-        "checked_at": "2026-12-03T18:09:48.692514+00:00",
+        "checked_at": "2026-12-06T23:10:39.128855+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:48.692514+00:00",
+        "next_attempt_at": "2026-12-13T23:10:39.128855+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29637,15 +30375,15 @@
           "content_length": 57516040,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "2777c625b27a7eb9f9b27a4f263e8d1da5e3eceb388d179bfcb4130330ca9e64",
-        "release_asset": "Sonos_81.1-58074--2777c625b27a.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_81.1-58074--2777c625b27a.exe"
       },
       "package-metadata:6dd34ccf0d7471e069378fe40162c09964643003265545599fb2bc12ae1fa953": {
-        "checked_at": "2026-12-03T18:09:49.718002+00:00",
+        "checked_at": "2026-12-06T23:10:39.858613+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:49.718002+00:00",
+        "next_attempt_at": "2026-12-13T23:10:39.858613+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29677,15 +30415,15 @@
           "content_length": 57505120,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "9a24ca3d0917f9d32e16ceb89558da1a80103cc27ff24fc1b3ad8779bd4f20dd",
-        "release_asset": "Sonos_82.2-59204--9a24ca3d0917.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_82.2-59204--9a24ca3d0917.exe"
       },
       "package-metadata:5308b1d4d23998f1f47a51cd0a5e58358c9e8cc902369872032d7acd8bdedf5e": {
-        "checked_at": "2026-12-03T18:09:51.205369+00:00",
+        "checked_at": "2026-12-06T23:10:40.324484+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:51.205369+00:00",
+        "next_attempt_at": "2026-12-13T23:10:40.324484+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29717,15 +30455,15 @@
           "content_length": 57502960,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "ad0bbc069e992d0b36f3b01f97e84165253527414f88c98933e1c32d710dbbbd",
-        "release_asset": "Sonos_82.3-60160--ad0bbc069e99.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_82.3-60160--ad0bbc069e99.exe"
       },
       "package-metadata:580293d4dae11af846649a7c8ebdebe0592d4f7232f26782041210695ef2eb51": {
-        "checked_at": "2026-12-03T18:09:52.282323+00:00",
+        "checked_at": "2026-12-06T23:10:40.539294+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:52.282323+00:00",
+        "next_attempt_at": "2026-12-13T23:10:40.539294+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29758,15 +30496,15 @@
           "content_length": 57515136,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "d3dcbfb41537ff8dd953430ea0d54dbce05167b67ff7d3c53a0db3d5ea273be1",
-        "release_asset": "Sonos_83.1-61210--d3dcbfb41537.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_83.1-61210--d3dcbfb41537.exe"
       },
       "package-metadata:f179f17fcb74288bca127e78e35edaa77c07e7daeb9e07bdd2ea4cd07cb118d7": {
-        "checked_at": "2026-12-03T18:09:53.485321+00:00",
+        "checked_at": "2026-12-06T23:10:40.770005+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:53.485321+00:00",
+        "next_attempt_at": "2026-12-13T23:10:40.770005+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29798,15 +30536,15 @@
           "content_length": 57513552,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "32cb1aa032ff288e98ed51b0f531efc3d9c0c5aa2a0626135a40ec69b7d0c362",
-        "release_asset": "Sonos_84.1-63110--32cb1aa032ff.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_84.1-63110--32cb1aa032ff.exe"
       },
       "package-metadata:b82827837c0c6cb739aa821edb4d4f5a6b5c411e5951f8db4fb4974421fba5ca": {
-        "checked_at": "2026-12-03T18:09:56.612068+00:00",
+        "checked_at": "2026-12-06T23:10:40.982809+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:56.612068+00:00",
+        "next_attempt_at": "2026-12-13T23:10:40.982809+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29838,10 +30576,10 @@
           "content_length": 57513168,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "9ebae60536b74ed97066744bbd4eb75335cf28e498fd410c6f69a8174651d2cf",
-        "release_asset": "Sonos_85.0-64200--9ebae60536b7.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_85.0-64200--9ebae60536b7.exe"
       },
       "https://update-software.sonos.com/software/HBVQeC4A1l/Sonos_90.0-79210.exe": {
         "checked_at": "2026-12-03T18:09:56.877705+00:00",
@@ -29934,9 +30672,9 @@
         "http_status": 404
       },
       "package-metadata:71d3b64951fe0dc01b1ca0c4a1ad2f20a5c128ff30415e7ce87fea20ed0b6c41": {
-        "checked_at": "2026-12-03T18:09:59.527465+00:00",
+        "checked_at": "2026-12-06T23:10:41.303756+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:09:59.527465+00:00",
+        "next_attempt_at": "2026-12-13T23:10:41.303756+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -29968,15 +30706,15 @@
           "content_length": 57515008,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "c10067768acbd78eb022027a7f4096a6de551acfeb997c79d56cbf36cf94863e",
-        "release_asset": "Sonos_90.0-67171--c10067768acb.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_90.0-67171--c10067768acb.exe"
       },
       "package-metadata:9c610c1102e9c9f77d98ea93e9113bcf02bf9f7ec4e3c0b7d543bdbe7717afaa": {
-        "checked_at": "2026-12-03T18:10:00.521275+00:00",
+        "checked_at": "2026-12-06T23:10:41.515558+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:10:00.521275+00:00",
+        "next_attempt_at": "2026-12-13T23:10:41.515558+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -30009,15 +30747,15 @@
           "content_length": 57509160,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "1a90fb565d9a2d077af52441d1f66312ca134a4732ad0c084587f72bdc4e14d0",
-        "release_asset": "Sonos_90.0-67300--1a90fb565d9a.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_90.0-67300--1a90fb565d9a.exe"
       },
       "package-metadata:c7f7193090f184eedef01104ee1ba756fd579d121f7c7a7789fa7d3379a5a0f5": {
-        "checked_at": "2026-12-03T18:10:02.810295+00:00",
+        "checked_at": "2026-12-06T23:10:41.730615+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-10T18:10:02.810295+00:00",
+        "next_attempt_at": "2026-12-13T23:10:41.730615+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -30049,10 +30787,10 @@
           "content_length": 57528736,
           "http_status": 200
         },
-        "status": "preserved",
+        "status": "reconciled",
+        "verification_basis": "historical-checksum-and-verified-publication",
         "sha256": "a5876796498a24241b5a4e94e5f9e3fe8dd50de79d573e9ca75bf25c9494768f",
-        "release_asset": "Sonos_90.0-68190--a5876796498a.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "release_asset": "Sonos_90.0-68190--a5876796498a.exe"
       },
       "package-metadata:d2dded2d7775ea94bf763921eb11d92535f2a9816b948bac7d87ec22242586dc": {
         "checked_at": "2026-12-06T17:50:14.373746+00:00",
@@ -59810,8 +60548,7 @@
       "http_status": 200,
       "content_length": 71829492,
       "etag": "\"d1bb2835ae26035dafbabb4665a7bab4-5\"",
-      "reason": "installer SHA-256 does not match the discovery checksum",
-      "checked_at": "2026-12-06T20:54:01.381577+00:00"
+      "reason": "historical checksum awaits a version-specific source"
     },
     {
       "family": "s2",
@@ -59835,8 +60572,7 @@
       "http_status": 200,
       "content_length": 71829492,
       "etag": "\"d1bb2835ae26035dafbabb4665a7bab4-5\"",
-      "reason": "installer SHA-256 does not match the discovery checksum",
-      "checked_at": "2026-12-06T20:54:01.937250+00:00"
+      "reason": "historical checksum awaits a version-specific source"
     },
     {
       "family": "s2",
@@ -59860,8 +60596,7 @@
       "http_status": 200,
       "content_length": 71829492,
       "etag": "\"d1bb2835ae26035dafbabb4665a7bab4-5\"",
-      "reason": "installer SHA-256 does not match the discovery checksum",
-      "checked_at": "2026-12-06T20:54:02.482026+00:00"
+      "reason": "historical checksum awaits a version-specific source"
     },
     {
       "family": "s2",
@@ -59886,8 +60621,7 @@
       "http_status": 200,
       "content_length": 71829492,
       "etag": "\"d1bb2835ae26035dafbabb4665a7bab4-5\"",
-      "reason": "installer SHA-256 does not match the discovery checksum",
-      "checked_at": "2026-12-06T20:54:03.023629+00:00"
+      "reason": "historical checksum awaits a version-specific source"
     },
     {
       "family": "s2",
@@ -59911,8 +60645,7 @@
       "http_status": 200,
       "content_length": 71829492,
       "etag": "\"d1bb2835ae26035dafbabb4665a7bab4-5\"",
-      "reason": "installer SHA-256 does not match the discovery checksum",
-      "checked_at": "2026-12-06T20:54:03.559483+00:00"
+      "reason": "historical checksum awaits a version-specific source"
     },
     {
       "family": "s2",
@@ -59937,8 +60670,7 @@
       "http_status": 200,
       "content_length": 71829492,
       "etag": "\"d1bb2835ae26035dafbabb4665a7bab4-5\"",
-      "reason": "installer SHA-256 does not match the discovery checksum",
-      "checked_at": "2026-12-06T20:54:04.245530+00:00"
+      "reason": "historical checksum awaits a version-specific source"
     }
   ],
   "status": "partial",
@@ -59958,36 +60690,6 @@
         "phase": "desktop-metadata",
         "error": "installer disk image has no readable application plist"
       }
-    },
-    {
-      "url": "https://www.sonos.com/en/redir/controller_software_mac2",
-      "error": "installer SHA-256 does not match the discovery checksum",
-      "acquisition_id": "package-metadata:206a5ff40090766e84b93b636dbce386fc2522f5f54413633dbb077603fa4c33"
-    },
-    {
-      "url": "https://www.sonos.com/en/redir/controller_software_mac2",
-      "error": "installer SHA-256 does not match the discovery checksum",
-      "acquisition_id": "package-metadata:6d61fded33085efa33a8d033382479f0b339cfac11c57121c8f126ca49bc5c4f"
-    },
-    {
-      "url": "https://www.sonos.com/en/redir/controller_software_mac2",
-      "error": "installer SHA-256 does not match the discovery checksum",
-      "acquisition_id": "package-metadata:b72650130ddce1694091e22b77f1315ee0bc94f2d3be8c20ce07f97d82a71a42"
-    },
-    {
-      "url": "https://www.sonos.com/en/redir/controller_software_mac2",
-      "error": "installer SHA-256 does not match the discovery checksum",
-      "acquisition_id": "package-metadata:bc5edc5136599f95486d1c7b7e2e607cad6f044ee500337f3fa9742c892719a5"
-    },
-    {
-      "url": "https://www.sonos.com/en/redir/controller_software_mac2",
-      "error": "installer SHA-256 does not match the discovery checksum",
-      "acquisition_id": "package-metadata:b7ede2e9e901bbba458f7055415a00f8ac5471f944b2abaeb8a72892d56960bc"
-    },
-    {
-      "url": "https://www.sonos.com/en/redir/controller_software_mac2",
-      "error": "installer SHA-256 does not match the discovery checksum",
-      "acquisition_id": "package-metadata:8e6cce194a8a9bf4bdde1548b6ce7d24fcf08c51b24d90b8cf26bcf8b147efe4"
     },
     {
       "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController92.dmg",
