@@ -2,27 +2,25 @@
   "schema_version": 1,
   "target": "release-audit",
   "provider": "release-audit",
-  "status": "failed",
+  "status": "partial",
   "executed": true,
-  "started_at": "2026-12-05T20:00:30.760359+00:00",
+  "started_at": "2026-12-06T00:58:27.222078+00:00",
   "steps": [
     {
       "name": "audit_release_assets",
-      "status": "failed",
-      "exit_code": 1,
-      "output_tail": "gh: API rate limit exceeded for installation. If you reach out to GitHub Support for help, please include the request ID 7828:2E02A5:92EA23:19E3399:6B146D60 and timestamp 2026-12-05 20:00:32 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)\nTraceback (most recent call last):\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/archive/audit_release_assets.py\", line 360, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/archive/audit_release_assets.py\", line 279, in main\n    release_total, actual = github_assets(repository)\n                            ~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/archive/audit_release_assets.py\", line 231, in github_assets\n    output = subprocess.check_output(\n        [\n    ...<6 lines>...\n        text=True,\n    )\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/subprocess.py\", line 473, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               **kwargs).stdout\n               ^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['gh', 'api', '--paginate', '--slurp', 'repos/BookCatKid/sonos-firmware-archive/releases?per_page=100']' returned non-zero exit status 1.\n",
-      "failure_kind": "exception",
-      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/archive/audit_release_assets.py', '--repo', 'BookCatKid/sonos-firmware-archive', '--output', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/data/platform/audits/release-assets.json', '--recover-documents')' returned non-zero exit status 1."
+      "status": "partial",
+      "exit_code": 0,
+      "output_tail": "releases=192 github=10657 recorded=10554 missing=0 mismatched=0 extras=103 duplicated=88 unexplained=15\n",
+      "source_status": "partial"
     }
   ],
-  "errors": [
+  "errors": [],
+  "pending": [
     {
       "step": "audit_release_assets",
-      "kind": "exception",
-      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/archive/audit_release_assets.py', '--repo', 'BookCatKid/sonos-firmware-archive', '--output', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/data/platform/audits/release-assets.json', '--recover-documents')' returned non-zero exit status 1."
+      "reason": "source reports incomplete work"
     }
   ],
-  "pending": [],
-  "finished_at": "2026-12-05T20:00:32.456660+00:00",
-  "next_due": "2026-12-05T21:00:32.456660+00:00"
+  "finished_at": "2026-12-06T01:01:53.917961+00:00",
+  "next_due": "2026-12-06T02:01:53.917961+00:00"
 }
