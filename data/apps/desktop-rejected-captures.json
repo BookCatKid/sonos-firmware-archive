@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "repository": "BookCatKid/sonos-firmware-archive",
+  "verified_at": "2026-12-06T23:57:15.925040+00:00",
+  "rejected_captures": [
+    {
+      "platform": "macos",
+      "version": "classic-103",
+      "published": false,
+      "status": "rejected-truncated",
+      "reason": "Capture is the exact prefix of the verified complete first-party installer.",
+      "formerly_published": {
+        "release_tag": "apps-legacy-macos",
+        "release_asset": "SonosDesktopController103--7149e5e40670ced619ad2c5fa51135ac9449a4786e43bf4eb405e16519272a92.dmg",
+        "sha256": "7149e5e40670ced619ad2c5fa51135ac9449a4786e43bf4eb405e16519272a92",
+        "bytes": 1048576,
+        "asset_id": 798926843,
+        "published": false
+      },
+      "fetched_from": "https://web.archive.org/web/20190717225623id_/https://update.sonos.com/software/mac/mdcr/SonosDesktopController103.dmg",
+      "captures": [
+        {
+          "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController103.dmg",
+          "family": "legacy",
+          "platform": "macos",
+          "version": "classic-103",
+          "sources": [
+            "public-archive-index"
+          ],
+          "acquisition_id": "wayback:5f1bb205e2c2b57e86d8263fa940116938e89280c7c1262f0908f28c4cac8861",
+          "archive_capture": {
+            "timestamp": "20190717225623",
+            "digest": "DADCJM25E2DOZHDSEMFB4PM2I4SPRDUK",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController103.dmg"
+          },
+          "wayback_timestamp": "20190717225623",
+          "wayback_digest": "DADCJM25E2DOZHDSEMFB4PM2I4SPRDUK"
+        }
+      ],
+      "verified_prefix": {
+        "source_url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController103.dmg",
+        "bytes": 1048576,
+        "sha256": "7149e5e40670ced619ad2c5fa51135ac9449a4786e43bf4eb405e16519272a92",
+        "content_range": "bytes 0-1048575/35825409"
+      },
+      "complete_installer": {
+        "release_tag": "apps-legacy-macos",
+        "release_asset": "SonosDesktopController103--8626e9a71ffa49719f18fec28171b52604d41342232bd47b96d783c714718265.dmg",
+        "sha256": "8626e9a71ffa49719f18fec28171b52604d41342232bd47b96d783c714718265",
+        "bytes": 35825409,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-macos/SonosDesktopController103--8626e9a71ffa49719f18fec28171b52604d41342232bd47b96d783c714718265.dmg"
+      }
+    },
+    {
+      "platform": "windows",
+      "version": "classic-103",
+      "published": false,
+      "status": "rejected-truncated",
+      "reason": "Capture is the exact prefix of the verified complete first-party installer.",
+      "formerly_published": {
+        "release_tag": "apps-legacy-windows",
+        "release_asset": "SonosDesktopController103--9a16277285a26ff3135f7946bc7aa00a0fa4a355ce92d08bd97897c7d382d150.exe",
+        "sha256": "9a16277285a26ff3135f7946bc7aa00a0fa4a355ce92d08bd97897c7d382d150",
+        "bytes": 1048576,
+        "asset_id": 799886949,
+        "published": false
+      },
+      "fetched_from": "https://web.archive.org/web/20190718001430id_/https://update.sonos.com/software/pc/dcr/SonosDesktopController103.exe",
+      "captures": [
+        {
+          "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController103.exe",
+          "family": "legacy",
+          "platform": "windows",
+          "version": "classic-103",
+          "sources": [
+            "public-archive-index"
+          ],
+          "acquisition_id": "wayback:6179b32af160cb32a65876414383fd1412fdafdacf47d1ad561493716436ce51",
+          "archive_capture": {
+            "timestamp": "20190718001430",
+            "digest": "G374XRSPEPG5ZLSZAHTRBSJW3NUALXYA",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController103.exe"
+          },
+          "wayback_timestamp": "20190718001430",
+          "wayback_digest": "G374XRSPEPG5ZLSZAHTRBSJW3NUALXYA"
+        }
+      ],
+      "verified_prefix": {
+        "source_url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController103.exe",
+        "bytes": 1048576,
+        "sha256": "9a16277285a26ff3135f7946bc7aa00a0fa4a355ce92d08bd97897c7d382d150",
+        "content_range": "bytes 0-1048575/27280952"
+      },
+      "complete_installer": {
+        "release_tag": "apps-legacy-windows",
+        "release_asset": "SonosDesktopController103--1b2a82efabff0060e42e386cdec4a17c46f2665da1b5bd4ac54e677dcfaf90bd.exe",
+        "sha256": "1b2a82efabff0060e42e386cdec4a17c46f2665da1b5bd4ac54e677dcfaf90bd",
+        "bytes": 27280952,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-windows/SonosDesktopController103--1b2a82efabff0060e42e386cdec4a17c46f2665da1b5bd4ac54e677dcfaf90bd.exe"
+      }
+    },
+    {
+      "platform": "macos",
+      "version": "57.21-50280",
+      "published": false,
+      "status": "rejected-truncated",
+      "reason": "Capture is the exact prefix of the verified complete first-party installer.",
+      "formerly_published": {
+        "release_tag": "apps-s1-macos",
+        "release_asset": "Sonos_57.21-50280--b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24.dmg",
+        "sha256": "b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24",
+        "bytes": 1048576,
+        "asset_id": 797495265,
+        "published": false
+      },
+      "fetched_from": "https://web.archive.org/web/20240909192642id_/https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg",
+      "captures": [
+        {
+          "url": "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg",
+          "family": "s1",
+          "platform": "macos",
+          "version": "57.21-50280",
+          "sources": [
+            "public-archive-index"
+          ],
+          "acquisition_id": "wayback:e35df3b547caa4bc9b8458a082c040c1f9b29a1aa984615a04ed519744e24fce",
+          "archive_capture": {
+            "timestamp": "20240412140841",
+            "digest": "PRCZADDNLMXGFDXGBRPTYKYKJ2T4OZ2A",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg"
+          },
+          "wayback_timestamp": "20240412140841",
+          "wayback_digest": "PRCZADDNLMXGFDXGBRPTYKYKJ2T4OZ2A"
+        },
+        {
+          "url": "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg",
+          "family": "s1",
+          "platform": "macos",
+          "version": "57.21-50280",
+          "sources": [
+            "public-archive-index"
+          ],
+          "acquisition_id": "wayback:be90a7ee3fb148285b0a26e763e26662dd13df63285ca856fb4a4bfddade00ec",
+          "archive_capture": {
+            "timestamp": "20240909192642",
+            "digest": "PRCZADDNLMXGFDXGBRPTYKYKJ2T4OZ2A",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg"
+          },
+          "wayback_timestamp": "20240909192642",
+          "wayback_digest": "PRCZADDNLMXGFDXGBRPTYKYKJ2T4OZ2A"
+        }
+      ],
+      "verified_prefix": {
+        "source_url": "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg",
+        "bytes": 1048576,
+        "sha256": "b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24",
+        "content_range": "bytes 0-1048575/49028536"
+      },
+      "complete_installer": {
+        "release_tag": "apps-s1-macos",
+        "release_asset": "Sonos_57.21-50280--e65db06684aa.dmg",
+        "sha256": "e65db06684aab6cd70d1b638ebcc28ba04dedd24e63802775543ed680377da19",
+        "bytes": 49028536,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-macos/Sonos_57.21-50280--e65db06684aa.dmg"
+      }
+    },
+    {
+      "platform": "macos",
+      "version": "classic-1123",
+      "published": false,
+      "status": "rejected-truncated",
+      "reason": "Capture is the exact prefix of the verified complete first-party installer.",
+      "formerly_published": {
+        "release_tag": "apps-s1-macos",
+        "release_asset": "SonosDesktopController1123--460fef4d3e3ffbbc6eb2baffcdf97bd5d58c1af3655ed7feeee3dfe98ff0013f.dmg",
+        "sha256": "460fef4d3e3ffbbc6eb2baffcdf97bd5d58c1af3655ed7feeee3dfe98ff0013f",
+        "bytes": 1048576,
+        "asset_id": 797565849,
+        "published": false
+      },
+      "fetched_from": "https://web.archive.org/web/20201021101939id_/https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1123.dmg",
+      "captures": [
+        {
+          "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1123.dmg",
+          "family": "s1",
+          "platform": "macos",
+          "version": "classic-1123",
+          "sources": [
+            "public-archive-index"
+          ],
+          "acquisition_id": "wayback:52327af10bde5a8cb4ba98c31b321a31cfce2884fcec57d8d88e69de0718c110",
+          "archive_capture": {
+            "timestamp": "20201021101939",
+            "digest": "NJVGXEZFH4YWBFUFHFWNETFUTR657I5X",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1123.dmg"
+          },
+          "wayback_timestamp": "20201021101939",
+          "wayback_digest": "NJVGXEZFH4YWBFUFHFWNETFUTR657I5X"
+        }
+      ],
+      "verified_prefix": {
+        "source_url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1123.dmg",
+        "bytes": 1048576,
+        "sha256": "460fef4d3e3ffbbc6eb2baffcdf97bd5d58c1af3655ed7feeee3dfe98ff0013f",
+        "content_range": "bytes 0-1048575/47406997"
+      },
+      "complete_installer": {
+        "release_tag": "apps-s1-macos",
+        "release_asset": "SonosDesktopController1123--5176892eff5a.dmg",
+        "sha256": "5176892eff5a52afe07a85a39d2b43438cf0c3b116b9e206e19d119d53ade901",
+        "bytes": 47406997,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-macos/SonosDesktopController1123--5176892eff5a.dmg"
+      }
+    },
+    {
+      "platform": "macos",
+      "version": "classic-1126",
+      "published": false,
+      "status": "rejected-truncated",
+      "reason": "Capture is the exact prefix of the verified complete first-party installer.",
+      "formerly_published": {
+        "release_tag": "apps-s1-macos",
+        "release_asset": "SonosDesktopController1126--0599bfab4ed53b42ec81e35dc03b4b8c36000cee29dd4a04d859791c018e4ce1.dmg",
+        "sha256": "0599bfab4ed53b42ec81e35dc03b4b8c36000cee29dd4a04d859791c018e4ce1",
+        "bytes": 1048576,
+        "asset_id": 797569697,
+        "published": false
+      },
+      "fetched_from": "https://web.archive.org/web/20210414180759id_/https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1126.dmg",
+      "captures": [
+        {
+          "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1126.dmg",
+          "family": "s1",
+          "platform": "macos",
+          "version": "classic-1126",
+          "sources": [
+            "public-archive-index"
+          ],
+          "acquisition_id": "wayback:440c04fff4070ff52a740290af5799670d91ddecbafb5cfd13bf75655e2d0bfd",
+          "archive_capture": {
+            "timestamp": "20210414180759",
+            "digest": "D24C55EFXMFF4VJVM3QWQS6TFONYIUYN",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1126.dmg"
+          },
+          "wayback_timestamp": "20210414180759",
+          "wayback_digest": "D24C55EFXMFF4VJVM3QWQS6TFONYIUYN"
+        }
+      ],
+      "verified_prefix": {
+        "source_url": "https://update.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-4.dmg",
+        "bytes": 1048576,
+        "sha256": "0599bfab4ed53b42ec81e35dc03b4b8c36000cee29dd4a04d859791c018e4ce1",
+        "content_range": "bytes 0-1048575/47628321"
+      },
+      "complete_installer": {
+        "release_tag": "apps-s1-macos",
+        "release_asset": "SonosDesktopController1126--e7a196c98a7b.dmg",
+        "sha256": "e7a196c98a7ba65e8dacf627e7d9b9a3dce80e445efd396cf6cf09367961c76e",
+        "bytes": 47628321,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-macos/SonosDesktopController1126--e7a196c98a7b.dmg"
+      }
+    },
+    {
+      "platform": "windows",
+      "version": "57.16-41110",
+      "published": false,
+      "status": "rejected-truncated",
+      "reason": "Capture is the exact prefix of the verified complete first-party installer.",
+      "formerly_published": {
+        "release_tag": "apps-s1-windows",
+        "release_asset": "Sonos_57.16-41110--77643c4647fae82e2a9458e17a6d803f30283a068658bf13d0d0e12cc7f02613.exe",
+        "sha256": "77643c4647fae82e2a9458e17a6d803f30283a068658bf13d0d0e12cc7f02613",
+        "bytes": 1048576,
+        "asset_id": 798811839,
+        "published": false
+      },
+      "fetched_from": "https://web.archive.org/web/20230531092530id_/https://update-software.sonos.com/software/wzhipjet/Sonos_57.16-41110.exe",
+      "captures": [
+        {
+          "url": "https://update-software.sonos.com/software/wzhipjet/Sonos_57.16-41110.exe",
+          "family": "s1",
+          "platform": "windows",
+          "version": "57.16-41110",
+          "sources": [
+            "public-archive-index"
+          ],
+          "acquisition_id": "wayback:b12be21e17b45b2050c5c448994f69b0ae009dbe3d3eeaa9fbe279939919b863",
+          "archive_capture": {
+            "timestamp": "20230531092530",
+            "digest": "TT77AEBTXMXRMJXDLRAZLFYR6TBBDSHW",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "https://update-software.sonos.com/software/wzhipjet/Sonos_57.16-41110.exe"
+          },
+          "wayback_timestamp": "20230531092530",
+          "wayback_digest": "TT77AEBTXMXRMJXDLRAZLFYR6TBBDSHW"
+        }
+      ],
+      "verified_prefix": {
+        "source_url": "https://update-software.sonos.com/software/wzhipjet/Sonos_57.16-41110.exe",
+        "bytes": 1048576,
+        "sha256": "77643c4647fae82e2a9458e17a6d803f30283a068658bf13d0d0e12cc7f02613",
+        "content_range": "bytes 0-1048575/37944944"
+      },
+      "complete_installer": {
+        "release_tag": "apps-s1-windows",
+        "release_asset": "Sonos_57.16-41110--6d6ab25c74ca.exe",
+        "sha256": "6d6ab25c74caa526d8a45906598b6293e3fbfb8d95af7b306d73dc5ad65d12a2",
+        "bytes": 37944944,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-windows/Sonos_57.16-41110--6d6ab25c74ca.exe"
+      }
+    },
+    {
+      "platform": "windows",
+      "version": "classic-1123",
+      "published": false,
+      "status": "rejected-truncated",
+      "reason": "Capture is the exact prefix of the verified complete first-party installer.",
+      "formerly_published": {
+        "release_tag": "apps-s1-windows",
+        "release_asset": "SonosDesktopController1123--d2b8aaefee9b414c709e79f49ab7b6141d1794ac9d608e89375b9ff397d80fb3.exe",
+        "sha256": "d2b8aaefee9b414c709e79f49ab7b6141d1794ac9d608e89375b9ff397d80fb3",
+        "bytes": 1048576,
+        "asset_id": 797735191,
+        "published": false
+      },
+      "fetched_from": "https://web.archive.org/web/20201021104507id_/https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1123.exe",
+      "captures": [
+        {
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1123.exe",
+          "family": "s1",
+          "platform": "windows",
+          "version": "classic-1123",
+          "sources": [
+            "public-archive-index"
+          ],
+          "acquisition_id": "wayback:8dd89ca917ae971842b8a967ee189c4b9cbc9e0dd9e2425327142efa0521f508",
+          "archive_capture": {
+            "timestamp": "20201021104507",
+            "digest": "TWLVLFMRM2NJVRHP3O7DKPQVE2IVB7KL",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1123.exe"
+          },
+          "wayback_timestamp": "20201021104507",
+          "wayback_digest": "TWLVLFMRM2NJVRHP3O7DKPQVE2IVB7KL"
+        }
+      ],
+      "verified_prefix": {
+        "source_url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1123.exe",
+        "bytes": 1048576,
+        "sha256": "d2b8aaefee9b414c709e79f49ab7b6141d1794ac9d608e89375b9ff397d80fb3",
+        "content_range": "bytes 0-1048575/38127832"
+      },
+      "complete_installer": {
+        "release_tag": "apps-s1-windows",
+        "release_asset": "SonosDesktopController1123--a5938516f17b.exe",
+        "sha256": "a5938516f17b31aef5911beefa3c7dd8e4ed842a4342ba3d339c5b9b8446826e",
+        "bytes": 38127832,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-windows/SonosDesktopController1123--a5938516f17b.exe"
+      }
+    },
+    {
+      "platform": "windows",
+      "version": "classic-1126",
+      "published": false,
+      "status": "rejected-truncated",
+      "reason": "Capture is the exact prefix of the verified complete first-party installer.",
+      "formerly_published": {
+        "release_tag": "apps-s1-windows",
+        "release_asset": "SonosDesktopController1126--049b53079fb3a450b65d1446469770274ed940d46c4fb6e408259ab7dac71617.exe",
+        "sha256": "049b53079fb3a450b65d1446469770274ed940d46c4fb6e408259ab7dac71617",
+        "bytes": 1048576,
+        "asset_id": 798504280,
+        "published": false
+      },
+      "fetched_from": "https://web.archive.org/web/20210414181206id_/https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1126.exe",
+      "captures": [
+        {
+          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1126.exe",
+          "family": "s1",
+          "platform": "windows",
+          "version": "classic-1126",
+          "sources": [
+            "public-archive-index"
+          ],
+          "acquisition_id": "wayback:2a4d61f8b390d4398eb0ae279def1a41970a41e395a284a318057fd0f65d2568",
+          "archive_capture": {
+            "timestamp": "20210414181206",
+            "digest": "JWHDTP6BFJYHI3TUJJDZH4E2HZRSANYB",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1126.exe"
+          },
+          "wayback_timestamp": "20210414181206",
+          "wayback_digest": "JWHDTP6BFJYHI3TUJJDZH4E2HZRSANYB"
+        }
+      ],
+      "verified_prefix": {
+        "source_url": "https://update.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-3.exe",
+        "bytes": 1048576,
+        "sha256": "049b53079fb3a450b65d1446469770274ed940d46c4fb6e408259ab7dac71617",
+        "content_range": "bytes 0-1048575/38302000"
+      },
+      "complete_installer": {
+        "release_tag": "apps-s1-windows",
+        "release_asset": "SonosDesktopController1126--614ca005275c.exe",
+        "sha256": "614ca005275ca9893bc6f7dc769b48457068721ab2e952adeb1abc94fc3e48f5",
+        "bytes": 38302000,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-windows/SonosDesktopController1126--614ca005275c.exe"
+      }
+    },
+    {
+      "platform": "macos",
+      "version": "80.1-55014",
+      "published": false,
+      "status": "rejected-truncated",
+      "reason": "Capture is the exact prefix of the verified complete first-party installer.",
+      "formerly_published": {
+        "release_tag": "apps-s2-macos",
+        "release_asset": "Sonos_80.1-55014--df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734.dmg",
+        "sha256": "df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734",
+        "bytes": 1048576,
+        "asset_id": 798811981,
+        "published": false
+      },
+      "fetched_from": "https://web.archive.org/web/20241006011650id_/https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg",
+      "captures": [
+        {
+          "url": "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg",
+          "family": "s2",
+          "platform": "macos",
+          "version": "80.1-55014",
+          "sources": [
+            "public-archive-index"
+          ],
+          "acquisition_id": "wayback:bc12cde411459125e81ea299e64cc8187667305728d0a40bf42ebc2f39d66537",
+          "archive_capture": {
+            "timestamp": "20240914211822",
+            "digest": "Z4S4JTTHV2W66LIAIVIZDMWWUUJ2GV3A",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg"
+          },
+          "wayback_timestamp": "20240914211822",
+          "wayback_digest": "Z4S4JTTHV2W66LIAIVIZDMWWUUJ2GV3A"
+        },
+        {
+          "url": "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg",
+          "family": "s2",
+          "platform": "macos",
+          "version": "80.1-55014",
+          "sources": [
+            "public-archive-index"
+          ],
+          "acquisition_id": "wayback:fd0bd99bc9b02c0eafc662b3b3bfddfe157cf5703c56e92736358082100903f5",
+          "archive_capture": {
+            "timestamp": "20241006011650",
+            "digest": "Z4S4JTTHV2W66LIAIVIZDMWWUUJ2GV3A",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "original_url": "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg"
+          },
+          "wayback_timestamp": "20241006011650",
+          "wayback_digest": "Z4S4JTTHV2W66LIAIVIZDMWWUUJ2GV3A"
+        }
+      ],
+      "verified_prefix": {
+        "source_url": "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg",
+        "bytes": 1048576,
+        "sha256": "df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734",
+        "content_range": "bytes 0-1048575/63011667"
+      },
+      "complete_installer": {
+        "release_tag": "apps-s2-macos",
+        "release_asset": "Sonos_80.1-55014--cac8a5f9e13c.dmg",
+        "sha256": "cac8a5f9e13c2959bd2dff239a8576c40c2fb84afa7f412ac393dabf7b120461",
+        "bytes": 63011667,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s2-macos/Sonos_80.1-55014--cac8a5f9e13c.dmg"
+      }
+    }
+  ]
+}

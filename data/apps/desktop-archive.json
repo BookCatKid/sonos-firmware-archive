@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-06T23:21:44.740656+00:00",
+  "updated": "2026-12-06T23:57:15.925040+00:00",
   "discovery": "data/apps/desktop-history-index.json",
-  "artifact_total": 253,
+  "artifact_total": 244,
   "artifacts": [
     {
       "family": "legacy",
@@ -884,50 +884,6 @@
           "http_status": 200,
           "content_length": 33611474,
           "etag": "\"cb9c72fda78dcebc00b2a437fa02ce2e-5\""
-        }
-      ]
-    },
-    {
-      "family": "legacy",
-      "platform": "macos",
-      "version": "classic-103",
-      "wayback_timestamp": "20190717225623",
-      "wayback_digest": "DADCJM25E2DOZHDSEMFB4PM2I4SPRDUK",
-      "original_filename": "SonosDesktopController103.dmg",
-      "bytes": 1048576,
-      "sha256": "7149e5e40670ced619ad2c5fa51135ac9449a4786e43bf4eb405e16519272a92",
-      "source_urls": [
-        "https://update.sonos.com/software/mac/mdcr/SonosDesktopController103.dmg"
-      ],
-      "sources": [
-        "public-archive-index"
-      ],
-      "release_tag": "apps-legacy-macos",
-      "release_asset": "SonosDesktopController103--7149e5e40670ced619ad2c5fa51135ac9449a4786e43bf4eb405e16519272a92.dmg",
-      "acquired_at": "2026-11-27T04:16:23.176879+00:00",
-      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-macos/SonosDesktopController103--7149e5e40670ced619ad2c5fa51135ac9449a4786e43bf4eb405e16519272a92.dmg",
-      "fetched_from": "https://web.archive.org/web/20190717225623id_/https://update.sonos.com/software/mac/mdcr/SonosDesktopController103.dmg",
-      "versions": [
-        "classic-103"
-      ],
-      "acquisitions": [
-        {
-          "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController103.dmg",
-          "family": "legacy",
-          "platform": "macos",
-          "version": "classic-103",
-          "sources": [
-            "public-archive-index"
-          ],
-          "acquisition_id": "wayback:5f1bb205e2c2b57e86d8263fa940116938e89280c7c1262f0908f28c4cac8861",
-          "archive_capture": {
-            "timestamp": "20190717225623",
-            "digest": "DADCJM25E2DOZHDSEMFB4PM2I4SPRDUK",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-            "original_url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController103.dmg"
-          },
-          "wayback_timestamp": "20190717225623",
-          "wayback_digest": "DADCJM25E2DOZHDSEMFB4PM2I4SPRDUK"
         }
       ]
     },
@@ -3581,50 +3537,6 @@
           "http_status": 200,
           "content_length": 27280952,
           "etag": "\"66caa5ee5ddf7c5232263e13497564f3-4\""
-        }
-      ]
-    },
-    {
-      "family": "legacy",
-      "platform": "windows",
-      "version": "classic-103",
-      "wayback_timestamp": "20190718001430",
-      "wayback_digest": "G374XRSPEPG5ZLSZAHTRBSJW3NUALXYA",
-      "original_filename": "SonosDesktopController103.exe",
-      "bytes": 1048576,
-      "sha256": "9a16277285a26ff3135f7946bc7aa00a0fa4a355ce92d08bd97897c7d382d150",
-      "source_urls": [
-        "https://update.sonos.com/software/pc/dcr/SonosDesktopController103.exe"
-      ],
-      "sources": [
-        "public-archive-index"
-      ],
-      "release_tag": "apps-legacy-windows",
-      "release_asset": "SonosDesktopController103--9a16277285a26ff3135f7946bc7aa00a0fa4a355ce92d08bd97897c7d382d150.exe",
-      "acquired_at": "2026-11-27T09:46:21.484691+00:00",
-      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-windows/SonosDesktopController103--9a16277285a26ff3135f7946bc7aa00a0fa4a355ce92d08bd97897c7d382d150.exe",
-      "fetched_from": "https://web.archive.org/web/20190718001430id_/https://update.sonos.com/software/pc/dcr/SonosDesktopController103.exe",
-      "versions": [
-        "classic-103"
-      ],
-      "acquisitions": [
-        {
-          "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController103.exe",
-          "family": "legacy",
-          "platform": "windows",
-          "version": "classic-103",
-          "sources": [
-            "public-archive-index"
-          ],
-          "acquisition_id": "wayback:6179b32af160cb32a65876414383fd1412fdafdacf47d1ad561493716436ce51",
-          "archive_capture": {
-            "timestamp": "20190718001430",
-            "digest": "G374XRSPEPG5ZLSZAHTRBSJW3NUALXYA",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-            "original_url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController103.exe"
-          },
-          "wayback_timestamp": "20190718001430",
-          "wayback_digest": "G374XRSPEPG5ZLSZAHTRBSJW3NUALXYA"
         }
       ]
     },
@@ -6825,77 +6737,6 @@
       "family": "s1",
       "platform": "macos",
       "version": "57.21-50280",
-      "wayback_timestamp": "20240412140841",
-      "wayback_digest": "PRCZADDNLMXGFDXGBRPTYKYKJ2T4OZ2A",
-      "original_filename": "Sonos_57.21-50280.dmg",
-      "bytes": 1048576,
-      "sha256": "b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24",
-      "source_urls": [
-        "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg"
-      ],
-      "sources": [
-        "public-archive-index"
-      ],
-      "release_tag": "apps-s1-macos",
-      "release_asset": "Sonos_57.21-50280--b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24.dmg",
-      "acquired_at": "2026-11-26T20:01:28.584022+00:00",
-      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-macos/Sonos_57.21-50280--b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24.dmg",
-      "fetched_from": "https://web.archive.org/web/20240909192642id_/https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg",
-      "versions": [
-        "57.21-50280"
-      ],
-      "acquisitions": [
-        {
-          "url": "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg",
-          "family": "s1",
-          "platform": "macos",
-          "version": "57.21-50280",
-          "sources": [
-            "public-archive-index"
-          ],
-          "acquisition_id": "wayback:e35df3b547caa4bc9b8458a082c040c1f9b29a1aa984615a04ed519744e24fce",
-          "archive_capture": {
-            "timestamp": "20240412140841",
-            "digest": "PRCZADDNLMXGFDXGBRPTYKYKJ2T4OZ2A",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-            "original_url": "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg"
-          },
-          "wayback_timestamp": "20240412140841",
-          "wayback_digest": "PRCZADDNLMXGFDXGBRPTYKYKJ2T4OZ2A"
-        },
-        {
-          "url": "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg",
-          "family": "s1",
-          "platform": "macos",
-          "version": "57.21-50280",
-          "sources": [
-            "public-archive-index"
-          ],
-          "acquisition_id": "wayback:be90a7ee3fb148285b0a26e763e26662dd13df63285ca856fb4a4bfddade00ec",
-          "archive_capture": {
-            "timestamp": "20240909192642",
-            "digest": "PRCZADDNLMXGFDXGBRPTYKYKJ2T4OZ2A",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-            "original_url": "https://update-software.sonos.com/software/LGeb8h0Gma/Sonos_57.21-50280.dmg"
-          },
-          "wayback_timestamp": "20240909192642",
-          "wayback_digest": "PRCZADDNLMXGFDXGBRPTYKYKJ2T4OZ2A"
-        }
-      ],
-      "verification": {
-        "discovery_errors": [
-          {
-            "phase": "desktop-metadata",
-            "error": "installer disk image has no readable application plist"
-          }
-        ]
-      },
-      "inspection_revision": "desktop-metadata-5"
-    },
-    {
-      "family": "s1",
-      "platform": "macos",
-      "version": "57.21-50280",
       "original_filename": "Sonos_57.21-50280.dmg",
       "bytes": 49028536,
       "sha256": "e65db06684aab6cd70d1b638ebcc28ba04dedd24e63802775543ed680377da19",
@@ -8347,50 +8188,6 @@
       "family": "s1",
       "platform": "macos",
       "version": "classic-1123",
-      "wayback_timestamp": "20201021101939",
-      "wayback_digest": "NJVGXEZFH4YWBFUFHFWNETFUTR657I5X",
-      "original_filename": "SonosDesktopController1123.dmg",
-      "bytes": 1048576,
-      "sha256": "460fef4d3e3ffbbc6eb2baffcdf97bd5d58c1af3655ed7feeee3dfe98ff0013f",
-      "source_urls": [
-        "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1123.dmg"
-      ],
-      "sources": [
-        "public-archive-index"
-      ],
-      "release_tag": "apps-s1-macos",
-      "release_asset": "SonosDesktopController1123--460fef4d3e3ffbbc6eb2baffcdf97bd5d58c1af3655ed7feeee3dfe98ff0013f.dmg",
-      "acquired_at": "2026-11-26T20:23:02.532457+00:00",
-      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-macos/SonosDesktopController1123--460fef4d3e3ffbbc6eb2baffcdf97bd5d58c1af3655ed7feeee3dfe98ff0013f.dmg",
-      "fetched_from": "https://web.archive.org/web/20201021101939id_/https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1123.dmg",
-      "versions": [
-        "classic-1123"
-      ],
-      "acquisitions": [
-        {
-          "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1123.dmg",
-          "family": "s1",
-          "platform": "macos",
-          "version": "classic-1123",
-          "sources": [
-            "public-archive-index"
-          ],
-          "acquisition_id": "wayback:52327af10bde5a8cb4ba98c31b321a31cfce2884fcec57d8d88e69de0718c110",
-          "archive_capture": {
-            "timestamp": "20201021101939",
-            "digest": "NJVGXEZFH4YWBFUFHFWNETFUTR657I5X",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-            "original_url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1123.dmg"
-          },
-          "wayback_timestamp": "20201021101939",
-          "wayback_digest": "NJVGXEZFH4YWBFUFHFWNETFUTR657I5X"
-        }
-      ]
-    },
-    {
-      "family": "s1",
-      "platform": "macos",
-      "version": "classic-1123",
       "original_filename": "SonosDesktopController1123.dmg",
       "bytes": 47406997,
       "sha256": "5176892eff5a52afe07a85a39d2b43438cf0c3b116b9e206e19d119d53ade901",
@@ -8498,50 +8295,6 @@
           },
           "wayback_timestamp": "20210126194612",
           "wayback_digest": "FTOIPSGXJMWYGGMXV2WTSIATKHHN4J3Y"
-        }
-      ]
-    },
-    {
-      "family": "s1",
-      "platform": "macos",
-      "version": "classic-1126",
-      "wayback_timestamp": "20210414180759",
-      "wayback_digest": "D24C55EFXMFF4VJVM3QWQS6TFONYIUYN",
-      "original_filename": "SonosDesktopController1126.dmg",
-      "bytes": 1048576,
-      "sha256": "0599bfab4ed53b42ec81e35dc03b4b8c36000cee29dd4a04d859791c018e4ce1",
-      "source_urls": [
-        "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1126.dmg"
-      ],
-      "sources": [
-        "public-archive-index"
-      ],
-      "release_tag": "apps-s1-macos",
-      "release_asset": "SonosDesktopController1126--0599bfab4ed53b42ec81e35dc03b4b8c36000cee29dd4a04d859791c018e4ce1.dmg",
-      "acquired_at": "2026-11-26T20:24:11.082462+00:00",
-      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-macos/SonosDesktopController1126--0599bfab4ed53b42ec81e35dc03b4b8c36000cee29dd4a04d859791c018e4ce1.dmg",
-      "fetched_from": "https://web.archive.org/web/20210414180759id_/https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1126.dmg",
-      "versions": [
-        "classic-1126"
-      ],
-      "acquisitions": [
-        {
-          "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1126.dmg",
-          "family": "s1",
-          "platform": "macos",
-          "version": "classic-1126",
-          "sources": [
-            "public-archive-index"
-          ],
-          "acquisition_id": "wayback:440c04fff4070ff52a740290af5799670d91ddecbafb5cfd13bf75655e2d0bfd",
-          "archive_capture": {
-            "timestamp": "20210414180759",
-            "digest": "D24C55EFXMFF4VJVM3QWQS6TFONYIUYN",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-            "original_url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1126.dmg"
-          },
-          "wayback_timestamp": "20210414180759",
-          "wayback_digest": "D24C55EFXMFF4VJVM3QWQS6TFONYIUYN"
         }
       ]
     },
@@ -9799,58 +9552,6 @@
           "etag": "\"d1731d0d0ccb30406ccbc20810a4f5c4-5\""
         }
       ]
-    },
-    {
-      "family": "s1",
-      "platform": "windows",
-      "version": "57.16-41110",
-      "wayback_timestamp": "20230531092530",
-      "wayback_digest": "TT77AEBTXMXRMJXDLRAZLFYR6TBBDSHW",
-      "original_filename": "Sonos_57.16-41110.exe",
-      "bytes": 1048576,
-      "sha256": "77643c4647fae82e2a9458e17a6d803f30283a068658bf13d0d0e12cc7f02613",
-      "source_urls": [
-        "https://update-software.sonos.com/software/wzhipjet/Sonos_57.16-41110.exe"
-      ],
-      "sources": [
-        "public-archive-index"
-      ],
-      "release_tag": "apps-s1-windows",
-      "release_asset": "Sonos_57.16-41110--77643c4647fae82e2a9458e17a6d803f30283a068658bf13d0d0e12cc7f02613.exe",
-      "acquired_at": "2026-11-27T03:31:38.677091+00:00",
-      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-windows/Sonos_57.16-41110--77643c4647fae82e2a9458e17a6d803f30283a068658bf13d0d0e12cc7f02613.exe",
-      "fetched_from": "https://web.archive.org/web/20230531092530id_/https://update-software.sonos.com/software/wzhipjet/Sonos_57.16-41110.exe",
-      "versions": [
-        "57.16-41110"
-      ],
-      "acquisitions": [
-        {
-          "url": "https://update-software.sonos.com/software/wzhipjet/Sonos_57.16-41110.exe",
-          "family": "s1",
-          "platform": "windows",
-          "version": "57.16-41110",
-          "sources": [
-            "public-archive-index"
-          ],
-          "acquisition_id": "wayback:b12be21e17b45b2050c5c448994f69b0ae009dbe3d3eeaa9fbe279939919b863",
-          "archive_capture": {
-            "timestamp": "20230531092530",
-            "digest": "TT77AEBTXMXRMJXDLRAZLFYR6TBBDSHW",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-            "original_url": "https://update-software.sonos.com/software/wzhipjet/Sonos_57.16-41110.exe"
-          },
-          "wayback_timestamp": "20230531092530",
-          "wayback_digest": "TT77AEBTXMXRMJXDLRAZLFYR6TBBDSHW"
-        }
-      ],
-      "verification": {
-        "desktop_metadata": {
-          "installer_version": "57.16.41110",
-          "member": ".rsrc/0/version.txt",
-          "version_resource_sha256": "1f91f803ef8575e56db1e2ee88c6250a9834664717681b73398f50e1de83bc47"
-        }
-      },
-      "inspection_revision": "desktop-metadata-5"
     },
     {
       "family": "s1",
@@ -11560,94 +11261,6 @@
       ]
     },
     {
-      "family": "s1",
-      "platform": "windows",
-      "version": "classic-1123",
-      "wayback_timestamp": "20201021104507",
-      "wayback_digest": "TWLVLFMRM2NJVRHP3O7DKPQVE2IVB7KL",
-      "original_filename": "SonosDesktopController1123.exe",
-      "bytes": 1048576,
-      "sha256": "d2b8aaefee9b414c709e79f49ab7b6141d1794ac9d608e89375b9ff397d80fb3",
-      "source_urls": [
-        "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1123.exe"
-      ],
-      "sources": [
-        "public-archive-index"
-      ],
-      "release_tag": "apps-s1-windows",
-      "release_asset": "SonosDesktopController1123--d2b8aaefee9b414c709e79f49ab7b6141d1794ac9d608e89375b9ff397d80fb3.exe",
-      "acquired_at": "2026-11-26T21:18:00.633981+00:00",
-      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-windows/SonosDesktopController1123--d2b8aaefee9b414c709e79f49ab7b6141d1794ac9d608e89375b9ff397d80fb3.exe",
-      "fetched_from": "https://web.archive.org/web/20201021104507id_/https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1123.exe",
-      "versions": [
-        "classic-1123"
-      ],
-      "acquisitions": [
-        {
-          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1123.exe",
-          "family": "s1",
-          "platform": "windows",
-          "version": "classic-1123",
-          "sources": [
-            "public-archive-index"
-          ],
-          "acquisition_id": "wayback:8dd89ca917ae971842b8a967ee189c4b9cbc9e0dd9e2425327142efa0521f508",
-          "archive_capture": {
-            "timestamp": "20201021104507",
-            "digest": "TWLVLFMRM2NJVRHP3O7DKPQVE2IVB7KL",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-            "original_url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1123.exe"
-          },
-          "wayback_timestamp": "20201021104507",
-          "wayback_digest": "TWLVLFMRM2NJVRHP3O7DKPQVE2IVB7KL"
-        }
-      ]
-    },
-    {
-      "family": "s1",
-      "platform": "windows",
-      "version": "classic-1126",
-      "wayback_timestamp": "20210414181206",
-      "wayback_digest": "JWHDTP6BFJYHI3TUJJDZH4E2HZRSANYB",
-      "original_filename": "SonosDesktopController1126.exe",
-      "bytes": 1048576,
-      "sha256": "049b53079fb3a450b65d1446469770274ed940d46c4fb6e408259ab7dac71617",
-      "source_urls": [
-        "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1126.exe"
-      ],
-      "sources": [
-        "public-archive-index"
-      ],
-      "release_tag": "apps-s1-windows",
-      "release_asset": "SonosDesktopController1126--049b53079fb3a450b65d1446469770274ed940d46c4fb6e408259ab7dac71617.exe",
-      "acquired_at": "2026-11-27T01:48:03.498120+00:00",
-      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-windows/SonosDesktopController1126--049b53079fb3a450b65d1446469770274ed940d46c4fb6e408259ab7dac71617.exe",
-      "fetched_from": "https://web.archive.org/web/20210414181206id_/https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1126.exe",
-      "versions": [
-        "classic-1126"
-      ],
-      "acquisitions": [
-        {
-          "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1126.exe",
-          "family": "s1",
-          "platform": "windows",
-          "version": "classic-1126",
-          "sources": [
-            "public-archive-index"
-          ],
-          "acquisition_id": "wayback:2a4d61f8b390d4398eb0ae279def1a41970a41e395a284a318057fd0f65d2568",
-          "archive_capture": {
-            "timestamp": "20210414181206",
-            "digest": "JWHDTP6BFJYHI3TUJJDZH4E2HZRSANYB",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-            "original_url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1126.exe"
-          },
-          "wayback_timestamp": "20210414181206",
-          "wayback_digest": "JWHDTP6BFJYHI3TUJJDZH4E2HZRSANYB"
-        }
-      ]
-    },
-    {
       "family": "s2",
       "platform": "macos",
       "version": "12.0.1",
@@ -12601,77 +12214,6 @@
           ]
         }
       ]
-    },
-    {
-      "family": "s2",
-      "platform": "macos",
-      "version": "80.1-55014",
-      "wayback_timestamp": "20240914211822",
-      "wayback_digest": "Z4S4JTTHV2W66LIAIVIZDMWWUUJ2GV3A",
-      "original_filename": "Sonos_80.1-55014.dmg",
-      "bytes": 1048576,
-      "sha256": "df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734",
-      "source_urls": [
-        "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg"
-      ],
-      "sources": [
-        "public-archive-index"
-      ],
-      "release_tag": "apps-s2-macos",
-      "release_asset": "Sonos_80.1-55014--df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734.dmg",
-      "acquired_at": "2026-11-27T03:31:41.604791+00:00",
-      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s2-macos/Sonos_80.1-55014--df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734.dmg",
-      "fetched_from": "https://web.archive.org/web/20241006011650id_/https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg",
-      "versions": [
-        "80.1-55014"
-      ],
-      "acquisitions": [
-        {
-          "url": "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg",
-          "family": "s2",
-          "platform": "macos",
-          "version": "80.1-55014",
-          "sources": [
-            "public-archive-index"
-          ],
-          "acquisition_id": "wayback:bc12cde411459125e81ea299e64cc8187667305728d0a40bf42ebc2f39d66537",
-          "archive_capture": {
-            "timestamp": "20240914211822",
-            "digest": "Z4S4JTTHV2W66LIAIVIZDMWWUUJ2GV3A",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-            "original_url": "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg"
-          },
-          "wayback_timestamp": "20240914211822",
-          "wayback_digest": "Z4S4JTTHV2W66LIAIVIZDMWWUUJ2GV3A"
-        },
-        {
-          "url": "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg",
-          "family": "s2",
-          "platform": "macos",
-          "version": "80.1-55014",
-          "sources": [
-            "public-archive-index"
-          ],
-          "acquisition_id": "wayback:fd0bd99bc9b02c0eafc662b3b3bfddfe157cf5703c56e92736358082100903f5",
-          "archive_capture": {
-            "timestamp": "20241006011650",
-            "digest": "Z4S4JTTHV2W66LIAIVIZDMWWUUJ2GV3A",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-            "original_url": "https://update-software.sonos.com/software/xqkmivn9QB/Sonos_80.1-55014.dmg"
-          },
-          "wayback_timestamp": "20241006011650",
-          "wayback_digest": "Z4S4JTTHV2W66LIAIVIZDMWWUUJ2GV3A"
-        }
-      ],
-      "verification": {
-        "discovery_errors": [
-          {
-            "phase": "desktop-metadata",
-            "error": "installer disk image has no readable application plist"
-          }
-        ]
-      },
-      "inspection_revision": "desktop-metadata-5"
     },
     {
       "family": "s2",
@@ -35119,10 +34661,7 @@
           "wayback_timestamp": "20240412140841",
           "wayback_digest": "PRCZADDNLMXGFDXGBRPTYKYKJ2T4OZ2A"
         },
-        "status": "preserved",
-        "sha256": "b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24",
-        "release_asset": "Sonos_57.21-50280--b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "status": "covered-by-live"
       },
       "wayback:37e70409df20cc6c0c6b0e812deb5f057cb05e705a8146e54063781f0467dcc9": {
         "checked_at": "2026-12-04T06:04:05.808146+00:00",
@@ -35183,10 +34722,7 @@
           "wayback_timestamp": "20240909192642",
           "wayback_digest": "PRCZADDNLMXGFDXGBRPTYKYKJ2T4OZ2A"
         },
-        "status": "preserved",
-        "sha256": "b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24",
-        "release_asset": "Sonos_57.21-50280--b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "status": "covered-by-live"
       },
       "wayback:b2f1d9abbe4f81d152e8dd961e167357c76a06931c71eaba5b5b342555ab466e": {
         "checked_at": "2026-12-04T06:04:05.956910+00:00",
@@ -35789,9 +35325,7 @@
           "wayback_timestamp": "20201021101939",
           "wayback_digest": "NJVGXEZFH4YWBFUFHFWNETFUTR657I5X"
         },
-        "status": "preserved",
-        "sha256": "460fef4d3e3ffbbc6eb2baffcdf97bd5d58c1af3655ed7feeee3dfe98ff0013f",
-        "release_asset": "SonosDesktopController1123--460fef4d3e3ffbbc6eb2baffcdf97bd5d58c1af3655ed7feeee3dfe98ff0013f.dmg"
+        "status": "covered-by-live"
       },
       "wayback:3c10ec278d85d133ea6a9060a6f360f3f9a6e8e25338004161cd42f0c8a4cf00": {
         "checked_at": "2026-12-04T06:04:08.737671+00:00",
@@ -35851,9 +35385,7 @@
           "wayback_timestamp": "20210414180759",
           "wayback_digest": "D24C55EFXMFF4VJVM3QWQS6TFONYIUYN"
         },
-        "status": "preserved",
-        "sha256": "0599bfab4ed53b42ec81e35dc03b4b8c36000cee29dd4a04d859791c018e4ce1",
-        "release_asset": "SonosDesktopController1126--0599bfab4ed53b42ec81e35dc03b4b8c36000cee29dd4a04d859791c018e4ce1.dmg"
+        "status": "covered-by-live"
       },
       "wayback:f2f38db8ca42ff888bcc06497af8c813f548d40931e12cf6a1ba5d136a73f9ce": {
         "checked_at": "2026-12-04T06:04:09.653624+00:00",
@@ -37195,9 +36727,7 @@
           "wayback_timestamp": "20201021104507",
           "wayback_digest": "TWLVLFMRM2NJVRHP3O7DKPQVE2IVB7KL"
         },
-        "status": "preserved",
-        "sha256": "d2b8aaefee9b414c709e79f49ab7b6141d1794ac9d608e89375b9ff397d80fb3",
-        "release_asset": "SonosDesktopController1123--d2b8aaefee9b414c709e79f49ab7b6141d1794ac9d608e89375b9ff397d80fb3.exe"
+        "status": "covered-by-live"
       },
       "wayback:43d521b6cfb042b4e2652ce1ec5eadf8fb73d4f4c3be5a456755b71ac8d90d69": {
         "checked_at": "2026-12-04T06:04:32.381097+00:00",
@@ -37443,9 +36973,7 @@
           "wayback_timestamp": "20210414181206",
           "wayback_digest": "JWHDTP6BFJYHI3TUJJDZH4E2HZRSANYB"
         },
-        "status": "preserved",
-        "sha256": "049b53079fb3a450b65d1446469770274ed940d46c4fb6e408259ab7dac71617",
-        "release_asset": "SonosDesktopController1126--049b53079fb3a450b65d1446469770274ed940d46c4fb6e408259ab7dac71617.exe"
+        "status": "covered-by-live"
       },
       "wayback:f23edc57553b14a7687e13b9845f8c9117e62486688892eb835cebb7b6f41e17": {
         "checked_at": "2026-12-04T06:04:36.177776+00:00",
@@ -39782,10 +39310,7 @@
           "wayback_timestamp": "20230531092530",
           "wayback_digest": "TT77AEBTXMXRMJXDLRAZLFYR6TBBDSHW"
         },
-        "status": "preserved",
-        "sha256": "77643c4647fae82e2a9458e17a6d803f30283a068658bf13d0d0e12cc7f02613",
-        "release_asset": "Sonos_57.16-41110--77643c4647fae82e2a9458e17a6d803f30283a068658bf13d0d0e12cc7f02613.exe",
-        "inspection_revision": "desktop-metadata-5"
+        "status": "covered-by-live"
       },
       "wayback:bc12cde411459125e81ea299e64cc8187667305728d0a40bf42ebc2f39d66537": {
         "checked_at": "2026-12-04T06:05:38.081089+00:00",
@@ -39814,10 +39339,7 @@
           "wayback_timestamp": "20240914211822",
           "wayback_digest": "Z4S4JTTHV2W66LIAIVIZDMWWUUJ2GV3A"
         },
-        "status": "preserved",
-        "sha256": "df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734",
-        "release_asset": "Sonos_80.1-55014--df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "status": "covered-by-live"
       },
       "wayback:fd0bd99bc9b02c0eafc662b3b3bfddfe157cf5703c56e92736358082100903f5": {
         "checked_at": "2026-12-04T06:05:38.761430+00:00",
@@ -39846,10 +39368,7 @@
           "wayback_timestamp": "20241006011650",
           "wayback_digest": "Z4S4JTTHV2W66LIAIVIZDMWWUUJ2GV3A"
         },
-        "status": "preserved",
-        "sha256": "df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734",
-        "release_asset": "Sonos_80.1-55014--df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734.dmg",
-        "inspection_revision": "desktop-metadata-5"
+        "status": "covered-by-live"
       },
       "wayback:46f70c333619ebd54f2076212320727ba9e8613a45ccaefa8c4cc3994163cda0": {
         "checked_at": "2026-12-04T06:05:39.364433+00:00",
@@ -40642,9 +40161,7 @@
           "wayback_timestamp": "20190717225623",
           "wayback_digest": "DADCJM25E2DOZHDSEMFB4PM2I4SPRDUK"
         },
-        "status": "preserved",
-        "sha256": "7149e5e40670ced619ad2c5fa51135ac9449a4786e43bf4eb405e16519272a92",
-        "release_asset": "SonosDesktopController103--7149e5e40670ced619ad2c5fa51135ac9449a4786e43bf4eb405e16519272a92.dmg"
+        "status": "covered-by-live"
       },
       "wayback:29bfaab7c8bc15d658145a30130db44e81e2f8cb1487f51ede202969716af88e": {
         "checked_at": "2026-12-04T06:05:54.986314+00:00",
@@ -41138,9 +40655,7 @@
           "wayback_timestamp": "20190718001430",
           "wayback_digest": "G374XRSPEPG5ZLSZAHTRBSJW3NUALXYA"
         },
-        "status": "preserved",
-        "sha256": "9a16277285a26ff3135f7946bc7aa00a0fa4a355ce92d08bd97897c7d382d150",
-        "release_asset": "SonosDesktopController103--9a16277285a26ff3135f7946bc7aa00a0fa4a355ce92d08bd97897c7d382d150.exe"
+        "status": "covered-by-live"
       },
       "wayback:aab1a8e4feacd87adff8b8aaeb34ea4fdfbc006ce4c7e066cf77d0d47f02cf04": {
         "checked_at": "2026-12-04T06:06:03.117862+00:00",
@@ -60676,22 +60191,6 @@
   "status": "partial",
   "errors": [
     {
-      "phase": "installer-metadata",
-      "sha256": "b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24",
-      "error": {
-        "phase": "desktop-metadata",
-        "error": "installer disk image has no readable application plist"
-      }
-    },
-    {
-      "phase": "installer-metadata",
-      "sha256": "df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734",
-      "error": {
-        "phase": "desktop-metadata",
-        "error": "installer disk image has no readable application plist"
-      }
-    },
-    {
       "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController92.dmg",
       "error": "<urlopen error [Errno 111] Connection refused>",
       "acquisition_id": "wayback:1bc632bf4b29f0391ea55a6e818dbaa49c75e09bd4e24c4cb8a440da709c8ec5"
@@ -61422,7 +60921,7 @@
       "acquisition_id": "commoncrawl:9b54ae69e7b7e7d4fdb969af601bc6ef17ca92b51cf5fb732b2e9dce6f8ec8af"
     }
   ],
-  "pending_total": 2,
+  "pending_total": 0,
   "discovery_status": "partial",
   "attempted_this_run": 0,
   "added_this_run": 0,
@@ -61656,31 +61155,11 @@
         "status": "inspected",
         "inspection_revision": "desktop-metadata-5"
       },
-      "b4f02b53caf1dcda422557c551b0e0c6d46716dd61af6441e44b2a2649eb0c24": {
-        "checked_at": "2026-12-06T20:53:22.994842+00:00",
-        "consecutive_failures": 13,
-        "next_attempt_at": "2026-12-07T20:53:22.994842+00:00",
-        "status": "failed",
-        "inspection_revision": "desktop-metadata-5",
-        "error": "[{'phase': 'desktop-metadata', 'error': 'installer disk image has no readable application plist'}]"
-      },
-      "df9a3f409e75e7d631c4af8f612e6d23c3de2dcbb380fd52f55bbd87e6d3e734": {
-        "checked_at": "2026-12-06T20:53:20.106135+00:00",
-        "consecutive_failures": 12,
-        "next_attempt_at": "2026-12-07T20:53:20.106135+00:00",
-        "status": "failed",
-        "inspection_revision": "desktop-metadata-5",
-        "error": "[{'phase': 'desktop-metadata', 'error': 'installer disk image has no readable application plist'}]"
-      },
       "3c141f4b46b6f7372819634b89288cdb41fd425e57f17370d50da2e84e51c921": {
         "status": "inspected",
         "inspection_revision": "desktop-metadata-5"
       },
       "03041f39d4f183e5c523e3d63997063afcfad5d4cc956f5f478a59e6c80b62a8": {
-        "status": "inspected",
-        "inspection_revision": "desktop-metadata-5"
-      },
-      "77643c4647fae82e2a9458e17a6d803f30283a068658bf13d0d0e12cc7f02613": {
         "status": "inspected",
         "inspection_revision": "desktop-metadata-5"
       },
