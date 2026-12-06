@@ -48,6 +48,29 @@ class LandingPageTests(unittest.TestCase):
         self.assertFalse(set(noise) & set(calls))
         self.assertEqual([row.url for row in graph['candidates']], [PAYLOAD])
 
+    def test_app_store_recommendations_do_not_become_firmware_download_leads(self):
+        from sonos_firmware.source_links import distribution_urls
+        store = 'https://apps.apple.com/us/app/sonos-s1-controller/id293523031?ls=1'
+        unrelated = 'https://apps.apple.com/us/app/smart-led-light-controller/id1670269554?l=en-US'
+        body = ('<a href="'+unrelated+'">Smart LED controller</a>'
+                '<a href="'+PAYLOAD+'">Download firmware</a>').encode()
+        self.assertEqual(distribution_urls(store, body), {PAYLOAD})
+        state = {'manifests': [{'url': MANIFEST, 'metadata': {'landing_links': [store]}}],
+                 'documents': [
+                     {'url': store, 'metadata': {'link_scope': 'software-distribution',
+                                                'links': [unrelated, PAYLOAD]}},
+                     {'url': unrelated, 'metadata': {'link_scope': 'software-distribution',
+                                                    'links': [unrelated]}}],
+                 'graph': {'edges': [{'parent': store, 'url': unrelated,
+                                     'reason': 'landing-page-link'},
+                                    {'parent': store, 'url': PAYLOAD, 'reason': 'landing-page-link'}]},
+                 'pending_manifest_urls': [unrelated]}
+        with tempfile.TemporaryDirectory() as temporary:
+            reachable = frontier._distribution_scope(state, Path(temporary))
+        self.assertIn(store, reachable)
+        self.assertIn(PAYLOAD, reachable)
+        self.assertNotIn(unrelated, reachable)
+
     def test_download_buttons_can_delegate_to_an_opaque_external_document(self):
         external = 'https://distribution.example/opaque-route'
         body = ('<a href="'+external+'">Download previous firmware versions</a>').encode()

@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
+import subprocess
+import tarfile
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,7 +26,7 @@ def preserved_sources(root, repository, errors=None):
     sources = {}
     errors = errors if errors is not None else []
 
-    def add(row, provenance, inherited_tag=None):
+    def add(row, provenance, inherited_tag=None, *, container=None, member=None):
         digest, size, name = row.get('sha256'), row.get('bytes'), row.get('release_asset')
         tag = row.get('release_tag') or inherited_tag
         if (not isinstance(digest, str) or len(digest) != 64 or any(c not in '0123456789abcdef' for c in digest)
@@ -39,6 +42,13 @@ def preserved_sources(root, repository, errors=None):
             return
         publication = {'release_tag': tag, 'release_asset': name, 'sha256': digest, 'bytes': size,
                        'metadata': provenance}
+        if container is not None:
+            if (not isinstance(member, str) or not member or
+                    Path(member).is_absolute() or '..' in Path(member).parts):
+                raise ValueError('captured web member has an unsafe archive path')
+            publication.update(bundle={key: container[key] for key in
+                               ('release_tag', 'release_asset', 'sha256', 'bytes')},
+                               member=member)
         group = sources.setdefault(digest, {'sha256': digest, 'sources': []})
         if publication not in group['sources']:
             group['sources'].append(publication)
@@ -74,8 +84,18 @@ def preserved_sources(root, repository, errors=None):
             if isinstance(row.get('complete_wrapper'), dict):
                 add(row['complete_wrapper'], provenance, row.get('release_tag'))
         for deployment in rows(document, 'deployments'):
+            container = deployment.get('bundle') or {}
             for resource in rows(deployment, 'resources'):
-                add(resource, provenance, deployment.get('release_tag'))
+                if resource.get('outcome') != 'captured' or not resource.get('file'):
+                    continue
+                if resource.get('status') == 'verified':
+                    add(resource, provenance, deployment.get('release_tag'))
+                # Older web captures published their response bodies only inside
+                # complete bundles. Do not invent standalone Release assets.
+                if all(container.get(key) for key in ('release_tag', 'release_asset', 'sha256', 'bytes')):
+                    member = f"sonos-{deployment['app']}-{deployment['capture_id']}/{resource['file']}"
+                    add(resource, provenance, deployment.get('release_tag'),
+                        container=container, member=member)
         for package in rows(document, 'packages'):
             if package.get('artifact_status') == 'preserved':
                 inventory = package.get('inventory', {}).get('publications', {}).get('bundle', {})
@@ -87,6 +107,26 @@ def preserved_sources(root, repository, errors=None):
             if package.get('artifact_status') == 'preserved':
                 add(package, provenance)
     return list(sources.values())
+
+
+
+def acquire_embedded(source, destination, repository, acquire, cache):
+    """Extract one verified body from a separately verified publication bundle."""
+    bundle = source['bundle']
+    cache.mkdir(parents=True, exist_ok=True)
+    archive_path = cache / (bundle['sha256'] + '.tar.gz')
+    acquire(bundle, archive_path, repository)
+    with tarfile.open(archive_path, 'r:gz') as archive:
+        try:
+            member = archive.getmember(source['member'])
+        except KeyError as error:
+            raise ValueError('published web bundle lacks its recorded capture member') from error
+        if not member.isfile() or member.size != source['bytes']:
+            raise ValueError('web capture member type or size contradicts its receipt')
+        with archive.extractfile(member) as reader, destination.open('xb') as writer:
+            shutil.copyfileobj(reader, writer, 1024 * 1024)
+    if file_sha256(destination) != source['sha256']:
+        raise ValueError('web capture member SHA-256 contradicts its receipt')
 
 
 def discover_preserved(root, work, repository, *, acquire=download_verified, scan=None):
@@ -132,58 +172,62 @@ def discover_preserved(root, work, repository, *, acquire=download_verified, sca
                         status='partial' if pending or errors or failures else 'ok')
         atomic_json(path, document)
 
-    for candidate in queue:
-        if winding_down():
-            break
-        identity = candidate['sha256']
-        attempted += 1
-        next_source = records.get(identity, {}).get('next_source', 0)
-        try:
-            locations = candidate['sources']
-            if not locations:
-                raise ValueError('preserved source has no verified download location')
-            start = next_source % len(locations)
-            locations = locations[start:] + locations[:start]
-            with tempfile.TemporaryDirectory(dir=work, prefix='binary-') as temporary:
-                last_error = None
-                for source in locations:
-                    next_source = (next_source + 1) % len(locations)
-                    payload = Path(temporary)/source['release_asset']
-                    try:
-                        acquire(source, payload, repository)
-                        if payload.stat().st_size != source['bytes'] or file_sha256(payload) != identity:
-                            raise ValueError('binary discovery source does not match its preservation receipt')
-                        break
-                    except Exception as error:
-                        payload.unlink(missing_ok=True)
-                        last_error = error
+    with tempfile.TemporaryDirectory(dir=work, prefix='verified-bundles-') as bundle_cache:
+        for candidate in queue:
+            if winding_down():
+                break
+            identity = candidate['sha256']
+            attempted += 1
+            next_source = records.get(identity, {}).get('next_source', 0)
+            try:
+                locations = candidate['sources']
+                if not locations:
+                    raise ValueError('preserved source has no verified download location')
+                start = next_source % len(locations)
+                locations = locations[start:] + locations[:start]
+                with tempfile.TemporaryDirectory(dir=work, prefix='binary-') as temporary:
+                    last_error = None
+                    for source in locations:
+                        next_source = (next_source + 1) % len(locations)
+                        payload = Path(temporary)/source['release_asset']
+                        try:
+                            if 'member' in source:
+                                acquire_embedded(source, payload, repository, acquire, Path(bundle_cache))
+                            else:
+                                acquire(source, payload, repository)
+                            if payload.stat().st_size != source['bytes'] or file_sha256(payload) != identity:
+                                raise ValueError('binary discovery source does not match its preservation receipt')
+                            break
+                        except (OSError, subprocess.CalledProcessError) as error:
+                            payload.unlink(missing_ok=True)
+                            last_error = error
+                    else:
+                        raise last_error
+                    named_archive = next((row['release_asset'] for row in candidate['sources']
+                        if row['release_asset'].lower().endswith(gpl_binary_evidence.TAR_SUFFIXES)), payload.name)
+                    inspection = payload.parent/named_archive
+                    if inspection != payload:
+                        inspection.hardlink_to(payload)
+                    result = (scan or gpl_binary_evidence.scan_binary)(inspection)
+                previous = document['scans'].get(identity, {})
+                evidence = previous.get('version_evidence', {})
+                for version, refs in result['version_evidence'].items():
+                    retained = evidence.setdefault(version, [])
+                    retained.extend(ref for ref in refs if ref not in retained)
+                result.update(sources=candidate['sources'], verified_source=source, revision=revision, version_evidence=evidence,
+                              checked_at=datetime.now(timezone.utc).isoformat())
+                if evidence or not result['complete']:
+                    document['scans'][identity] = result
                 else:
-                    raise last_error
-                named_archive = next((row['release_asset'] for row in candidate['sources']
-                    if row['release_asset'].lower().endswith(gpl_binary_evidence.TAR_SUFFIXES)), payload.name)
-                inspection = payload.parent/named_archive
-                if inspection != payload:
-                    inspection.hardlink_to(payload)
-                result = (scan or gpl_binary_evidence.scan_binary)(inspection)
-            previous = document['scans'].get(identity, {})
-            evidence = previous.get('version_evidence', {})
-            for version, refs in result['version_evidence'].items():
-                retained = evidence.setdefault(version, [])
-                retained.extend(ref for ref in refs if ref not in retained)
-            result.update(sources=candidate['sources'], verified_source=source, revision=revision, version_evidence=evidence,
-                          checked_at=datetime.now(timezone.utc).isoformat())
-            if evidence or not result['complete']:
-                document['scans'][identity] = result
-            else:
-                document['scans'].pop(identity, None)
-            records[identity] = {'status': 'scanned' if result['complete'] else 'partial', 'revision': revision,
-                                 'bytes_scanned': result.get('bytes_scanned', 0)}
-            if not result['complete']:
-                records[identity].update(checkpoint(eligible.get(identity)))
-        except Exception as error:
-            records[identity] = {**checkpoint(records.get(identity)), 'status': 'failed',
-                                 'revision': revision, 'source_revision': candidate['source_revision'],
-                                 'next_source': next_source, 'error': str(error)}
-        save()
+                    document['scans'].pop(identity, None)
+                records[identity] = {'status': 'scanned' if result['complete'] else 'partial', 'revision': revision,
+                                     'bytes_scanned': result.get('bytes_scanned', 0)}
+                if not result['complete']:
+                    records[identity].update(checkpoint(eligible.get(identity)))
+            except (OSError, subprocess.CalledProcessError) as error:
+                records[identity] = {**checkpoint(records.get(identity)), 'status': 'failed',
+                                     'revision': revision, 'source_revision': candidate['source_revision'],
+                                     'next_source': next_source, 'error': str(error)}
+            save()
     save()
     return document

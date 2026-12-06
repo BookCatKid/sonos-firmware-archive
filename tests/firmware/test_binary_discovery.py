@@ -1,17 +1,77 @@
 import hashlib
 import io
 import json
+import tarfile
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from sonos_firmware.binary_discovery import discover_preserved
+from sonos_firmware.binary_discovery import discover_preserved, preserved_sources
 from sonos_firmware.storage import atomic_json
 
 
 class BinaryDiscoveryTests(unittest.TestCase):
+    def test_historical_web_resources_are_loaded_from_verified_capture_bundles(self):
+        body = b'const gpl = "/documents/gpl/27.11/gpl.html";'
+        member = 'sonos-pro-20261123T000000Z/bodies/controller.js'
+        capture = io.BytesIO()
+        with tarfile.open(fileobj=capture, mode='w:gz') as archive:
+            info = tarfile.TarInfo(member)
+            info.size = len(body)
+            archive.addfile(info, io.BytesIO(body))
+        bundle = capture.getvalue()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = self.source(body, 'controller.js')
+            source.update(outcome='captured', file='bodies/controller.js', status=200)
+            bundled = self.source(bundle, 'sonos-pro-20261123T000000Z--complete.tar.gz')
+            atomic_json(root/'data/apps/web-app-archive.json', {'deployments': [{
+                'app': 'pro', 'capture_id': '20261123T000000Z',
+                'release_tag': 'apps-fixture', 'bundle': bundled,
+                'resources': [source]
+            }]})
+            sources = preserved_sources(root, 'owner/repo')
+            self.assertEqual(len(sources), 1)
+            self.assertEqual(sources[0]['sources'][0]['member'], member)
+            self.assertEqual(sources[0]['sources'][0]['bundle'], bundled)
+            acquired = []
+            def acquire(record, path, repo):
+                acquired.append(record['release_asset'])
+                self.assertEqual(record['sha256'], bundled['sha256'])
+                path.write_bytes(bundle)
+            report = discover_preserved(root, root/'worker', 'owner/repo', acquire=acquire)
+            self.assertEqual(acquired, [bundled['release_asset']])
+            self.assertEqual(report['status'], 'ok')
+            self.assertIn('27.11', report['version_evidence'])
+            self.assertEqual(list((root/'worker').iterdir()), [])
+
+    def test_corrupted_web_bundle_member_is_not_mistaken_for_preserved_bytes(self):
+        body = b'/documents/gpl/19.20/'
+        other = b'invalid alternate content'
+        member = 'sonos-pro-20261123T000000Z/bodies/controller.js'
+        capture = io.BytesIO()
+        with tarfile.open(fileobj=capture, mode='w:gz') as archive:
+            info = tarfile.TarInfo(member)
+            info.size = len(other)
+            archive.addfile(info, io.BytesIO(other))
+        bundle = capture.getvalue()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = self.source(body, 'controller.js')
+            source.update(outcome='captured', file='bodies/controller.js', status=200)
+            bundled = self.source(bundle, 'sonos-pro-20261123T000000Z--complete.tar.gz')
+            atomic_json(root/'data/apps/web-app-archive.json', {'deployments': [{
+                'app': 'pro', 'capture_id': '20261123T000000Z',
+                'release_tag': 'apps-fixture', 'bundle': bundled,
+                'resources': [source]
+            }]})
+            with self.assertRaisesRegex(ValueError, 'size'):
+                discover_preserved(root, root/'worker', 'owner/repo',
+                    acquire=lambda record,path,repo: path.write_bytes(bundle))
+            self.assertFalse((root/'data/gpl/live/binary-evidence.json').exists())
+
     def test_archive_alias_is_used_even_when_only_the_binary_named_source_is_available(self):
         import tarfile
         stream = io.BytesIO()
@@ -90,7 +150,9 @@ class BinaryDiscoveryTests(unittest.TestCase):
             first, second = self.source(bad), self.source(good, 'updater.bin')
             self.publish_receipts(root, [first, second])
             def acquire(src, path, repo):
-                path.write_bytes(b'wrong' if src['sha256'] == first['sha256'] else good)
+                if src['sha256'] == first['sha256']:
+                    raise FileNotFoundError('source temporarily unavailable')
+                path.write_bytes(good)
             result = discover_preserved(root, root/'worker', 'owner/repo', acquire=acquire)
             self.assertEqual(result['attempted_this_run'], 2)
             self.assertEqual(result['pending_total'], 1)
@@ -117,6 +179,15 @@ class BinaryDiscoveryTests(unittest.TestCase):
             acquire.assert_not_called()
             self.assertEqual(len(retry['errors']), 1)
 
+
+    def test_wrong_verified_source_digest_fails_as_integrity_invariant(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.publish_receipts(root, [self.source(self.apk(), 'controller.apk')])
+            with self.assertRaisesRegex(ValueError, 'does not match its preservation receipt'):
+                discover_preserved(root, root/'worker', 'owner/repo',
+                    acquire=lambda src, path, repo: path.write_bytes(b'wrong'))
+            self.assertFalse((root/'data/gpl/live/binary-evidence.json').exists())
 
     def test_all_source_aliases_are_tried_until_later_capture_succeeds(self):
         body = self.apk()

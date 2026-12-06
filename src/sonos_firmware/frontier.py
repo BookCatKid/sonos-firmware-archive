@@ -82,8 +82,13 @@ def _distribution_scope(state, evidence):
     reachable.update(url for url in state.get('pending_manifest_urls', [])
                      if urlsplit(url).path.lower().endswith('.upm') or
                      re.fullmatch(r'update_\d+(?:[.]\w+)?', urlsplit(url).path.lower().rsplit('/', 1)[-1]))
+    direct_storefronts = {normalize(link) for rows in manifests.values()
+                          for row in rows for link in row.get('metadata', {}).get('landing_links', [])
+                          if urlsplit(link).hostname in {'apps.apple.com', 'play.google.com'}}
     reachable.update(url for url, revisions in documents.items()
-                     if any(row.get('metadata', {}).get('link_scope') == 'software-distribution' for row in revisions))
+                     if (urlsplit(url).hostname not in {'apps.apple.com', 'play.google.com'}
+                         or url in direct_storefronts)
+                     and any(row.get('metadata', {}).get('link_scope') == 'software-distribution' for row in revisions))
     edges = defaultdict(list)
     for edge in state.get('graph', {}).get('edges', []):
         edges[edge['parent']].append((edge['url'], edge.get('reason')))
@@ -91,7 +96,8 @@ def _distribution_scope(state, evidence):
         for manifest in revisions:
             metadata = manifest.get('metadata', {})
             reachable.update(normalize(link) for field in ('landing_links', 'document_links', 'manifest_links')
-                             for link in metadata.get(field, []))
+                             for link in metadata.get(field, [])
+                             if distribution_url(url, link))
             if 'document_links' not in metadata:
                 snapshot = evidence / Path(manifest.get('snapshot', '')).name
                 try:
@@ -125,6 +131,9 @@ def _distribution_scope(state, evidence):
                 else:
                     allowed.update(distribution_urls(parent, body))
         for url, reason in edges[parent]:
+            if (urlsplit(parent).hostname in {'apps.apple.com', 'play.google.com'}
+                    and not distribution_url(parent, url)):
+                continue
             if reason == 'landing-page-link':
                 follows = url in allowed if allowed is not None else distribution_url(parent, url)
                 if not follows:

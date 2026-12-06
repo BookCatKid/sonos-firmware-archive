@@ -112,6 +112,11 @@ def recorded_assets(root: Path, repository=None) -> dict:
                 name = item.get("release_asset") or item["filename"]
                 walk_release_records({**item, 'release_tag': tag, 'release_asset': name},
                                      str(live_path.relative_to(root)), expected, repository, published=True)
+    recovered_path = root / 'data/platform/audits/release-assets.json'
+    if recovered_path.exists():
+        prior = json.loads(recovered_path.read_text())
+        for row in prior.get('recovered_web_bundles', []):
+            walk_release_records(row, str(recovered_path.relative_to(root)), expected, repository, published=True)
     return expected
 
 
@@ -227,6 +232,52 @@ def reconcile_legacy_web_assets(root: Path, repository: str, expected: dict, act
     return embedded, missing
 
 
+
+def recover_orphaned_web_bundles(repository: str, expected: dict, actual: dict,
+                                 *, download=None) -> list[dict]:
+    """Recover audit-owned provenance from hash-verified published web bundles."""
+    recovered = []
+    download = download or _download_bundle
+    with tempfile.TemporaryDirectory(prefix='sonos-web-receipt-recovery-') as scratch:
+        for (tag, name), asset in sorted(actual.items()):
+            if ((tag, name) in expected or
+                    not tag.startswith('apps-web-') or
+                    not name.endswith('--complete.tar.gz')):
+                continue
+            folder = Path(scratch)/hashlib.sha256((tag+'/'+name).encode()).hexdigest()
+            folder.mkdir()
+            try:
+                download(repository, tag, name, folder)
+                bundle = folder/name
+                if not bundle.is_file() or bundle.stat().st_size != asset['bytes']:
+                    raise ValueError('unrecorded bundle has wrong byte length')
+                if hashlib.sha256(bundle.read_bytes()).hexdigest() != asset['sha256']:
+                    raise ValueError('unrecorded bundle has wrong SHA-256')
+                with tarfile.open(bundle, 'r:gz') as archive:
+                    matches = [item for item in archive if item.isfile()
+                               and item.name.endswith('/capture.json')]
+                    if len(matches) != 1:
+                        raise ValueError('unrecorded bundle lacks unique capture identity')
+                    capture = json.load(archive.extractfile(matches[0]))
+                if (capture.get('app') not in {'controller', 'pro'} or
+                        not isinstance(capture.get('capture_id'), str) or
+                        not name.startswith(f"sonos-{capture['app']}-{capture['capture_id']}--") or
+                        capture.get('release_tag') not in {'apps-web-pro', 'apps-web-controller', tag} or
+                        not isinstance(capture.get('resources'), list) or
+                        capture.get('resource_total') != len(capture['resources'])):
+                    raise ValueError('unrecorded bundle identity contradicts capture metadata')
+                proofs = _bundle_resource_proofs(bundle)
+                if any((row.get('sha256'), row.get('bytes'), row.get('requested_url')) not in proofs
+                       for row in capture['resources'] if row.get('outcome') == 'captured'):
+                    raise ValueError('unrecorded bundle has missing or corrupted captured bytes')
+            except (OSError, ValueError, KeyError, tarfile.TarError, subprocess.SubprocessError):
+                continue
+            recovered.append({'repository': repository, 'release_tag': tag,
+                              'release_asset': name, 'sha256': asset['sha256'],
+                              'bytes': asset['bytes'], 'status': 'verified',
+                              'capture_id': capture['capture_id'], 'app': capture['app']})
+    return recovered
+
 def github_assets(repository: str) -> tuple[int, dict]:
     output = subprocess.check_output(
         [
@@ -288,6 +339,15 @@ def main() -> int:
         for row in recovery['verified']:
             actual[(row['release_tag'], row['release_asset'])]['sha256'] = row['sha256']
         expected = recorded_assets(root, repository)
+    prior_web_bundles = (json.loads(args.output.read_text()).get('recovered_web_bundles', [])
+                         if args.output.exists() else [])
+    newly_recovered = (recover_orphaned_web_bundles(repository, expected, actual)
+                       if args.recover_documents else [])
+    recovered_web_bundles = list({(row['release_tag'], row['release_asset']): row
+                                  for row in [*prior_web_bundles, *newly_recovered]}.values())
+    for row in newly_recovered:
+        walk_release_records(row, 'data/platform/audits/release-assets.json',
+                             expected, repository, published=True)
     bundled_only, legacy_missing = reconcile_legacy_web_assets(root, repository, expected, actual)
     missing = list(legacy_missing)
     mismatched = []
@@ -327,6 +387,8 @@ def main() -> int:
         "release_total": release_total,
         "github_asset_total": len(actual),
         "recorded_asset_total": len(expected),
+        "recovered_web_bundle_total": len(recovered_web_bundles),
+        "recovered_web_bundles": recovered_web_bundles,
         "bundled_only_total": len(bundled_only),
         "bundled_only": bundled_only,
         "missing_total": len(missing),
