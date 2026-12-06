@@ -159,6 +159,51 @@ class ReleaseAuditTests(unittest.TestCase):
             self.assertEqual(json.loads(output.read_text())['recovered_web_bundle_total'], 1)
             self.assertEqual(json.loads(receipt.read_text()), {'deployments': []})
 
+    def test_github_installation_rate_limit_is_a_retryable_audit_outage(self):
+        for stderr in ('gh: API rate limit exceeded for installation (HTTP 403)',
+                       'gh: secondary rate limit (HTTP 429)',
+                       'gh: upstream unavailable (HTTP 503)'):
+            with self.subTest(stderr=stderr), patch.object(audit.subprocess, 'run',
+                return_value=subprocess.CompletedProcess(['gh'], 1, '', stderr)):
+                with self.assertRaises(audit.ReleaseAuditUnavailable):
+                    audit.github_assets('owner/archive')
+        with patch.object(audit.subprocess, 'run',
+            return_value=subprocess.CompletedProcess(['gh'], 1, '', 'gh: Bad credentials (HTTP 401)')):
+            with self.assertRaises(subprocess.CalledProcessError):
+                audit.github_assets('owner/archive')
+
+    def test_deferred_audit_preserves_previous_proofs_without_claiming_new_check(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root/'data/platform/audits/release-assets.json'
+            checked = '2026-12-05T19:00:00+00:00'
+            proof = {**asset('previous.bin'), 'status': 'verified'}
+            atomic_json(output, {'schema_version': 1, 'repository': 'owner/archive',
+                                'checked': checked, 'status': 'ok', 'missing_total': 0,
+                                'recovered_web_bundles': [proof]})
+            with patch.object(audit, '__file__', str(root/'scripts/archive/audit_release_assets.py')), \
+                 patch.object(audit, 'github_assets',
+                     side_effect=audit.ReleaseAuditUnavailable('GitHub installation quota exhausted')), \
+                 patch('sys.argv', ['audit', '--repo', 'owner/archive', '--output', str(output)]):
+                self.assertEqual(audit.main(), 0)
+                self.assertEqual(audit.main(), 0)
+            deferred = json.loads(output.read_text())
+            self.assertEqual(deferred['status'], 'partial')
+            self.assertEqual(deferred['checked'], checked)
+            self.assertEqual(deferred['recovered_web_bundles'], [proof])
+            self.assertEqual(deferred['source_error']['source'], 'github-releases')
+            self.assertIn('deferred_at', deferred)
+            with patch.object(audit, '__file__', str(root/'scripts/archive/audit_release_assets.py')), \
+                 patch.object(audit, 'github_assets', return_value=(1, {('fixture', 'previous.bin'): {
+                     'bytes': 10, 'sha256': 'a'*64}})), \
+                 patch('sys.argv', ['audit', '--repo', 'owner/archive', '--output', str(output)]):
+                self.assertEqual(audit.main(), 0)
+            resumed = json.loads(output.read_text())
+            self.assertEqual(resumed['status'], 'ok')
+            self.assertEqual(resumed['missing_total'], 0)
+            self.assertEqual(resumed['recovered_web_bundles'], [proof])
+            self.assertNotIn('source_error', resumed)
+
     def test_pending_capture_journals_are_not_published_asset_claims(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

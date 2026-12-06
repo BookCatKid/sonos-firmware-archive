@@ -278,18 +278,23 @@ def recover_orphaned_web_bundles(repository: str, expected: dict, actual: dict,
                               'capture_id': capture['capture_id'], 'app': capture['app']})
     return recovered
 
+class ReleaseAuditUnavailable(Exception):
+    """GitHub cannot serve its Release inventory at the moment."""
+
+
 def github_assets(repository: str) -> tuple[int, dict]:
-    output = subprocess.check_output(
-        [
-            "gh",
-            "api",
-            "--paginate",
-            "--slurp",
-            f"repos/{repository}/releases?per_page=100",
-        ],
-        text=True,
+    result = subprocess.run(
+        ["gh", "api", "--paginate", "--slurp",
+         f"repos/{repository}/releases?per_page=100"],
+        capture_output=True, text=True,
     )
-    pages = json.loads(output)
+    if result.returncode:
+        message = result.stderr.strip()
+        if ("rate limit exceeded" in message.lower() or "secondary rate limit" in message.lower()
+                or any(f"HTTP {code}" in message for code in (429, 502, 503, 504))):
+            raise ReleaseAuditUnavailable(message)
+        result.check_returncode()
+    pages = json.loads(result.stdout)
     releases = [release for page in pages for release in page]
     assets = {}
     for release in releases:
@@ -327,7 +332,18 @@ def main() -> int:
         text=True,
     ).strip()
     expected = recorded_assets(root, repository)
-    release_total, actual = github_assets(repository)
+    try:
+        release_total, actual = github_assets(repository)
+    except ReleaseAuditUnavailable as error:
+        # Preserve the last completed audit and its verified provenance.
+        # A failed GitHub quota check is not a new comparison of assets.
+        previous = json.loads(args.output.read_text()) if args.output.exists() else {}
+        previous.update(schema_version=1, repository=repository, status='partial',
+                        deferred_at=datetime.now(timezone.utc).isoformat(),
+                        source_error={'source': 'github-releases', 'error': str(error)[:800]})
+        atomic_json(args.output, previous)
+        print('GitHub Release inventory unavailable; audit deferred without losing prior evidence')
+        return 0
     recovery = None
     if args.recover_documents:
         from sonos_firmware.firmware_archive import reconcile_documents
