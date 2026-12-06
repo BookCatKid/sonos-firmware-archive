@@ -166,8 +166,8 @@ def _release_version_candidates(observed, build, majors):
     return candidates
 
 
-def _installer_root_stream(state, contexts, observed_urls):
-    """Learn native campaign shapes and enumerate their numeric fields fairly.
+def _prepare_installer_roots(state, contexts, observed_urls):
+    """Learn campaign shapes and queue exact production leads from receipts.
 
     Build/token/app-version come from our installer captures. Release shapes
     come from our Sonos observations; neither versions nor URL lists are imported.
@@ -217,9 +217,35 @@ def _installer_root_stream(state, contexts, observed_urls):
         for template_id in templates:
             jobs.setdefault(context_id+':'+template_id, {'ordinal': 0, 'last_queued': 0})
     state.setdefault('sequence', 0)
+    known = {normalize(url) for url in observed_urls}
+    state.setdefault('exact_done', [])
+    known.update(state['exact_done'])
+    priority = []
+    # One public GA lead per versioned receipt, and only from a learned shape.
+    production = 'https://update-firmware.sonos.com/firmware/Prod/'
+    if any(template['prefix'] == production and 'GA-1' in template['examples']
+           for template in templates.values()):
+        for context in saved.values():
+            if app := context.get('app_version'):
+                url = f"{production}{context['build']}-v{app}-{context['token']}-GA-1/update.upm"
+                if url not in known:
+                    known.add(url)
+                    priority.append(url)
+    return priority, known
+
+
+def _installer_root_stream(state, contexts, observed_urls):
+    priority, known = _prepare_installer_roots(state, contexts, observed_urls)
+    for url in priority:
+        state['exact_done'].append(url)
+        yield url
+    yield from _remaining_installer_roots(state, known)
+
+
+def _remaining_installer_roots(state, known):
+    templates, saved, jobs = state['templates'], state['contexts'], state['jobs']
     counts = Counter(template['prefix'] for template in templates.values())
     prefixes = sorted(counts, key=lambda prefix: (-counts[prefix], prefix))
-    known = {normalize(url) for url in observed_urls}
     pair_queue = deque()
     if prefixes:
         for context in saved.values():
@@ -396,7 +422,8 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
                     if row.get('metadata', {}).get('base_url'))
     observed.extend(row['url'] for row in state.get('candidates', []) if row.get('source') == 'image')
     pivot_state = deepcopy(state.get('installer_pivot_search', {}))
-    pivot_stream = _installer_root_stream(pivot_state, installer_pivots, observed)
+    priority_pivots, known_pivots = _prepare_installer_roots(pivot_state, installer_pivots, observed)
+    pivot_stream = _remaining_installer_roots(pivot_state, known_pivots)
     scoped_urls = _distribution_scope(state, evidence)
     saved_documents = [row for row in state.get('documents', []) if row['url'] in scoped_urls]
     authorities = {url: witness for url, witness in state.get('advertised_sources', {}).items() if url in scoped_urls}
@@ -455,8 +482,8 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
     pending.extend(row['url'] for row in state.get('candidates', []) if landing_url(row['url']))
     known_urls = [m['url'] for m in state.get('manifests', [])]
     known_urls.extend(m['url'] for m in saved_documents)
-    # Probe current feeds before saved backlog to capture mutable responses promptly.
-    priority = live_roots
+    # Current feeds and exact installer leads must not wait behind inferred URLs.
+    priority = live_roots + priority_pivots
     initial = [{'url': url, **({'advertised_by': authorities[url]} if url in authorities else {})}
                for url in dict.fromkeys(priority + pending + roots + known_urls)
                if advertised_url(url, authorities.get(url))]
@@ -465,6 +492,10 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
     observed = {'packages': [{'source_url': row['url'], 'version': row['version']} for row in known_artifacts]}
     graph = crawl_manifests(observed, initial, [], evidence,
                             explore_channels=True, fetch=fetch, paused_hosts=paused_hosts)
+    retry = set(graph['pending_manifest_urls'])
+    retry.update(row['url'] for row in graph['failures']
+                 if row.get('attempted') and row.get('status') not in {404, 410})
+    pivot_state['exact_done'].extend(url for url in priority_pivots if url not in retry)
     manifests = {(m['url'], m['sha256']): m for m in state.get('manifests', [])}
     for manifest in graph['manifests']:
         key = manifest['url'], manifest['sha256']
