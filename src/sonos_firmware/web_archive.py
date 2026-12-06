@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
@@ -21,7 +22,7 @@ from .releases import ensure_release, verified_asset, publication_receipt
 from .release_series import ReleaseSeries
 from .storage import atomic_json
 from .deadline import winding_down
-from .retry import checkpoint, select
+from .retry import checkpoint, due, select
 from .source_links import discover_urls
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -164,7 +165,8 @@ def public_probe(app: str) -> dict:
 
 def capture(
     app: str, destination: Path,
-    capture_id: str | None = None, *, pending_urls=(),
+    capture_id: str | None = None, *, pending_urls=(), fetcher=None,
+    initial_urls=(), authenticated=False,
 ) -> tuple[dict, Path]:
     config = APPS[app]
     capture_id = capture_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -175,7 +177,8 @@ def capture(
     bodies_dir.mkdir(parents=True, exist_ok=False)
     host = urllib.parse.urlsplit(config["entry_url"])[1]
     queue = [config["entry_url"], *config["seed_urls"],
-             *(url for url in pending_urls if allowed_asset(url, host))]
+             *(url for url in [*initial_urls, *pending_urls] if allowed_asset(url, host))]
+    fetcher = fetch if fetcher is None else fetcher
     seen: set[str] = set()
     resources: list[dict] = []
     while queue and not winding_down():
@@ -184,16 +187,32 @@ def capture(
             continue
         seen.add(url)
         try:
-            result = fetch(url)
+            result = fetcher(url)
         except (OSError, ValueError) as error:
             resources.append({'requested_url': url, 'outcome': 'network-error', 'error': str(error)})
             continue
         digest = sha256(result["body"])
         outcome = classify(result)
+        if (authenticated and url != config['entry_url'] and outcome == 'captured'
+                and Path(urllib.parse.urlsplit(url).path).suffix.lower() in {'.js', '.css', '.json'}
+                and result['body'].lstrip()[:30].lower().startswith((b'<!doctype html', b'<html'))):
+            outcome = 'gated-or-mislabeled'
+        if authenticated and url == config['entry_url'] and outcome == 'captured':
+            # The signed-in HTML may contain account-specific data. Inspect it
+            # for static URLs in memory; never archive it or its headers.
+            outcome = 'authenticated-shell'
         record = {key: result[key] for key in (
             "requested_url", "final_url", "status", "redirects", "headers"
         )}
-        record.update({"outcome": outcome, "bytes": len(result["body"]), "sha256": digest})
+        record['outcome'] = outcome
+        if authenticated:
+            # Browser requests can carry private headers and redirect tokens.
+            record['headers'] = {'content-type': result['headers'].get('content-type', '')}
+            record['redirects'] = []
+            record['final_url'] = urllib.parse.urlunsplit(
+                (*urllib.parse.urlsplit(result['final_url'])[:3], '', ''))
+        if not authenticated or outcome == 'captured':
+            record.update(bytes=len(result['body']), sha256=digest)
         # A public login shell is useful source evidence and advertises public
         # static bundles. Preserve its actual identity without promoting the
         # requested authenticated application to a complete capture.
@@ -202,7 +221,7 @@ def capture(
                         'text/html' in result['headers'].get('content-type', '').lower() and
                         urllib.parse.urlsplit(result['final_url']).scheme == 'https' and
                         urllib.parse.urlsplit(result['final_url']).netloc == host)
-        if outcome == "captured" or public_shell:
+        if outcome == "captured" or (public_shell and not authenticated):
             name = safe_asset_name(result['final_url'] if public_shell else url, digest)
             if public_shell:
                 record['evidence_type'] = 'public-login-page'
@@ -216,6 +235,10 @@ def capture(
                 for found in sorted(discover_urls(result["final_url"], result["body"])):
                     if allowed_asset(found, host) and found not in seen:
                         queue.append(found)
+        if outcome == 'authenticated-shell' and is_text(result['headers']):
+            for found in sorted(discover_urls(result['final_url'], result['body'])):
+                if allowed_asset(found, host) and found not in seen:
+                    queue.append(found)
         resources.append(record)
     probe_items = [{
         "requested_url": item["requested_url"], "final_url": item["final_url"],
@@ -228,16 +251,23 @@ def capture(
     # Maintain stable deployment identity even if a later workflow resumes
     # work after its soft wind-down. Retain the richer probe as evidence of
     # mutable resources at the same public entrypoint.
-    deployment_fingerprint = sha256(json.dumps([item for item in probe_items
-        if item['requested_url'] in [config['entry_url'], *config['seed_urls']]], sort_keys=True).encode())
-    successful = {row['requested_url'] for row in resources if row['outcome'] == 'captured'}
+    deployment_fingerprint = sha256(json.dumps(
+        [{'url': row['requested_url'], 'sha256': row['sha256']} for row in resources
+         if row.get('outcome') == 'captured'], sort_keys=True).encode()) if authenticated else sha256(
+        json.dumps([item for item in probe_items
+                    if item['requested_url'] in [config['entry_url'], *config['seed_urls']]],
+                   sort_keys=True).encode())
+    successful = {row['requested_url'] for row in resources
+                  if row['outcome'] in {'captured', 'authenticated-shell'}}
     identity_complete = all(url in successful for url in [config['entry_url'], *config['seed_urls']])
     # A resource the deployment refuses to serve anonymously is terminal, not
     # pending work: no retry will ever retrieve it without credentials. Counting
     # it as incomplete kept a permanently red target that could no longer signal
     # a real regression. Only outcomes a retry could change remain actionable.
     terminal = {"gated-or-redirected", "gated-or-mislabeled"}
-    actionable = [item for item in resources if item["outcome"] not in terminal]
+    actionable = [item for item in resources
+                  if item['outcome'] != 'authenticated-shell'
+                  and (authenticated or item['outcome'] not in terminal)]
     document = {
         "schema_version": 1,
         "app": app,
@@ -249,7 +279,7 @@ def capture(
         "identity_complete": identity_complete,
         "resource_total": len(resources),
         "captured_total": sum(item["outcome"] == "captured" for item in resources),
-        "gap_total": sum(item["outcome"] != "captured" for item in resources),
+        "gap_total": sum(item['outcome'] not in {'captured', 'authenticated-shell'} for item in resources),
         "gated_total": sum(item["outcome"] in terminal for item in resources),
         "actionable_gap_total": sum(item["outcome"] != "captured" for item in actionable),
         "release_tag": config["release_tag"],
@@ -263,7 +293,9 @@ def capture(
                      all(item["outcome"] == "captured" for item in actionable)),
         "public_capture_done": (not (set(queue) - seen) and
                                 all(item["outcome"] == "captured" for item in actionable)),
-        "boundary": "Public deployment bytes only; no login session or cloud API data.",
+        "boundary": ("Authenticated static deployment assets only; no account pages, cookies, "
+                     "API responses or session data." if authenticated else
+                     "Public deployment bytes only; no login session or cloud API data."),
     }
     metadata = capture_dir / "capture.json"
     atomic_json(metadata, document)
@@ -395,7 +427,8 @@ def _save_receipt(path, state, repository):
     errors = [{'app': app, 'error': row.get('error', 'incomplete web capture')}
               for app, row in observations.items() if row['status'] != 'published']
     state.update(updated=datetime.now(timezone.utc).isoformat(), repository=repository,
-                 pending_total=len(pending), errors=errors, status='partial' if pending or errors else 'ok')
+                 pending_total=len(pending), errors=errors,
+                 status='partial' if pending or errors or state.get('user_actions') else 'ok')
     atomic_json(path, state)
 
 
@@ -423,6 +456,9 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
 
     state = load()
     observations = state.setdefault('observations', {}).setdefault(repository, {})
+    email, password = os.environ.get('SONOS_WEB_EMAIL'), os.environ.get('SONOS_WEB_PASSWORD')
+    actionable_ci = (os.environ.get('GITHUB_ACTIONS') == 'true' and
+                     os.environ.get('GITHUB_REPOSITORY') == repository)
 
     def save():
         _save_receipt(receipt, state, repository)
@@ -478,14 +514,49 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
     for app in apps:
         if app in resolved:
             continue
+        cleared_attention = False
         try:
             pending_urls = list(dict.fromkeys(url for row in state['deployments']
                 if row['app'] == app and row.get('repository') == repository
                 for url in [*row.get('pending_urls', []), *(item['requested_url'] for item in row['resources']
                                                           if item['outcome'] != 'captured')]))
-            document, metadata = capture(app, destination, capture_id, pending_urls=pending_urls)
+            if app == 'controller' and email and password:
+                from .web_auth import LoginRequired, capture_authenticated
+                retry = observations.get(app, {}).get('auth_retry', {})
+                if not due(retry) and os.environ.get('EVENT') != 'workflow_dispatch':
+                    continue
+                try:
+                    document, metadata = capture_authenticated(
+                        app, destination, capture_id, pending_urls, email, password)
+                except LoginRequired as error:
+                    reason = str(error)
+                    observations[app] = {**observations.get(app, {}), 'status': 'needs-attention',
+                                         'error': reason,
+                                         'auth_retry': checkpoint(retry, negative=True)}
+                    if reason in {'interactive-verification-required', 'sign-in-not-completed'}:
+                        state['user_actions'] = [{
+                            'service': 'Sonos web controller', 'reason': reason,
+                            'action': 'Check GitHub secrets SONOS_WEB_EMAIL and SONOS_WEB_PASSWORD; '
+                                      'complete any Sonos sign-in verification.'}]
+                    save()
+                    continue
+                cleared_attention = bool(state.get('user_actions')) or (
+                    observations.get(app, {}).get('status') == 'needs-attention')
+                state.pop('user_actions', None)
+                observations.setdefault(app, {}).pop('auth_retry', None)
+            else:
+                if app == 'controller' and actionable_ci:
+                    state['user_actions'] = [{
+                        'service': 'Sonos web controller', 'reason': 'credentials-not-configured',
+                        'action': 'Set GitHub Actions secrets SONOS_WEB_EMAIL and SONOS_WEB_PASSWORD.'}]
+                document, metadata = capture(app, destination, capture_id,
+                                             pending_urls=pending_urls)
             document['repository'] = repository
             if already_preserved(document, state['deployments'], repository):
+                if cleared_attention:
+                    observations[app] = {**checkpoint(observations.get(app), success=True, success_hours=1),
+                                         'status': 'published'}
+                    save()
                 print(f"{app}: unchanged; no new release assets")
                 continue
             state.setdefault('pending_captures', []).append(receipt_capture(document))

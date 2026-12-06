@@ -64,6 +64,14 @@ removed files, access challenges, unavailable keys, and private store delivery
 can leave gaps. Apple listing history is metadata preservation; it does not
 imply possession of IPA binaries.
 
+For the login-protected Sonos web controller, configure the GitHub Actions
+repository secrets `SONOS_WEB_EMAIL` and `SONOS_WEB_PASSWORD`. The `web` worker
+signs in with a temporary browser and archives only static frontend assets;
+private account pages, API responses, and session material are excluded. Missing
+credentials and interactive sign-in challenges are reported in the **web job's
+Actions summary** and in `data/apps/web-app-archive.json` (`user_actions`). Sonos
+Pro's public capture does not require these secrets.
+
 ## Records and analysis
 
 - [`data/catalog.json`](data/catalog.json): firmware provenance, hashes, source assets, and extracted components.

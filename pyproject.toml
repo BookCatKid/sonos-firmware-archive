@@ -19,6 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = []
+web = ["playwright==1.63.0"]
 google-play = [
   "goopdl @ git+https://github.com/Villoh/goopdl.git@b66bf60d686fd93724b7c9f1963fe8bf4070b89d",
 ]
