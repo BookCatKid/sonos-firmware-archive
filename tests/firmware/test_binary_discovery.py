@@ -13,66 +13,39 @@ from sonos_firmware.storage import atomic_json
 
 
 class BinaryDiscoveryTests(unittest.TestCase):
-    def test_historical_web_resources_are_loaded_from_verified_capture_bundles(self):
+    def test_historical_web_resources_use_verified_standalone_captures(self):
         body = b'const gpl = "/documents/gpl/27.11/gpl.html";'
-        member = 'sonos-pro-20261123T000000Z/bodies/controller.js'
-        capture = io.BytesIO()
-        with tarfile.open(fileobj=capture, mode='w:gz') as archive:
-            info = tarfile.TarInfo(member)
-            info.size = len(body)
-            archive.addfile(info, io.BytesIO(body))
-        bundle = capture.getvalue()
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            source = self.source(body, 'controller.js')
-            source.update(outcome='captured', file='bodies/controller.js', status=200)
-            bundled = self.source(bundle, 'sonos-pro-20261123T000000Z--complete.tar.gz')
-            atomic_json(root/'data/apps/web-app-archive.json', {'deployments': [{
-                'app': 'pro', 'capture_id': '20261123T000050Z',
-                'release_tag': 'apps-fixture', 'bundle': bundled,
-                'resources': [source]
-            }]})
+            source = self.source(body, hashlib.sha256(body).hexdigest()+'.js', 'apps-web-pro-part-3')
+            source.update(outcome='captured', status='verified', repository='owner/repo',
+                          requested_url='https://pro.sonos.com/app.js')
+            atomic_json(root/'data/apps/web-capture-history.json', {'captures': [{
+                'app': 'pro', 'capture_id': '20261123T000000Z',
+                'captured_at': '2026-11-23T00:00:00+00:00', 'resources': [source]}]})
             sources = preserved_sources(root, 'owner/repo')
             self.assertEqual(len(sources), 1)
-            self.assertNotIn('member', sources[0]['sources'][0])
-            self.assertEqual(sources[0]['sources'][0]['bundle'], bundled)
-            acquired = []
-            def acquire(record, path, repo):
-                acquired.append(record['release_asset'])
-                self.assertEqual(record['sha256'], bundled['sha256'])
-                path.write_bytes(bundle)
+            location = sources[0]['sources'][0]
+            self.assertEqual(location['release_asset'], source['release_asset'])
+            self.assertNotIn('bundle', location)
+            fetched=[]
+            def acquire(record,path,repo):
+                fetched.append(record['release_asset'])
+                path.write_bytes(body)
             report = discover_preserved(root, root/'worker', 'owner/repo', acquire=acquire)
-            self.assertEqual(acquired, [bundled['release_asset']])
+            self.assertEqual(fetched, [source['release_asset']])
             self.assertEqual(report['status'], 'ok')
             self.assertIn('27.11', report['version_evidence'])
-            self.assertEqual(list((root/'worker').iterdir()), [])
 
-    def test_corrupted_web_bundle_member_is_not_mistaken_for_preserved_bytes(self):
+    def test_unpublished_web_response_is_not_claimed_as_archived(self):
         body = b'/documents/gpl/19.20/'
-        other = b'invalid alternate content'
-        member = 'sonos-pro-20261123T000000Z/bodies/controller.js'
-        capture = io.BytesIO()
-        with tarfile.open(fileobj=capture, mode='w:gz') as archive:
-            info = tarfile.TarInfo(member)
-            info.size = len(other)
-            archive.addfile(info, io.BytesIO(other))
-        bundle = capture.getvalue()
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            source = self.source(body, 'controller.js')
-            source.update(outcome='captured', file='bodies/controller.js', status=200)
-            bundled = self.source(bundle, 'sonos-pro-20261123T000000Z--complete.tar.gz')
-            atomic_json(root/'data/apps/web-app-archive.json', {'deployments': [{
-                'app': 'pro', 'capture_id': '20261123T000000Z',
-                'release_tag': 'apps-fixture', 'bundle': bundled,
-                'resources': [source]
-            }]})
-            result = discover_preserved(root, root/'worker', 'owner/repo',
-                acquire=lambda record,path,repo: path.write_bytes(bundle))
-            self.assertEqual(result['status'], 'partial')
-            self.assertEqual(result['pending_total'], 1)
-            self.assertEqual(result['scans'], {})
-            self.assertIn('lacks the recorded resource bytes', result['errors'][0]['error'])
+            root=Path(temporary)
+            candidate=self.source(body,hashlib.sha256(body).hexdigest()+'.js','apps-web-pro')
+            candidate.update(outcome='captured',status=200,requested_url='https://pro.sonos.com/app.js')
+            atomic_json(root/'data/apps/web-capture-history.json', {'captures': [{
+                'app':'pro','capture_id':'20261123T000000Z','resources':[candidate]}]})
+            self.assertEqual(preserved_sources(root,'owner/repo'),[])
 
     def test_archive_alias_is_used_even_when_only_the_binary_named_source_is_available(self):
         import tarfile

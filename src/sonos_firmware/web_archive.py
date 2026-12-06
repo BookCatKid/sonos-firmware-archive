@@ -12,15 +12,14 @@ import argparse
 import hashlib
 import json
 import re
-import tarfile
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .releases import download_verified, ensure_release
+from .releases import ensure_release
 from .release_series import ReleaseSeries
-from .storage import atomic_json, file_sha256
+from .storage import atomic_json
 from .deadline import winding_down
 from .retry import checkpoint, select
 from .source_links import discover_urls
@@ -267,47 +266,21 @@ def capture(
         "boundary": "Public deployment bytes only; no login session or cloud API data.",
     }
     metadata = capture_dir / "capture.json"
-    metadata.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
-    bundle = capture_dir.with_name(capture_dir.name + '.tar.gz')
-    with tarfile.open(bundle, "w:gz") as archive:
-        archive.add(capture_dir, arcname=f"sonos-{app}-{capture_id}")
-    bundle_sha256 = file_sha256(bundle)
-    document["bundle"] = {
-        "file": str(bundle), "bytes": bundle.stat().st_size,
-        "sha256": bundle_sha256,
-        "release_asset": f"sonos-{app}-{bundle_sha256}--complete.tar.gz",
-    }
-    metadata.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
-    return document, metadata
-
-
-def _stage_bundle(document, metadata):
-    bundle = Path(document["bundle"]["file"])
-    renamed_bundle = bundle.with_name(document["bundle"]["release_asset"])
-    if renamed_bundle != bundle:
-        try:
-            renamed_bundle.hardlink_to(bundle)
-        except FileExistsError as error:
-            if (renamed_bundle.stat().st_size != document['bundle']['bytes'] or
-                    file_sha256(renamed_bundle) != document['bundle']['sha256']):
-                raise ValueError('retained bundle name belongs to another capture') from error
-        document["bundle"]["file"] = str(renamed_bundle)
     atomic_json(metadata, document)
+    return document, metadata
 
 
 def upload_capture(document: dict, metadata: Path, repository: str) -> None:
     config = APPS[document["app"]]
     document['repository'] = repository
-    _stage_bundle(document, metadata)
     ensure_release(repository, config["release_tag"], config["title"],
-                   "Account-free deployment snapshots, exact public response bodies and reconstruction bundles.")
+                   "Account-free web deployment resources, verified by SHA-256.")
     capture_dir = metadata.parent
     paths = {
         item["release_asset"]: capture_dir / item["file"]
         for item in document["resources"] if item.get("file")
     }
-    paths[document['bundle']['release_asset']] = Path(document['bundle']['file'])
-    captures = [document['bundle']] + [item for item in document['resources'] if item.get('release_asset')]
+    captures = [item for item in document["resources"] if item.get("release_asset")]
     series = ReleaseSeries(repository, config['release_tag'], config['title'],
                            'Account-free deployment snapshots and exact public capture bodies.')
     proofs = series.publish_collection([(paths[item['release_asset']], item) for item in captures])
@@ -365,21 +338,6 @@ def _register_deployments(existing, deployments):
                     resources = {identity: value for identity, value in resources.items()
                         if value['requested_url'] != row['requested_url'] or value['outcome'] == 'captured'}
                 identity = (row['requested_url'], row.get('sha256'))
-                previous = resources.get(identity)
-                if previous:
-                    publications = {}
-                    for capture in [*previous.get('publications', []), previous,
-                                    *row.get('publications', []), row]:
-                        if capture.get('status') != 'verified' or not capture.get('release_asset'):
-                            continue
-                        publication = {field: capture[field] for field in (
-                            'status', 'repository', 'release_tag', 'release_asset',
-                            'release_url', 'sha256', 'bytes') if field in capture}
-                        publication_key = (publication.get('repository'), publication.get('release_tag'),
-                                           publication['release_asset'])
-                        publications[publication_key] = publication
-                    if publications:
-                        row['publications'] = list(publications.values())
                 resources[identity] = row
             deployment['resources'] = list(resources.values())
             successful = {row['requested_url'] for row in resources.values() if row['outcome'] == 'captured'}
@@ -400,11 +358,9 @@ def _register_deployments(existing, deployments):
                                       not deployment['actionable_gap_total'])
             deployment['public_capture_done'] = (not deployment['pending_urls'] and
                                                  not deployment['actionable_gap_total'])
-            bundles = {(row.get('repository'), row.get('release_tag'), row['release_asset'], row['sha256']): row
-                       for row in [*prior.get('bundles', []), prior['bundle'], deployment['bundle']]}
-            deployment['bundles'] = list(bundles.values())
-        deployment['bundle_scope'] = 'capture-batch'
         deployment['complete'] = deployment['complete'] and deployment.get('identity_complete', True)
+        for row in deployment['resources']:
+            row.pop('file', None)
         by_identity[key] = deployment
     existing["deployments"] = sorted(
         by_identity.values(), key=lambda item: (item["app"], item["captured_at"])
@@ -416,7 +372,6 @@ def _register_deployments(existing, deployments):
 def receipt_capture(document):
     """Keep the source identity without making a worker path a prerequisite."""
     result = json.loads(json.dumps(document))
-    result['bundle'].pop('file', None)
     return result
 
 
@@ -432,8 +387,12 @@ def _save_receipt(path, state, repository):
 
 def _mark_published(state, document, repository):
     _register_deployments(state, [document])
+    published = {(row.get('requested_url'), row.get('sha256')) for row in document['resources']
+                 if row.get('status') == 'verified'}
     state['pending_captures'] = [row for row in state.get('pending_captures', [])
-        if not (row['repository'] == repository and row['bundle']['sha256'] == document['bundle']['sha256'])]
+        if not (row['repository'] == repository and row['app'] == document['app'] and
+            {(item.get('requested_url'), item.get('sha256')) for item in row['resources']
+             if item.get('release_asset')} <= published)]
     result = next(row for row in state['deployments'] if row.get('repository') == repository
         and row['app'] == document['app'] and row['deployment_fingerprint'] == document['deployment_fingerprint'])
     observations = state.setdefault('observations', {}).setdefault(repository, {})
@@ -441,48 +400,6 @@ def _mark_published(state, document, repository):
     observations[document['app']] = {**checkpoint(observations.get(document['app']), success=done, success_hours=1),
                                     'status': 'published' if done else 'partial'}
     return result
-
-
-def _restore_published_bundle(document, paths, series, repository):
-    """Restore lost worker files only from a hash-verified published bundle."""
-    missing = [(path, item) for path, item in paths if not path.is_file()]
-    if not missing:
-        return
-    proof = series.reconcile(document['bundle']['release_asset'], document['bundle'])
-    if proof is None:
-        return
-    bundle_path = next(path for path, item in paths if item is document['bundle'])
-    if bundle_path.is_file() and (bundle_path.stat().st_size != proof['bytes'] or
-                                  file_sha256(bundle_path) != proof['sha256']):
-        raise ValueError('retained web bundle contradicts its publication receipt')
-    download_verified(proof, bundle_path, repository)
-    needed = {(item['sha256'], item['bytes']) for path, item in missing
-              if item is not document['bundle']}
-    needed_sizes = {size for _, size in needed}
-    with tarfile.open(bundle_path, 'r:gz') as archive:
-        bodies = {}
-        for member in archive:
-            if not member.isfile() or member.size not in needed_sizes:
-                continue
-            digest = hashlib.sha256()
-            with archive.extractfile(member) as reader:
-                for block in iter(lambda: reader.read(1024 * 1024), b''):
-                    digest.update(block)
-            identity = (digest.hexdigest(), member.size)
-            if identity in needed:
-                bodies[identity] = member
-        for path, item in missing:
-            if item is document['bundle']:
-                continue
-            member = bodies.get((item['sha256'], item['bytes']))
-            if member is None:
-                raise ValueError('verified web bundle lacks recorded resource bytes')
-            path.parent.mkdir(parents=True, exist_ok=True)
-            with archive.extractfile(member) as reader, path.open('xb') as writer:
-                for block in iter(lambda: reader.read(1024 * 1024), b''):
-                    writer.write(block)
-            if file_sha256(path) != item['sha256']:
-                raise ValueError('restored web body contradicts its receipt')
 
 
 def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upload=False):
@@ -497,6 +414,19 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
         _save_receipt(receipt, state, repository)
 
     def promote(document):
+        previous = next((row for row in state['deployments']
+                         if row.get('repository') == repository and row['app'] == document['app']
+                         and row['deployment_fingerprint'] == document['deployment_fingerprint']
+                         and row['capture_id'] != document['capture_id']), None)
+        if previous:
+            history_path = receipt.with_name('web-capture-history.json')
+            history = json.loads(history_path.read_text()) if history_path.exists() else {
+                'schema_version': 1, 'repository': repository, 'captures': []}
+            if not any(row['app'] == previous['app'] and row['capture_id'] == previous['capture_id']
+                       for row in history['captures']):
+                history['captures'].append(previous)
+                history['captures'].sort(key=lambda row: (row['app'], row['captured_at']))
+                atomic_json(history_path, history)
         result = _mark_published(state, document, repository)
         save()
         return result
@@ -505,25 +435,21 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
     if upload:
         pending = [row for row in state.get('pending_captures', [])
                    if row['repository'] == repository and row['app'] in apps]
-        for document in select(pending, {row['bundle']['sha256']: row for row in pending},
-                               key=lambda row: row['bundle']['sha256']):
+        for document in select(pending, {(row['app'], row['capture_id']): row for row in pending},
+                               key=lambda row: (row['app'], row['capture_id'])):
             try:
                 config = APPS[document['app']]
                 ensure_release(repository, document['release_tag'], config['title'],
-                               'Account-free web deployment capture recovery.')
-                captures = [document['bundle']] + [item for item in document['resources'] if item.get('release_asset')]
+                               'Account-free web deployment resources, verified by SHA-256.')
+                captures = [item for item in document['resources'] if item.get('release_asset')]
                 paths = []
                 for item in captures:
-                    if item is document['bundle']:
-                        path = destination/document['app']/item['release_asset']
-                    else:
-                        path = destination/document['app']/document['capture_id']/item['file']
+                    path = destination/document['app']/document['capture_id']/item['file']
                     if not path.resolve().is_relative_to(destination.resolve()):
                         raise ValueError('retained web capture escapes its worker directory')
                     paths.append((path, item))
                 series = ReleaseSeries(repository, config['release_tag'], config['title'],
                                        'Account-free web deployment capture recovery.')
-                _restore_published_bundle(document, paths, series, repository)
                 proofs = series.publish_collection(paths)
                 for item in captures:
                     item.update(proofs[item['release_asset']])
@@ -548,7 +474,6 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
             if already_preserved(document, state['deployments'], repository):
                 print(f"{app}: unchanged; no new release assets")
                 continue
-            _stage_bundle(document, metadata)
             state.setdefault('pending_captures', []).append(receipt_capture(document))
             observations[app] = {'status': 'pending', **checkpoint(observations.get(app))}
             save()
