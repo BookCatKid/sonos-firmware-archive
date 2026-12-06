@@ -30,6 +30,15 @@ class PlatformWorkflowTests(unittest.TestCase):
         self.assertEqual(set(p.name for p in (ROOT / '.github/workflows').glob('*.yml')), {'archive.yml', 'verify.yml'})
 
 
+    def test_acquisition_only_runs_on_schedule_or_dispatch_and_honors_cadence(self):
+        triggers = self.workflow.get('on', self.workflow.get(True))
+        self.assertEqual(set(triggers), {'schedule', 'workflow_dispatch'})
+        matrix = next(step for step in self.workflow['jobs']['select']['steps'] if step.get('id') == 'targets')
+        worker = self.steps['run']
+        for step, flag in ((matrix, '--due'), (worker, '--if-due')):
+            self.assertEqual(step['env']['REQUESTED_TARGET'], "${{ inputs.target || 'all' }}")
+            self.assertIn(f'if [[ "$REQUESTED_TARGET" == all ]]; then args+=({flag}); fi', step['run'])
+
     def test_worker_and_commit_fail_directly_with_checkpoints_preserved(self):
         self.assertNotIn('Report failed work', self.steps)
         self.assertNotIn('Note incomplete coverage', self.steps)

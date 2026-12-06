@@ -1,16 +1,6 @@
 name: discover and archive
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/archive.yml'
-      - 'config/**'
-      - 'data/key-material/**'
-      - 'src/**'
-      - 'scripts/**'
-      - 'tools/**'
-      - 'pyproject.toml'
   schedule:
     - cron: '13 * * * *'
   workflow_dispatch:
@@ -40,16 +30,11 @@ jobs:
       - id: targets
         env:
           REQUESTED_TARGET: ${{ inputs.target || 'all' }}
-          EVENT: ${{ github.event_name }}
         shell: bash
         run: |
           set -euo pipefail
           args=(--matrix --select "$REQUESTED_TARGET")
-          if [[ "$EVENT" == push ]]; then
-            args+=(--scheduled)
-          elif [[ "$EVENT" == schedule || "$REQUESTED_TARGET" == all ]]; then
-            args+=(--due)
-          fi
+          if [[ "$REQUESTED_TARGET" == all ]]; then args+=(--due); fi
           matrix=$(sonos-archive targets "${args[@]}")
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
@@ -121,7 +106,7 @@ jobs:
         id: run
         env:
           TARGET: ${{ matrix.target }}
-          EVENT: ${{ github.event_name }}
+          REQUESTED_TARGET: ${{ inputs.target || 'all' }}
           SONOS_MODEL_1_PRIVATE_KEY: ${{ secrets.SONOS_MODEL_1_PRIVATE_KEY }}
           SONOS_MODEL_8_PRIVATE_KEY: ${{ secrets.SONOS_MODEL_8_PRIVATE_KEY }}
           SONOS_MODEL_9_PRIVATE_KEY: ${{ secrets.SONOS_MODEL_9_PRIVATE_KEY }}
@@ -139,7 +124,7 @@ jobs:
           set -euo pipefail
           umask 077
           args=(--execute --repository "$GITHUB_REPOSITORY" --report "$RUNNER_TEMP/archive-report.json")
-          if [[ "$EVENT" == schedule ]]; then args+=(--if-due); fi
+          if [[ "$REQUESTED_TARGET" == all ]]; then args+=(--if-due); fi
           sonos-archive run "$TARGET" "${args[@]}"
       - name: Show web account actions in the run summary
         if: always() && matrix.provider == 'web'
