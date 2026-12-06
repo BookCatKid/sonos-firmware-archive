@@ -44039,18 +44039,15 @@
       "repository": "BookCatKid/sonos-firmware-archive"
     }
   ],
-  "updated": "2026-12-06T20:20:22.775184+00:00",
+  "updated": "2026-12-06T22:55:36.334749+00:00",
   "deployment_total": 19,
   "observations": {
     "BookCatKid/sonos-firmware-archive": {
       "controller": {
-        "checked_at": "2026-12-06T20:20:15.722490+00:00",
-        "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-06T21:20:15.722490+00:00",
-        "status": "published",
-        "captured_total": 5,
-        "gap_total": 94,
-        "pending_url_total": 0
+        "status": "pending",
+        "checked_at": "2026-12-06T22:55:36.334719+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-06T23:55:36.334719+00:00"
       },
       "pro": {
         "status": "published",
@@ -44060,9 +44057,3262 @@
       }
     }
   },
-  "pending_captures": [],
+  "pending_captures": [
+    {
+      "schema_version": 1,
+      "app": "controller",
+      "entry_url": "https://play.sonos.com/",
+      "captured_at": "2026-12-06T22:55:36.283850+00:00",
+      "capture_id": "20261206T225526Z",
+      "probe_fingerprint": "427c3a2ba3d1aa6d277534bb82aeaa990c54ccf4474909546eb889e8d8bb1c2d",
+      "deployment_fingerprint": "42f874cc4ed027116956b69f4cbda3d7ad5f4712aeea62e0d1e36fe3ba79a7c9",
+      "identity_complete": true,
+      "resource_total": 254,
+      "captured_total": 171,
+      "gap_total": 82,
+      "gated_total": 0,
+      "actionable_gap_total": 82,
+      "release_tag": "apps-web-controller",
+      "resources": [
+        {
+          "requested_url": "https://play.sonos.com/",
+          "final_url": "https://play.sonos.com/",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/html"
+          },
+          "outcome": "authenticated-shell"
+        },
+        {
+          "requested_url": "https://play.sonos.com/manifest.webmanifest",
+          "final_url": "https://play.sonos.com/manifest.webmanifest",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/manifest+json; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 564,
+          "sha256": "2af76b22355a6bbcda10dde74d0c76e6dfb79607fa0642e8451c12c83b7764fa",
+          "file": "bodies/2af76b22355a6bbcda10dde74d0c76e6dfb79607fa0642e8451c12c83b7764fa.webmanifest",
+          "release_asset": "2af76b22355a6bbcda10dde74d0c76e6dfb79607fa0642e8451c12c83b7764fa.webmanifest"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0-fzs3lzq~uj-.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0-fzs3lzq~uj-.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 60727,
+          "sha256": "a24733d05fe06966e28beda8ad3616bd176c139de50f03e70cae1c51547a9cb9",
+          "file": "bodies/a24733d05fe06966e28beda8ad3616bd176c139de50f03e70cae1c51547a9cb9.js",
+          "release_asset": "a24733d05fe06966e28beda8ad3616bd176c139de50f03e70cae1c51547a9cb9.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0.3cf~2tg0f_c.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0.3cf~2tg0f_c.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 53751,
+          "sha256": "7c80333537a748ae18dcd016265c268af0b9efa65e5e269b44b4f6a89e94d85e",
+          "file": "bodies/7c80333537a748ae18dcd016265c268af0b9efa65e5e269b44b4f6a89e94d85e.js",
+          "release_asset": "7c80333537a748ae18dcd016265c268af0b9efa65e5e269b44b4f6a89e94d85e.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0035qc086vmdj.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0035qc086vmdj.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 27535,
+          "sha256": "8db172f7c96d54b257140c0ea3ca3032cad01f4f2aa02bced151b825f8f3bfe5",
+          "file": "bodies/8db172f7c96d54b257140c0ea3ca3032cad01f4f2aa02bced151b825f8f3bfe5.js",
+          "release_asset": "8db172f7c96d54b257140c0ea3ca3032cad01f4f2aa02bced151b825f8f3bfe5.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/017pk6p4xg~6r.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/017pk6p4xg~6r.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 33227,
+          "sha256": "cd6e7c08f986593fea3c95d06cbd67c3bdcd54efb02a29711e41187d8387b9c9",
+          "file": "bodies/cd6e7c08f986593fea3c95d06cbd67c3bdcd54efb02a29711e41187d8387b9c9.js",
+          "release_asset": "cd6e7c08f986593fea3c95d06cbd67c3bdcd54efb02a29711e41187d8387b9c9.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/03ir-es43_8fs.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/03ir-es43_8fs.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 241281,
+          "sha256": "6f268bd813c318d4eb172687ccf99b5c4f2ddcc2e0006deeac3eaaded83cfa0a",
+          "file": "bodies/6f268bd813c318d4eb172687ccf99b5c4f2ddcc2e0006deeac3eaaded83cfa0a.js",
+          "release_asset": "6f268bd813c318d4eb172687ccf99b5c4f2ddcc2e0006deeac3eaaded83cfa0a.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/03~yq9q893hmn.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/03~yq9q893hmn.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 112594,
+          "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "file": "bodies/0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683.js",
+          "release_asset": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/043bckm8-ks5r.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/043bckm8-ks5r.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 147782,
+          "sha256": "885459b265e824132ab7b1784e52850e361108a97f4d3f9129bd5516f2756ac5",
+          "file": "bodies/885459b265e824132ab7b1784e52850e361108a97f4d3f9129bd5516f2756ac5.js",
+          "release_asset": "885459b265e824132ab7b1784e52850e361108a97f4d3f9129bd5516f2756ac5.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/043thdll9op.q.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/043thdll9op.q.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 30182,
+          "sha256": "b78f27bba88d20aba4b63154806671404edf7c486ace155306e134ac1a0a01a8",
+          "file": "bodies/b78f27bba88d20aba4b63154806671404edf7c486ace155306e134ac1a0a01a8.js",
+          "release_asset": "b78f27bba88d20aba4b63154806671404edf7c486ace155306e134ac1a0a01a8.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/065pcapul4wu5.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/065pcapul4wu5.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 45287,
+          "sha256": "b295950660a16f54487b2f7d6833793c0a402fffaee323528ec4b69c7ab89e9f",
+          "file": "bodies/b295950660a16f54487b2f7d6833793c0a402fffaee323528ec4b69c7ab89e9f.js",
+          "release_asset": "b295950660a16f54487b2f7d6833793c0a402fffaee323528ec4b69c7ab89e9f.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/067obt9wh0rga.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/067obt9wh0rga.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 54815,
+          "sha256": "bbc78f5001a07043629c91e3e81dff4ae3c57d431f7963e8cda37b4c3f80cb98",
+          "file": "bodies/bbc78f5001a07043629c91e3e81dff4ae3c57d431f7963e8cda37b4c3f80cb98.js",
+          "release_asset": "bbc78f5001a07043629c91e3e81dff4ae3c57d431f7963e8cda37b4c3f80cb98.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/06n3-2p4bl3b3.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/06n3-2p4bl3b3.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 33220,
+          "sha256": "794e2e475ffbbe4ea39fed25303906f4b3189947a0c11f6d9e6e7d0a601e20f3",
+          "file": "bodies/794e2e475ffbbe4ea39fed25303906f4b3189947a0c11f6d9e6e7d0a601e20f3.js",
+          "release_asset": "794e2e475ffbbe4ea39fed25303906f4b3189947a0c11f6d9e6e7d0a601e20f3.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/08yvk2mlqjclm.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/08yvk2mlqjclm.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 52656,
+          "sha256": "638bac9ac42d0f281ddddd9c672714e779a82438bcbed199c4f9f111dd40924c",
+          "file": "bodies/638bac9ac42d0f281ddddd9c672714e779a82438bcbed199c4f9f111dd40924c.js",
+          "release_asset": "638bac9ac42d0f281ddddd9c672714e779a82438bcbed199c4f9f111dd40924c.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/09hv.9~h9net~.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/09hv.9~h9net~.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 50600,
+          "sha256": "1a177a4f7cc9f6e076b76c57c637d5a42e09c7a51b496dcd6e54c7e98d1e5931",
+          "file": "bodies/1a177a4f7cc9f6e076b76c57c637d5a42e09c7a51b496dcd6e54c7e98d1e5931.js",
+          "release_asset": "1a177a4f7cc9f6e076b76c57c637d5a42e09c7a51b496dcd6e54c7e98d1e5931.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/09uq13agrh~wv.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/09uq13agrh~wv.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 137697,
+          "sha256": "d53410ba8bcea635b2bb0f033b3faadd07eb7e3e6693521b8abc7461d0fa46cd",
+          "file": "bodies/d53410ba8bcea635b2bb0f033b3faadd07eb7e3e6693521b8abc7461d0fa46cd.js",
+          "release_asset": "d53410ba8bcea635b2bb0f033b3faadd07eb7e3e6693521b8abc7461d0fa46cd.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/09ur8q.l~0nu7.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/09ur8q.l~0nu7.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 23063,
+          "sha256": "218fdcd8f68af010f64908cb91f2f5eeabc54bd6647c45046b13fc9c41209008",
+          "file": "bodies/218fdcd8f68af010f64908cb91f2f5eeabc54bd6647c45046b13fc9c41209008.js",
+          "release_asset": "218fdcd8f68af010f64908cb91f2f5eeabc54bd6647c45046b13fc9c41209008.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/09znwoqzgvzbb.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/09znwoqzgvzbb.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5164,
+          "sha256": "f2ef175ea9f9c52779274e33cf24fc4eba08e4197f6272105b6a56617307268d",
+          "file": "bodies/f2ef175ea9f9c52779274e33cf24fc4eba08e4197f6272105b6a56617307268d.js",
+          "release_asset": "f2ef175ea9f9c52779274e33cf24fc4eba08e4197f6272105b6a56617307268d.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0_muvrr~hgd7c.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0_muvrr~hgd7c.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 46557,
+          "sha256": "94b96799570fae6e4fd1f9c5b391851b156d2bdb3526fd6eeb89a6bfef2e1a7d",
+          "file": "bodies/94b96799570fae6e4fd1f9c5b391851b156d2bdb3526fd6eeb89a6bfef2e1a7d.js",
+          "release_asset": "94b96799570fae6e4fd1f9c5b391851b156d2bdb3526fd6eeb89a6bfef2e1a7d.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0aruoa-5jlmjo.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0aruoa-5jlmjo.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 26209,
+          "sha256": "cbaf87cf0e4f38347ac39fab4b184ed10517d6929a9124857faac3af343f3b18",
+          "file": "bodies/cbaf87cf0e4f38347ac39fab4b184ed10517d6929a9124857faac3af343f3b18.js",
+          "release_asset": "cbaf87cf0e4f38347ac39fab4b184ed10517d6929a9124857faac3af343f3b18.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0b-yxx9nbil68.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0b-yxx9nbil68.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 47327,
+          "sha256": "9a444c72d915028da371ff7f30a27d97bcd27c871b304d7152758826fe53d2ee",
+          "file": "bodies/9a444c72d915028da371ff7f30a27d97bcd27c871b304d7152758826fe53d2ee.js",
+          "release_asset": "9a444c72d915028da371ff7f30a27d97bcd27c871b304d7152758826fe53d2ee.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0e21nwe2p~ip0.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0e21nwe2p~ip0.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 187495,
+          "sha256": "a273e5f4523593f9ebfbe74c6e7fd92a84472fa431b14ffc7c7a00bf5ac74414",
+          "file": "bodies/a273e5f4523593f9ebfbe74c6e7fd92a84472fa431b14ffc7c7a00bf5ac74414.js",
+          "release_asset": "a273e5f4523593f9ebfbe74c6e7fd92a84472fa431b14ffc7c7a00bf5ac74414.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0fffe_m7ce.k6.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0fffe_m7ce.k6.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 18103,
+          "sha256": "f23f75f2fff73978a18f232ee56c31b886be64c83c1ed94e3671d991eb1be7b6",
+          "file": "bodies/f23f75f2fff73978a18f232ee56c31b886be64c83c1ed94e3671d991eb1be7b6.js",
+          "release_asset": "f23f75f2fff73978a18f232ee56c31b886be64c83c1ed94e3671d991eb1be7b6.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0hbd8qrfvwuca.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0hbd8qrfvwuca.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 124375,
+          "sha256": "45d91980ee02695def09f466ce87a0c9a8ef3c9f32215b73361ad25471aca580",
+          "file": "bodies/45d91980ee02695def09f466ce87a0c9a8ef3c9f32215b73361ad25471aca580.js",
+          "release_asset": "45d91980ee02695def09f466ce87a0c9a8ef3c9f32215b73361ad25471aca580.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0iigb2y16lflp.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0iigb2y16lflp.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 51734,
+          "sha256": "09efb0f98fb8d065004adb46e24c79a51072d2f4395f4e9218111686a7e3f2f0",
+          "file": "bodies/09efb0f98fb8d065004adb46e24c79a51072d2f4395f4e9218111686a7e3f2f0.js",
+          "release_asset": "09efb0f98fb8d065004adb46e24c79a51072d2f4395f4e9218111686a7e3f2f0.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0jndsiyqexp9a.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0jndsiyqexp9a.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 21743,
+          "sha256": "a21bd9eab13b1372630b6e8e7dbb43634d29638ada1e31cccdf329980cd49ec0",
+          "file": "bodies/a21bd9eab13b1372630b6e8e7dbb43634d29638ada1e31cccdf329980cd49ec0.js",
+          "release_asset": "a21bd9eab13b1372630b6e8e7dbb43634d29638ada1e31cccdf329980cd49ec0.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0kbtq~cjree_5.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0kbtq~cjree_5.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 64588,
+          "sha256": "870704236c0cd52b1de1dea85818baae7951e6a97e14529e1594a0b0faea2487",
+          "file": "bodies/870704236c0cd52b1de1dea85818baae7951e6a97e14529e1594a0b0faea2487.js",
+          "release_asset": "870704236c0cd52b1de1dea85818baae7951e6a97e14529e1594a0b0faea2487.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0ls-8vuuzonzp.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0ls-8vuuzonzp.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 117605,
+          "sha256": "c99513e93f321d473d8cba98d0101aba9d02986a81fbe78b5d0d03117a37359b",
+          "file": "bodies/c99513e93f321d473d8cba98d0101aba9d02986a81fbe78b5d0d03117a37359b.js",
+          "release_asset": "c99513e93f321d473d8cba98d0101aba9d02986a81fbe78b5d0d03117a37359b.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0mra0w~.s9c8z.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0mra0w~.s9c8z.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 33284,
+          "sha256": "f5704c8d219b2220c0e2fc649139d5bae7dafb78d73dfb58c92a032727f6f28a",
+          "file": "bodies/f5704c8d219b2220c0e2fc649139d5bae7dafb78d73dfb58c92a032727f6f28a.js",
+          "release_asset": "f5704c8d219b2220c0e2fc649139d5bae7dafb78d73dfb58c92a032727f6f28a.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0mxi15bx~o98b.css",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0mxi15bx~o98b.css",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/css; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 2103576,
+          "sha256": "983781d6416cb2811e7a9e2c28881c050b9cca9f4ba3539fc4551c7b984d9eaf",
+          "file": "bodies/983781d6416cb2811e7a9e2c28881c050b9cca9f4ba3539fc4551c7b984d9eaf.css",
+          "release_asset": "983781d6416cb2811e7a9e2c28881c050b9cca9f4ba3539fc4551c7b984d9eaf.css"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0ogj2fdpd4s5j.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0ogj2fdpd4s5j.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 338978,
+          "sha256": "61e2e39eb4931b94503cf4c5e7dc973559a4c7f29f8d13467499d6e2eb9ba4e5",
+          "file": "bodies/61e2e39eb4931b94503cf4c5e7dc973559a4c7f29f8d13467499d6e2eb9ba4e5.js",
+          "release_asset": "61e2e39eb4931b94503cf4c5e7dc973559a4c7f29f8d13467499d6e2eb9ba4e5.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0sksuw75ja6bv.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0sksuw75ja6bv.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 23273,
+          "sha256": "16493ff0914e318d58beecc2d7630fba2a8be68bda8289322651f414bc50026a",
+          "file": "bodies/16493ff0914e318d58beecc2d7630fba2a8be68bda8289322651f414bc50026a.js",
+          "release_asset": "16493ff0914e318d58beecc2d7630fba2a8be68bda8289322651f414bc50026a.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0t3zpu_3eoz97.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0t3zpu_3eoz97.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 26068,
+          "sha256": "b9fa994be9ba7e452cdb1f5177dfe24d7e910818b8eef647f4f1ca7ec81c88c0",
+          "file": "bodies/b9fa994be9ba7e452cdb1f5177dfe24d7e910818b8eef647f4f1ca7ec81c88c0.js",
+          "release_asset": "b9fa994be9ba7e452cdb1f5177dfe24d7e910818b8eef647f4f1ca7ec81c88c0.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0u64n9gsjz2ez.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0u64n9gsjz2ez.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 151163,
+          "sha256": "9ba84fedcbe86c4e5cfa7576ecee6a3e4c5f4c9f42be6801de545ba14fed4103",
+          "file": "bodies/9ba84fedcbe86c4e5cfa7576ecee6a3e4c5f4c9f42be6801de545ba14fed4103.js",
+          "release_asset": "9ba84fedcbe86c4e5cfa7576ecee6a3e4c5f4c9f42be6801de545ba14fed4103.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0u710fvbkmcm9.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0u710fvbkmcm9.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 290517,
+          "sha256": "5a779cf693ccd96209274c3af00f02a54b0043e18bb3face35fc1541cc6be3d7",
+          "file": "bodies/5a779cf693ccd96209274c3af00f02a54b0043e18bb3face35fc1541cc6be3d7.js",
+          "release_asset": "5a779cf693ccd96209274c3af00f02a54b0043e18bb3face35fc1541cc6be3d7.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0v6xyp400k2rf.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0v6xyp400k2rf.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 42858,
+          "sha256": "74f69494fc4dcebdb15ef0603baad47fff01963c7f68594f9138e73bba96b2fe",
+          "file": "bodies/74f69494fc4dcebdb15ef0603baad47fff01963c7f68594f9138e73bba96b2fe.js",
+          "release_asset": "74f69494fc4dcebdb15ef0603baad47fff01963c7f68594f9138e73bba96b2fe.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0vlwu6ds46b_g.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0vlwu6ds46b_g.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 77911,
+          "sha256": "561b2b80f3595b388f79bd04e72ce5b44630535366ca8c08ed83942f0e56d828",
+          "file": "bodies/561b2b80f3595b388f79bd04e72ce5b44630535366ca8c08ed83942f0e56d828.js",
+          "release_asset": "561b2b80f3595b388f79bd04e72ce5b44630535366ca8c08ed83942f0e56d828.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0vw2td3_28w_p.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0vw2td3_28w_p.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 6248,
+          "sha256": "6d34a835e817b17266efc8651ebaf510fdebc79db86e43eeaedd00b5d227014a",
+          "file": "bodies/6d34a835e817b17266efc8651ebaf510fdebc79db86e43eeaedd00b5d227014a.js",
+          "release_asset": "6d34a835e817b17266efc8651ebaf510fdebc79db86e43eeaedd00b5d227014a.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0wig_rpg3-gk9.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0wig_rpg3-gk9.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 3189,
+          "sha256": "adcbf707e38ec7f8e2578f73521116a8ef4c03f17fb27989fbf6d59ec399fb9b",
+          "file": "bodies/adcbf707e38ec7f8e2578f73521116a8ef4c03f17fb27989fbf6d59ec399fb9b.js",
+          "release_asset": "adcbf707e38ec7f8e2578f73521116a8ef4c03f17fb27989fbf6d59ec399fb9b.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0x0o83.ny4z0t.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0x0o83.ny4z0t.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 26200,
+          "sha256": "9a614ca34299d7c91f700704ce6ae39246aefa3116d0d4a5d2a9f93bf80a6147",
+          "file": "bodies/9a614ca34299d7c91f700704ce6ae39246aefa3116d0d4a5d2a9f93bf80a6147.js",
+          "release_asset": "9a614ca34299d7c91f700704ce6ae39246aefa3116d0d4a5d2a9f93bf80a6147.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/100ncu3g._v72.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/100ncu3g._v72.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 698,
+          "sha256": "3d95325ea9976cd12b2f3052062d25a9283f9397d0851e1d623184513ca87c22",
+          "file": "bodies/3d95325ea9976cd12b2f3052062d25a9283f9397d0851e1d623184513ca87c22.js",
+          "release_asset": "3d95325ea9976cd12b2f3052062d25a9283f9397d0851e1d623184513ca87c22.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/104coaaby02qi.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/104coaaby02qi.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 18044,
+          "sha256": "6c81738916fe16ed9500b41271435b8ae49cc357e08bd92fd785419a13176174",
+          "file": "bodies/6c81738916fe16ed9500b41271435b8ae49cc357e08bd92fd785419a13176174.js",
+          "release_asset": "6c81738916fe16ed9500b41271435b8ae49cc357e08bd92fd785419a13176174.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/11bchr9rxar1u.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/11bchr9rxar1u.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 117605,
+          "sha256": "1c80e6f725e2772e433f3a7328b214d6dcbe636a5426c851caae9f7c635686dd",
+          "file": "bodies/1c80e6f725e2772e433f3a7328b214d6dcbe636a5426c851caae9f7c635686dd.js",
+          "release_asset": "1c80e6f725e2772e433f3a7328b214d6dcbe636a5426c851caae9f7c635686dd.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/11c4s8ga78_ix.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/11c4s8ga78_ix.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 14539,
+          "sha256": "f632b26d977eb29fe005a664ca072cdb1fa0b80cc7842220e4cfa8221e3e196b",
+          "file": "bodies/f632b26d977eb29fe005a664ca072cdb1fa0b80cc7842220e4cfa8221e3e196b.js",
+          "release_asset": "f632b26d977eb29fe005a664ca072cdb1fa0b80cc7842220e4cfa8221e3e196b.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/134h6i5cj.0gy.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/134h6i5cj.0gy.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 207195,
+          "sha256": "cad0bad860589065824a05a2b3c09b95de2536a0c273fc477e2a2e42fd02bfb7",
+          "file": "bodies/cad0bad860589065824a05a2b3c09b95de2536a0c273fc477e2a2e42fd02bfb7.js",
+          "release_asset": "cad0bad860589065824a05a2b3c09b95de2536a0c273fc477e2a2e42fd02bfb7.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/15mav84_k8pfq.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/15mav84_k8pfq.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 41695,
+          "sha256": "ee36758f636cb2214610ece515dcff99a6af003ef1a146572dc189554b785bef",
+          "file": "bodies/ee36758f636cb2214610ece515dcff99a6af003ef1a146572dc189554b785bef.js",
+          "release_asset": "ee36758f636cb2214610ece515dcff99a6af003ef1a146572dc189554b785bef.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/turbopack-17p1n0ojjy_l2.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/turbopack-17p1n0ojjy_l2.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 11551,
+          "sha256": "490f0e0c378ad975a760bf2bbbd345849a3c7ab392728550912f28869632f501",
+          "file": "bodies/490f0e0c378ad975a760bf2bbbd345849a3c7ab392728550912f28869632f501.js",
+          "release_asset": "490f0e0c378ad975a760bf2bbbd345849a3c7ab392728550912f28869632f501.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/assets/ensemble-icon-sprites.svg",
+          "final_url": "https://play.sonos.com/assets/ensemble-icon-sprites.svg",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "image/svg+xml"
+          },
+          "outcome": "captured",
+          "bytes": 137755,
+          "sha256": "6b6e5cf4986ce81d64bc241f0eb82adb81eef86a1f0a3b86fd06b4c19026ca44",
+          "file": "bodies/6b6e5cf4986ce81d64bc241f0eb82adb81eef86a1f0a3b86fd06b4c19026ca44.svg",
+          "release_asset": "6b6e5cf4986ce81d64bc241f0eb82adb81eef86a1f0a3b86fd06b4c19026ca44.svg"
+        },
+        {
+          "requested_url": "https://play.sonos.com/assets/favicon.ico",
+          "final_url": "https://play.sonos.com/assets/favicon.ico",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "image/vnd.microsoft.icon"
+          },
+          "outcome": "captured",
+          "bytes": 7452,
+          "sha256": "f1a0d0c976850ccf8e12e5cd512955d8c54bbd13f7e960bd67606d5f40c30719",
+          "file": "bodies/f1a0d0c976850ccf8e12e5cd512955d8c54bbd13f7e960bd67606d5f40c30719.ico",
+          "release_asset": "f1a0d0c976850ccf8e12e5cd512955d8c54bbd13f7e960bd67606d5f40c30719.ico"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0-cfl3z8kuhl_.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0-cfl3z8kuhl_.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0-~6jz5iw_tlz.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0-~6jz5iw_tlz.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/00-02sijmrg.k.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/00-02sijmrg.k.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/04s17qf_xc2bd.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/04s17qf_xc2bd.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/04wx8juc~3oqa.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/04wx8juc~3oqa.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/059s1drey380u.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/059s1drey380u.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/08k0j_b36h7du.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/08k0j_b36h7du.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/08kcih1.sysfs.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/08kcih1.sysfs.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/09winizky925p.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/09winizky925p.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0b-4mtyedt1lw.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0b-4mtyedt1lw.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0g0lv9q7r76x6.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0g0lv9q7r76x6.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0gx~s.xyhecqn.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0gx~s.xyhecqn.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0hq6hyeu7fqlt.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0hq6hyeu7fqlt.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0i1e5_35cxs2u.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0i1e5_35cxs2u.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0n3z_v5_e62h_.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0n3z_v5_e62h_.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0ojmt6n87if8s.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0ojmt6n87if8s.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0pa483elnldxk.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0pa483elnldxk.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0qdw_py8uamig.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0qdw_py8uamig.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0uhsttw00n8ah.css",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0uhsttw00n8ah.css",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0wsz1kcdatw9..js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0wsz1kcdatw9..js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0x84w28-1rvky.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0x84w28-1rvky.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0~rlrs2phbqs~.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0~rlrs2phbqs~.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/1011nf8i5d-ba.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/1011nf8i5d-ba.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/12vgh~o692-3g.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/12vgh~o692-3g.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/15ra-cg7.f0rx.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/15ra-cg7.f0rx.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/15xt5yft~p9l1.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/15xt5yft~p9l1.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/17.el0.y0dtqb.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/17.el0.y0dtqb.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/turbopack-0s.y~o~tyfk51.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/turbopack-0s.y~o~tyfk51.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/02dlszl82iae7.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/02dlszl82iae7.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/06lpdnymhlz7v.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/06lpdnymhlz7v.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0ae~82u78wy-d.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0ae~82u78wy-d.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0b-.obhx01s78.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0b-.obhx01s78.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0tjhrdyvsoxh5.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0tjhrdyvsoxh5.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/14bbptczmwd0t.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/14bbptczmwd0t.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/14tu~hhht9k-w.css",
+          "final_url": "https://play.sonos.com/_next/static/chunks/14tu~hhht9k-w.css",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/188v.fqjhcp~w.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/188v.fqjhcp~w.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/turbopack-0ki0lllgh1zx-.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/turbopack-0ki0lllgh1zx-.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/01wl6e3njp3qs.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/01wl6e3njp3qs.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0595eg17f5i~1.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0595eg17f5i~1.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/07oxg~nuxuipi.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/07oxg~nuxuipi.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/09n1t3dss38mh.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/09n1t3dss38mh.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0kdrii-x5.bv1.css",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0kdrii-x5.bv1.css",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0oiy8f0v2rt6~.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0oiy8f0v2rt6~.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0y~311-5ivx41.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0y~311-5ivx41.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/124umv5shbce_.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/124umv5shbce_.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/131~e95i.62yc.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/131~e95i.62yc.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/131~w_s85vac..js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/131~w_s85vac..js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/17_o4~pa4ft~3.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/17_o4~pa4ft~3.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/turbopack-17z49u.v2gq4-.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/turbopack-17z49u.v2gq4-.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/06w5ldtuf8v8h.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/06w5ldtuf8v8h.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0a81j97u2752b.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0a81j97u2752b.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0lk~k1_2oqenw.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0lk~k1_2oqenw.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0nx77wxklj~ag.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0nx77wxklj~ag.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0tf269-ghb-f1.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0tf269-ghb-f1.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0uijt.1y~buxz.css",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0uijt.1y~buxz.css",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/12tbuq_2sfb9f.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/12tbuq_2sfb9f.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/turbopack-0di_okwt7gju3.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/turbopack-0di_okwt7gju3.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/014ar5b1pgb91.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/014ar5b1pgb91.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0fw.qv9eeyc5r.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0fw.qv9eeyc5r.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0o_ket89n55p6.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0o_ket89n55p6.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0pzbh~oradvkv.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0pzbh~oradvkv.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0sjyd8l50ovkz.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0sjyd8l50ovkz.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0uxrz~-x.f0o~.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0uxrz~-x.f0o~.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0wp99r_c11d7i.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0wp99r_c11d7i.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0y_-5-y4.en-_.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0y_-5-y4.en-_.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0y_lcaemx037m.css",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0y_lcaemx037m.css",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0~l3su9-h1as8.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0~l3su9-h1as8.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/14l_re5mmje5n.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/14l_re5mmje5n.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/16z-5s6yk1whf.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/16z-5s6yk1whf.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/17_d3.s_u5z23.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/17_d3.s_u5z23.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/turbopack-0_7gie0svuylh.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/turbopack-0_7gie0svuylh.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0_pra2ysluwfn.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0_pra2ysluwfn.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0epn-ovcs~dnf.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0epn-ovcs~dnf.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0j9xyt-g.wo64.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0j9xyt-g.wo64.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0tsfcnhepsl0t.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0tsfcnhepsl0t.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0u8pk7tngyyo7.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0u8pk7tngyyo7.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0zb-a0nlcrkra.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0zb-a0nlcrkra.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/1278c_a5cny1x.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/1278c_a5cny1x.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/148hew971q698.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/148hew971q698.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/turbopack-06-9dc0yr_.0_.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/turbopack-06-9dc0yr_.0_.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/17ygv7k9i6v3v.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/17ygv7k9i6v3v.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/turbopack-0vcydzsn7.h84.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/turbopack-0vcydzsn7.h84.js",
+          "status": 404,
+          "redirects": [],
+          "headers": {
+            "content-type": "text/plain; charset=utf-8"
+          },
+          "outcome": "http-error"
+        },
+        {
+          "requested_url": "https://play.sonos.com/assets/logo512x512.png",
+          "final_url": "https://play.sonos.com/assets/logo512x512.png",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "image/png"
+          },
+          "outcome": "captured",
+          "bytes": 7548,
+          "sha256": "9102530dd0a09107a26218f626df63273900b450e74a9ccab6d538cc3da0c16e",
+          "file": "bodies/9102530dd0a09107a26218f626df63273900b450e74a9ccab6d538cc3da0c16e.png",
+          "release_asset": "9102530dd0a09107a26218f626df63273900b450e74a9ccab6d538cc3da0c16e.png"
+        },
+        {
+          "requested_url": "https://play.sonos.com/assets/logo64x64@2x.png",
+          "final_url": "https://play.sonos.com/assets/logo64x64@2x.png",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "image/png"
+          },
+          "outcome": "captured",
+          "bytes": 738,
+          "sha256": "9e1956a9de4b869e92f5b235c17c999b84209e04f37481d0abf2133d84e64eea",
+          "file": "bodies/9e1956a9de4b869e92f5b235c17c999b84209e04f37481d0abf2133d84e64eea.png",
+          "release_asset": "9e1956a9de4b869e92f5b235c17c999b84209e04f37481d0abf2133d84e64eea.png"
+        },
+        {
+          "requested_url": "https://play.sonos.com/assets/maskable_icon_x512.png",
+          "final_url": "https://play.sonos.com/assets/maskable_icon_x512.png",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "image/png"
+          },
+          "outcome": "captured",
+          "bytes": 16728,
+          "sha256": "0ce078dfa2908da410f862e3c524cfd1435bb93987371079148b97356e807aa4",
+          "file": "bodies/0ce078dfa2908da410f862e3c524cfd1435bb93987371079148b97356e807aa4.png",
+          "release_asset": "0ce078dfa2908da410f862e3c524cfd1435bb93987371079148b97356e807aa4.png"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0rtvn74szzvyl.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0rtvn74szzvyl.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 92038,
+          "sha256": "03568c0a994513b55b367468c2a235ada9a1fa345d3a7835e95e4e6569c28d5a",
+          "file": "bodies/03568c0a994513b55b367468c2a235ada9a1fa345d3a7835e95e4e6569c28d5a.js",
+          "release_asset": "03568c0a994513b55b367468c2a235ada9a1fa345d3a7835e95e4e6569c28d5a.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0-06a1zusyj~-.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0-06a1zusyj~-.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 25494,
+          "sha256": "5896fffaf137318ae780fb8fb9924bef96963ff237d0e66a8f165aacf28ef358",
+          "file": "bodies/5896fffaf137318ae780fb8fb9924bef96963ff237d0e66a8f165aacf28ef358.js",
+          "release_asset": "5896fffaf137318ae780fb8fb9924bef96963ff237d0e66a8f165aacf28ef358.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0-a~ab4uv9fb3.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0-a~ab4uv9fb3.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5171,
+          "sha256": "7d4d240b4d1540aa69a1b3aa4fe4f3b3471dfdbd58a06c8d942591dba85e9025",
+          "file": "bodies/7d4d240b4d1540aa69a1b3aa4fe4f3b3471dfdbd58a06c8d942591dba85e9025.js",
+          "release_asset": "7d4d240b4d1540aa69a1b3aa4fe4f3b3471dfdbd58a06c8d942591dba85e9025.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0-g5p_iwgoo_e.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0-g5p_iwgoo_e.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 25122,
+          "sha256": "8a9602fbd25e811991958f2548ad70071bfb5a38867a05adf1f54077f1d76741",
+          "file": "bodies/8a9602fbd25e811991958f2548ad70071bfb5a38867a05adf1f54077f1d76741.js",
+          "release_asset": "8a9602fbd25e811991958f2548ad70071bfb5a38867a05adf1f54077f1d76741.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0-~hpt-b0pqzg.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0-~hpt-b0pqzg.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5444,
+          "sha256": "0cfce2a010755ca1bfd66f205f2b1fb94d23a8a1fe0b04c6956cfed2a452ac69",
+          "file": "bodies/0cfce2a010755ca1bfd66f205f2b1fb94d23a8a1fe0b04c6956cfed2a452ac69.js",
+          "release_asset": "0cfce2a010755ca1bfd66f205f2b1fb94d23a8a1fe0b04c6956cfed2a452ac69.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0.-vd1yyktt12.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0.-vd1yyktt12.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "f2597610f27bf15277dfabfc341a8be688a90d391a06f67d40715133efbb242e",
+          "file": "bodies/f2597610f27bf15277dfabfc341a8be688a90d391a06f67d40715133efbb242e.js",
+          "release_asset": "f2597610f27bf15277dfabfc341a8be688a90d391a06f67d40715133efbb242e.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/00fyz0fgxskkx.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/00fyz0fgxskkx.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5641,
+          "sha256": "b4bda7f43ce569bfd99c12d8e77c43bf635006b9614eeb7f28162893f2797bee",
+          "file": "bodies/b4bda7f43ce569bfd99c12d8e77c43bf635006b9614eeb7f28162893f2797bee.js",
+          "release_asset": "b4bda7f43ce569bfd99c12d8e77c43bf635006b9614eeb7f28162893f2797bee.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/00mk-j1qi9i29.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/00mk-j1qi9i29.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5279,
+          "sha256": "0403aca194341928de167ff90d13c8013d55c65daaa414d77eb223a6da1526fc",
+          "file": "bodies/0403aca194341928de167ff90d13c8013d55c65daaa414d77eb223a6da1526fc.js",
+          "release_asset": "0403aca194341928de167ff90d13c8013d55c65daaa414d77eb223a6da1526fc.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/013_~818hzeoj.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/013_~818hzeoj.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "28d778c2250ce5bd9a47c1b98f28dc0b7ef8ad6f48e0b3412a61bc9bb72f1dee",
+          "file": "bodies/28d778c2250ce5bd9a47c1b98f28dc0b7ef8ad6f48e0b3412a61bc9bb72f1dee.js",
+          "release_asset": "28d778c2250ce5bd9a47c1b98f28dc0b7ef8ad6f48e0b3412a61bc9bb72f1dee.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/01i~u4hsa.p-s.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/01i~u4hsa.p-s.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 24707,
+          "sha256": "98b0016a455b94439c3756f698ceacb7dc85eb0ace44cfc5afb19bcd15506105",
+          "file": "bodies/98b0016a455b94439c3756f698ceacb7dc85eb0ace44cfc5afb19bcd15506105.js",
+          "release_asset": "98b0016a455b94439c3756f698ceacb7dc85eb0ace44cfc5afb19bcd15506105.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/01w5_naj3nnaa.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/01w5_naj3nnaa.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 559,
+          "sha256": "425e33c04e527449de6c8cd76d844cc1b039fdb3c79284539939fd4e272bd0b4",
+          "file": "bodies/425e33c04e527449de6c8cd76d844cc1b039fdb3c79284539939fd4e272bd0b4.js",
+          "release_asset": "425e33c04e527449de6c8cd76d844cc1b039fdb3c79284539939fd4e272bd0b4.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/02-jtr86kbsu-.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/02-jtr86kbsu-.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 26280,
+          "sha256": "b65a496804817588c4d679275a17910ad44c0ec639ba0f4a548d37164a5574d8",
+          "file": "bodies/b65a496804817588c4d679275a17910ad44c0ec639ba0f4a548d37164a5574d8.js",
+          "release_asset": "b65a496804817588c4d679275a17910ad44c0ec639ba0f4a548d37164a5574d8.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/02-txxwp.z3pt.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/02-txxwp.z3pt.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 554,
+          "sha256": "74691ffef53334d17d30aa404dbdaf1b178b0a518b7b8a7f6b70f0dbde242a50",
+          "file": "bodies/74691ffef53334d17d30aa404dbdaf1b178b0a518b7b8a7f6b70f0dbde242a50.js",
+          "release_asset": "74691ffef53334d17d30aa404dbdaf1b178b0a518b7b8a7f6b70f0dbde242a50.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/027~ireut26gg.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/027~ireut26gg.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 27014,
+          "sha256": "41bfc3a04340a625cb66c4b5da9f2b27fd2b89fcaa76951176ccac4b9b4f7f58",
+          "file": "bodies/41bfc3a04340a625cb66c4b5da9f2b27fd2b89fcaa76951176ccac4b9b4f7f58.js",
+          "release_asset": "41bfc3a04340a625cb66c4b5da9f2b27fd2b89fcaa76951176ccac4b9b4f7f58.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/02k2e0o6dw~sf.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/02k2e0o6dw~sf.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "c4243bf6aa8ec725acc2c4c8cb246b288c4af1a3e18a64b3561a39a682a75fc6",
+          "file": "bodies/c4243bf6aa8ec725acc2c4c8cb246b288c4af1a3e18a64b3561a39a682a75fc6.js",
+          "release_asset": "c4243bf6aa8ec725acc2c4c8cb246b288c4af1a3e18a64b3561a39a682a75fc6.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/035dggh5hszu-.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/035dggh5hszu-.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 26783,
+          "sha256": "e58cb946462aeda25803ee41f7c00f7f37999fed3ebc3842a5f862c8f0ce8bb2",
+          "file": "bodies/e58cb946462aeda25803ee41f7c00f7f37999fed3ebc3842a5f862c8f0ce8bb2.js",
+          "release_asset": "e58cb946462aeda25803ee41f7c00f7f37999fed3ebc3842a5f862c8f0ce8bb2.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0372z9u5rjm~a.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0372z9u5rjm~a.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 27975,
+          "sha256": "d362f14539c74c3bfb0eec3c274e5c515e993d392b0f336066994b0b8b3dcaec",
+          "file": "bodies/d362f14539c74c3bfb0eec3c274e5c515e993d392b0f336066994b0b8b3dcaec.js",
+          "release_asset": "d362f14539c74c3bfb0eec3c274e5c515e993d392b0f336066994b0b8b3dcaec.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/03rr78_.f_w5g.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/03rr78_.f_w5g.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5477,
+          "sha256": "f3f70fdee15ad7f3f6a492c645714a625c0921ea0bebee7789d46935439a6d05",
+          "file": "bodies/f3f70fdee15ad7f3f6a492c645714a625c0921ea0bebee7789d46935439a6d05.js",
+          "release_asset": "f3f70fdee15ad7f3f6a492c645714a625c0921ea0bebee7789d46935439a6d05.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/03tbu77ri_2xc.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/03tbu77ri_2xc.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5406,
+          "sha256": "ab29f666163a239fd78b3d67c121122899b179def100d1f31cfe41b27ae4f4bf",
+          "file": "bodies/ab29f666163a239fd78b3d67c121122899b179def100d1f31cfe41b27ae4f4bf.js",
+          "release_asset": "ab29f666163a239fd78b3d67c121122899b179def100d1f31cfe41b27ae4f4bf.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/03~4cak8g5_rx.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/03~4cak8g5_rx.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 555,
+          "sha256": "aefa17015c93cdf2d57cd1531fcc093c2e8dd934f6cbd0881558a2ea40daabae",
+          "file": "bodies/aefa17015c93cdf2d57cd1531fcc093c2e8dd934f6cbd0881558a2ea40daabae.js",
+          "release_asset": "aefa17015c93cdf2d57cd1531fcc093c2e8dd934f6cbd0881558a2ea40daabae.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/04-j-_ptfe024.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/04-j-_ptfe024.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5357,
+          "sha256": "af1350e2b6140974ba7a7f9e4f9b418f0062d0a7aecc16769ec5f14ef17a85b0",
+          "file": "bodies/af1350e2b6140974ba7a7f9e4f9b418f0062d0a7aecc16769ec5f14ef17a85b0.js",
+          "release_asset": "af1350e2b6140974ba7a7f9e4f9b418f0062d0a7aecc16769ec5f14ef17a85b0.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/04k_f-oygpsko.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/04k_f-oygpsko.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5399,
+          "sha256": "a54d289ee144edd3aea4687c8364a90f9ac161e9da6cbe666b1dd3016299c378",
+          "file": "bodies/a54d289ee144edd3aea4687c8364a90f9ac161e9da6cbe666b1dd3016299c378.js",
+          "release_asset": "a54d289ee144edd3aea4687c8364a90f9ac161e9da6cbe666b1dd3016299c378.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/04~nonbcx_mgu.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/04~nonbcx_mgu.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 558,
+          "sha256": "642df9dd4e1d08fad438613d223b999e1656c15ead9cf70bae3195804ffa7a97",
+          "file": "bodies/642df9dd4e1d08fad438613d223b999e1656c15ead9cf70bae3195804ffa7a97.js",
+          "release_asset": "642df9dd4e1d08fad438613d223b999e1656c15ead9cf70bae3195804ffa7a97.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/05.c~acwmsvsr.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/05.c~acwmsvsr.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 553,
+          "sha256": "c1cc1c78a4b5da4b31463f995faade779ee2be462eaffe29bf0c9017e15acd88",
+          "file": "bodies/c1cc1c78a4b5da4b31463f995faade779ee2be462eaffe29bf0c9017e15acd88.js",
+          "release_asset": "c1cc1c78a4b5da4b31463f995faade779ee2be462eaffe29bf0c9017e15acd88.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/054putda_r0ej.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/054putda_r0ej.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5309,
+          "sha256": "06fd8f866975d6e0e3dfa40bb5ba72691f88cabf1633c57fba45daf1fccf70ab",
+          "file": "bodies/06fd8f866975d6e0e3dfa40bb5ba72691f88cabf1633c57fba45daf1fccf70ab.js",
+          "release_asset": "06fd8f866975d6e0e3dfa40bb5ba72691f88cabf1633c57fba45daf1fccf70ab.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/05jsm9_6~uk2y.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/05jsm9_6~uk2y.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5356,
+          "sha256": "ba0e972910ae624359c6974eef73cd6db82a00989dd503267de292720ea6c4f3",
+          "file": "bodies/ba0e972910ae624359c6974eef73cd6db82a00989dd503267de292720ea6c4f3.js",
+          "release_asset": "ba0e972910ae624359c6974eef73cd6db82a00989dd503267de292720ea6c4f3.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/05n-uo5k_slbr.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/05n-uo5k_slbr.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5542,
+          "sha256": "271effedbccaf3965fed765854b461c4189d88f10973b54e2be9497639778d77",
+          "file": "bodies/271effedbccaf3965fed765854b461c4189d88f10973b54e2be9497639778d77.js",
+          "release_asset": "271effedbccaf3965fed765854b461c4189d88f10973b54e2be9497639778d77.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/068.vnbxc~.28.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/068.vnbxc~.28.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 551,
+          "sha256": "fade529efa4983249161806d99e3d0f35e2cfe90e63a3cff5319076c9a3861dd",
+          "file": "bodies/fade529efa4983249161806d99e3d0f35e2cfe90e63a3cff5319076c9a3861dd.js",
+          "release_asset": "fade529efa4983249161806d99e3d0f35e2cfe90e63a3cff5319076c9a3861dd.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/06lgnlkwkatvv.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/06lgnlkwkatvv.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 6319,
+          "sha256": "e54537de0a22225dcdebb1c23ae0908957f66d4361e29db3306259863bf2b571",
+          "file": "bodies/e54537de0a22225dcdebb1c23ae0908957f66d4361e29db3306259863bf2b571.js",
+          "release_asset": "e54537de0a22225dcdebb1c23ae0908957f66d4361e29db3306259863bf2b571.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/06nzuq840lbe9.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/06nzuq840lbe9.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 547,
+          "sha256": "20192623ffa6d6ab8a616cd0d9f0841b650547a85d6e587643a39d478f7042f7",
+          "file": "bodies/20192623ffa6d6ab8a616cd0d9f0841b650547a85d6e587643a39d478f7042f7.js",
+          "release_asset": "20192623ffa6d6ab8a616cd0d9f0841b650547a85d6e587643a39d478f7042f7.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/072yb--xd_up_.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/072yb--xd_up_.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 552,
+          "sha256": "04a97cfafc5ce893ab8d50efd82407ffa6add5f5e4d32879394966040130c69d",
+          "file": "bodies/04a97cfafc5ce893ab8d50efd82407ffa6add5f5e4d32879394966040130c69d.js",
+          "release_asset": "04a97cfafc5ce893ab8d50efd82407ffa6add5f5e4d32879394966040130c69d.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/073_n5ds1luy6.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/073_n5ds1luy6.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 25829,
+          "sha256": "0344490798b2a46050e758aebfd977d78b279c238b657c6bc2633a7700c749f5",
+          "file": "bodies/0344490798b2a46050e758aebfd977d78b279c238b657c6bc2633a7700c749f5.js",
+          "release_asset": "0344490798b2a46050e758aebfd977d78b279c238b657c6bc2633a7700c749f5.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/07v7r8gqdpxzc.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/07v7r8gqdpxzc.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 555,
+          "sha256": "90527ef820536f7bafbdae751aee725fdd08a3346cc62d5dfa6365cf19fe93e5",
+          "file": "bodies/90527ef820536f7bafbdae751aee725fdd08a3346cc62d5dfa6365cf19fe93e5.js",
+          "release_asset": "90527ef820536f7bafbdae751aee725fdd08a3346cc62d5dfa6365cf19fe93e5.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/09tuvg.ai588o.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/09tuvg.ai588o.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5357,
+          "sha256": "cd63482785cf0d3d91bd2e27549c6789623254393e8bc9d5c332a14c801832eb",
+          "file": "bodies/cd63482785cf0d3d91bd2e27549c6789623254393e8bc9d5c332a14c801832eb.js",
+          "release_asset": "cd63482785cf0d3d91bd2e27549c6789623254393e8bc9d5c332a14c801832eb.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/09v1vx7-9le~n.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/09v1vx7-9le~n.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 558,
+          "sha256": "b0e546e4277e1ccd392e0ea89c3fe526eb0b1f0cfb40ed02b5c094cce1742b40",
+          "file": "bodies/b0e546e4277e1ccd392e0ea89c3fe526eb0b1f0cfb40ed02b5c094cce1742b40.js",
+          "release_asset": "b0e546e4277e1ccd392e0ea89c3fe526eb0b1f0cfb40ed02b5c094cce1742b40.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0_fr9r4dnnz81.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0_fr9r4dnnz81.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5060,
+          "sha256": "8748fa921dd1765d8984f2b3f7aa4fa0c7d1571f284fc2d5f7e54c7a2945acbe",
+          "file": "bodies/8748fa921dd1765d8984f2b3f7aa4fa0c7d1571f284fc2d5f7e54c7a2945acbe.js",
+          "release_asset": "8748fa921dd1765d8984f2b3f7aa4fa0c7d1571f284fc2d5f7e54c7a2945acbe.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0a5wt4elzt204.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0a5wt4elzt204.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 557,
+          "sha256": "edf13c11ea435e24654623bb2713150c491d3a656dd747d15df1278a1d95a7b5",
+          "file": "bodies/edf13c11ea435e24654623bb2713150c491d3a656dd747d15df1278a1d95a7b5.js",
+          "release_asset": "edf13c11ea435e24654623bb2713150c491d3a656dd747d15df1278a1d95a7b5.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0a60cyhstnnff.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0a60cyhstnnff.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5629,
+          "sha256": "ac67683ed216bbbecd4fa92286b8317f77ebaf8858b2d430bc317347333f81cb",
+          "file": "bodies/ac67683ed216bbbecd4fa92286b8317f77ebaf8858b2d430bc317347333f81cb.js",
+          "release_asset": "ac67683ed216bbbecd4fa92286b8317f77ebaf8858b2d430bc317347333f81cb.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0ahovi8jd-koh.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0ahovi8jd-koh.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 550,
+          "sha256": "739c72d01cfe2b2a318e6175643737ef527144f61dabd6a94272915830d5f5e6",
+          "file": "bodies/739c72d01cfe2b2a318e6175643737ef527144f61dabd6a94272915830d5f5e6.js",
+          "release_asset": "739c72d01cfe2b2a318e6175643737ef527144f61dabd6a94272915830d5f5e6.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0ajg3tq77s.2b.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0ajg3tq77s.2b.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 558,
+          "sha256": "a8af3c0ff5a38ac14d0b28d293b8f51af06ab3a7bca627ad9f6959ae23b6ce72",
+          "file": "bodies/a8af3c0ff5a38ac14d0b28d293b8f51af06ab3a7bca627ad9f6959ae23b6ce72.js",
+          "release_asset": "a8af3c0ff5a38ac14d0b28d293b8f51af06ab3a7bca627ad9f6959ae23b6ce72.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0aturcmuo.bn6.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0aturcmuo.bn6.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 548,
+          "sha256": "ea7aafd71ab68a63ed5eff94ef4e97d1a3d0fd19ea25f3b7265c7064355bb7ff",
+          "file": "bodies/ea7aafd71ab68a63ed5eff94ef4e97d1a3d0fd19ea25f3b7265c7064355bb7ff.js",
+          "release_asset": "ea7aafd71ab68a63ed5eff94ef4e97d1a3d0fd19ea25f3b7265c7064355bb7ff.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0biybzpmbvrtz.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0biybzpmbvrtz.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 560,
+          "sha256": "9be5a934267df15fa7d203fdf2d718725c4da4c3acb666eb867f316e89d26e81",
+          "file": "bodies/9be5a934267df15fa7d203fdf2d718725c4da4c3acb666eb867f316e89d26e81.js",
+          "release_asset": "9be5a934267df15fa7d203fdf2d718725c4da4c3acb666eb867f316e89d26e81.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0bjy~o04aeyh5.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0bjy~o04aeyh5.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 555,
+          "sha256": "45bebbe8c52347527c3be37c45ebe443fb705fed60f3ee8a6027edcfecadea15",
+          "file": "bodies/45bebbe8c52347527c3be37c45ebe443fb705fed60f3ee8a6027edcfecadea15.js",
+          "release_asset": "45bebbe8c52347527c3be37c45ebe443fb705fed60f3ee8a6027edcfecadea15.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0brroeo_7exiy.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0brroeo_7exiy.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 547,
+          "sha256": "b53118513ba8467354222a8f6ce5dc1cc70e24192de0442c14536bdd593556c5",
+          "file": "bodies/b53118513ba8467354222a8f6ce5dc1cc70e24192de0442c14536bdd593556c5.js",
+          "release_asset": "b53118513ba8467354222a8f6ce5dc1cc70e24192de0442c14536bdd593556c5.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0c6axxnzzhaux.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0c6axxnzzhaux.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 555,
+          "sha256": "b4eec57b8d005ea083fa17ca293f83cedebad57192e6b4f9057aef8e4a288ec7",
+          "file": "bodies/b4eec57b8d005ea083fa17ca293f83cedebad57192e6b4f9057aef8e4a288ec7.js",
+          "release_asset": "b4eec57b8d005ea083fa17ca293f83cedebad57192e6b4f9057aef8e4a288ec7.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0cr_1tta3jgax.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0cr_1tta3jgax.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5279,
+          "sha256": "2236cbd2cd33b4db894eb7fad8c565fc04123da27bd93c7b335a61efd482c4d3",
+          "file": "bodies/2236cbd2cd33b4db894eb7fad8c565fc04123da27bd93c7b335a61efd482c4d3.js",
+          "release_asset": "2236cbd2cd33b4db894eb7fad8c565fc04123da27bd93c7b335a61efd482c4d3.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0de.679-ggz-8.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0de.679-ggz-8.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 558,
+          "sha256": "a4be9df520f1c2a6808799a6c55dc5d3905d95b5cdcc07c2c8cc745750b9efd5",
+          "file": "bodies/a4be9df520f1c2a6808799a6c55dc5d3905d95b5cdcc07c2c8cc745750b9efd5.js",
+          "release_asset": "a4be9df520f1c2a6808799a6c55dc5d3905d95b5cdcc07c2c8cc745750b9efd5.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0dg305~gv_0rc.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0dg305~gv_0rc.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 552,
+          "sha256": "d5953d9025b69c90275041dcba2ba2af785582f4502cd5fa80ec46512a895715",
+          "file": "bodies/d5953d9025b69c90275041dcba2ba2af785582f4502cd5fa80ec46512a895715.js",
+          "release_asset": "d5953d9025b69c90275041dcba2ba2af785582f4502cd5fa80ec46512a895715.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0dix3_2hdqo.3.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0dix3_2hdqo.3.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5426,
+          "sha256": "11b2e1526cca790d792e904db7867ea4cbac0e79992a8f015fff5de3c1882133",
+          "file": "bodies/11b2e1526cca790d792e904db7867ea4cbac0e79992a8f015fff5de3c1882133.js",
+          "release_asset": "11b2e1526cca790d792e904db7867ea4cbac0e79992a8f015fff5de3c1882133.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0er18g~9-1k5c.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0er18g~9-1k5c.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 557,
+          "sha256": "389414f58e96352149fd02b84e750d91c620d7dd148ba3298bec468c81071f44",
+          "file": "bodies/389414f58e96352149fd02b84e750d91c620d7dd148ba3298bec468c81071f44.js",
+          "release_asset": "389414f58e96352149fd02b84e750d91c620d7dd148ba3298bec468c81071f44.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0ew0ui9kfckhd.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0ew0ui9kfckhd.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 552,
+          "sha256": "0e172e805079cc476040f45aff4b00a0c6abdcf150096d163110bed3f2a340a3",
+          "file": "bodies/0e172e805079cc476040f45aff4b00a0c6abdcf150096d163110bed3f2a340a3.js",
+          "release_asset": "0e172e805079cc476040f45aff4b00a0c6abdcf150096d163110bed3f2a340a3.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0f3r~kgkxm50~.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0f3r~kgkxm50~.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 553,
+          "sha256": "bc0805303e01f33c4eb9e3a47e48aa2bfb8d1bdd0161bda54fa595ad64945273",
+          "file": "bodies/bc0805303e01f33c4eb9e3a47e48aa2bfb8d1bdd0161bda54fa595ad64945273.js",
+          "release_asset": "bc0805303e01f33c4eb9e3a47e48aa2bfb8d1bdd0161bda54fa595ad64945273.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0f5fpt1_sg3.c.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0f5fpt1_sg3.c.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 552,
+          "sha256": "dfcda1eb82ce1c014ec300841ee4613eb58f93fd43d2b6c073e6d6e4a84661f3",
+          "file": "bodies/dfcda1eb82ce1c014ec300841ee4613eb58f93fd43d2b6c073e6d6e4a84661f3.js",
+          "release_asset": "dfcda1eb82ce1c014ec300841ee4613eb58f93fd43d2b6c073e6d6e4a84661f3.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0f6g99wgzrh33.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0f6g99wgzrh33.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 24346,
+          "sha256": "b8452bf4ab000c6acd9141afe92da92f86a8c7ae8793dca6bc4c15e4d120a6db",
+          "file": "bodies/b8452bf4ab000c6acd9141afe92da92f86a8c7ae8793dca6bc4c15e4d120a6db.js",
+          "release_asset": "b8452bf4ab000c6acd9141afe92da92f86a8c7ae8793dca6bc4c15e4d120a6db.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0h75kfsfv~dea.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0h75kfsfv~dea.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "7455a37965f2a76da6051c1e0509eab7e7aeb9e8c47c549c2573125522ec9308",
+          "file": "bodies/7455a37965f2a76da6051c1e0509eab7e7aeb9e8c47c549c2573125522ec9308.js",
+          "release_asset": "7455a37965f2a76da6051c1e0509eab7e7aeb9e8c47c549c2573125522ec9308.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0hex6t6osip1z.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0hex6t6osip1z.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 26049,
+          "sha256": "c0de4eb6f4b10ec1cdf9aafca8677497482088d450bdb8c7b8c239aa580d4a95",
+          "file": "bodies/c0de4eb6f4b10ec1cdf9aafca8677497482088d450bdb8c7b8c239aa580d4a95.js",
+          "release_asset": "c0de4eb6f4b10ec1cdf9aafca8677497482088d450bdb8c7b8c239aa580d4a95.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0iqc4gvxs92y9.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0iqc4gvxs92y9.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5366,
+          "sha256": "5b7acb53b26a9ef578452d40655c40fa4d797883926aaeeb44823b7d03f843fd",
+          "file": "bodies/5b7acb53b26a9ef578452d40655c40fa4d797883926aaeeb44823b7d03f843fd.js",
+          "release_asset": "5b7acb53b26a9ef578452d40655c40fa4d797883926aaeeb44823b7d03f843fd.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0ivdb.ke-234g.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0ivdb.ke-234g.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "964f3c6a74c6fdd05688762b4a84454f19ff37d8d956b5b3f06d55ac0d05a2b9",
+          "file": "bodies/964f3c6a74c6fdd05688762b4a84454f19ff37d8d956b5b3f06d55ac0d05a2b9.js",
+          "release_asset": "964f3c6a74c6fdd05688762b4a84454f19ff37d8d956b5b3f06d55ac0d05a2b9.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0kd~9~9fryklk.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0kd~9~9fryklk.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 556,
+          "sha256": "d361f83f4a44e5ec64879e8fbd8c732b7cebd47fc4805523f75d86ee15387f49",
+          "file": "bodies/d361f83f4a44e5ec64879e8fbd8c732b7cebd47fc4805523f75d86ee15387f49.js",
+          "release_asset": "d361f83f4a44e5ec64879e8fbd8c732b7cebd47fc4805523f75d86ee15387f49.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0kh195vmc4fwk.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0kh195vmc4fwk.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 557,
+          "sha256": "81516170c596b22245bd23b3ffc21dd519d31a08e86406eaa5a09f26070c0337",
+          "file": "bodies/81516170c596b22245bd23b3ffc21dd519d31a08e86406eaa5a09f26070c0337.js",
+          "release_asset": "81516170c596b22245bd23b3ffc21dd519d31a08e86406eaa5a09f26070c0337.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0kn2jqe17e31t.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0kn2jqe17e31t.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 41228,
+          "sha256": "8be38c995b4510e0270e6a2d81c5ab4fe2f79c7f6f7d63b35229b080b2db3525",
+          "file": "bodies/8be38c995b4510e0270e6a2d81c5ab4fe2f79c7f6f7d63b35229b080b2db3525.js",
+          "release_asset": "8be38c995b4510e0270e6a2d81c5ab4fe2f79c7f6f7d63b35229b080b2db3525.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0kvgfl9e3lf-u.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0kvgfl9e3lf-u.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5315,
+          "sha256": "6712f08fba833a5920644b19fc67b5ba6aceb774625d4180ab62455c195edbef",
+          "file": "bodies/6712f08fba833a5920644b19fc67b5ba6aceb774625d4180ab62455c195edbef.js",
+          "release_asset": "6712f08fba833a5920644b19fc67b5ba6aceb774625d4180ab62455c195edbef.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0lp-ocz6rk4le.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0lp-ocz6rk4le.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 557,
+          "sha256": "874ba2bbbe0cf3d0f00ddb6c2b467954d2f9dcf177be89226bf4de9b07c64ecf",
+          "file": "bodies/874ba2bbbe0cf3d0f00ddb6c2b467954d2f9dcf177be89226bf4de9b07c64ecf.js",
+          "release_asset": "874ba2bbbe0cf3d0f00ddb6c2b467954d2f9dcf177be89226bf4de9b07c64ecf.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0ls3jrsg8rki0.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0ls3jrsg8rki0.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 23389,
+          "sha256": "602b7ea5683d847c01caaf76bd5506409311db447ac3ceb5f5a4c6d0d8b6c867",
+          "file": "bodies/602b7ea5683d847c01caaf76bd5506409311db447ac3ceb5f5a4c6d0d8b6c867.js",
+          "release_asset": "602b7ea5683d847c01caaf76bd5506409311db447ac3ceb5f5a4c6d0d8b6c867.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0lwqbj-stajxj.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0lwqbj-stajxj.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "281f9b1b35c55650ca87d2c91fe04bf9edc4f80eff7c541fffb33307748a1a95",
+          "file": "bodies/281f9b1b35c55650ca87d2c91fe04bf9edc4f80eff7c541fffb33307748a1a95.js",
+          "release_asset": "281f9b1b35c55650ca87d2c91fe04bf9edc4f80eff7c541fffb33307748a1a95.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0mmbcnqxd1af1.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0mmbcnqxd1af1.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 31199,
+          "sha256": "c1200ca3aafc76529a7d66d87587190557a7e525b120d53062b97ff97b164b77",
+          "file": "bodies/c1200ca3aafc76529a7d66d87587190557a7e525b120d53062b97ff97b164b77.js",
+          "release_asset": "c1200ca3aafc76529a7d66d87587190557a7e525b120d53062b97ff97b164b77.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0n5msppgv39in.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0n5msppgv39in.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 555,
+          "sha256": "8de888dd5ffae1fdc7624db712abcd5c127435da116bdb87951fdad8ee90e95d",
+          "file": "bodies/8de888dd5ffae1fdc7624db712abcd5c127435da116bdb87951fdad8ee90e95d.js",
+          "release_asset": "8de888dd5ffae1fdc7624db712abcd5c127435da116bdb87951fdad8ee90e95d.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0nmi0n_9-16_~.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0nmi0n_9-16_~.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 556,
+          "sha256": "2e22b2b5deea849dee27bc7188e645109480031be2a94581f72ad2135b9e58b6",
+          "file": "bodies/2e22b2b5deea849dee27bc7188e645109480031be2a94581f72ad2135b9e58b6.js",
+          "release_asset": "2e22b2b5deea849dee27bc7188e645109480031be2a94581f72ad2135b9e58b6.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0op47q-e8ybib.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0op47q-e8ybib.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 550,
+          "sha256": "0f867da1042d2b22c4ac10391f6ec3e23daf44a1aeb076316367c9b2a9de374a",
+          "file": "bodies/0f867da1042d2b22c4ac10391f6ec3e23daf44a1aeb076316367c9b2a9de374a.js",
+          "release_asset": "0f867da1042d2b22c4ac10391f6ec3e23daf44a1aeb076316367c9b2a9de374a.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0p1x042viy0zb.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0p1x042viy0zb.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 548,
+          "sha256": "383fac958dbf9959f7f7a9f29cab8b54e99fd2a830e2c135b79d08f028ab4690",
+          "file": "bodies/383fac958dbf9959f7f7a9f29cab8b54e99fd2a830e2c135b79d08f028ab4690.js",
+          "release_asset": "383fac958dbf9959f7f7a9f29cab8b54e99fd2a830e2c135b79d08f028ab4690.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0p9-izi14xr3e.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0p9-izi14xr3e.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 552,
+          "sha256": "f0289a95d4dd62c905de5fdf7d5416a23874708f4403b730bfc45deb0d1ce0e7",
+          "file": "bodies/f0289a95d4dd62c905de5fdf7d5416a23874708f4403b730bfc45deb0d1ce0e7.js",
+          "release_asset": "f0289a95d4dd62c905de5fdf7d5416a23874708f4403b730bfc45deb0d1ce0e7.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0q03yy2lhcrdl.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0q03yy2lhcrdl.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 555,
+          "sha256": "8e7c32ea50de401760d99640045d81c51d9d4f027a3e292f7fe109e8e788aa32",
+          "file": "bodies/8e7c32ea50de401760d99640045d81c51d9d4f027a3e292f7fe109e8e788aa32.js",
+          "release_asset": "8e7c32ea50de401760d99640045d81c51d9d4f027a3e292f7fe109e8e788aa32.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0q477uyx3p42f.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0q477uyx3p42f.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "091bf8c11f3a329a1d8c5cbf0a7cdddd346a5b9bc53502bd4912ac281ef6f75f",
+          "file": "bodies/091bf8c11f3a329a1d8c5cbf0a7cdddd346a5b9bc53502bd4912ac281ef6f75f.js",
+          "release_asset": "091bf8c11f3a329a1d8c5cbf0a7cdddd346a5b9bc53502bd4912ac281ef6f75f.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0qgyiejtxqyh2.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0qgyiejtxqyh2.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 22986,
+          "sha256": "95cf761499b0531aa423af8c996cc8790ac824b7954d8655e34b366e97cdf6af",
+          "file": "bodies/95cf761499b0531aa423af8c996cc8790ac824b7954d8655e34b366e97cdf6af.js",
+          "release_asset": "95cf761499b0531aa423af8c996cc8790ac824b7954d8655e34b366e97cdf6af.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0s03vz6xm20e9.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0s03vz6xm20e9.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "0908c275496dbf811328ef4116a6de9a118c73d08fc122c1643650800e413c1d",
+          "file": "bodies/0908c275496dbf811328ef4116a6de9a118c73d08fc122c1643650800e413c1d.js",
+          "release_asset": "0908c275496dbf811328ef4116a6de9a118c73d08fc122c1643650800e413c1d.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0soaq66mgpmut.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0soaq66mgpmut.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 26404,
+          "sha256": "476459e0bb205cc818f37344269b7984feb46b14cddb258beef094bc237f8a3e",
+          "file": "bodies/476459e0bb205cc818f37344269b7984feb46b14cddb258beef094bc237f8a3e.js",
+          "release_asset": "476459e0bb205cc818f37344269b7984feb46b14cddb258beef094bc237f8a3e.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0s~rgwn-lxo1a.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0s~rgwn-lxo1a.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 558,
+          "sha256": "29023eae288953cab00b9100befdb398fb40b97605b45d5508bfd2fcd33eff29",
+          "file": "bodies/29023eae288953cab00b9100befdb398fb40b97605b45d5508bfd2fcd33eff29.js",
+          "release_asset": "29023eae288953cab00b9100befdb398fb40b97605b45d5508bfd2fcd33eff29.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0tghz~k2qbxnb.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0tghz~k2qbxnb.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 26553,
+          "sha256": "ccdb89d828efb594f70f05a5b507fe0cc566b54dfce92e05ac0cd1d3595f54e0",
+          "file": "bodies/ccdb89d828efb594f70f05a5b507fe0cc566b54dfce92e05ac0cd1d3595f54e0.js",
+          "release_asset": "ccdb89d828efb594f70f05a5b507fe0cc566b54dfce92e05ac0cd1d3595f54e0.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0tu1m92.p2o4o.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0tu1m92.p2o4o.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 27943,
+          "sha256": "3a5a3dd78b53e6ceac1cc4ced6947d902f5e2c6f01552854f2aa125cba1036aa",
+          "file": "bodies/3a5a3dd78b53e6ceac1cc4ced6947d902f5e2c6f01552854f2aa125cba1036aa.js",
+          "release_asset": "3a5a3dd78b53e6ceac1cc4ced6947d902f5e2c6f01552854f2aa125cba1036aa.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0txft0.eeoq7i.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0txft0.eeoq7i.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "d25df3cc730fb87bd264be615045951d8bbeb5e9e02f864ded90b4549fa2280b",
+          "file": "bodies/d25df3cc730fb87bd264be615045951d8bbeb5e9e02f864ded90b4549fa2280b.js",
+          "release_asset": "d25df3cc730fb87bd264be615045951d8bbeb5e9e02f864ded90b4549fa2280b.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0u790ba50df7l.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0u790ba50df7l.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 555,
+          "sha256": "54f4eb52b31afd56600f8aa9bed6e2bde5280fd2f6d6fbafc516c309f823e32a",
+          "file": "bodies/54f4eb52b31afd56600f8aa9bed6e2bde5280fd2f6d6fbafc516c309f823e32a.js",
+          "release_asset": "54f4eb52b31afd56600f8aa9bed6e2bde5280fd2f6d6fbafc516c309f823e32a.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0u9mjnk36svew.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0u9mjnk36svew.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 556,
+          "sha256": "2897444e10640528d5f8f14acd7fb1940e0720705eab93a798d955b17f1f749a",
+          "file": "bodies/2897444e10640528d5f8f14acd7fb1940e0720705eab93a798d955b17f1f749a.js",
+          "release_asset": "2897444e10640528d5f8f14acd7fb1940e0720705eab93a798d955b17f1f749a.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0uvr2w-apxfou.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0uvr2w-apxfou.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "94f4bdb950e6c7dac21b3e1179a39841dee504e984534d024638220a68afff1e",
+          "file": "bodies/94f4bdb950e6c7dac21b3e1179a39841dee504e984534d024638220a68afff1e.js",
+          "release_asset": "94f4bdb950e6c7dac21b3e1179a39841dee504e984534d024638220a68afff1e.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0v-bxg0_s3z8h.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0v-bxg0_s3z8h.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 552,
+          "sha256": "744992a4897dc54f519763e66b50a2cb9d741cc2ae8006e6d5946479517e49de",
+          "file": "bodies/744992a4897dc54f519763e66b50a2cb9d741cc2ae8006e6d5946479517e49de.js",
+          "release_asset": "744992a4897dc54f519763e66b50a2cb9d741cc2ae8006e6d5946479517e49de.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0vl7676cmuwr_.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0vl7676cmuwr_.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "df9b78a9437f4b6b9a9984e3a208c0ddc762a9cfa20e30aa5a01fb91bffc5674",
+          "file": "bodies/df9b78a9437f4b6b9a9984e3a208c0ddc762a9cfa20e30aa5a01fb91bffc5674.js",
+          "release_asset": "df9b78a9437f4b6b9a9984e3a208c0ddc762a9cfa20e30aa5a01fb91bffc5674.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0vs00lmc.rw_s.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0vs00lmc.rw_s.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5400,
+          "sha256": "ae9ed434574164e40ca312b23a8871cfc67f13b55cbfee3b7697a313a8cceecf",
+          "file": "bodies/ae9ed434574164e40ca312b23a8871cfc67f13b55cbfee3b7697a313a8cceecf.js",
+          "release_asset": "ae9ed434574164e40ca312b23a8871cfc67f13b55cbfee3b7697a313a8cceecf.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0v~a.6~naim5z.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0v~a.6~naim5z.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5672,
+          "sha256": "1f38773818ab70ea1436b85c1db9d096cefe232c94475fa563081ea14db126e3",
+          "file": "bodies/1f38773818ab70ea1436b85c1db9d096cefe232c94475fa563081ea14db126e3.js",
+          "release_asset": "1f38773818ab70ea1436b85c1db9d096cefe232c94475fa563081ea14db126e3.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0w6i05.qt2x2m.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0w6i05.qt2x2m.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5357,
+          "sha256": "4027ba87226a08c97732dfa56287b7ebf0a2a2c2e5c10736f80c36aa1b4f5b5b",
+          "file": "bodies/4027ba87226a08c97732dfa56287b7ebf0a2a2c2e5c10736f80c36aa1b4f5b5b.js",
+          "release_asset": "4027ba87226a08c97732dfa56287b7ebf0a2a2c2e5c10736f80c36aa1b4f5b5b.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0x33x-k4yj34..js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0x33x-k4yj34..js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 651,
+          "sha256": "5f7f2f9f56d52c6ddaa860798f3b493900f5ca7e68e0dee992f6cedb27474b5c",
+          "file": "bodies/5f7f2f9f56d52c6ddaa860798f3b493900f5ca7e68e0dee992f6cedb27474b5c.js",
+          "release_asset": "5f7f2f9f56d52c6ddaa860798f3b493900f5ca7e68e0dee992f6cedb27474b5c.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0xd83fzw2o5wo.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0xd83fzw2o5wo.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 555,
+          "sha256": "8be299270dd1b18c35ca3faec443f1d7c7954ecbc11fa1ce25698a66e07d01fc",
+          "file": "bodies/8be299270dd1b18c35ca3faec443f1d7c7954ecbc11fa1ce25698a66e07d01fc.js",
+          "release_asset": "8be299270dd1b18c35ca3faec443f1d7c7954ecbc11fa1ce25698a66e07d01fc.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0xnjm62_16up3.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0xnjm62_16up3.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 555,
+          "sha256": "82cfc54743e1da676a75e81162200d4e743f677dc9537973112e5af64296e0a5",
+          "file": "bodies/82cfc54743e1da676a75e81162200d4e743f677dc9537973112e5af64296e0a5.js",
+          "release_asset": "82cfc54743e1da676a75e81162200d4e743f677dc9537973112e5af64296e0a5.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0y0vn65g-n2kb.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0y0vn65g-n2kb.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5477,
+          "sha256": "468fe1e85dd093aaa501dacce2c1adb138d275266731c79c234ecf097024f233",
+          "file": "bodies/468fe1e85dd093aaa501dacce2c1adb138d275266731c79c234ecf097024f233.js",
+          "release_asset": "468fe1e85dd093aaa501dacce2c1adb138d275266731c79c234ecf097024f233.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0ydgh0h5wkk2b.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0ydgh0h5wkk2b.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 573,
+          "sha256": "7f4b60e3d4e2ee77763a65b87af324ba0a5c53311345b9a5982bc3ccde733b11",
+          "file": "bodies/7f4b60e3d4e2ee77763a65b87af324ba0a5c53311345b9a5982bc3ccde733b11.js",
+          "release_asset": "7f4b60e3d4e2ee77763a65b87af324ba0a5c53311345b9a5982bc3ccde733b11.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0yf8nbqhkwkib.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0yf8nbqhkwkib.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5280,
+          "sha256": "2f380713d0d7fe4cd2a2f756e00e81bd15defa40c2fe852fd94e070083645f8e",
+          "file": "bodies/2f380713d0d7fe4cd2a2f756e00e81bd15defa40c2fe852fd94e070083645f8e.js",
+          "release_asset": "2f380713d0d7fe4cd2a2f756e00e81bd15defa40c2fe852fd94e070083645f8e.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0ysqu4~xr0wia.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0ysqu4~xr0wia.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 555,
+          "sha256": "3736ef8e9b72086017a1023079a8bb1ae2810ef3f9dfb8f1b1b254677ae78843",
+          "file": "bodies/3736ef8e9b72086017a1023079a8bb1ae2810ef3f9dfb8f1b1b254677ae78843.js",
+          "release_asset": "3736ef8e9b72086017a1023079a8bb1ae2810ef3f9dfb8f1b1b254677ae78843.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0zj69u-bog6hk.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0zj69u-bog6hk.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 26729,
+          "sha256": "2a14866c3a307c2600c9be2cc16b7f6c2063b95502bb240eb6d174b69973dc85",
+          "file": "bodies/2a14866c3a307c2600c9be2cc16b7f6c2063b95502bb240eb6d174b69973dc85.js",
+          "release_asset": "2a14866c3a307c2600c9be2cc16b7f6c2063b95502bb240eb6d174b69973dc85.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0zq-eqqh~v~2d.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0zq-eqqh~v~2d.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 560,
+          "sha256": "eb9b17a900d8edbca124739a74c288f75f2a2e85342ccb7abe0c1e90dc959498",
+          "file": "bodies/eb9b17a900d8edbca124739a74c288f75f2a2e85342ccb7abe0c1e90dc959498.js",
+          "release_asset": "eb9b17a900d8edbca124739a74c288f75f2a2e85342ccb7abe0c1e90dc959498.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0zv~iv9cq3ti0.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0zv~iv9cq3ti0.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 552,
+          "sha256": "bf7c3033a020dd7a3c65aef8da53a4233a519b8ea1efec39bde5035de0eb1ba7",
+          "file": "bodies/bf7c3033a020dd7a3c65aef8da53a4233a519b8ea1efec39bde5035de0eb1ba7.js",
+          "release_asset": "bf7c3033a020dd7a3c65aef8da53a4233a519b8ea1efec39bde5035de0eb1ba7.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0zxjigttoujlk.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0zxjigttoujlk.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 557,
+          "sha256": "34ba1e1ea773464248835d9d6f8361ca38bede40f49c432b18419fdac17befcd",
+          "file": "bodies/34ba1e1ea773464248835d9d6f8361ca38bede40f49c432b18419fdac17befcd.js",
+          "release_asset": "34ba1e1ea773464248835d9d6f8361ca38bede40f49c432b18419fdac17befcd.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/0~7ugfg23rbw3.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/0~7ugfg23rbw3.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 548,
+          "sha256": "6e5b606a949a01e69bc6f75b999120d25bcd4f0eb14f8844dbafd89f8a5b6f9a",
+          "file": "bodies/6e5b606a949a01e69bc6f75b999120d25bcd4f0eb14f8844dbafd89f8a5b6f9a.js",
+          "release_asset": "6e5b606a949a01e69bc6f75b999120d25bcd4f0eb14f8844dbafd89f8a5b6f9a.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/1013t774j93e1.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/1013t774j93e1.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 553,
+          "sha256": "b50469feb197a55b0219098eeaf40c7abc8a1fd080e781132ff0dee7d8f55f0f",
+          "file": "bodies/b50469feb197a55b0219098eeaf40c7abc8a1fd080e781132ff0dee7d8f55f0f.js",
+          "release_asset": "b50469feb197a55b0219098eeaf40c7abc8a1fd080e781132ff0dee7d8f55f0f.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/10elklvushl8o.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/10elklvushl8o.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 26897,
+          "sha256": "7d501a2dfeced814e9ee9406350c6187ea6e201deb9ea32235d2a06cfe60cefb",
+          "file": "bodies/7d501a2dfeced814e9ee9406350c6187ea6e201deb9ea32235d2a06cfe60cefb.js",
+          "release_asset": "7d501a2dfeced814e9ee9406350c6187ea6e201deb9ea32235d2a06cfe60cefb.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/11.yh09aivq9m.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/11.yh09aivq9m.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 552,
+          "sha256": "1286301099b8ba44c07cea09e1235beb94f221fc3e7080de0dde638829b76c30",
+          "file": "bodies/1286301099b8ba44c07cea09e1235beb94f221fc3e7080de0dde638829b76c30.js",
+          "release_asset": "1286301099b8ba44c07cea09e1235beb94f221fc3e7080de0dde638829b76c30.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/112w4ghlcu.5..js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/112w4ghlcu.5..js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 7572,
+          "sha256": "6ebcde47f7eaeaec207c268350c6741d03da2c8b048f6cb08a31cbdf567c3022",
+          "file": "bodies/6ebcde47f7eaeaec207c268350c6741d03da2c8b048f6cb08a31cbdf567c3022.js",
+          "release_asset": "6ebcde47f7eaeaec207c268350c6741d03da2c8b048f6cb08a31cbdf567c3022.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/11tglv9vxnp9h.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/11tglv9vxnp9h.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5673,
+          "sha256": "a242ac8dcbc1a83d841677cc91f1dbd3bf792bf8ff6e131dcffa4e2fd4552f70",
+          "file": "bodies/a242ac8dcbc1a83d841677cc91f1dbd3bf792bf8ff6e131dcffa4e2fd4552f70.js",
+          "release_asset": "a242ac8dcbc1a83d841677cc91f1dbd3bf792bf8ff6e131dcffa4e2fd4552f70.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/11vn5wblwrmw7.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/11vn5wblwrmw7.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 552,
+          "sha256": "d2d05ab502ba9ecd3b019550d14eb676ef2be621999bd62027306e126daa2ad8",
+          "file": "bodies/d2d05ab502ba9ecd3b019550d14eb676ef2be621999bd62027306e126daa2ad8.js",
+          "release_asset": "d2d05ab502ba9ecd3b019550d14eb676ef2be621999bd62027306e126daa2ad8.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/12l615fvfnjpo.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/12l615fvfnjpo.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 564,
+          "sha256": "6d891ca96b7448c9e9381ed88c1c4f9600af9aaade4125b2e9e1ca3d61f444f2",
+          "file": "bodies/6d891ca96b7448c9e9381ed88c1c4f9600af9aaade4125b2e9e1ca3d61f444f2.js",
+          "release_asset": "6d891ca96b7448c9e9381ed88c1c4f9600af9aaade4125b2e9e1ca3d61f444f2.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/12zqmop~yub75.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/12zqmop~yub75.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 569,
+          "sha256": "398eb2e350cd98e7ac49f691e423730305a82fd6c6e39182eb0056ad062a1ccf",
+          "file": "bodies/398eb2e350cd98e7ac49f691e423730305a82fd6c6e39182eb0056ad062a1ccf.js",
+          "release_asset": "398eb2e350cd98e7ac49f691e423730305a82fd6c6e39182eb0056ad062a1ccf.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/12~fbq99emg40.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/12~fbq99emg40.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 550,
+          "sha256": "ada9fc0d33f67f0063be0df92aafec2711228920c7d42805679d5d4d6c85650a",
+          "file": "bodies/ada9fc0d33f67f0063be0df92aafec2711228920c7d42805679d5d4d6c85650a.js",
+          "release_asset": "ada9fc0d33f67f0063be0df92aafec2711228920c7d42805679d5d4d6c85650a.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/138qm3hn6paun.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/138qm3hn6paun.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 549,
+          "sha256": "d0433a2390d3866c6f8df995489b1a19d7de6d71ced8edc236fceb3d0fd060d9",
+          "file": "bodies/d0433a2390d3866c6f8df995489b1a19d7de6d71ced8edc236fceb3d0fd060d9.js",
+          "release_asset": "d0433a2390d3866c6f8df995489b1a19d7de6d71ced8edc236fceb3d0fd060d9.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/13w-pkv4z3-6v.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/13w-pkv4z3-6v.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 23477,
+          "sha256": "3ccb2dd4bc61945bbbb966b46d45c3e322cc3fe5bdca3992cae36695bb5e0bda",
+          "file": "bodies/3ccb2dd4bc61945bbbb966b46d45c3e322cc3fe5bdca3992cae36695bb5e0bda.js",
+          "release_asset": "3ccb2dd4bc61945bbbb966b46d45c3e322cc3fe5bdca3992cae36695bb5e0bda.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/146as130uiewi.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/146as130uiewi.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5495,
+          "sha256": "9005b47a644d29fafccfa18d2208d0e765a7d3589401dc6381f74f0b7f970346",
+          "file": "bodies/9005b47a644d29fafccfa18d2208d0e765a7d3589401dc6381f74f0b7f970346.js",
+          "release_asset": "9005b47a644d29fafccfa18d2208d0e765a7d3589401dc6381f74f0b7f970346.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/14slqbwkx3pfp.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/14slqbwkx3pfp.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5551,
+          "sha256": "797b775b4e751b576b07f63c654313ba66aadc6fa4f8f727380331769bafe994",
+          "file": "bodies/797b775b4e751b576b07f63c654313ba66aadc6fa4f8f727380331769bafe994.js",
+          "release_asset": "797b775b4e751b576b07f63c654313ba66aadc6fa4f8f727380331769bafe994.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/15s14-1dvvcfp.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/15s14-1dvvcfp.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5156,
+          "sha256": "dbca55345643959a969215ff9c914b5fb95e1a852e57d2808aac5f2a5cc8d1bf",
+          "file": "bodies/dbca55345643959a969215ff9c914b5fb95e1a852e57d2808aac5f2a5cc8d1bf.js",
+          "release_asset": "dbca55345643959a969215ff9c914b5fb95e1a852e57d2808aac5f2a5cc8d1bf.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/164icygpxtg0m.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/164icygpxtg0m.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 552,
+          "sha256": "aebca913111fbede66bf9a739f93513571dc137cfa5f7f26500c8a61a43ed0df",
+          "file": "bodies/aebca913111fbede66bf9a739f93513571dc137cfa5f7f26500c8a61a43ed0df.js",
+          "release_asset": "aebca913111fbede66bf9a739f93513571dc137cfa5f7f26500c8a61a43ed0df.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/16b0ra9ezxpl9.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/16b0ra9ezxpl9.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 26259,
+          "sha256": "9d5868cab2bf3e4e7095ceeb2f9823ef3f1275d6be4e397881526fe4231a1e98",
+          "file": "bodies/9d5868cab2bf3e4e7095ceeb2f9823ef3f1275d6be4e397881526fe4231a1e98.js",
+          "release_asset": "9d5868cab2bf3e4e7095ceeb2f9823ef3f1275d6be4e397881526fe4231a1e98.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/16cg2gmdl_lus.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/16cg2gmdl_lus.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 548,
+          "sha256": "d718eb915e39db10f7a82e00c8172f5da1f7563a24afaf8f0601790312949c36",
+          "file": "bodies/d718eb915e39db10f7a82e00c8172f5da1f7563a24afaf8f0601790312949c36.js",
+          "release_asset": "d718eb915e39db10f7a82e00c8172f5da1f7563a24afaf8f0601790312949c36.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/16lbt.j.ksfc0.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/16lbt.j.ksfc0.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 5639,
+          "sha256": "8c2c6326127e1c7f56599bb0d17cd3992c7e97fc03e878350fe5e818287fe8f7",
+          "file": "bodies/8c2c6326127e1c7f56599bb0d17cd3992c7e97fc03e878350fe5e818287fe8f7.js",
+          "release_asset": "8c2c6326127e1c7f56599bb0d17cd3992c7e97fc03e878350fe5e818287fe8f7.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/179gs-ftlr-w2.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/179gs-ftlr-w2.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 209674,
+          "sha256": "ed0b523d6c25eb5acd869ac3ec51b1a1df9bb3d34354917893d287840656ad4c",
+          "file": "bodies/ed0b523d6c25eb5acd869ac3ec51b1a1df9bb3d34354917893d287840656ad4c.js",
+          "release_asset": "ed0b523d6c25eb5acd869ac3ec51b1a1df9bb3d34354917893d287840656ad4c.js"
+        },
+        {
+          "requested_url": "https://play.sonos.com/_next/static/chunks/17e13.-ymh-nv.js",
+          "final_url": "https://play.sonos.com/_next/static/chunks/17e13.-ymh-nv.js",
+          "status": 200,
+          "redirects": [],
+          "headers": {
+            "content-type": "application/javascript; charset=utf-8"
+          },
+          "outcome": "captured",
+          "bytes": 551,
+          "sha256": "91c85d506c375329eed2c113a7e632d49284424ec0809a9be55c2ec2d1dbb67a",
+          "file": "bodies/91c85d506c375329eed2c113a7e632d49284424ec0809a9be55c2ec2d1dbb67a.js",
+          "release_asset": "91c85d506c375329eed2c113a7e632d49284424ec0809a9be55c2ec2d1dbb67a.js"
+        }
+      ],
+      "pending_urls": [],
+      "complete": false,
+      "public_capture_done": false,
+      "boundary": "Authenticated static deployment assets only; no account pages, cookies, API responses or session data.",
+      "repository": "BookCatKid/sonos-firmware-archive"
+    }
+  ],
   "repository": "BookCatKid/sonos-firmware-archive",
-  "pending_total": 0,
-  "errors": [],
-  "status": "ok"
+  "pending_total": 1,
+  "errors": [
+    {
+      "app": "controller",
+      "error": "incomplete web capture"
+    }
+  ],
+  "status": "partial"
 }

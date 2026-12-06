@@ -2,20 +2,27 @@
   "schema_version": 1,
   "target": "web",
   "provider": "web",
-  "status": "ok",
+  "status": "failed",
   "executed": true,
-  "started_at": "2026-12-06T22:42:33.209845+00:00",
+  "started_at": "2026-12-06T22:55:18.991038+00:00",
   "steps": [
     {
       "name": "archive_web_apps",
-      "status": "ok",
-      "exit_code": 0,
-      "output_tail": "controller: unchanged; no new release assets\npro: unchanged; no new release assets\n",
-      "source_status": "ok"
+      "status": "failed",
+      "exit_code": 1,
+      "output_tail": "HTTP 403: API rate limit exceeded for installation. If you reach out to GitHub Support for help, please include the request ID 6C02:1AC1E4:1B325FA:4CCEE6C:6B15E7E8 and timestamp 2026-12-06 22:55:36 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (https://api.github.com/repos/BookCatKid/sonos-firmware-archive/releases)\nTraceback (most recent call last):\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/apps/archive_web_apps.py\", line 6, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/web_archive.py\", line 615, in main\n    result = archive_apps(apps, args.capture_dir, args.receipt, args.repo,\n                          capture_id=args.capture_id, upload=args.upload)\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/web_archive.py\", line 572, in archive_apps\n    upload_capture(document, metadata, repository, known=state['deployments'])\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/web_archive.py\", line 314, in upload_capture\n    ensure_release(repository, config[\"release_tag\"], config[\"title\"],\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   \"Account-free web deployment resources, verified by SHA-256.\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/releases.py\", line 162, in ensure_release\n    subprocess.run(['gh', 'release', 'create', tag, '--repo', repository,\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                    '--title', title, '--notes', notes], check=True)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['gh', 'release', 'create', 'apps-web-controller', '--repo', 'BookCatKid/sonos-firmware-archive', '--title', 'Sonos Web controller deployment archive', '--notes', 'Account-free web deployment resources, verified by SHA-256.']' returned non-zero exit status 1.\n",
+      "failure_kind": "exception",
+      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/apps/archive_web_apps.py', '--capture-dir', '/home/runner/work/_temp/sonos-web-gb1zqcvn/captures', '--upload', '--repo', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
     }
   ],
-  "errors": [],
+  "errors": [
+    {
+      "step": "archive_web_apps",
+      "kind": "exception",
+      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/apps/archive_web_apps.py', '--capture-dir', '/home/runner/work/_temp/sonos-web-gb1zqcvn/captures', '--upload', '--repo', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
+    }
+  ],
   "pending": [],
-  "finished_at": "2026-12-06T22:43:19.732858+00:00",
-  "next_due": "2026-12-06T23:43:19.732858+00:00"
+  "finished_at": "2026-12-06T22:55:36.924564+00:00",
+  "next_due": "2026-12-06T23:55:36.924564+00:00"
 }
