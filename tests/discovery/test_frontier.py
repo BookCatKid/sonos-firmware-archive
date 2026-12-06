@@ -259,18 +259,24 @@ class FrontierTests(unittest.TestCase):
         self.assertIn(BASE+'update.upm', state['roots'])
 
 
-    def test_protocol_artifact_is_discovered_without_an_initial_version_or_hash(self):
-        url = 'https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/connectx.upd'
+    def test_static_firmware_roots_are_discovered_without_an_initial_version_or_hash(self):
+        targets = json.loads((Path(__file__).resolve().parents[2] / 'config/targets.json').read_text())
+        target = next(target for target in targets['targets'] if target['name'] == 'firmware')
+        roots = [{**root, 'refresh_hours': target['interval_hours']} for root in target['options']['artifact_roots']]
+        base = 'https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/'
         with tempfile.TemporaryDirectory() as temporary, patch.object(frontier, 'protocol_roots', return_value=[]), patch.object(frontier.time, 'sleep'):
             result = scan_frontier({}, Path(temporary), metadata_fetch=lambda: (b'', {}),
                 fetch=lambda url: b'<update_manifest version="1.1"></update_manifest>',
-                artifact_roots=[{'url': url, 'package_model': 17, 'refresh_hours': 6}],
+                artifact_roots=roots,
                 probe_fn=lambda candidate: {**asdict(candidate), 'available': True, 'http_status': 200})
-        row = result['probes'][url]
-        self.assertEqual(row['version'], 'unknown')
-        self.assertEqual(row['refresh_hours'], 6)
-        self.assertEqual(row['source'], 'protocol-static')
-        self.assertIn(url.rsplit('/', 1)[0] + '/update.upm', result['roots'])
+        for alias, model in {'fenway': 8, 'fillmore': 12, 'connectx': 17}.items():
+            with self.subTest(alias=alias):
+                row = result['probes'][base + alias + '.upd']
+                self.assertEqual(row['package_model'], model)
+                self.assertEqual(row['version'], 'unknown')
+                self.assertEqual(row['refresh_hours'], target['interval_hours'])
+                self.assertEqual(row['source'], 'protocol-static')
+        self.assertIn(base + 'update.upm', result['roots'])
 
 
     def test_private_content_location_is_never_followed(self):
