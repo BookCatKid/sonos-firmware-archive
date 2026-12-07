@@ -5,9 +5,10 @@ import tempfile
 from pathlib import Path
 
 
-def atomic_json(path, value, *, sort_keys=False):
+def atomic_json(path, value, *, sort_keys=False, indent=2):
     path = Path(path)
-    contents = json.dumps(value, indent=2, sort_keys=sort_keys) + '\n'
+    separators = (',', ':') if indent is None else None
+    contents = json.dumps(value, indent=indent, separators=separators, sort_keys=sort_keys) + '\n'
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
     try:

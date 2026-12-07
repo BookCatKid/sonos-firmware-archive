@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src'))
 from sonos_firmware.discovery import write_json
+from sonos_firmware.frontier_checkpoint import read_frontier, write_frontier
 from sonos_firmware import releases
 from sonos_firmware.frontier import discover, monitor_report, observed_artifacts
 from sonos_firmware.archive_index import discover_archives as discover_sources
@@ -94,7 +95,7 @@ def preserve(result, catalog_path, state_path, evidence, work, repository):
     errors.extend(series.errors)
     result['preservation_pending'] = archived['pending']
     result['preservation_errors'] = errors
-    write_json(state_path, result)
+    write_frontier(state_path, result)
     return bool(errors)
 
 
@@ -113,7 +114,7 @@ def main():
     parser.add_argument('--work-dir', type=Path)
     parser.add_argument('--no-history-index', action='store_true', help='restrict discovery to live Sonos protocol roots and saved observations')
     args = parser.parse_args()
-    old = json.loads(args.state.read_text()) if args.state.exists() and not args.cold_start else {}
+    old = read_frontier(args.state) if not args.cold_start else {}
     client_reports = None
     forum_archive = None
     if args.publish:
@@ -175,7 +176,7 @@ def main():
             result['status'] = 'partial'
     if not args.no_release_notes and hints.get('status') == 'failed':
         result['status'] = 'partial'
-    write_json(args.state, result)
+    write_frontier(args.state, result)
     write_json(args.report, monitor_report(result, catalog))
     failed = False
     if args.publish:

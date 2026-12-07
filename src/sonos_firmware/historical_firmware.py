@@ -16,6 +16,7 @@ from .releases import verified_asset, publication_receipt, download_verified
 from .release_series import ReleaseSeries
 from .retry import checkpoint, select, error_checkpoint, RequestBackoff
 from .storage import atomic_json
+from .frontier_checkpoint import read_frontier, write_frontier
 
 
 def remember_manifest(frontier, manifest):
@@ -271,11 +272,11 @@ def archive_manifests(root, work, repository, frontier, *, paused=False):
 
 def archive_history(root, work, repository):
     frontier_path = root/'data/discovery/firmware-frontier.json'
-    frontier = json.loads(frontier_path.read_text()) if frontier_path.exists() else {}
+    frontier = read_frontier(frontier_path)
     index = frontier.get('archive_index', {})
     paused = paused_index_hosts(index)
     manifests = archive_manifests(root, work, repository, frontier, paused=paused)
-    atomic_json(frontier_path, frontier)
+    write_frontier(frontier_path, frontier)
     state_path = root/'data/discovery/historical-firmware-acquisition.json'
     previous = acquisition_state(root, state_path).get('sources', {}).get(repository, {})
     candidates = {identity: row['candidate'] for identity, row in previous.items() if row.get('candidate')}
