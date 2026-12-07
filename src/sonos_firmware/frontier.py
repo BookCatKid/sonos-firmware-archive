@@ -491,8 +491,9 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
     paused_hosts = {urlsplit(UPDATE_METADATA_URL).hostname} if any(
         error.get('http_status') in {403, 429} for error in bootstrap_errors) else set()
     observed = {'packages': [{'source_url': row['url'], 'version': row['version']} for row in known_artifacts]}
+    seen = set()
     graph = crawl_manifests(observed, initial, [], evidence,
-                            explore_channels=True, fetch=fetch, paused_hosts=paused_hosts)
+                            explore_channels=True, fetch=fetch, paused_hosts=paused_hosts, seen=seen)
     retry = set(graph['pending_manifest_urls'])
     retry.update(row['url'] for row in graph['failures']
                  if row.get('attempted') and row.get('status') not in {404, 410})
@@ -569,24 +570,23 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
     # Round-robin the open-ended sources. One work unit per source per turn
     # is fairness, not a quota: all sources can run for the entire shared
     # four-hour window, with no fixed number of attempts or phase percentages.
-    attempted_roots = {item['url'] for item in initial}
     model_stream = _namespace_candidates(namespaces, blocked)
 
     def ingest_root(url, witness=None):
-        if url in attempted_roots or not advertised_url(url, witness):
+        if url in seen or not advertised_url(url, witness):
             return
-        attempted_roots.add(url)
         roots.append(url)
         if witness:
             authorities[url] = witness
         if winding_down():
             graph['pending_manifest_urls'].append(url)
+            seen.add(url)
             return
         batch = crawl_manifests(
-            observed,
+            {},
             [{'url': url, **({'advertised_by': witness} if witness else {})}],
             [], evidence, explore_channels=True, fetch=fetch,
-            paused_hosts=blocked)
+            paused_hosts=blocked, seen=seen)
         for record in batch['manifests']:
             identity = record['url'], record['sha256']
             manifests[identity] = {**manifests.get(identity, {}), **record}
@@ -708,10 +708,10 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
         # A profile completed after the soft signal. Keep every discovered URL
         # pending for the next worker rather than silently dropping its evidence.
         for url in protocol_roots(profile):
-            if url not in attempted_roots:
+            if url not in seen:
                 roots.append(url)
                 graph['pending_manifest_urls'].append(url)
-                attempted_roots.add(url)
+                seen.add(url)
         for record in response.get('records', []):
             url = record.get('uri', '').replace('http://', 'https://', 1)
             if record['type'] == 7 and advertised_url(url, UPDATE_METADATA_URL):

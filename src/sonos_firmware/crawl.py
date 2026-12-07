@@ -56,7 +56,7 @@ def rejected_url_kind(url: str) -> str:
 
 def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
                     evidence_dir: Path, delay=.25, fetch=None, include_history=True,
-                    explore_channels=False, paused_hosts=()) -> dict:
+                    explore_channels=False, paused_hosts=(), seen=None) -> dict:
     """Return raw snapshot receipts, source edges and failures.
 
     Only explicit seed/history links or the literal sibling update.upm are visited.
@@ -64,7 +64,8 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
     """
     evidence_dir.mkdir(parents=True, exist_ok=True)
     queue = deque()
-    seen = set()
+    if seen is None:
+        seen = set()
     bodies = {normalize(m['url']): m['body'] for m in initial if m.get('body') is not None}
     candidates = {}
     directories = set()

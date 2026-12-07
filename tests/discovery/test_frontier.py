@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+from concurrent.futures import Future
 from dataclasses import asdict
 from pathlib import Path
 from unittest.mock import patch, Mock
@@ -246,12 +247,28 @@ class FrontierTests(unittest.TestCase):
     def test_profile_response_flows_into_the_same_manifest_and_package_frontier(self):
         uri = (BASE + '^42.0-45678').encode() + b'\0'
         ups = struct.pack('<IIII', 0x35167F49, 7, len(uri) + 16, 0) + uri
+        saved_url = HOST+'/firmware/archived/1.0-12345-1-17.upd'
+        saved = {'url': saved_url, 'version': '1.0-12345', 'package_model': 17,
+                 'filename': saved_url.rsplit('/', 1)[-1], 'source': 'saved-archive-observation'}
+        sibling = saved_url.rsplit('/', 1)[0] + '/update.upm'
+        fetch = Mock(return_value=b'<update_manifest version="1.1"></update_manifest>')
+        def immediate(_executor, fn, *args, **kwargs):
+            result = Future()
+            result.set_result(fn(*args, **kwargs))
+            return result
         with tempfile.TemporaryDirectory() as temporary, patch.object(frontier, 'protocol_roots', return_value=[]), \
-             patch.object(frontier.time, 'sleep'):
-            state = scan_frontier({}, Path(temporary), profile_fetch=lambda profile: ups, metadata_fetch=lambda: (b'', {}), fetch=lambda url: b'<update_manifest version="1.1"></update_manifest>',
+             patch.object(frontier.time, 'sleep'), \
+             patch.object(frontier.ThreadPoolExecutor, 'submit', immediate):
+            state = scan_frontier({}, Path(temporary), profile_fetch=lambda profile: ups,
+                metadata_fetch=lambda: (b'', {}), known_artifacts=[saved], fetch=fetch,
                 probe_fn=lambda c: {**asdict(c), 'available': True})
             self.assertTrue((Path(temporary)/(hashlib.sha256(ups).hexdigest()+'.ups')).is_file())
             self.assertEqual(state['metadata_profiles']['attempted_this_run'], 1)
+            visits = [call.args[0] for call in fetch.call_args_list]
+            self.assertIn(BASE+'update.upm', visits)
+            self.assertEqual(visits.count(sibling), 1)
+            self.assertEqual(sum(edge['reason'] == 'sibling-manifest' and edge['parent'] == saved_url
+                                 for edge in state['graph']['edges']), 1)
             state = scan_frontier(state, Path(temporary), metadata_fetch=lambda: (b'', {}),
                 fetch=lambda url: b'<update_manifest version="1.1"></update_manifest>',
                 probe_fn=lambda c: {**asdict(c), 'available': True})
