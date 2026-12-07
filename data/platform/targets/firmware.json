@@ -2,34 +2,43 @@
   "schema_version": 1,
   "target": "firmware",
   "provider": "firmware",
-  "status": "failed",
+  "status": "partial",
   "executed": true,
-  "started_at": "2026-12-06T23:01:12.736855+00:00",
+  "started_at": "2026-12-07T15:22:34.857406+00:00",
   "steps": [
     {
       "name": "archive-historical-firmware",
       "status": "ok",
       "exit_code": 0,
-      "output_tail": "{\n  \"attempted\": 0,\n  \"preserved\": 0,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 0,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
+      "output_tail": "{\n  \"attempted\": 0,\n  \"preserved\": 0,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 1,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
       "source_status": "ok"
     },
     {
       "name": "extract-firmware",
-      "status": "failed",
-      "exit_code": 1,
-      "output_tail": "ests\": 0,\n  \"plaintext_upd_packages\": 25,\n  \"unique_recipients\": 34\n}\nprepared recipients=10; unavailable recipients=24\nTraceback (most recent call last):\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/firmware/decrypt_pending_firmware.py\", line 282, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/firmware/decrypt_pending_firmware.py\", line 183, in main\n    kind, blocked = extract_one(entry, args, receipt_output)\n                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/firmware/decrypt_pending_firmware.py\", line 227, in extract_one\n    download_verified({**package, 'release_asset': package.get('release_asset', package['filename'])}, source, args.repo)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/releases.py\", line 306, in download_verified\n    raise subprocess.CalledProcessError(process.returncode, command)\nsubprocess.CalledProcessError: Command '['gh', 'release', 'download', '--repo', 'BookCatKid/sonos-firmware-archive', '--pattern=64.3-19080-1-35.upd', '--output', '/home/runner/work/_temp/sonos-firmware-78oraj97/extract/sources/release-download-tmdfdmjp/payload', '--', 'firmware-64.3-19080']' returned non-zero exit status 1.\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 149, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 130, in main\n    extract_firmware(args.root, args.work_dir, args.repository)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 47, in extract_firmware\n    run('firmware/decrypt_pending_firmware.py', '--key-directory', keys, '--staging', work / 'sources',\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        '--raw-directory', work / 'raw', '--repo', repository,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        '--receipt-output', receipts, '--summary', report_path)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 40, in run\n    subprocess.run([sys.executable, str(root / 'scripts' / script),\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                    *(str(a) for a in args)], cwd=root, check=True)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/firmware/decrypt_pending_firmware.py', '--key-directory', '/home/runner/work/_temp/sonos-firmware-78oraj97/extract/keys', '--staging', '/home/runner/work/_temp/sonos-firmware-78oraj97/extract/sources', '--raw-directory', '/home/runner/work/_temp/sonos-firmware-78oraj97/extract/raw', '--repo', 'BookCatKid/sonos-firmware-archive', '--receipt-output', '/home/runner/work/_temp/sonos-firmware-78oraj97/extract/receipts', '--summary', '/home/runner/work/_temp/sonos-firmware-78oraj97/extract/extraction.json']' returned non-zero exit status 1.\n",
-      "failure_kind": "exception",
-      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'extract-firmware', '--work-dir', '/home/runner/work/_temp/sonos-firmware-78oraj97/extract', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
+      "status": "partial",
+      "exit_code": 0,
+      "output_tail": ": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-33\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-34\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-36\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-37\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-38\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-40\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-41\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-42\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-46\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-49\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-51\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-52\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-83230-1-49\",\n      \"reason\": \"no matching recipient key is available\"\n    }\n  ],\n  \"errors\": [],\n  \"status\": \"partial\"\n}\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-64.3-19080\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-65.1-21040\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-66.4-23090\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-67.1-27100\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-73.0-42060\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-76.2-47270\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-80.1-55014\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-80.1-56190\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-81.1-58074\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-81.1-58210\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-82.2-59204\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-82.3-60160\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-90.0-67171\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-91.0-68261\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-91.0-69300\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-96.0-78270\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-96.1-79270\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-97.1-80312\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-98.0-82170\nreconciled 3 raw assets across 1 releases\n",
+      "source_status": "partial"
+    },
+    {
+      "name": "discover_firmware",
+      "status": "partial",
+      "exit_code": 0,
+      "output_tail": "manifests=167 candidates=5551 checked=3283 pending=154893\n",
+      "source_status": "partial"
     }
   ],
-  "errors": [
+  "errors": [],
+  "pending": [
     {
       "step": "extract-firmware",
-      "kind": "exception",
-      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'extract-firmware', '--work-dir', '/home/runner/work/_temp/sonos-firmware-78oraj97/extract', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
+      "reason": "source reports incomplete work"
+    },
+    {
+      "step": "discover_firmware",
+      "reason": "source reports incomplete work"
     }
   ],
-  "pending": [],
-  "finished_at": "2026-12-06T23:01:16.691423+00:00",
-  "next_due": "2026-12-07T00:01:16.691423+00:00"
+  "finished_at": "2026-12-07T19:23:37.905579+00:00",
+  "next_due": "2026-12-07T20:23:37.905579+00:00"
 }
