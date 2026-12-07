@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-07T04:07:13.740135+00:00",
+  "updated": "2026-12-07T15:52:58.004365+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 48,
   "gap_total": 45,
@@ -67,7 +67,7 @@
         "length": "1045173"
       },
       "reason": "Common Crawl capture is truncated or has a non-200 original status",
-      "checked_at": "2026-12-06T04:59:15.820196+00:00"
+      "checked_at": "2026-12-07T15:22:25.420859+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1221.apk",
@@ -7883,9 +7883,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "commoncrawl:710ae74846f122073119c3f1819d95685fd4e30107e2895f1c34ff0d46943851": {
-        "checked_at": "2026-12-06T04:59:15.820196+00:00",
-        "consecutive_failures": 7,
-        "next_attempt_at": "2026-12-07T04:59:15.820196+00:00",
+        "checked_at": "2026-12-07T15:22:25.420859+00:00",
+        "consecutive_failures": 8,
+        "next_attempt_at": "2026-12-08T15:22:25.420859+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1206.apk",
           "family": "legacy",
@@ -7910,13 +7910,14 @@
           "version": "1206"
         },
         "status": "failed",
+        "failure_phase": "acquisition",
         "error": "Common Crawl capture is truncated or has a non-200 original status",
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk": {
-        "checked_at": "2026-12-07T03:31:34.466247+00:00",
+        "checked_at": "2026-12-07T15:22:33.653197+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-07T09:31:34.466247+00:00",
+        "next_attempt_at": "2026-12-07T21:22:33.653197+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk",
           "family": "s2",
@@ -8192,5 +8193,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 5,
-  "discovery_error_total": 236
+  "discovery_error_total": 199
 }
