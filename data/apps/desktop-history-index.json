@@ -5375,7 +5375,7 @@
     "update-stage.sonos.com": null,
     "update-test.sonos.com": null
   },
-  "next_host": 5,
+  "next_host": 3,
   "retries": {
     "sonos.com": {
       "url": "https://web.archive.org/cdx/search/cdx?url=sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -5392,14 +5392,6 @@
       "checked_at": "2026-12-07T03:33:12.848720+00:00",
       "consecutive_failures": 12,
       "next_attempt_at": "2026-12-08T03:33:12.848720+00:00"
-    },
-    "update-firmware.sonos.com": {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "<urlopen error timed out>",
-      "http_status": null,
-      "checked_at": "2026-12-07T03:34:43.021258+00:00",
-      "consecutive_failures": 4,
-      "next_attempt_at": "2026-12-07T11:34:43.021258+00:00"
     },
     "update-software.sonos.com": {
       "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -5419,20 +5411,27 @@
     },
     "update.sonos.com": {
       "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "<urlopen error timed out>",
+      "error": "<urlopen error [Errno 111] Connection refused>",
       "http_status": null,
-      "checked_at": "2026-12-07T03:35:28.151064+00:00",
-      "consecutive_failures": 2,
-      "next_attempt_at": "2026-12-07T05:35:28.151064+00:00"
+      "checked_at": "2026-12-07T15:24:31.012442+00:00",
+      "consecutive_failures": 3,
+      "next_attempt_at": "2026-12-07T19:24:31.012442+00:00"
     }
   },
-  "index_retry": {},
+  "index_retry": {
+    "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+    "error": "<urlopen error [Errno 111] Connection refused>",
+    "http_status": null,
+    "checked_at": "2026-12-07T15:24:31.012442+00:00",
+    "consecutive_failures": 3,
+    "next_attempt_at": "2026-12-07T19:24:31.012442+00:00"
+  },
   "completed_hosts": [
+    "update-firmware.sonos.com",
     "update-test.sonos.com"
   ],
   "pending_hosts": [
     "sonos.com",
-    "update-firmware.sonos.com",
     "update-software.sonos.com",
     "update-stage.sonos.com",
     "update.sonos.com",
@@ -5446,499 +5445,134 @@
       "more_pages": false
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2024-46-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2016-18-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 1,
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 14,
       "more_pages": false
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2016-18-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-      "records": 1,
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-39-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
+      "records": 0,
       "more_pages": false
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2024-38-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2026-12-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
       "records": 0,
       "more_pages": true
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2024-33-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
       "records": 0,
       "more_pages": true
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2016-30-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-      "records": 5,
+      "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
+      "records": 0,
       "more_pages": false
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2024-22-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2024-18-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2017-17-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
-      "records": 1,
+      "url": "https://index.commoncrawl.org/CC-MAIN-2015-18-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+      "records": 2,
       "more_pages": false
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2023-14-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2015-32-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
+      "records": 2,
+      "more_pages": false
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2025-13-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=8",
       "records": 0,
       "more_pages": true
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2017-30-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
+      "records": 0,
+      "more_pages": true
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
+      "records": 0,
+      "more_pages": true
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2024-46-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
+      "records": 0,
+      "more_pages": true
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2024-26-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+      "records": 0,
+      "more_pages": true
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+      "records": 0,
+      "more_pages": true
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2023-50-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
+      "records": 0,
+      "more_pages": true
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
+      "records": 0,
+      "more_pages": true
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2018-17-index?url=update-software.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+      "records": 2,
+      "more_pages": false
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
       "records": 4,
       "more_pages": false
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2021-49-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=8",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
       "records": 0,
       "more_pages": true
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2021-25-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2021-21-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
       "records": 0,
       "more_pages": true
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-24-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2024-46-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
       "records": 0,
       "more_pages": true
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
       "records": 0,
       "more_pages": true
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-35-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-39-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
       "records": 0,
       "more_pages": true
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
       "records": 0,
       "more_pages": true
     },
     {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2026-43-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
       "records": 0,
       "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2026-25-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2026-08-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2025-38-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2025-13-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2024-38-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
-      "records": 5,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2024-18-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
-      "records": 6,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=8",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
-      "records": 0,
-      "more_pages": true
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2021-25-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2021-21-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2018-43-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 2,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2018-43-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-45-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-40-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-40-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2018-51-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2018-51-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-34-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-34-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-34-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-34-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-04-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-04-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-24-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-24-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-24-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-13-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-13-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-13-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-16-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-16-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-18-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-18-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-18-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-10-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-10-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-10-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2018-05-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2021-43-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F64.3-19080-v13.2-udvsve-GA-1%2F64.3-19080-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F64.3-21150-v13.2.3-hkzgqn-LR-1%2F64.3-21150-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 2,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F64.3-21150-v13.2.3-hkzgqn-LR-1%2F64.3-21150-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F65.1-21040-v13.3-maswnk-GA-1%2F65.1-21040-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F65.1-21040-v13.3-maswnk-GA-1%2F65.1-21040-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F66.4-23090-v13.4-xgqmdq-GA-1%2F66.4-23090-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F66.4-23090-v13.4-xgqmdq-GA-1%2F66.4-23090-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F67.1-27100-v14.4-bjaiyg-GA-1%2F67.1-27100-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F67.1-27100-v14.4-bjaiyg-GA-1%2F67.1-27100-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fimaqiycw%2FSonos_70.1-34112.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 1,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fimaqiycw%2FSonos_70.1-34112.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 6,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fepqbkaso%2FSonos_70.3-35070.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fepqbkaso%2FSonos_70.3-35070.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 5,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fveqbtaxi%2FSonos_71.1-38240.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 2,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fveqbtaxi%2FSonos_71.1-38240.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fiwkvpnqy%2FSonos_73.0-41050.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 1,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fiwkvpnqy%2FSonos_73.0-41050.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 1,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F73.0-42060-v15.5-eqsrsbpq-GA-1%2F73.0-42060-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F73.0-42060-v15.5-eqsrsbpq-GA-1%2F73.0-42060-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Firbxsaud%2FSonos_75.1-46030.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 1,
-      "more_pages": false
     }
   ],
   "errors": [
@@ -5959,14 +5593,6 @@
       "next_attempt_at": "2026-12-08T03:33:12.848720+00:00"
     },
     {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "<urlopen error timed out>",
-      "http_status": null,
-      "checked_at": "2026-12-07T03:34:43.021258+00:00",
-      "consecutive_failures": 4,
-      "next_attempt_at": "2026-12-07T11:34:43.021258+00:00"
-    },
-    {
       "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
       "error": "<urlopen error _ssl.c:1018: The handshake operation timed out>",
       "http_status": null,
@@ -5984,19 +5610,19 @@
     },
     {
       "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "<urlopen error timed out>",
+      "error": "<urlopen error [Errno 111] Connection refused>",
       "http_status": null,
-      "checked_at": "2026-12-07T03:35:28.151064+00:00",
-      "consecutive_failures": 2,
-      "next_attempt_at": "2026-12-07T05:35:28.151064+00:00"
+      "checked_at": "2026-12-07T15:24:31.012442+00:00",
+      "consecutive_failures": 3,
+      "next_attempt_at": "2026-12-07T19:24:31.012442+00:00"
     },
     {
       "next_page": 7,
       "pages": 13,
       "status": "failed",
-      "checked_at": "2026-12-07T03:52:03.470457+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:52:03.470457+00:00",
+      "checked_at": "2026-12-07T15:25:00.092674+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:25:00.092674+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index",
       "http_status": 504
@@ -6016,9 +5642,9 @@
       "next_page": 7,
       "pages": 12,
       "status": "failed",
-      "checked_at": "2026-12-07T03:52:13.487126+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:52:13.487126+00:00",
+      "checked_at": "2026-12-07T15:25:10.215433+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:25:10.215433+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2026-43-index",
       "http_status": 504
@@ -6027,9 +5653,9 @@
       "next_page": 3,
       "pages": 11,
       "status": "failed",
-      "checked_at": "2026-12-07T03:46:31.494356+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:46:31.494356+00:00",
+      "checked_at": "2026-12-07T15:25:20.366319+00:00",
+      "consecutive_failures": 4,
+      "next_attempt_at": "2026-12-07T23:25:20.366319+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2026-39-index",
       "http_status": 504
@@ -6049,9 +5675,9 @@
       "next_page": 1,
       "pages": 2,
       "status": "failed",
-      "checked_at": "2026-12-06T18:01:00.890064+00:00",
-      "consecutive_failures": 5,
-      "next_attempt_at": "2026-12-07T10:01:00.890064+00:00",
+      "checked_at": "2026-12-07T15:25:30.507155+00:00",
+      "consecutive_failures": 6,
+      "next_attempt_at": "2026-12-08T15:25:30.507155+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2013-48-index",
       "http_status": 504
@@ -6060,9 +5686,9 @@
       "next_page": 2,
       "pages": 6,
       "status": "failed",
-      "checked_at": "2026-12-07T03:52:23.680427+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:52:23.680427+00:00",
+      "checked_at": "2026-12-07T15:25:40.633451+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:25:40.633451+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2026-25-index",
       "http_status": 504
@@ -6093,12 +5719,12 @@
       "next_page": 0,
       "pages": 3,
       "status": "failed",
-      "checked_at": "2026-12-06T18:01:31.164026+00:00",
-      "consecutive_failures": 5,
-      "next_attempt_at": "2026-12-07T10:01:31.164026+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
+      "checked_at": "2026-12-07T15:25:47.663654+00:00",
+      "consecutive_failures": 6,
+      "next_attempt_at": "2026-12-08T15:25:47.663654+00:00",
+      "error": "HTTP Error 502: Bad Gateway",
       "url": "https://index.commoncrawl.org/CC-MAIN-2014-15-index",
-      "http_status": 504
+      "http_status": 502
     },
     {
       "next_page": 5,
@@ -6112,12 +5738,12 @@
       "http_status": 504
     },
     {
-      "next_page": 0,
+      "next_page": 1,
       "pages": 6,
       "status": "failed",
-      "checked_at": "2026-12-06T18:01:51.412477+00:00",
-      "consecutive_failures": 5,
-      "next_attempt_at": "2026-12-07T10:01:51.412477+00:00",
+      "checked_at": "2026-12-07T15:33:04.514529+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-07T16:33:04.514529+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2026-12-index",
       "http_status": 504
@@ -6137,9 +5763,9 @@
       "next_page": 5,
       "pages": 7,
       "status": "failed",
-      "checked_at": "2026-12-07T03:52:33.696341+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:52:33.696341+00:00",
+      "checked_at": "2026-12-07T15:26:02.025352+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:26:02.025352+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2026-08-index",
       "http_status": 504
@@ -6159,9 +5785,9 @@
       "next_page": 1,
       "pages": 8,
       "status": "failed",
-      "checked_at": "2026-12-07T03:48:01.089805+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:48:01.089805+00:00",
+      "checked_at": "2026-12-07T15:26:12.164299+00:00",
+      "consecutive_failures": 4,
+      "next_attempt_at": "2026-12-07T23:26:12.164299+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2025-47-index",
       "http_status": 504
@@ -6170,9 +5796,9 @@
       "next_page": 1,
       "pages": 2,
       "status": "failed",
-      "checked_at": "2026-12-07T03:48:11.281521+00:00",
-      "consecutive_failures": 4,
-      "next_attempt_at": "2026-12-07T11:48:11.281521+00:00",
+      "checked_at": "2026-12-07T15:26:22.261077+00:00",
+      "consecutive_failures": 5,
+      "next_attempt_at": "2026-12-08T07:26:22.261077+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2015-06-index",
       "http_status": 504
@@ -6181,9 +5807,9 @@
       "next_page": 2,
       "pages": 7,
       "status": "failed",
-      "checked_at": "2026-12-07T03:52:43.717842+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:52:43.717842+00:00",
+      "checked_at": "2026-12-07T15:26:32.359797+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:26:32.359797+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2025-38-index",
       "http_status": 504
@@ -6200,28 +5826,6 @@
       "http_status": 504
     },
     {
-      "next_page": 5,
-      "pages": 8,
-      "status": "failed",
-      "checked_at": "2026-12-07T03:52:53.910310+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:52:53.910310+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
-      "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index",
-      "http_status": 504
-    },
-    {
-      "next_page": 7,
-      "pages": 8,
-      "status": "failed",
-      "checked_at": "2026-12-07T03:48:47.420565+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:48:47.420565+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
-      "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index",
-      "http_status": 504
-    },
-    {
       "next_page": 0,
       "pages": 2,
       "status": "failed",
@@ -6230,17 +5834,6 @@
       "next_attempt_at": "2026-12-08T03:48:57.439070+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2015-14-index",
-      "http_status": 504
-    },
-    {
-      "next_page": 2,
-      "pages": 3,
-      "status": "failed",
-      "checked_at": "2026-12-07T03:49:07.455129+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:49:07.455129+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
-      "url": "https://index.commoncrawl.org/CC-MAIN-2015-18-index",
       "http_status": 504
     },
     {
@@ -6255,45 +5848,34 @@
       "http_status": 502
     },
     {
-      "next_page": 1,
-      "pages": 2,
-      "status": "failed",
-      "checked_at": "2026-12-07T03:49:25.831026+00:00",
-      "consecutive_failures": 4,
-      "next_attempt_at": "2026-12-07T11:49:25.831026+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
-      "url": "https://index.commoncrawl.org/CC-MAIN-2015-32-index",
-      "http_status": 502
-    },
-    {
-      "next_page": 8,
+      "next_page": 9,
       "pages": 11,
       "status": "failed",
-      "checked_at": "2026-12-07T03:53:00.784244+00:00",
+      "checked_at": "2026-12-07T15:33:26.404601+00:00",
       "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:53:00.784244+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
+      "next_attempt_at": "2026-12-07T16:33:26.404601+00:00",
+      "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2025-13-index",
-      "http_status": 502
+      "http_status": 504
     },
     {
       "next_page": 9,
       "pages": 10,
       "status": "failed",
-      "checked_at": "2026-12-07T03:54:18.880224+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:54:18.880224+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
+      "checked_at": "2026-12-07T15:27:13.185505+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:27:13.185505+00:00",
+      "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index",
-      "http_status": 502
+      "http_status": 504
     },
     {
-      "next_page": 5,
+      "next_page": 6,
       "pages": 12,
       "status": "failed",
-      "checked_at": "2026-12-07T03:37:48.316334+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:37:48.316334+00:00",
+      "checked_at": "2026-12-07T15:33:36.506159+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-07T16:33:36.506159+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index",
       "http_status": 504
@@ -6310,26 +5892,26 @@
       "http_status": 504
     },
     {
-      "next_page": 4,
+      "next_page": 6,
       "pages": 12,
       "status": "failed",
-      "checked_at": "2026-12-07T03:49:54.245651+00:00",
+      "checked_at": "2026-12-07T15:34:53.116056+00:00",
       "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:49:54.245651+00:00",
+      "next_attempt_at": "2026-12-07T16:34:53.116056+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index",
       "http_status": 504
     },
     {
-      "next_page": 5,
+      "next_page": 7,
       "pages": 12,
       "status": "failed",
-      "checked_at": "2026-12-07T03:50:04.261747+00:00",
+      "checked_at": "2026-12-07T15:35:02.959674+00:00",
       "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:50:04.261747+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
+      "next_attempt_at": "2026-12-07T16:35:02.959674+00:00",
+      "error": "HTTP Error 502: Bad Gateway",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-46-index",
-      "http_status": 504
+      "http_status": 502
     },
     {
       "next_page": 0,
@@ -6346,9 +5928,9 @@
       "next_page": 7,
       "pages": 11,
       "status": "failed",
-      "checked_at": "2026-12-07T03:38:51.258138+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:38:51.258138+00:00",
+      "checked_at": "2026-12-07T15:27:53.089294+00:00",
+      "consecutive_failures": 4,
+      "next_attempt_at": "2026-12-07T23:27:53.089294+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-42-index",
       "http_status": 504
@@ -6357,20 +5939,20 @@
       "next_page": 7,
       "pages": 10,
       "status": "failed",
-      "checked_at": "2026-12-07T03:53:17.257764+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:53:17.257764+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
+      "checked_at": "2026-12-07T15:28:03.271143+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:28:03.271143+00:00",
+      "error": "HTTP Error 502: Bad Gateway",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-38-index",
-      "http_status": 504
+      "http_status": 502
     },
     {
       "next_page": 4,
       "pages": 9,
       "status": "failed",
-      "checked_at": "2026-12-07T03:50:21.451332+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:50:21.451332+00:00",
+      "checked_at": "2026-12-07T15:28:13.367483+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:28:13.367483+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-33-index",
       "http_status": 504
@@ -6379,9 +5961,9 @@
       "next_page": 3,
       "pages": 9,
       "status": "failed",
-      "checked_at": "2026-12-07T03:39:28.529757+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:39:28.529757+00:00",
+      "checked_at": "2026-12-07T15:28:23.479008+00:00",
+      "consecutive_failures": 4,
+      "next_attempt_at": "2026-12-07T23:28:23.479008+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-30-index",
       "http_status": 504
@@ -6398,12 +5980,12 @@
       "http_status": 504
     },
     {
-      "next_page": 2,
+      "next_page": 3,
       "pages": 10,
       "status": "failed",
-      "checked_at": "2026-12-07T03:39:58.857030+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:39:58.857030+00:00",
+      "checked_at": "2026-12-07T15:34:08.548134+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-07T16:34:08.548134+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-26-index",
       "http_status": 504
@@ -6412,9 +5994,9 @@
       "next_page": 6,
       "pages": 9,
       "status": "failed",
-      "checked_at": "2026-12-07T03:50:41.178252+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:50:41.178252+00:00",
+      "checked_at": "2026-12-07T15:28:43.246986+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:28:43.246986+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-22-index",
       "http_status": 504
@@ -6423,20 +6005,20 @@
       "next_page": 4,
       "pages": 9,
       "status": "failed",
-      "checked_at": "2026-12-07T03:53:23.548066+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:53:23.548066+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
+      "checked_at": "2026-12-07T15:28:53.353122+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:28:53.353122+00:00",
+      "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-18-index",
-      "http_status": 502
+      "http_status": 504
     },
     {
-      "next_page": 2,
+      "next_page": 6,
       "pages": 10,
       "status": "failed",
-      "checked_at": "2026-12-07T03:40:33.276653+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:40:33.276653+00:00",
+      "checked_at": "2026-12-07T15:35:36.609565+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-07T16:35:36.609565+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
       "http_status": 504
@@ -6445,12 +6027,12 @@
       "next_page": 7,
       "pages": 10,
       "status": "failed",
-      "checked_at": "2026-12-07T03:40:43.154080+00:00",
-      "consecutive_failures": 2,
-      "next_attempt_at": "2026-12-07T05:40:43.154080+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
+      "checked_at": "2026-12-07T15:29:12.737336+00:00",
+      "consecutive_failures": 3,
+      "next_attempt_at": "2026-12-07T19:29:12.737336+00:00",
+      "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
-      "http_status": 502
+      "http_status": 504
     },
     {
       "next_page": 1,
@@ -6475,15 +6057,15 @@
       "http_status": 502
     },
     {
-      "next_page": 5,
+      "next_page": 6,
       "pages": 9,
       "status": "failed",
-      "checked_at": "2026-12-07T03:41:06.969761+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:41:06.969761+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
+      "checked_at": "2026-12-07T15:34:27.881329+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-07T16:34:27.881329+00:00",
+      "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2023-50-index",
-      "http_status": 502
+      "http_status": 504
     },
     {
       "next_page": 3,
@@ -6497,12 +6079,12 @@
       "http_status": 502
     },
     {
-      "next_page": 3,
+      "next_page": 5,
       "pages": 9,
       "status": "failed",
-      "checked_at": "2026-12-07T03:41:30.641009+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:41:30.641009+00:00",
+      "checked_at": "2026-12-07T15:35:17.757561+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-07T16:35:17.757561+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index",
       "http_status": 504
@@ -6511,53 +6093,53 @@
       "next_page": 1,
       "pages": 8,
       "status": "failed",
-      "checked_at": "2026-12-07T03:41:38.787360+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:41:38.787360+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
+      "checked_at": "2026-12-07T15:29:40.864330+00:00",
+      "consecutive_failures": 4,
+      "next_attempt_at": "2026-12-07T23:29:40.864330+00:00",
+      "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2023-23-index",
-      "http_status": 502
+      "http_status": 504
     },
     {
       "next_page": 4,
       "pages": 8,
       "status": "failed",
-      "checked_at": "2026-12-07T03:51:04.944107+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:51:04.944107+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
-      "url": "https://index.commoncrawl.org/CC-MAIN-2023-14-index",
-      "http_status": 502
-    },
-    {
-      "next_page": 4,
-      "pages": 8,
-      "status": "failed",
-      "checked_at": "2026-12-07T03:42:02.833270+00:00",
+      "checked_at": "2026-12-07T15:29:50.965606+00:00",
       "consecutive_failures": 2,
-      "next_attempt_at": "2026-12-07T05:42:02.833270+00:00",
+      "next_attempt_at": "2026-12-07T17:29:50.965606+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2023-14-index",
       "http_status": 504
     },
     {
+      "next_page": 4,
+      "pages": 8,
+      "status": "failed",
+      "checked_at": "2026-12-07T15:29:58.968015+00:00",
+      "consecutive_failures": 3,
+      "next_attempt_at": "2026-12-07T19:29:58.968015+00:00",
+      "error": "HTTP Error 502: Bad Gateway",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2023-14-index",
+      "http_status": 502
+    },
+    {
       "next_page": 6,
       "pages": 7,
       "status": "failed",
-      "checked_at": "2026-12-07T03:42:11.465551+00:00",
-      "consecutive_failures": 2,
-      "next_attempt_at": "2026-12-07T05:42:11.465551+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
+      "checked_at": "2026-12-07T15:30:09.056279+00:00",
+      "consecutive_failures": 3,
+      "next_attempt_at": "2026-12-07T19:30:09.056279+00:00",
+      "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2023-06-index",
-      "http_status": 502
+      "http_status": 504
     },
     {
       "next_page": 1,
       "pages": 13,
       "status": "failed",
-      "checked_at": "2026-12-07T03:42:31.135070+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:42:31.135070+00:00",
+      "checked_at": "2026-12-07T15:30:19.155227+00:00",
+      "consecutive_failures": 4,
+      "next_attempt_at": "2026-12-07T23:30:19.155227+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2022-40-index",
       "http_status": 504
@@ -6577,9 +6159,9 @@
       "next_page": 1,
       "pages": 6,
       "status": "failed",
-      "checked_at": "2026-12-07T03:42:51.357049+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:42:51.357049+00:00",
+      "checked_at": "2026-12-07T15:30:29.270375+00:00",
+      "consecutive_failures": 4,
+      "next_attempt_at": "2026-12-07T23:30:29.270375+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2022-21-index",
       "http_status": 504
@@ -6588,9 +6170,9 @@
       "next_page": 4,
       "pages": 5,
       "status": "failed",
-      "checked_at": "2026-12-07T03:43:01.373260+00:00",
-      "consecutive_failures": 2,
-      "next_attempt_at": "2026-12-07T05:43:01.373260+00:00",
+      "checked_at": "2026-12-07T15:30:39.399292+00:00",
+      "consecutive_failures": 3,
+      "next_attempt_at": "2026-12-07T19:30:39.399292+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2017-47-index",
       "http_status": 504
@@ -6610,9 +6192,9 @@
       "next_page": 0,
       "pages": 3,
       "status": "failed",
-      "checked_at": "2026-12-06T17:56:33.818064+00:00",
-      "consecutive_failures": 5,
-      "next_attempt_at": "2026-12-07T09:56:33.818064+00:00",
+      "checked_at": "2026-12-07T15:30:49.505061+00:00",
+      "consecutive_failures": 6,
+      "next_attempt_at": "2026-12-08T15:30:49.505061+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2017-51-index",
       "http_status": 504
@@ -6621,9 +6203,9 @@
       "next_page": 2,
       "pages": 5,
       "status": "failed",
-      "checked_at": "2026-12-07T03:51:15.140938+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:51:15.140938+00:00",
+      "checked_at": "2026-12-07T15:30:59.610576+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:30:59.610576+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2021-49-index",
       "http_status": 504
@@ -6632,31 +6214,20 @@
       "next_page": 3,
       "pages": 4,
       "status": "failed",
-      "checked_at": "2026-12-07T03:43:28.148822+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:43:28.148822+00:00",
+      "checked_at": "2026-12-07T15:31:09.712122+00:00",
+      "consecutive_failures": 4,
+      "next_attempt_at": "2026-12-07T23:31:09.712122+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2021-39-index",
-      "http_status": 504
-    },
-    {
-      "next_page": 0,
-      "pages": 1,
-      "status": "failed",
-      "checked_at": "2026-12-06T17:57:23.961671+00:00",
-      "consecutive_failures": 5,
-      "next_attempt_at": "2026-12-07T09:57:23.961671+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
-      "url": "https://index.commoncrawl.org/CC-MAIN-2018-17-index",
       "http_status": 504
     },
     {
       "next_page": 2,
       "pages": 3,
       "status": "failed",
-      "checked_at": "2026-12-07T03:43:38.165102+00:00",
-      "consecutive_failures": 4,
-      "next_attempt_at": "2026-12-07T11:43:38.165102+00:00",
+      "checked_at": "2026-12-07T15:31:26.808821+00:00",
+      "consecutive_failures": 5,
+      "next_attempt_at": "2026-12-08T07:31:26.808821+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2021-25-index",
       "http_status": 504
@@ -6676,23 +6247,23 @@
       "next_page": 0,
       "pages": 3,
       "status": "failed",
-      "checked_at": "2026-12-06T22:08:46.195554+00:00",
-      "consecutive_failures": 4,
-      "next_attempt_at": "2026-12-07T06:08:46.195554+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
+      "checked_at": "2026-12-07T15:31:36.926814+00:00",
+      "consecutive_failures": 5,
+      "next_attempt_at": "2026-12-08T07:31:36.926814+00:00",
+      "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2021-10-index",
-      "http_status": 502
+      "http_status": 504
     },
     {
       "next_page": 2,
       "pages": 5,
       "status": "failed",
-      "checked_at": "2026-12-07T03:44:17.749865+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:44:17.749865+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
+      "checked_at": "2026-12-07T15:31:46.577367+00:00",
+      "consecutive_failures": 4,
+      "next_attempt_at": "2026-12-07T23:31:46.577367+00:00",
+      "error": "HTTP Error 502: Bad Gateway",
       "url": "https://index.commoncrawl.org/CC-MAIN-2021-04-index",
-      "http_status": 504
+      "http_status": 502
     },
     {
       "next_page": 0,
@@ -6720,42 +6291,31 @@
       "next_page": 2,
       "pages": 5,
       "status": "failed",
-      "checked_at": "2026-12-07T03:44:47.981148+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:44:47.981148+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
+      "checked_at": "2026-12-07T15:31:54.895252+00:00",
+      "consecutive_failures": 4,
+      "next_attempt_at": "2026-12-07T23:31:54.895252+00:00",
+      "error": "HTTP Error 502: Bad Gateway",
       "url": "https://index.commoncrawl.org/CC-MAIN-2020-45-index",
-      "http_status": 504
+      "http_status": 502
     },
     {
       "next_page": 4,
       "pages": 7,
       "status": "failed",
-      "checked_at": "2026-12-07T03:51:24.422949+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:51:24.422949+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
-      "url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index",
-      "http_status": 502
-    },
-    {
-      "next_page": 2,
-      "pages": 3,
-      "status": "failed",
-      "checked_at": "2026-12-06T17:59:00.272805+00:00",
-      "consecutive_failures": 5,
-      "next_attempt_at": "2026-12-07T09:59:00.272805+00:00",
+      "checked_at": "2026-12-07T15:32:04.980639+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:32:04.980639+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index",
       "http_status": 504
     },
     {
       "next_page": 4,
       "pages": 8,
       "status": "failed",
-      "checked_at": "2026-12-07T03:51:34.622250+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:51:34.622250+00:00",
+      "checked_at": "2026-12-07T15:32:24.540115+00:00",
+      "consecutive_failures": 2,
+      "next_attempt_at": "2026-12-07T17:32:24.540115+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2020-10-index",
       "http_status": 504
@@ -6764,55 +6324,33 @@
       "next_page": 4,
       "pages": 5,
       "status": "failed",
-      "checked_at": "2026-12-07T03:45:11.775945+00:00",
-      "consecutive_failures": 2,
-      "next_attempt_at": "2026-12-07T05:45:11.775945+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
+      "checked_at": "2026-12-07T15:32:34.675519+00:00",
+      "consecutive_failures": 3,
+      "next_attempt_at": "2026-12-07T19:32:34.675519+00:00",
+      "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2019-30-index",
-      "http_status": 502
+      "http_status": 504
     },
     {
       "next_page": 2,
       "pages": 9,
       "status": "failed",
-      "checked_at": "2026-12-07T03:45:21.975785+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2026-12-07T07:45:21.975785+00:00",
+      "checked_at": "2026-12-07T15:32:44.774130+00:00",
+      "consecutive_failures": 4,
+      "next_attempt_at": "2026-12-07T23:32:44.774130+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index",
       "http_status": 504
     },
     {
-      "next_page": 8,
-      "pages": 9,
-      "status": "failed",
-      "checked_at": "2026-12-07T03:54:31.248912+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:54:31.248912+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index",
-      "http_status": 502
-    },
-    {
       "next_page": 1,
       "pages": 7,
       "status": "failed",
-      "checked_at": "2026-12-07T03:45:43.285645+00:00",
-      "consecutive_failures": 4,
-      "next_attempt_at": "2026-12-07T11:45:43.285645+00:00",
+      "checked_at": "2026-12-07T15:24:41.112626+00:00",
+      "consecutive_failures": 5,
+      "next_attempt_at": "2026-12-08T07:24:41.112626+00:00",
       "error": "HTTP Error 502: Bad Gateway",
       "url": "https://index.commoncrawl.org/CC-MAIN-2019-43-index",
-      "http_status": 502
-    },
-    {
-      "next_page": 6,
-      "pages": 7,
-      "status": "failed",
-      "checked_at": "2026-12-07T03:51:53.277903+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T04:51:53.277903+00:00",
-      "error": "HTTP Error 502: Bad Gateway",
-      "url": "https://index.commoncrawl.org/CC-MAIN-2019-39-index",
       "http_status": 502
     },
     {
@@ -6837,9 +6375,9 @@
       "next_page": 0,
       "pages": 1,
       "status": "failed",
-      "checked_at": "2026-12-06T22:24:48.137563+00:00",
-      "consecutive_failures": 5,
-      "next_attempt_at": "2026-12-07T14:24:48.137563+00:00",
+      "checked_at": "2026-12-07T15:35:46.714189+00:00",
+      "consecutive_failures": 6,
+      "next_attempt_at": "2026-12-08T15:35:46.714189+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2012-index",
       "http_status": 504
@@ -8800,13 +8338,13 @@
       "http_status": 504
     },
     {
-      "checked_at": "2026-12-06T09:25:40.566589+00:00",
-      "consecutive_failures": 8,
-      "next_attempt_at": "2026-12-07T09:25:40.566589+00:00",
+      "checked_at": "2026-12-07T15:35:56.807463+00:00",
+      "consecutive_failures": 9,
+      "next_attempt_at": "2026-12-08T15:35:56.807463+00:00",
       "status": "failed",
-      "error": "HTTP Error 502: Bad Gateway",
+      "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2018-09-index",
-      "http_status": 502
+      "http_status": 504
     },
     {
       "checked_at": "2026-12-06T23:07:08.345933+00:00",
@@ -10209,7 +9747,7 @@
       "update-stage.sonos.com": null,
       "update-test.sonos.com": null
     },
-    "next_host": 5,
+    "next_host": 3,
     "retries": {
       "sonos.com": {
         "url": "https://web.archive.org/cdx/search/cdx?url=sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -10226,14 +9764,6 @@
         "checked_at": "2026-12-07T03:33:12.848720+00:00",
         "consecutive_failures": 12,
         "next_attempt_at": "2026-12-08T03:33:12.848720+00:00"
-      },
-      "update-firmware.sonos.com": {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "<urlopen error timed out>",
-        "http_status": null,
-        "checked_at": "2026-12-07T03:34:43.021258+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T11:34:43.021258+00:00"
       },
       "update-software.sonos.com": {
         "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -10253,20 +9783,27 @@
       },
       "update.sonos.com": {
         "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "<urlopen error timed out>",
+        "error": "<urlopen error [Errno 111] Connection refused>",
         "http_status": null,
-        "checked_at": "2026-12-07T03:35:28.151064+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:35:28.151064+00:00"
+        "checked_at": "2026-12-07T15:24:31.012442+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:24:31.012442+00:00"
       }
     },
-    "index_retry": {},
+    "index_retry": {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "<urlopen error [Errno 111] Connection refused>",
+      "http_status": null,
+      "checked_at": "2026-12-07T15:24:31.012442+00:00",
+      "consecutive_failures": 3,
+      "next_attempt_at": "2026-12-07T19:24:31.012442+00:00"
+    },
     "completed_hosts": [
+      "update-firmware.sonos.com",
       "update-test.sonos.com"
     ],
     "pending_hosts": [
       "sonos.com",
-      "update-firmware.sonos.com",
       "update-software.sonos.com",
       "update-stage.sonos.com",
       "update.sonos.com",
@@ -10277,6 +9814,11 @@
       {
         "url": "https://web.archive.org/cdx/search/cdx?url=update-test.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
         "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 14,
         "more_pages": false
       }
     ],
@@ -10298,14 +9840,6 @@
         "next_attempt_at": "2026-12-08T03:33:12.848720+00:00"
       },
       {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "<urlopen error timed out>",
-        "http_status": null,
-        "checked_at": "2026-12-07T03:34:43.021258+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T11:34:43.021258+00:00"
-      },
-      {
         "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
         "error": "<urlopen error _ssl.c:1018: The handshake operation timed out>",
         "http_status": null,
@@ -10323,11 +9857,11 @@
       },
       {
         "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "<urlopen error timed out>",
+        "error": "<urlopen error [Errno 111] Connection refused>",
         "http_status": null,
-        "checked_at": "2026-12-07T03:35:28.151064+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:35:28.151064+00:00"
+        "checked_at": "2026-12-07T15:24:31.012442+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:24:31.012442+00:00"
       }
     ]
   },
@@ -10516,9 +10050,9 @@
         "next_page": 7,
         "pages": 13,
         "status": "failed",
-        "checked_at": "2026-12-07T03:52:03.470457+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:03.470457+00:00",
+        "checked_at": "2026-12-07T15:25:00.092674+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:25:00.092674+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index",
         "http_status": 504
@@ -10622,9 +10156,9 @@
         "next_page": 7,
         "pages": 12,
         "status": "failed",
-        "checked_at": "2026-12-07T03:52:13.487126+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:13.487126+00:00",
+        "checked_at": "2026-12-07T15:25:10.215433+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:25:10.215433+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-43-index",
         "http_status": 504
@@ -10682,9 +10216,9 @@
         "next_page": 3,
         "pages": 11,
         "status": "failed",
-        "checked_at": "2026-12-07T03:46:31.494356+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:46:31.494356+00:00",
+        "checked_at": "2026-12-07T15:25:20.366319+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:25:20.366319+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-39-index",
         "http_status": 504
@@ -10977,9 +10511,9 @@
         "next_page": 1,
         "pages": 2,
         "status": "failed",
-        "checked_at": "2026-12-06T18:01:00.890064+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T10:01:00.890064+00:00",
+        "checked_at": "2026-12-07T15:25:30.507155+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-08T15:25:30.507155+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2013-48-index",
         "http_status": 504
@@ -11030,9 +10564,9 @@
         "next_page": 2,
         "pages": 6,
         "status": "failed",
-        "checked_at": "2026-12-07T03:52:23.680427+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:23.680427+00:00",
+        "checked_at": "2026-12-07T15:25:40.633451+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:25:40.633451+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-25-index",
         "http_status": 504
@@ -11189,12 +10723,12 @@
         "next_page": 0,
         "pages": 3,
         "status": "failed",
-        "checked_at": "2026-12-06T18:01:31.164026+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T10:01:31.164026+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-07T15:25:47.663654+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-08T15:25:47.663654+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2014-15-index",
-        "http_status": 504
+        "http_status": 502
       },
       "https://index.commoncrawl.org/CC-MAIN-2026-17-index|sonos.com/": {
         "next_page": 5,
@@ -11299,12 +10833,12 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2026-12-index|sonos.com/": {
-        "next_page": 0,
+        "next_page": 1,
         "pages": 6,
         "status": "failed",
-        "checked_at": "2026-12-06T18:01:51.412477+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T10:01:51.412477+00:00",
+        "checked_at": "2026-12-07T15:33:04.514529+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:33:04.514529+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-12-index",
         "http_status": 504
@@ -11408,9 +10942,9 @@
         "next_page": 5,
         "pages": 7,
         "status": "failed",
-        "checked_at": "2026-12-07T03:52:33.696341+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:33.696341+00:00",
+        "checked_at": "2026-12-07T15:26:02.025352+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:26:02.025352+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-08-index",
         "http_status": 504
@@ -11709,9 +11243,9 @@
         "next_page": 1,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-07T03:48:01.089805+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:48:01.089805+00:00",
+        "checked_at": "2026-12-07T15:26:12.164299+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:26:12.164299+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2025-47-index",
         "http_status": 504
@@ -11860,9 +11394,9 @@
         "next_page": 1,
         "pages": 2,
         "status": "failed",
-        "checked_at": "2026-12-07T03:48:11.281521+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T11:48:11.281521+00:00",
+        "checked_at": "2026-12-07T15:26:22.261077+00:00",
+        "consecutive_failures": 5,
+        "next_attempt_at": "2026-12-08T07:26:22.261077+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2015-06-index",
         "http_status": 504
@@ -11913,9 +11447,9 @@
         "next_page": 2,
         "pages": 7,
         "status": "failed",
-        "checked_at": "2026-12-07T03:52:43.717842+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:43.717842+00:00",
+        "checked_at": "2026-12-07T15:26:32.359797+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:26:32.359797+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2025-38-index",
         "http_status": 504
@@ -12016,15 +11550,10 @@
         "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2025-33-index|sonos.com/": {
-        "next_page": 5,
+        "next_page": 8,
         "pages": 8,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:52:53.910310+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:53.910310+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index",
-        "http_status": 504
+        "status": "complete",
+        "checked_at": "2026-12-07T15:34:42.857068+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2025-33-index|update-firmware.sonos.com/": {
         "next_page": 2,
@@ -12062,15 +11591,10 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2025-33-index|www.sonos.com/": {
-        "next_page": 7,
+        "next_page": 8,
         "pages": 8,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:48:47.420565+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:48:47.420565+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index",
-        "http_status": 504
+        "status": "complete",
+        "checked_at": "2026-12-07T15:26:46.932562+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2015-14-index|sonos.com/": {
         "next_page": 2,
@@ -12174,15 +11698,10 @@
         "checked_at": "2026-12-06T22:11:58.454007+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2015-18-index|sonos.com/": {
-        "next_page": 2,
+        "next_page": 3,
         "pages": 3,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:49:07.455129+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:49:07.455129+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2015-18-index",
-        "http_status": 504
+        "status": "complete",
+        "checked_at": "2026-12-07T15:26:52.240958+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2015-18-index|update-firmware.sonos.com/": {
         "next_page": 2,
@@ -12518,15 +12037,10 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2015-32-index|www.sonos.com/": {
-        "next_page": 1,
+        "next_page": 2,
         "pages": 2,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:49:25.831026+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T11:49:25.831026+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2015-32-index",
-        "http_status": 502
+        "status": "complete",
+        "checked_at": "2026-12-07T15:26:57.720340+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2025-13-index|sonos.com/": {
         "next_page": 11,
@@ -12571,15 +12085,15 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2025-13-index|www.sonos.com/": {
-        "next_page": 8,
+        "next_page": 9,
         "pages": 11,
         "status": "failed",
-        "checked_at": "2026-12-07T03:53:00.784244+00:00",
+        "checked_at": "2026-12-07T15:33:26.404601+00:00",
         "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:53:00.784244+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "next_attempt_at": "2026-12-07T16:33:26.404601+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2025-13-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2015-35-index|sonos.com/": {
         "next_page": 3,
@@ -12676,12 +12190,12 @@
         "next_page": 9,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-07T03:54:18.880224+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:54:18.880224+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:27:13.185505+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:27:13.185505+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2015-40-index|sonos.com/": {
         "next_page": 2,
@@ -12831,12 +12345,12 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2024-51-index|sonos.com/": {
-        "next_page": 5,
+        "next_page": 6,
         "pages": 12,
         "status": "failed",
-        "checked_at": "2026-12-07T03:37:48.316334+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:37:48.316334+00:00",
+        "checked_at": "2026-12-07T15:33:36.506159+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:33:36.506159+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index",
         "http_status": 504
@@ -12881,12 +12395,12 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2024-51-index|www.sonos.com/": {
-        "next_page": 4,
+        "next_page": 6,
         "pages": 12,
         "status": "failed",
-        "checked_at": "2026-12-07T03:49:54.245651+00:00",
+        "checked_at": "2026-12-07T15:34:53.116056+00:00",
         "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:49:54.245651+00:00",
+        "next_attempt_at": "2026-12-07T16:34:53.116056+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index",
         "http_status": 504
@@ -12941,15 +12455,15 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2024-46-index|sonos.com/": {
-        "next_page": 5,
+        "next_page": 7,
         "pages": 12,
         "status": "failed",
-        "checked_at": "2026-12-07T03:50:04.261747+00:00",
+        "checked_at": "2026-12-07T15:35:02.959674+00:00",
         "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:50:04.261747+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "next_attempt_at": "2026-12-07T16:35:02.959674+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-46-index",
-        "http_status": 504
+        "http_status": 502
       },
       "https://index.commoncrawl.org/CC-MAIN-2024-46-index|update-firmware.sonos.com/": {
         "next_page": 1,
@@ -13090,9 +12604,9 @@
         "next_page": 7,
         "pages": 11,
         "status": "failed",
-        "checked_at": "2026-12-07T03:38:51.258138+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:38:51.258138+00:00",
+        "checked_at": "2026-12-07T15:27:53.089294+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:27:53.089294+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-42-index",
         "http_status": 504
@@ -13150,12 +12664,12 @@
         "next_page": 7,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-07T03:53:17.257764+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:53:17.257764+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-07T15:28:03.271143+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:28:03.271143+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-38-index",
-        "http_status": 504
+        "http_status": 502
       },
       "https://index.commoncrawl.org/CC-MAIN-2024-38-index|update-firmware.sonos.com/": {
         "next_page": 2,
@@ -13293,9 +12807,9 @@
         "next_page": 4,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:50:21.451332+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:50:21.451332+00:00",
+        "checked_at": "2026-12-07T15:28:13.367483+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:28:13.367483+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-33-index",
         "http_status": 504
@@ -13352,9 +12866,9 @@
         "next_page": 3,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:39:28.529757+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:39:28.529757+00:00",
+        "checked_at": "2026-12-07T15:28:23.479008+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:28:23.479008+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-30-index",
         "http_status": 504
@@ -13454,12 +12968,12 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2024-26-index|sonos.com/": {
-        "next_page": 2,
+        "next_page": 3,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-07T03:39:58.857030+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:39:58.857030+00:00",
+        "checked_at": "2026-12-07T15:34:08.548134+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:34:08.548134+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-26-index",
         "http_status": 504
@@ -13600,9 +13114,9 @@
         "next_page": 6,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:50:41.178252+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:50:41.178252+00:00",
+        "checked_at": "2026-12-07T15:28:43.246986+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:28:43.246986+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-22-index",
         "http_status": 504
@@ -13702,12 +13216,12 @@
         "next_page": 4,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:53:23.548066+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:53:23.548066+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:28:53.353122+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:28:53.353122+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-18-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2016-50-index|sonos.com/": {
         "next_page": 3,
@@ -13759,12 +13273,12 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2024-10-index|sonos.com/": {
-        "next_page": 2,
+        "next_page": 6,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-07T03:40:33.276653+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:40:33.276653+00:00",
+        "checked_at": "2026-12-07T15:35:36.609565+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:35:36.609565+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
         "http_status": 504
@@ -13808,12 +13322,12 @@
         "next_page": 7,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-07T03:40:43.154080+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:40:43.154080+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:29:12.737336+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:29:12.737336+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2017-04-index|sonos.com/": {
         "next_page": 1,
@@ -13873,15 +13387,15 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2023-50-index|sonos.com/": {
-        "next_page": 5,
+        "next_page": 6,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:41:06.969761+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:41:06.969761+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:34:27.881329+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:34:27.881329+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-50-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2023-50-index|update-firmware.sonos.com/": {
         "next_page": 1,
@@ -13978,12 +13492,12 @@
         "checked_at": "2026-12-07T03:53:29.426520+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2023-40-index|sonos.com/": {
-        "next_page": 3,
+        "next_page": 5,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:41:30.641009+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:41:30.641009+00:00",
+        "checked_at": "2026-12-07T15:35:17.757561+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:35:17.757561+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index",
         "http_status": 504
@@ -14125,12 +13639,12 @@
         "next_page": 1,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-07T03:41:38.787360+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:41:38.787360+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:29:40.864330+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:29:40.864330+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-23-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2017-17-index|sonos.com/": {
         "next_page": 3,
@@ -14184,12 +13698,12 @@
         "next_page": 4,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-07T03:51:04.944107+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:51:04.944107+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:29:50.965606+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:29:50.965606+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-14-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2023-14-index|update-firmware.sonos.com/": {
         "next_page": 2,
@@ -14230,12 +13744,12 @@
         "next_page": 4,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-07T03:42:02.833270+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:42:02.833270+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-07T15:29:58.968015+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:29:58.968015+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-14-index",
-        "http_status": 504
+        "http_status": 502
       },
       "https://index.commoncrawl.org/CC-MAIN-2017-22-index|sonos.com/": {
         "next_page": 3,
@@ -14332,12 +13846,12 @@
         "next_page": 6,
         "pages": 7,
         "status": "failed",
-        "checked_at": "2026-12-07T03:42:11.465551+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:42:11.465551+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:30:09.056279+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:30:09.056279+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-06-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2017-26-index|sonos.com/": {
         "next_page": 2,
@@ -14489,9 +14003,9 @@
         "next_page": 1,
         "pages": 13,
         "status": "failed",
-        "checked_at": "2026-12-07T03:42:31.135070+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:42:31.135070+00:00",
+        "checked_at": "2026-12-07T15:30:19.155227+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:30:19.155227+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2022-40-index",
         "http_status": 504
@@ -14833,9 +14347,9 @@
         "next_page": 1,
         "pages": 6,
         "status": "failed",
-        "checked_at": "2026-12-07T03:42:51.357049+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:42:51.357049+00:00",
+        "checked_at": "2026-12-07T15:30:29.270375+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:30:29.270375+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2022-21-index",
         "http_status": 504
@@ -14844,9 +14358,9 @@
         "next_page": 4,
         "pages": 5,
         "status": "failed",
-        "checked_at": "2026-12-07T03:43:01.373260+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:43:01.373260+00:00",
+        "checked_at": "2026-12-07T15:30:39.399292+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:30:39.399292+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2017-47-index",
         "http_status": 504
@@ -14992,9 +14506,9 @@
         "next_page": 0,
         "pages": 3,
         "status": "failed",
-        "checked_at": "2026-12-06T17:56:33.818064+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T09:56:33.818064+00:00",
+        "checked_at": "2026-12-07T15:30:49.505061+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-08T15:30:49.505061+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2017-51-index",
         "http_status": 504
@@ -15003,9 +14517,9 @@
         "next_page": 2,
         "pages": 5,
         "status": "failed",
-        "checked_at": "2026-12-07T03:51:15.140938+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:51:15.140938+00:00",
+        "checked_at": "2026-12-07T15:30:59.610576+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:30:59.610576+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2021-49-index",
         "http_status": 504
@@ -15203,9 +14717,9 @@
         "next_page": 3,
         "pages": 4,
         "status": "failed",
-        "checked_at": "2026-12-07T03:43:28.148822+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:43:28.148822+00:00",
+        "checked_at": "2026-12-07T15:31:09.712122+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:31:09.712122+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2021-39-index",
         "http_status": 504
@@ -15372,15 +14886,10 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2018-17-index|update-software.sonos.com/": {
-        "next_page": 0,
+        "next_page": 1,
         "pages": 1,
-        "status": "failed",
-        "checked_at": "2026-12-06T17:57:23.961671+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T09:57:23.961671+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2018-17-index",
-        "http_status": 504
+        "status": "complete",
+        "checked_at": "2026-12-07T15:31:16.716094+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2018-17-index|update-stage.sonos.com/": {
         "next_page": 2,
@@ -15407,9 +14916,9 @@
         "next_page": 2,
         "pages": 3,
         "status": "failed",
-        "checked_at": "2026-12-07T03:43:38.165102+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T11:43:38.165102+00:00",
+        "checked_at": "2026-12-07T15:31:26.808821+00:00",
+        "consecutive_failures": 5,
+        "next_attempt_at": "2026-12-08T07:31:26.808821+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2021-25-index",
         "http_status": 504
@@ -15748,12 +15257,12 @@
         "next_page": 0,
         "pages": 3,
         "status": "failed",
-        "checked_at": "2026-12-06T22:08:46.195554+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T06:08:46.195554+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:31:36.926814+00:00",
+        "consecutive_failures": 5,
+        "next_attempt_at": "2026-12-08T07:31:36.926814+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2021-10-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2018-34-index|sonos.com/": {
         "next_page": 3,
@@ -15849,12 +15358,12 @@
         "next_page": 2,
         "pages": 5,
         "status": "failed",
-        "checked_at": "2026-12-07T03:44:17.749865+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:44:17.749865+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-07T15:31:46.577367+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:31:46.577367+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2021-04-index",
-        "http_status": 504
+        "http_status": 502
       },
       "https://index.commoncrawl.org/CC-MAIN-2018-39-index|sonos.com/": {
         "next_page": 2,
@@ -16057,12 +15566,12 @@
         "next_page": 2,
         "pages": 5,
         "status": "failed",
-        "checked_at": "2026-12-07T03:44:47.981148+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:44:47.981148+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-07T15:31:54.895252+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:31:54.895252+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2020-45-index",
-        "http_status": 504
+        "http_status": 502
       },
       "https://index.commoncrawl.org/CC-MAIN-2018-47-index|sonos.com/": {
         "next_page": 4,
@@ -16355,23 +15864,18 @@
         "next_page": 4,
         "pages": 7,
         "status": "failed",
-        "checked_at": "2026-12-07T03:51:24.422949+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:51:24.422949+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:32:04.980639+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:32:04.980639+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2019-09-index|sonos.com/": {
-        "next_page": 2,
+        "next_page": 3,
         "pages": 3,
-        "status": "failed",
-        "checked_at": "2026-12-06T17:59:00.272805+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T09:59:00.272805+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index",
-        "http_status": 504
+        "status": "complete",
+        "checked_at": "2026-12-07T15:32:14.418361+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2019-09-index|update-firmware.sonos.com/": {
         "next_page": 2,
@@ -16613,9 +16117,9 @@
         "next_page": 4,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-07T03:51:34.622250+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:51:34.622250+00:00",
+        "checked_at": "2026-12-07T15:32:24.540115+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:32:24.540115+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2020-10-index",
         "http_status": 504
@@ -16903,20 +16407,20 @@
         "next_page": 4,
         "pages": 5,
         "status": "failed",
-        "checked_at": "2026-12-07T03:45:11.775945+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:45:11.775945+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:32:34.675519+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:32:34.675519+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2019-30-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2019-47-index|sonos.com/": {
         "next_page": 2,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:45:21.975785+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:45:21.975785+00:00",
+        "checked_at": "2026-12-07T15:32:44.774130+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:32:44.774130+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index",
         "http_status": 504
@@ -16957,15 +16461,10 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2019-47-index|www.sonos.com/": {
-        "next_page": 8,
+        "next_page": 9,
         "pages": 9,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:54:31.248912+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:54:31.248912+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index",
-        "http_status": 502
+        "status": "complete",
+        "checked_at": "2026-12-07T15:32:54.291797+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2019-35-index|sonos.com/": {
         "next_page": 7,
@@ -17019,9 +16518,9 @@
         "next_page": 1,
         "pages": 7,
         "status": "failed",
-        "checked_at": "2026-12-07T03:45:43.285645+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T11:45:43.285645+00:00",
+        "checked_at": "2026-12-07T15:24:41.112626+00:00",
+        "consecutive_failures": 5,
+        "next_attempt_at": "2026-12-08T07:24:41.112626+00:00",
         "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2019-43-index",
         "http_status": 502
@@ -17069,15 +16568,10 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2019-39-index|sonos.com/": {
-        "next_page": 6,
+        "next_page": 7,
         "pages": 7,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:51:53.277903+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:51:53.277903+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-39-index",
-        "http_status": 502
+        "status": "complete",
+        "checked_at": "2026-12-07T15:24:49.954166+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2019-39-index|update-firmware.sonos.com/": {
         "next_page": 2,
@@ -17122,7 +16616,7 @@
         "consecutive_failures": 0
       }
     },
-    "next_query": 889,
+    "next_query": 449,
     "query_revision": "92b2423abee256939ae3af66120a4996eb533b7ac0d84999d1ce23ee69afddcf",
     "query_specs": {
       "sonos.com/": "452ebf96c45c231f3015e569355d782fc0deffd5b47558593f2fec41d5dbd2f7",
@@ -17147,9 +16641,9 @@
         "next_page": 7,
         "pages": 13,
         "status": "failed",
-        "checked_at": "2026-12-07T03:52:03.470457+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:03.470457+00:00",
+        "checked_at": "2026-12-07T15:25:00.092674+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:25:00.092674+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index",
         "http_status": 504
@@ -17169,9 +16663,9 @@
         "next_page": 7,
         "pages": 12,
         "status": "failed",
-        "checked_at": "2026-12-07T03:52:13.487126+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:13.487126+00:00",
+        "checked_at": "2026-12-07T15:25:10.215433+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:25:10.215433+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-43-index",
         "http_status": 504
@@ -17180,9 +16674,9 @@
         "next_page": 3,
         "pages": 11,
         "status": "failed",
-        "checked_at": "2026-12-07T03:46:31.494356+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:46:31.494356+00:00",
+        "checked_at": "2026-12-07T15:25:20.366319+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:25:20.366319+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-39-index",
         "http_status": 504
@@ -17202,9 +16696,9 @@
         "next_page": 1,
         "pages": 2,
         "status": "failed",
-        "checked_at": "2026-12-06T18:01:00.890064+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T10:01:00.890064+00:00",
+        "checked_at": "2026-12-07T15:25:30.507155+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-08T15:25:30.507155+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2013-48-index",
         "http_status": 504
@@ -17213,9 +16707,9 @@
         "next_page": 2,
         "pages": 6,
         "status": "failed",
-        "checked_at": "2026-12-07T03:52:23.680427+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:23.680427+00:00",
+        "checked_at": "2026-12-07T15:25:40.633451+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:25:40.633451+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-25-index",
         "http_status": 504
@@ -17246,12 +16740,12 @@
         "next_page": 0,
         "pages": 3,
         "status": "failed",
-        "checked_at": "2026-12-06T18:01:31.164026+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T10:01:31.164026+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-07T15:25:47.663654+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-08T15:25:47.663654+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2014-15-index",
-        "http_status": 504
+        "http_status": 502
       },
       {
         "next_page": 5,
@@ -17265,12 +16759,12 @@
         "http_status": 504
       },
       {
-        "next_page": 0,
+        "next_page": 1,
         "pages": 6,
         "status": "failed",
-        "checked_at": "2026-12-06T18:01:51.412477+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T10:01:51.412477+00:00",
+        "checked_at": "2026-12-07T15:33:04.514529+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:33:04.514529+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-12-index",
         "http_status": 504
@@ -17290,9 +16784,9 @@
         "next_page": 5,
         "pages": 7,
         "status": "failed",
-        "checked_at": "2026-12-07T03:52:33.696341+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:33.696341+00:00",
+        "checked_at": "2026-12-07T15:26:02.025352+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:26:02.025352+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-08-index",
         "http_status": 504
@@ -17312,9 +16806,9 @@
         "next_page": 1,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-07T03:48:01.089805+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:48:01.089805+00:00",
+        "checked_at": "2026-12-07T15:26:12.164299+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:26:12.164299+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2025-47-index",
         "http_status": 504
@@ -17323,9 +16817,9 @@
         "next_page": 1,
         "pages": 2,
         "status": "failed",
-        "checked_at": "2026-12-07T03:48:11.281521+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T11:48:11.281521+00:00",
+        "checked_at": "2026-12-07T15:26:22.261077+00:00",
+        "consecutive_failures": 5,
+        "next_attempt_at": "2026-12-08T07:26:22.261077+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2015-06-index",
         "http_status": 504
@@ -17334,9 +16828,9 @@
         "next_page": 2,
         "pages": 7,
         "status": "failed",
-        "checked_at": "2026-12-07T03:52:43.717842+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:43.717842+00:00",
+        "checked_at": "2026-12-07T15:26:32.359797+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:26:32.359797+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2025-38-index",
         "http_status": 504
@@ -17353,28 +16847,6 @@
         "http_status": 504
       },
       {
-        "next_page": 5,
-        "pages": 8,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:52:53.910310+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:52:53.910310+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index",
-        "http_status": 504
-      },
-      {
-        "next_page": 7,
-        "pages": 8,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:48:47.420565+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:48:47.420565+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index",
-        "http_status": 504
-      },
-      {
         "next_page": 0,
         "pages": 2,
         "status": "failed",
@@ -17383,17 +16855,6 @@
         "next_attempt_at": "2026-12-08T03:48:57.439070+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2015-14-index",
-        "http_status": 504
-      },
-      {
-        "next_page": 2,
-        "pages": 3,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:49:07.455129+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:49:07.455129+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2015-18-index",
         "http_status": 504
       },
       {
@@ -17408,45 +16869,34 @@
         "http_status": 502
       },
       {
-        "next_page": 1,
-        "pages": 2,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:49:25.831026+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T11:49:25.831026+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2015-32-index",
-        "http_status": 502
-      },
-      {
-        "next_page": 8,
+        "next_page": 9,
         "pages": 11,
         "status": "failed",
-        "checked_at": "2026-12-07T03:53:00.784244+00:00",
+        "checked_at": "2026-12-07T15:33:26.404601+00:00",
         "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:53:00.784244+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "next_attempt_at": "2026-12-07T16:33:26.404601+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2025-13-index",
-        "http_status": 502
+        "http_status": 504
       },
       {
         "next_page": 9,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-07T03:54:18.880224+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:54:18.880224+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:27:13.185505+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:27:13.185505+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index",
-        "http_status": 502
+        "http_status": 504
       },
       {
-        "next_page": 5,
+        "next_page": 6,
         "pages": 12,
         "status": "failed",
-        "checked_at": "2026-12-07T03:37:48.316334+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:37:48.316334+00:00",
+        "checked_at": "2026-12-07T15:33:36.506159+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:33:36.506159+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index",
         "http_status": 504
@@ -17463,26 +16913,26 @@
         "http_status": 504
       },
       {
-        "next_page": 4,
+        "next_page": 6,
         "pages": 12,
         "status": "failed",
-        "checked_at": "2026-12-07T03:49:54.245651+00:00",
+        "checked_at": "2026-12-07T15:34:53.116056+00:00",
         "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:49:54.245651+00:00",
+        "next_attempt_at": "2026-12-07T16:34:53.116056+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index",
         "http_status": 504
       },
       {
-        "next_page": 5,
+        "next_page": 7,
         "pages": 12,
         "status": "failed",
-        "checked_at": "2026-12-07T03:50:04.261747+00:00",
+        "checked_at": "2026-12-07T15:35:02.959674+00:00",
         "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:50:04.261747+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "next_attempt_at": "2026-12-07T16:35:02.959674+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-46-index",
-        "http_status": 504
+        "http_status": 502
       },
       {
         "next_page": 0,
@@ -17499,9 +16949,9 @@
         "next_page": 7,
         "pages": 11,
         "status": "failed",
-        "checked_at": "2026-12-07T03:38:51.258138+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:38:51.258138+00:00",
+        "checked_at": "2026-12-07T15:27:53.089294+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:27:53.089294+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-42-index",
         "http_status": 504
@@ -17510,20 +16960,20 @@
         "next_page": 7,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-07T03:53:17.257764+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:53:17.257764+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-07T15:28:03.271143+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:28:03.271143+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-38-index",
-        "http_status": 504
+        "http_status": 502
       },
       {
         "next_page": 4,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:50:21.451332+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:50:21.451332+00:00",
+        "checked_at": "2026-12-07T15:28:13.367483+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:28:13.367483+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-33-index",
         "http_status": 504
@@ -17532,9 +16982,9 @@
         "next_page": 3,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:39:28.529757+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:39:28.529757+00:00",
+        "checked_at": "2026-12-07T15:28:23.479008+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:28:23.479008+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-30-index",
         "http_status": 504
@@ -17551,12 +17001,12 @@
         "http_status": 504
       },
       {
-        "next_page": 2,
+        "next_page": 3,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-07T03:39:58.857030+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:39:58.857030+00:00",
+        "checked_at": "2026-12-07T15:34:08.548134+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:34:08.548134+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-26-index",
         "http_status": 504
@@ -17565,9 +17015,9 @@
         "next_page": 6,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:50:41.178252+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:50:41.178252+00:00",
+        "checked_at": "2026-12-07T15:28:43.246986+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:28:43.246986+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-22-index",
         "http_status": 504
@@ -17576,20 +17026,20 @@
         "next_page": 4,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:53:23.548066+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:53:23.548066+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:28:53.353122+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:28:53.353122+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-18-index",
-        "http_status": 502
+        "http_status": 504
       },
       {
-        "next_page": 2,
+        "next_page": 6,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-07T03:40:33.276653+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:40:33.276653+00:00",
+        "checked_at": "2026-12-07T15:35:36.609565+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:35:36.609565+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
         "http_status": 504
@@ -17598,12 +17048,12 @@
         "next_page": 7,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-07T03:40:43.154080+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:40:43.154080+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:29:12.737336+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:29:12.737336+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
-        "http_status": 502
+        "http_status": 504
       },
       {
         "next_page": 1,
@@ -17628,15 +17078,15 @@
         "http_status": 502
       },
       {
-        "next_page": 5,
+        "next_page": 6,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:41:06.969761+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:41:06.969761+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:34:27.881329+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:34:27.881329+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-50-index",
-        "http_status": 502
+        "http_status": 504
       },
       {
         "next_page": 3,
@@ -17650,12 +17100,12 @@
         "http_status": 502
       },
       {
-        "next_page": 3,
+        "next_page": 5,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:41:30.641009+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:41:30.641009+00:00",
+        "checked_at": "2026-12-07T15:35:17.757561+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-07T16:35:17.757561+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index",
         "http_status": 504
@@ -17664,53 +17114,53 @@
         "next_page": 1,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-07T03:41:38.787360+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:41:38.787360+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:29:40.864330+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:29:40.864330+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-23-index",
-        "http_status": 502
+        "http_status": 504
       },
       {
         "next_page": 4,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-07T03:51:04.944107+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:51:04.944107+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2023-14-index",
-        "http_status": 502
-      },
-      {
-        "next_page": 4,
-        "pages": 8,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:42:02.833270+00:00",
+        "checked_at": "2026-12-07T15:29:50.965606+00:00",
         "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:42:02.833270+00:00",
+        "next_attempt_at": "2026-12-07T17:29:50.965606+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-14-index",
         "http_status": 504
       },
       {
+        "next_page": 4,
+        "pages": 8,
+        "status": "failed",
+        "checked_at": "2026-12-07T15:29:58.968015+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:29:58.968015+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
+        "url": "https://index.commoncrawl.org/CC-MAIN-2023-14-index",
+        "http_status": 502
+      },
+      {
         "next_page": 6,
         "pages": 7,
         "status": "failed",
-        "checked_at": "2026-12-07T03:42:11.465551+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:42:11.465551+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:30:09.056279+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:30:09.056279+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2023-06-index",
-        "http_status": 502
+        "http_status": 504
       },
       {
         "next_page": 1,
         "pages": 13,
         "status": "failed",
-        "checked_at": "2026-12-07T03:42:31.135070+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:42:31.135070+00:00",
+        "checked_at": "2026-12-07T15:30:19.155227+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:30:19.155227+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2022-40-index",
         "http_status": 504
@@ -17730,9 +17180,9 @@
         "next_page": 1,
         "pages": 6,
         "status": "failed",
-        "checked_at": "2026-12-07T03:42:51.357049+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:42:51.357049+00:00",
+        "checked_at": "2026-12-07T15:30:29.270375+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:30:29.270375+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2022-21-index",
         "http_status": 504
@@ -17741,9 +17191,9 @@
         "next_page": 4,
         "pages": 5,
         "status": "failed",
-        "checked_at": "2026-12-07T03:43:01.373260+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:43:01.373260+00:00",
+        "checked_at": "2026-12-07T15:30:39.399292+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:30:39.399292+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2017-47-index",
         "http_status": 504
@@ -17763,9 +17213,9 @@
         "next_page": 0,
         "pages": 3,
         "status": "failed",
-        "checked_at": "2026-12-06T17:56:33.818064+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T09:56:33.818064+00:00",
+        "checked_at": "2026-12-07T15:30:49.505061+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-08T15:30:49.505061+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2017-51-index",
         "http_status": 504
@@ -17774,9 +17224,9 @@
         "next_page": 2,
         "pages": 5,
         "status": "failed",
-        "checked_at": "2026-12-07T03:51:15.140938+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:51:15.140938+00:00",
+        "checked_at": "2026-12-07T15:30:59.610576+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:30:59.610576+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2021-49-index",
         "http_status": 504
@@ -17785,31 +17235,20 @@
         "next_page": 3,
         "pages": 4,
         "status": "failed",
-        "checked_at": "2026-12-07T03:43:28.148822+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:43:28.148822+00:00",
+        "checked_at": "2026-12-07T15:31:09.712122+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:31:09.712122+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2021-39-index",
-        "http_status": 504
-      },
-      {
-        "next_page": 0,
-        "pages": 1,
-        "status": "failed",
-        "checked_at": "2026-12-06T17:57:23.961671+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T09:57:23.961671+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2018-17-index",
         "http_status": 504
       },
       {
         "next_page": 2,
         "pages": 3,
         "status": "failed",
-        "checked_at": "2026-12-07T03:43:38.165102+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T11:43:38.165102+00:00",
+        "checked_at": "2026-12-07T15:31:26.808821+00:00",
+        "consecutive_failures": 5,
+        "next_attempt_at": "2026-12-08T07:31:26.808821+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2021-25-index",
         "http_status": 504
@@ -17829,23 +17268,23 @@
         "next_page": 0,
         "pages": 3,
         "status": "failed",
-        "checked_at": "2026-12-06T22:08:46.195554+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T06:08:46.195554+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:31:36.926814+00:00",
+        "consecutive_failures": 5,
+        "next_attempt_at": "2026-12-08T07:31:36.926814+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2021-10-index",
-        "http_status": 502
+        "http_status": 504
       },
       {
         "next_page": 2,
         "pages": 5,
         "status": "failed",
-        "checked_at": "2026-12-07T03:44:17.749865+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:44:17.749865+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-07T15:31:46.577367+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:31:46.577367+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2021-04-index",
-        "http_status": 504
+        "http_status": 502
       },
       {
         "next_page": 0,
@@ -17873,42 +17312,31 @@
         "next_page": 2,
         "pages": 5,
         "status": "failed",
-        "checked_at": "2026-12-07T03:44:47.981148+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:44:47.981148+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2026-12-07T15:31:54.895252+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:31:54.895252+00:00",
+        "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2020-45-index",
-        "http_status": 504
+        "http_status": 502
       },
       {
         "next_page": 4,
         "pages": 7,
         "status": "failed",
-        "checked_at": "2026-12-07T03:51:24.422949+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:51:24.422949+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index",
-        "http_status": 502
-      },
-      {
-        "next_page": 2,
-        "pages": 3,
-        "status": "failed",
-        "checked_at": "2026-12-06T17:59:00.272805+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T09:59:00.272805+00:00",
+        "checked_at": "2026-12-07T15:32:04.980639+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:32:04.980639+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index",
+        "url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index",
         "http_status": 504
       },
       {
         "next_page": 4,
         "pages": 8,
         "status": "failed",
-        "checked_at": "2026-12-07T03:51:34.622250+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:51:34.622250+00:00",
+        "checked_at": "2026-12-07T15:32:24.540115+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-07T17:32:24.540115+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2020-10-index",
         "http_status": 504
@@ -17917,286 +17345,164 @@
         "next_page": 4,
         "pages": 5,
         "status": "failed",
-        "checked_at": "2026-12-07T03:45:11.775945+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-07T05:45:11.775945+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
+        "checked_at": "2026-12-07T15:32:34.675519+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-07T19:32:34.675519+00:00",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2019-30-index",
-        "http_status": 502
+        "http_status": 504
       },
       {
         "next_page": 2,
         "pages": 9,
         "status": "failed",
-        "checked_at": "2026-12-07T03:45:21.975785+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-07T07:45:21.975785+00:00",
+        "checked_at": "2026-12-07T15:32:44.774130+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-07T23:32:44.774130+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index",
         "http_status": 504
       },
       {
-        "next_page": 8,
-        "pages": 9,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:54:31.248912+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:54:31.248912+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index",
-        "http_status": 502
-      },
-      {
         "next_page": 1,
         "pages": 7,
         "status": "failed",
-        "checked_at": "2026-12-07T03:45:43.285645+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-07T11:45:43.285645+00:00",
+        "checked_at": "2026-12-07T15:24:41.112626+00:00",
+        "consecutive_failures": 5,
+        "next_attempt_at": "2026-12-08T07:24:41.112626+00:00",
         "error": "HTTP Error 502: Bad Gateway",
         "url": "https://index.commoncrawl.org/CC-MAIN-2019-43-index",
-        "http_status": 502
-      },
-      {
-        "next_page": 6,
-        "pages": 7,
-        "status": "failed",
-        "checked_at": "2026-12-07T03:51:53.277903+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-07T04:51:53.277903+00:00",
-        "error": "HTTP Error 502: Bad Gateway",
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-39-index",
         "http_status": 502
       }
     ],
     "observations": [
       {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
+        "url": "https://index.commoncrawl.org/CC-MAIN-2019-39-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
         "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2024-46-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2016-18-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 1,
         "more_pages": false
       },
       {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2016-18-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 1,
+        "url": "https://index.commoncrawl.org/CC-MAIN-2026-12-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
+        "records": 0,
         "more_pages": false
       },
       {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2024-38-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2024-33-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2016-30-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 5,
+        "url": "https://index.commoncrawl.org/CC-MAIN-2015-18-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+        "records": 2,
         "more_pages": false
       },
       {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2024-22-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2024-18-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2017-17-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
-        "records": 1,
+        "url": "https://index.commoncrawl.org/CC-MAIN-2015-32-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
+        "records": 2,
         "more_pages": false
       },
       {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2023-14-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
+        "url": "https://index.commoncrawl.org/CC-MAIN-2025-13-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=8",
         "records": 0,
         "more_pages": true
       },
       {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2017-30-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+        "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2024-46-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2024-26-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2023-50-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2018-17-index?url=update-software.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+        "records": 2,
+        "more_pages": false
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
         "records": 4,
         "more_pages": false
       },
       {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2021-49-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2021-25-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+        "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=8",
         "records": 0,
         "more_pages": false
       },
       {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2021-21-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
+        "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2024-46-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2023-40-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
+        "records": 0,
+        "more_pages": true
+      },
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
         "records": 0,
         "more_pages": false
       },
       {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
+        "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
         "records": 0,
         "more_pages": true
       },
       {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-24-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-35-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-39-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2026-43-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2026-25-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2026-08-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-38-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-33-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-13-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2024-38-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
-        "records": 5,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2024-18-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=3",
-        "records": 6,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2025-08-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=8",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=6",
-        "records": 0,
-        "more_pages": true
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=7",
+        "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=5",
         "records": 0,
         "more_pages": true
       }
     ],
-    "pending_queries": 75,
+    "pending_queries": 67,
     "status": "partial"
   },
   "commoncrawl_directories": {
@@ -18507,9 +17813,9 @@
         "next_page": 0,
         "pages": 1,
         "status": "failed",
-        "checked_at": "2026-12-06T22:24:48.137563+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T14:24:48.137563+00:00",
+        "checked_at": "2026-12-07T15:35:46.714189+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-08T15:35:46.714189+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2012-index",
         "http_status": 504
@@ -21303,13 +20609,13 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2018-09-index|update.sonos.com/software/pc/dcr/": {
-        "checked_at": "2026-12-06T09:25:40.566589+00:00",
-        "consecutive_failures": 8,
-        "next_attempt_at": "2026-12-07T09:25:40.566589+00:00",
+        "checked_at": "2026-12-07T15:35:56.807463+00:00",
+        "consecutive_failures": 9,
+        "next_attempt_at": "2026-12-08T15:35:56.807463+00:00",
         "status": "failed",
-        "error": "HTTP Error 502: Bad Gateway",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2018-09-index",
-        "http_status": 502
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2021-39-index|update-software.sonos.com/software/mac/mdcr/": {
         "next_page": 1,
@@ -22503,9 +21809,9 @@
         "next_page": 0,
         "pages": 1,
         "status": "failed",
-        "checked_at": "2026-12-06T22:24:48.137563+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-07T14:24:48.137563+00:00",
+        "checked_at": "2026-12-07T15:35:46.714189+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-08T15:35:46.714189+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2012-index",
         "http_status": 504
@@ -24466,13 +23772,13 @@
         "http_status": 504
       },
       {
-        "checked_at": "2026-12-06T09:25:40.566589+00:00",
-        "consecutive_failures": 8,
-        "next_attempt_at": "2026-12-07T09:25:40.566589+00:00",
+        "checked_at": "2026-12-07T15:35:56.807463+00:00",
+        "consecutive_failures": 9,
+        "next_attempt_at": "2026-12-08T15:35:56.807463+00:00",
         "status": "failed",
-        "error": "HTTP Error 502: Bad Gateway",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2018-09-index",
-        "http_status": 502
+        "http_status": 504
       },
       {
         "checked_at": "2026-12-06T23:07:08.345933+00:00",
@@ -25047,178 +24353,7 @@
         "http_status": 504
       }
     ],
-    "observations": [
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2021-25-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2021-21-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2018-43-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 2,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2018-43-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-45-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-40-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-40-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2018-51-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2018-51-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-34-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-34-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-34-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-34-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-04-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-04-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-24-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-24-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-24-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-13-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-13-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-13-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-16-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-16-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-18-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-18-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2019-18-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-10-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-10-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2020-10-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2018-05-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2021-43-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      }
-    ],
+    "observations": [],
     "pending_queries": 281,
     "status": "partial"
   },
@@ -27271,12 +26406,12 @@
       }
     },
     "index_retry": {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Firbxsaud%2FSonos_75.1-46030.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
       "error": "<urlopen error [Errno 111] Connection refused>",
       "http_status": null,
-      "checked_at": "2026-12-07T04:03:13.499265+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-07T05:03:13.499265+00:00"
+      "checked_at": "2026-12-07T15:24:31.012442+00:00",
+      "consecutive_failures": 3,
+      "next_attempt_at": "2026-12-07T19:24:31.012442+00:00"
     },
     "completed_hosts": [
       "https://update-firmware.sonos.com/firmware/Prod/64.3-19080-v13.2-udvsve-GA-1/64.3-19080-1-4.dmg",
@@ -27833,108 +26968,7 @@
       "https://update.sonos.com/software/pc/dcr/sonosdesktopcontroller40.exe"
     ],
     "status": "partial",
-    "observations": [
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F64.3-19080-v13.2-udvsve-GA-1%2F64.3-19080-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F64.3-21150-v13.2.3-hkzgqn-LR-1%2F64.3-21150-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 2,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F64.3-21150-v13.2.3-hkzgqn-LR-1%2F64.3-21150-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F65.1-21040-v13.3-maswnk-GA-1%2F65.1-21040-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F65.1-21040-v13.3-maswnk-GA-1%2F65.1-21040-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F66.4-23090-v13.4-xgqmdq-GA-1%2F66.4-23090-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F66.4-23090-v13.4-xgqmdq-GA-1%2F66.4-23090-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F67.1-27100-v14.4-bjaiyg-GA-1%2F67.1-27100-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F67.1-27100-v14.4-bjaiyg-GA-1%2F67.1-27100-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fimaqiycw%2FSonos_70.1-34112.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 1,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fimaqiycw%2FSonos_70.1-34112.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 6,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fepqbkaso%2FSonos_70.3-35070.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fepqbkaso%2FSonos_70.3-35070.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 5,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fveqbtaxi%2FSonos_71.1-38240.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 2,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fveqbtaxi%2FSonos_71.1-38240.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fiwkvpnqy%2FSonos_73.0-41050.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 1,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Fiwkvpnqy%2FSonos_73.0-41050.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 1,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F73.0-42060-v15.5-eqsrsbpq-GA-1%2F73.0-42060-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F73.0-42060-v15.5-eqsrsbpq-GA-1%2F73.0-42060-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2Firbxsaud%2FSonos_75.1-46030.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 1,
-        "more_pages": false
-      }
-    ],
+    "observations": [],
     "errors": [
       {
         "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FyNhAXS5QQR%2FSonos_57.22-67080.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
