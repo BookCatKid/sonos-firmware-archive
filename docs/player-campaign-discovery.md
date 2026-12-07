@@ -67,3 +67,27 @@ versions; each image gives its own build and package model.
   Eight index hosts were still pending, so coverage was explicitly
   incomplete. Release-note evidence is not a download location. Do not
   mark these builds unavailable everywhere or inherit old search counts.
+
+## Original Move (model 25): bounded historical follow-up
+
+Sonos's release-note footnotes say that `92.0-72090` and `92.0-72171` went
+to a named subset including **Move 2**, not the original Move. Do not
+count those as missing model-25 packages without contrary device-specific
+evidence. The other nine release-note builds in the 92–95 range remain
+possible leads, not verified releases for this model.
+
+On December 7 UTC, we tried the two witnessed RC labels on the public
+`cep25` path for six additional release-note builds: `92.0-70280`,
+`92.0-71170`, `93.1-74010`, `94.1-75011`, `94.1-75140`, and
+`95.1-78010`. All 12 candidate paths returned 404; the same range check
+on the currently advertised model-25 package succeeded. This tests that
+particular path family and labels only.
+
+The Wayback availability query for the exact anonymous S2 feed returned a
+September 10 capture for each requested date in the 92–95 window. That
+preserved Sonos manifest is `97.1-80312` (SHA-256
+`6cf36d095ef565d24e2591eec36bfebc7ed9b6ab206ecb37d1829b22c6191725`)
+and contains no 92–95 package references. Four focused CDX prefix
+requests returned 503, not a negative search result. Prioritize a
+first-party manifest URL or update log dated to the release window
+over further guesses at old campaign tokens.
