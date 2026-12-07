@@ -3404,12 +3404,12 @@
       "version": "9.3"
     }
   },
-  "checked_this_run": 1651,
+  "checked_this_run": 0,
   "errors": [
     {
+      "http_status": 503,
       "reason": "unexpected HTTP 503",
-      "state": "inconclusive",
-      "version": "288.92"
+      "state": "source-cooldown"
     }
   ],
   "exploration": {
@@ -3428,5 +3428,5 @@
     "reason": "unexpected HTTP 503"
   },
   "status": "partial",
-  "updated": "2026-12-07T15:26:31+00:00"
+  "updated": "2026-12-07T15:27:32+00:00"
 }

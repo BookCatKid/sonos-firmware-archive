@@ -4,7 +4,7 @@
   "provider": "gpl",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-07T14:08:37.496631+00:00",
+  "started_at": "2026-12-07T15:27:27.460503+00:00",
   "steps": [
     {
       "name": "scan-preserved-binaries",
@@ -24,7 +24,7 @@
       "name": "archive_gpl_direct",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "03\n1543: 15.364 access-denied HTTP 403\n1544: 14.365 access-denied HTTP 403\n1545: 13.366 access-denied HTTP 403\n1546: 12.367 access-denied HTTP 403\n1547: 11.368 access-denied HTTP 403\n1548: 10.369 access-denied HTTP 403\n1549: 9.370 access-denied HTTP 403\n1550: 8.371 access-denied HTTP 403\n1551: 7.372 access-denied HTTP 403\n1552: 6.373 access-denied HTTP 403\n1553: 5.374 access-denied HTTP 403\n1554: 4.375 access-denied HTTP 403\n1555: 3.376 access-denied HTTP 403\n1556: 2.377 access-denied HTTP 403\n1557: 1.378 access-denied HTTP 403\n1558: 0.379 access-denied HTTP 403\n1559: 380.0 access-denied HTTP 403\n1560: 379.1 access-denied HTTP 403\n1561: 378.2 access-denied HTTP 403\n1562: 377.3 access-denied HTTP 403\n1563: 376.4 access-denied HTTP 403\n1564: 375.5 access-denied HTTP 403\n1565: 374.6 access-denied HTTP 403\n1566: 373.7 access-denied HTTP 403\n1567: 372.8 access-denied HTTP 403\n1568: 371.9 access-denied HTTP 403\n1569: 370.10 access-denied HTTP 403\n1570: 369.11 access-denied HTTP 403\n1571: 368.12 access-denied HTTP 403\n1572: 367.13 access-denied HTTP 403\n1573: 366.14 access-denied HTTP 403\n1574: 365.15 access-denied HTTP 403\n1575: 364.16 access-denied HTTP 403\n1576: 363.17 access-denied HTTP 403\n1577: 362.18 access-denied HTTP 403\n1578: 361.19 access-denied HTTP 403\n1579: 360.20 access-denied HTTP 403\n1580: 359.21 access-denied HTTP 403\n1581: 358.22 access-denied HTTP 403\n1582: 357.23 access-denied HTTP 403\n1583: 356.24 access-denied HTTP 403\n1584: 355.25 access-denied HTTP 403\n1585: 354.26 access-denied HTTP 403\n1586: 353.27 access-denied HTTP 403\n1587: 352.28 access-denied HTTP 403\n1588: 351.29 access-denied HTTP 403\n1589: 350.30 access-denied HTTP 403\n1590: 349.31 access-denied HTTP 403\n1591: 348.32 access-denied HTTP 403\n1592: 347.33 access-denied HTTP 403\n1593: 346.34 access-denied HTTP 403\n1594: 345.35 access-denied HTTP 403\n1595: 344.36 access-denied HTTP 403\n1596: 343.37 access-denied HTTP 403\n1597: 342.38 access-denied HTTP 403\n1598: 341.39 access-denied HTTP 403\n1599: 340.40 access-denied HTTP 403\n1600: 339.41 access-denied HTTP 403\n1601: 338.42 access-denied HTTP 403\n1602: 337.43 access-denied HTTP 403\n1603: 336.44 access-denied HTTP 403\n1604: 335.45 access-denied HTTP 403\n1605: 334.46 access-denied HTTP 403\n1606: 333.47 access-denied HTTP 403\n1607: 332.48 access-denied HTTP 403\n1608: 331.49 access-denied HTTP 403\n1609: 330.50 access-denied HTTP 403\n1610: 329.51 access-denied HTTP 403\n1611: 328.52 access-denied HTTP 403\n1612: 327.53 access-denied HTTP 403\n1613: 326.54 access-denied HTTP 403\n1614: 325.55 access-denied HTTP 403\n1615: 324.56 access-denied HTTP 403\n1616: 323.57 access-denied HTTP 403\n1617: 322.58 access-denied HTTP 403\n1618: 321.59 access-denied HTTP 403\n1619: 320.60 access-denied HTTP 403\n1620: 319.61 access-denied HTTP 403\n1621: 318.62 access-denied HTTP 403\n1622: 317.63 access-denied HTTP 403\n1623: 316.64 access-denied HTTP 403\n1624: 315.65 access-denied HTTP 403\n1625: 314.66 access-denied HTTP 403\n1626: 313.67 access-denied HTTP 403\n1627: 312.68 access-denied HTTP 403\n1628: 311.69 access-denied HTTP 403\n1629: 310.70 access-denied HTTP 403\n1630: 309.71 access-denied HTTP 403\n1631: 308.72 access-denied HTTP 403\n1632: 307.73 access-denied HTTP 403\n1633: 306.74 access-denied HTTP 403\n1634: 305.75 access-denied HTTP 403\n1635: 304.76 access-denied HTTP 403\n1636: 303.77 access-denied HTTP 403\n1637: 302.78 access-denied HTTP 403\n1638: 301.79 access-denied HTTP 403\n1639: 300.80 access-denied HTTP 403\n1640: 299.81 access-denied HTTP 403\n1641: 298.82 access-denied HTTP 403\n1642: 297.83 access-denied HTTP 403\n1643: 296.84 access-denied HTTP 403\n1644: 295.85 access-denied HTTP 403\n1645: 294.86 access-denied HTTP 403\n1646: 293.87 access-denied HTTP 403\n1647: 292.88 access-denied HTTP 403\n1648: 291.89 access-denied HTTP 403\n1649: 290.90 access-denied HTTP 403\n1650: 289.91 access-denied HTTP 403\n1651: 288.92 inconclusive HTTP 503\nstopping sweep on access challenge or network failure\nchecked_this_run=1651 verified_total=39\n",
+      "output_tail": "checked_this_run=0 verified_total=39\n",
       "source_status": "partial"
     },
     {
@@ -41,6 +41,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-07T15:26:31.996857+00:00",
-  "next_due": "2026-12-07T16:26:31.996857+00:00"
+  "finished_at": "2026-12-07T15:27:33.195224+00:00",
+  "next_due": "2026-12-07T16:27:33.195224+00:00"
 }
