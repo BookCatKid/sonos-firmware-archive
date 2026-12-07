@@ -33,6 +33,9 @@ def pack_frontier(state):
     if 'graph' in state:
         graph = checkpoint['graph'] = dict(state['graph'])
         records.append(graph)
+        if 'directories' in graph:
+            graph['directories'] = list({(row['version'], row['directory']): row
+                                         for row in graph['directories']}.values())
         if 'edges' in graph:
             graph['edges'] = list(dict.fromkeys(
                 (ref(edge['url']), ref(edge['parent']), edge['reason'])

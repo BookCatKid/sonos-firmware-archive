@@ -16,11 +16,13 @@ class FrontierCheckpointTests(unittest.TestCase):
         edge = {'url': target, 'parent': root, 'reason': 'image'}
         different_parent = {**edge, 'parent': other}
         different_reason = {**edge, 'reason': 'default-base'}
+        directory = {'version': '1.0-12345', 'directory': root.rsplit('/', 1)[0]}
         state = {
             'roots': [root, other, root],
             'pending_manifest_urls': [other],
             'graph': {
                 'edges': [edge] * 20_000 + [different_parent, different_reason],
+                'directories': [directory] * 20_000,
                 'pending_manifest_urls': [other],
                 'failures': [{'url': other, 'status': 503}],
             },
@@ -32,12 +34,13 @@ class FrontierCheckpointTests(unittest.TestCase):
             self.assertEqual(read_frontier(path), state)
             expected_scope = _distribution_scope(state, Path(temporary))
             write_frontier(path, state)
-            self.assertLess(path.stat().st_size, 700)
+            self.assertLess(path.stat().st_size, 850)
             restored = read_frontier(path)
             self.assertEqual(restored['roots'], [root, other])
             self.assertEqual(restored['pending_manifest_urls'], [other])
             self.assertEqual(restored['graph'], {
                 **state['graph'], 'edges': [edge, different_parent, different_reason],
+                'directories': [directory],
             })
             self.assertEqual(_distribution_scope(restored, Path(temporary)), expected_scope)
             self.assertIn(target, expected_scope)
