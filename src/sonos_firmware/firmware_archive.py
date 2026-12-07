@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .deadline import winding_down
 from .discovery import download, DownloadFailure, parse_manifest
-from .releases import ensure_release, publish_verified, verified_asset, publication_receipt
+from .releases import ensure_release, publish_verified, verified_asset, publication_receipt, receipt_matches_repository
 from .retry import checkpoint, select, due, error_checkpoint, RequestBackoff
 from .storage import atomic_json, file_sha256
 from .upd import parse_file
@@ -487,6 +487,9 @@ def archive_candidates(root, repository, candidates, work, *, catalog_path=None,
     catalog = catalog_at(catalog_path)
     known_urls = {url for row in catalog.get('packages', []) if row.get('artifact_status') == 'preserved'
                   for url in [row.get('source_url'), *row.get('source_urls', [])] if url}
+    content_key = lambda row: (row.get('sha256'), row.get('package_model'), row.get('filename'))
+    known_content = {content_key(row): row for row in catalog.get('packages', [])
+                     if row.get('artifact_status') == 'preserved' and receipt_matches_repository(row, repository)}
     current_sources = {source_id(row) for row in candidates}
     available = {source_id(row): row for row in candidates}
     for url, row in observations.items():
@@ -626,17 +629,27 @@ def archive_candidates(root, repository, candidates, work, *, catalog_path=None,
                             if candidate['version'] == 'unknown':
                                 capture['candidate'] = {**candidate, 'version': capture['embedded_version']}
                                 capture['release_tag'] = 'firmware-' + capture['embedded_version']
+                        # A new source may serve the exact bytes of a legacy-named
+                        # asset. Verify its existing publication before uploading.
+                        existing = known_content.get(content_key({**candidate, 'sha256': capture['sha256']}))
+                        if existing:
+                            remote = verified_asset(repository, existing['release_tag'], existing['release_asset'],
+                                                    capture['bytes'], capture['sha256'])
+                            if remote:
+                                capture.update(release_tag=existing['release_tag'], release_asset=existing['release_asset'])
                         observations[url]['pending_publication'] = capture
                         save()
                         tag, name = capture['release_tag'], capture['release_asset']
-                        if tag not in ready:
-                            ensure_release(repository, tag, f"Sonos firmware {capture['candidate']['version']}", 'Exact source firmware captures and inventories.')
-                            ready.add(tag)
-                        remote = publish_verified(repository, tag, body, capture['bytes'], capture['sha256'])
+                        if remote is None:
+                            if tag not in ready:
+                                ensure_release(repository, tag, f"Sonos firmware {capture['candidate']['version']}", 'Exact source firmware captures and inventories.')
+                                ready.add(tag)
+                            remote = publish_verified(repository, tag, body, capture['bytes'], capture['sha256'])
                 capture['publication'] = publication_receipt(repository, tag, name, capture, remote)
                 observations[url]['pending_publication'] = capture
                 save()
                 record = register_capture(root, capture, catalog_path=catalog_path)
+                known_content[content_key(record)] = record
                 checked_revision = capture.get('observation_revision', revision(capture['candidate']))
                 changed = any(checked_revision.get(key) != value for key, value in revision(candidate).items())
                 observations[url] = {**checkpoint(previous, success=True, success_hours=candidate.get('refresh_hours', 168)), 'candidate': candidate,

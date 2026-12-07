@@ -142,6 +142,14 @@ reconstructed from an installer token and a matching release version. Neither
 public endpoint will enumerate the past, so profile exploration is a sampling
 channel, not a historical recovery method.
 
+## Hash-derived public player campaigns (observed December 7, 2026 UTC)
+
+The older campaign limitation does not apply to every newer production path.
+The anonymous S2 feed now advertises a player path family with a reproducible
+token rule for the witnessed build/model cohorts. See the
+[player campaign reproduction](player-campaign-discovery.md) for first-party
+evidence, the bounded derivation, and the older-build and manifest-alias limits.
+
 ## Which historical URLs are not explained by a reproducible public-root path?
 
 No examined source supplies a complete derivation of the initial historical corpus from anonymous Sonos endpoints. It would be equally unsupported to assert that every URL in the corpus is impossible to rediscover from any public profile. The defensible distinction is **observed reachability versus missing acquisition provenance**.

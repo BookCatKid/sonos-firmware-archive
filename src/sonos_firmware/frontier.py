@@ -25,6 +25,7 @@ from .source_urls import advertised_url
 from .source_links import distribution_url, distribution_urls
 from .retry import checkpoint, due
 from .deadline import winding_down
+from .player_campaigns import player_campaign_leads
 
 
 def observed_artifacts(root):
@@ -529,10 +530,16 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
         if counterpart:
             candidates.setdefault(counterpart.url, {**row, **asdict(counterpart), 'parent_url': row['url']})
     prior_probes = state.get('probes', {})
+    candidates.update(player_campaign_leads(candidates.values(), prior_probes))
     checks = {}
     blocked = set(graph.get('blocked_hosts', []))
-    rows = deque(sorted(candidates.values(), key=lambda row: (row['url'] in prior_probes,
-                    prior_probes.get(row['url'], {}).get('attempt_sequence', 0))))
+    def probe_due(row):
+        previous = prior_probes.get(row['url'], {})
+        return row.get('source') != 'derived-player-campaign' or previous.get('available') or due(previous)
+
+    rows = deque(sorted((row for row in candidates.values() if probe_due(row)),
+        key=lambda row: (row['url'] in prior_probes,
+                         prior_probes.get(row['url'], {}).get('attempt_sequence', 0))))
     sequence = state.get('probe_sequence', 0)
 
     def check(row):
@@ -548,6 +555,9 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
         result = {**row, **(probe_fn or probe)(Candidate(**fields))}
         sequence += 1
         result['attempt_sequence'] = sequence
+        if row.get('source') == 'derived-player-campaign' and not result.get('available'):
+            result.update(checkpoint(prior_probes.get(row['url']),
+                                     negative=result.get('http_status') in {404, 410}))
         checks[row['url']] = result
         _advance_namespace(namespaces, row, result)
         if result.get('available'):
@@ -721,7 +731,7 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
               'model_exploration': {'policy': 'unbounded-model-cursors', 'namespaces': len(namespaces),
                                     'pending_namespaces': inference_pending},
               'pending_manifest_urls': deferred, 'graph': graph, 'advertised_sources': authorities,
-              'checked_this_run': len(checks), 'unchecked_this_run': sum(url not in checks for url in candidates),
+              'checked_this_run': len(checks), 'unchecked_this_run': sum(url not in checks and probe_due(row) for url, row in candidates.items()),
               'checked_urls': list(checks),
               'probe_sequence': sequence,
               'installer_pivot_search': pivot_state,

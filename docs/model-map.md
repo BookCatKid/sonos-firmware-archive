@@ -122,3 +122,13 @@ Cross-checking `payload_magic` across all 559 preserved section manifests:
 - Type 15 always starts with `0x886499ca` — an RSA-OAEP/AES envelope, i.e.
   another encrypted payload kind alongside type 13.
 - `SECTION_NAMES` in `src/sonos_firmware/upd.py` now reflects these names.
+
+## Observed player distribution platforms
+
+The public update manifest on December 7, 2026 UTC advertised `cep20` for
+models **8, 9, 12, 13, 14, 17, 20 and 22** on `86.12-83150`; their package
+headers were all reachable. The same body advertised a `cep25` default base
+for `98.1-83231`; reachable packages on that base include model **25**
+(`DHUEZ`). These server-side distribution labels are not hardware codenames
+or claims of permanent model membership. See
+[how the paths were reproduced](player-campaign-discovery.md).

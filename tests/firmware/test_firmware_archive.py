@@ -191,6 +191,30 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(validate_catalog(root), [])
 
 
+    def test_new_url_with_identical_bytes_reuses_verified_legacy_asset(self):
+        old, new = candidate('original'), candidate('alternate')
+        body = section(99, 0, b'fixture same binary via either source')
+        stored = captured(old, body)
+        tag, name = stored['release_tag'], 'same.upd'
+        url = f'https://github.com/owner/repo/releases/download/{tag}/{name}'
+        publication = {'browser_download_url': url}
+        stored['publication'] = archive.publication_receipt('owner/repo', tag, name, stored, publication)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            archive.register_capture(root, stored)
+            with patch.object(discovery, 'open_advertised', return_value=Response(body)), \
+                 patch.object(archive, 'verified_asset', return_value=publication) as verified, \
+                 patch.object(archive, 'ensure_release') as ensure, \
+                 patch.object(archive, 'publish_verified') as publish:
+                result = run_archive(root, 'owner/repo', [new], root/'worker')
+            self.assertEqual(result['preserved'], 1)
+            verified.assert_called_once_with('owner/repo', tag, name, len(body), stored['sha256'])
+            ensure.assert_not_called()
+            publish.assert_not_called()
+            package, = archive.catalog_at(root/'data/catalog.json')['packages']
+            self.assertEqual(package['source_urls'], sorted([old['url'], new['url']]))
+            self.assertEqual(package['release_asset'], name)
+
     def test_lost_upload_response_recovers_without_original_bytes_or_source(self):
         row = candidate()
         body = section(6, 0, b'kernel')

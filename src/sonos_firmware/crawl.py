@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from .deadline import winding_down
+from .player_campaigns import PUBLIC_HOSTS, LEGACY
 from .discovery import Candidate, USER_AGENT, parse_manifest, official_firmware_url as official
 from .source_urls import advertised_url, open_advertised, sonos_url
 from .source_links import discover_urls, distribution_urls, PAYLOAD_SUFFIXES
@@ -247,10 +248,21 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
                 candidates[c.url] = replace(c, advertised_by=authority(canonical))
                 edges.append({'url': c.url, 'parent': url, 'reason': c.source})
                 directory(c.url, c.version)
+                # A public production manifest sometimes advertises the same
+                # versioned package under /Dev/. Preserve the literal edge and
+                # probe only its production counterpart, never the reverse.
+                source, document = urlsplit(c.url), urlsplit(canonical)
+                prod_path = source.path.replace('/firmware/Dev/', '/firmware/Prod/', 1)
+                if (source.hostname in PUBLIC_HOSTS and document.hostname in PUBLIC_HOSTS
+                        and document.path.startswith(('/firmware/Prod/', '/firmware/swgen/', '/releases/ga1/'))
+                        and source.path.startswith('/firmware/Dev/') and LEGACY.fullmatch(prod_path)):
+                    alternate = source._replace(path=prod_path).geturl()
+                    candidates.setdefault(alternate, replace(c, url=alternate,
+                        source='manifest-production-counterpart', advertised_by=canonical))
+                    edges.append({'url': alternate, 'parent': canonical, 'reason': 'manifest-production-counterpart'})
                 # A staging manifest can advertise a production URL whose bytes
                 # survive only on the host serving the manifest. Treat that
                 # observed host as a lead, never as proof of availability.
-                source, document = urlsplit(c.url), urlsplit(canonical)
                 if official(c.url) and official(canonical) and source.netloc != document.netloc:
                     alternate = source._replace(netloc=document.netloc).geturl()
                     candidates.setdefault(alternate, replace(c, url=alternate,
