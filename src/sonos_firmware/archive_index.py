@@ -95,6 +95,18 @@ def paused_index_hosts(index):
         and urlsplit(row.get('url') or 'https://web.archive.org').hostname == 'web.archive.org' for row in index.get('errors', [])) else set()
 
 
+def exact_checkpoint(lane):
+    """Keep resumable exact lookups, not the entire regenerable query plan."""
+    attempted = set(lane.get('cursors', {})) | set(lane.get('retries', {})) | set(lane.get('completed_hosts', ()))
+    checkpoint = {key: value for key, value in lane.items() if key != 'pending_hosts'}
+    for field in ('query_roots', 'query_specs'):
+        if field in lane:
+            checkpoint[field] = {key: value for key, value in lane[field].items() if key in attempted}
+    if 'pending_hosts' in lane:
+        checkpoint['pending_host_count'] = len(lane['pending_hosts'])
+    return checkpoint
+
+
 def discover_archives(previous, fetch=fetch_index, *, seed_urls=(), roots=None,
                       extensions=('upm', 'upd'), match_type=None, allowed=official):
     """Search domains and only historically productive installer directories."""
@@ -213,7 +225,7 @@ def discover_archives(previous, fetch=fetch_index, *, seed_urls=(), roots=None,
             'wayback': cursor(wayback),
             **({'wayback_directories': cursor(wayback_directories)} if manifest_roots else {}),
             'commoncrawl': cursor(commoncrawl), 'commoncrawl_directories': cursor(commoncrawl_directories),
-            'wayback_exact': cursor(exact),
+            'wayback_exact': exact_checkpoint(cursor(exact)),
             'observations': [row for lane in results for row in lane.get('observations', [])],
             'errors': [row for lane in results for row in lane.get('errors', [])],
             'status': 'ok' if all(lane['status'] == 'ok' for lane in results) else 'partial'}

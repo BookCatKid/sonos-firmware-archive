@@ -436,8 +436,9 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
     roots.extend(url.rsplit('/', 1)[0] + '/update.upm' for url in static)
     archive = state.get('archive_index', {})
     if index_fetch:
-        archive = index_fetch({**archive, 'query_seeds': [*roots, *static,
-            *(url for url in state.get('pending_manifest_urls', []) if url in scoped_urls),
+        # The live crawl queue includes generated paths, not archive evidence.
+        # Keep those paths for live discovery; replay concrete source observations.
+        archive = index_fetch({**archive, 'query_seeds': [*roots, *static, *authorities,
             *(row.get('url') for row in [*state.get('manifests', []),
               *state.get('candidates', []), *saved_documents, *known_artifacts])]})
         roots.extend(archive['entries'])

@@ -5,7 +5,8 @@ from datetime import timedelta
 from tests.apps.test_app_archive import NOW
 from sonos_firmware import retry
 from unittest.mock import Mock, patch
-from sonos_firmware.archive_index import discover_sources as production_discover, fetch_index
+from sonos_firmware.archive_index import discover_sources as production_discover
+from sonos_firmware.archive_index import exact_checkpoint, fetch_index
 
 
 def scan_index(previous, fetch=fetch_index, *, requests=None, **kwargs):
@@ -57,6 +58,37 @@ class ArchiveIndexTransportTests(unittest.TestCase):
 
 
 class ArchiveIndexTests(unittest.TestCase):
+
+    def test_exact_checkpoint_reconstructs_unattempted_work_and_keeps_real_progress(self):
+        urls = [f'https://update.sonos.com/firmware/{number}/update.upm' for number in range(1000)]
+        roots = {url: url.removeprefix('https://') for url in urls}
+        continuation = [['timestamp', 'original', 'digest'], [], ['saved-page']]
+        with patch.object(retry, '_now', return_value=NOW):
+            initial = scan_index({}, fetch=lambda url: continuation, requests=1, roots=roots, match_type='exact')
+            complete = scan_index(initial, fetch=lambda url: [], requests=1, roots=roots, match_type='exact')
+            failed = scan_index(complete, fetch=Mock(side_effect=urllib.error.HTTPError(
+                'https://web.archive.org/cdx', 429, 'later', {'Retry-After': '60'}, None)),
+                requests=1, roots=roots, match_type='exact')
+        saved = exact_checkpoint(failed)
+        self.assertEqual(set(saved['query_roots']), set(urls[:3]))
+        self.assertEqual(set(saved['query_specs']), set(urls[:3]))
+        self.assertEqual(saved['pending_host_count'], 999)
+        self.assertNotIn('pending_hosts', saved)
+        self.assertEqual(saved, exact_checkpoint(saved))
+        for field in ('cursors', 'completed_hosts', 'retries', 'index_retry', 'next_host', 'errors'):
+            self.assertEqual(saved[field], failed[field])
+        # A changed query-plan revision must still resume the saved continuation
+        # and honor the per-root retry state, just like the old full checkpoint.
+        changed = {**roots, 'https://update.sonos.com/extra.upm': 'update.sonos.com/extra.upm'}
+        for offset in (10, 65):
+            old_fetch = Mock(return_value=[])
+            new_fetch = Mock(return_value=[])
+            with patch.object(retry, '_now', return_value=NOW+timedelta(seconds=offset)):
+                before = scan_index(failed, fetch=old_fetch, requests=1, roots=changed, match_type='exact')
+                after = scan_index(saved, fetch=new_fetch, requests=1, roots=changed, match_type='exact')
+            self.assertEqual(before, after)
+            self.assertEqual(old_fetch.call_args_list, new_fetch.call_args_list)
+
 
 
     def test_rate_limit_preserves_cursor_and_honors_retry_after_across_runs(self):

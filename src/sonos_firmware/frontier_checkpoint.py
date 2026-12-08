@@ -1,6 +1,7 @@
 """Lossless compact checkpoints for the public discovery graph."""
 import json
 
+from .archive_index import exact_checkpoint
 from .storage import atomic_json
 
 
@@ -29,6 +30,9 @@ def pack_frontier(state):
         return urls.setdefault(url, len(urls))
 
     checkpoint = dict(state)
+    if 'wayback_exact' in state.get('archive_index', {}):
+        archive = checkpoint['archive_index'] = dict(state['archive_index'])
+        archive['wayback_exact'] = exact_checkpoint(archive['wayback_exact'])
     records = [checkpoint]
     if 'graph' in state:
         graph = checkpoint['graph'] = dict(state['graph'])

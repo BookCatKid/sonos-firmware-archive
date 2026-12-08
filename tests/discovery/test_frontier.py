@@ -53,6 +53,25 @@ def scan_frontier(state, evidence, *, work_units=8, **options):
 
 
 class FrontierTests(unittest.TestCase):
+    def test_only_observed_manifest_links_seed_the_historical_index(self):
+        known = BASE+'documented/update.upm'
+        guessed = [BASE+f'generated/{number}/update.upm' for number in range(500)]
+        previous = {'pending_manifest_urls': [known, *guessed],
+                    'advertised_sources': {known: BASE+'release.html'}}
+        def index(checkpoint):
+            self.assertIn(known, checkpoint['query_seeds'])
+            self.assertFalse(set(guessed).intersection(checkpoint['query_seeds']))
+            return {'entries': {}, 'artifacts': {}, 'status': 'ok'}
+        requests = []
+        def missing(url):
+            requests.append(url)
+            raise urllib.error.HTTPError(url, 404, 'not in fixture', {}, None)
+        with tempfile.TemporaryDirectory() as temporary, patch.object(frontier.time, 'sleep'):
+            result = scan_frontier(previous, Path(temporary), fetch=missing, index_fetch=index,
+                                   metadata_fetch=lambda: (b'', {}))
+        # Generated paths are still queued or tried by the live crawl.
+        self.assertTrue(set(guessed).issubset(set(requests) | set(result['pending_manifest_urls'])))
+
     def test_cold_start_protocol_hosts_get_independent_index_queries_after_a_broad_timeout(self):
         from urllib.parse import parse_qs, urlsplit
         from sonos_firmware import archive_index, commoncrawl
