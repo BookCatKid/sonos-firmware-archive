@@ -1,21 +1,72 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-06T23:23:34.456708+00:00",
+  "checked": "2026-12-08T05:05:18.139207+00:00",
   "repository": "BookCatKid/sonos-firmware-archive",
-  "release_total": 190,
-  "github_asset_total": 8681,
-  "recorded_asset_total": 8681,
+  "release_total": 191,
+  "github_asset_total": 10375,
+  "recorded_asset_total": 10373,
   "missing_total": 0,
   "mismatched_total": 0,
-  "unrecorded_extra_total": 0,
+  "unrecorded_extra_total": 2,
   "duplicated_extra_total": 0,
   "external_origin_extra_total": 0,
-  "unexplained_extra_total": 0,
+  "unexplained_extra_total": 2,
   "missing": [],
   "mismatched": [],
-  "unrecorded_extras": [],
+  "unrecorded_extras": [
+    {
+      "release_tag": "apps-s1-macos",
+      "release_asset": "57.18-44230-1-4--3ace7d55daa9a66be88ac49cc494fd14949603c586159947d77fc4fc16486abf.dmg",
+      "bytes": 49046390,
+      "sha256": "3ace7d55daa9a66be88ac49cc494fd14949603c586159947d77fc4fc16486abf",
+      "url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-macos/57.18-44230-1-4--3ace7d55daa9a66be88ac49cc494fd14949603c586159947d77fc4fc16486abf.dmg",
+      "created_at": "2026-12-08T05:03:41Z",
+      "recorded_as": []
+    },
+    {
+      "release_tag": "apps-s1-windows",
+      "release_asset": "57.18-44230-1-3--a22f3e4e0808df65af7e077da591ead2308672a127887307cbf00b578a88786c.exe",
+      "bytes": 37948432,
+      "sha256": "a22f3e4e0808df65af7e077da591ead2308672a127887307cbf00b578a88786c",
+      "url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-windows/57.18-44230-1-3--a22f3e4e0808df65af7e077da591ead2308672a127887307cbf00b578a88786c.exe",
+      "created_at": "2026-12-08T05:03:48Z",
+      "recorded_as": []
+    }
+  ],
   "duplicated_extras": [],
   "external_origin_extras": [],
-  "unexplained_extras": [],
-  "status": "ok"
+  "unexplained_extras": [
+    {
+      "release_tag": "apps-s1-macos",
+      "release_asset": "57.18-44230-1-4--3ace7d55daa9a66be88ac49cc494fd14949603c586159947d77fc4fc16486abf.dmg",
+      "bytes": 49046390,
+      "sha256": "3ace7d55daa9a66be88ac49cc494fd14949603c586159947d77fc4fc16486abf",
+      "url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-macos/57.18-44230-1-4--3ace7d55daa9a66be88ac49cc494fd14949603c586159947d77fc4fc16486abf.dmg",
+      "created_at": "2026-12-08T05:03:41Z",
+      "recorded_as": []
+    },
+    {
+      "release_tag": "apps-s1-windows",
+      "release_asset": "57.18-44230-1-3--a22f3e4e0808df65af7e077da591ead2308672a127887307cbf00b578a88786c.exe",
+      "bytes": 37948432,
+      "sha256": "a22f3e4e0808df65af7e077da591ead2308672a127887307cbf00b578a88786c",
+      "url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-s1-windows/57.18-44230-1-3--a22f3e4e0808df65af7e077da591ead2308672a127887307cbf00b578a88786c.exe",
+      "created_at": "2026-12-08T05:03:48Z",
+      "recorded_as": []
+    }
+  ],
+  "status": "partial",
+  "document_recovery": {
+    "observations": {},
+    "request_backoff": {
+      "BookCatKid/sonos-firmware-archive": {}
+    },
+    "origin_history": {},
+    "recovered": [],
+    "verified": [],
+    "external_origins": [],
+    "errors": [],
+    "pending": 0,
+    "status": "ok"
+  }
 }
