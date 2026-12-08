@@ -24,7 +24,7 @@ from .metadata_sweep import discover_profiles, capture_response
 from .source_urls import advertised_url
 from .source_links import distribution_url, distribution_urls
 from .retry import checkpoint, due
-from .deadline import winding_down
+from .deadline import run_cooperatively, winding_down
 from .player_campaigns import player_campaign_leads
 
 
@@ -386,9 +386,18 @@ def protocol_roots(profile=None):
         for generation, major, build in profiles]
 
 
-def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
-             metadata_fetch=fetch_update_metadata, index_fetch=None, artifact_roots=(), known_artifacts=(),
-             profile_fetch=None, version_hints=(), installer_pivots=()):
+def discover(state: dict, evidence: Path, **sources):
+    stop = Event()
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        try:
+            return _discover(state, evidence, workers, stop, **sources)
+        finally:
+            stop.set()
+
+
+def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
+              metadata_fetch=fetch_update_metadata, index_fetch=None, artifact_roots=(), known_artifacts=(),
+              profile_fetch=None, version_hints=(), installer_pivots=(), on_available=None):
     # Every source cooperatively follows the same workflow wind-down signal.
     # There is no independent local or per-phase runtime budget.
     namespaces = {key: dict(row) for key, row in state.get('inferred_namespaces', {}).items()}
@@ -435,14 +444,19 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
     roots.extend(row['url'].rsplit('/', 1)[0] + '/update.upm' for row in known_artifacts if official(row['url']))
     roots.extend(url.rsplit('/', 1)[0] + '/update.upm' for url in static)
     archive = state.get('archive_index', {})
+    # Historical indexing uses the same wind-down clock, independently of live requests.
+    # Generated pending paths are not archive evidence.
+    history = workers.submit(run_cooperatively, stop, index_fetch, {
+        **archive, 'query_seeds': [*roots, *static, *authorities,
+        *(row.get('url') for row in [*state.get('manifests', []),
+          *state.get('candidates', []), *saved_documents, *known_artifacts])]}) if index_fetch else None
+
+    def archive_roots(index):
+        yield from index.get('entries', {})
+        yield from (url.rsplit('/', 1)[0] + '/update.upm' for url in index.get('artifacts', {}) if official(url))
+
     if index_fetch:
-        # The live crawl queue includes generated paths, not archive evidence.
-        # Keep those paths for live discovery; replay concrete source observations.
-        archive = index_fetch({**archive, 'query_seeds': [*roots, *static, *authorities,
-            *(row.get('url') for row in [*state.get('manifests', []),
-              *state.get('candidates', []), *saved_documents, *known_artifacts])]})
-        roots.extend(archive['entries'])
-        roots.extend(url.rsplit('/', 1)[0] + '/update.upm' for url in archive.get('artifacts', {}) if official(url))
+        roots.extend(archive_roots(archive))
     bootstrap_errors = []
     prior_metadata = state.get('metadata_profiles', {})
     metadata = {**prior_metadata,
@@ -493,35 +507,21 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
         error.get('http_status') in {403, 429} for error in bootstrap_errors) else set()
     observed = {'packages': [{'source_url': row['url'], 'version': row['version']} for row in known_artifacts]}
     seen = set()
-    graph = crawl_manifests(observed, initial, [], evidence,
-                            explore_channels=True, fetch=fetch, paused_hosts=paused_hosts, seen=seen)
-    retry = set(graph['pending_manifest_urls'])
-    retry.update(row['url'] for row in graph['failures']
-                 if row.get('attempted') and row.get('status') not in {404, 410})
-    pivot_state['exact_done'].extend(url for url in priority_pivots if url not in retry)
-    manifests = {(m['url'], m['sha256']): m for m in state.get('manifests', [])}
-    for manifest in graph['manifests']:
-        key = manifest['url'], manifest['sha256']
-        manifests[key] = {**manifests.get(key, {}), **manifest}
-    documents = {(m['url'], m['sha256']): m for m in saved_documents}
-    for document in graph.get('documents', []):
-        key = document['url'], document['sha256']
-        documents[key] = {**documents.get(key, {}), **document}
     candidates = {c['url']: c for c in state.get('candidates', [])
                   if advertised_url(c['url'], c.get('advertised_by')) and not landing_url(c['url']) and
                   (official(c['url']) or c['url'] in scoped_urls or c.get('inferred_namespace') in namespaces)}
     candidates.update({row['url']: row for row in known_artifacts if advertised_url(row['url'], row.get('advertised_by'))})
-    candidates.update({c.url: asdict(c) for c in graph.pop('candidates')})
-    for url, artifact in archive.get('artifacts', {}).items():
-        if official(url):
-            candidates[url] = {**artifact, **candidates.get(url, {}), 'archive_captures': artifact.get('captures', {})}
-            candidates[url].pop('captures', None)
-            if artifact.get('version') != 'unknown':
-                base = url.rsplit('/', 1)[0] + '/^' + artifact['version']
-                _add_namespace(namespaces, base, 'archive-directory')
-    for directory in graph.get('directories', []):
-        base = directory['directory'].rstrip('/') + '/^' + directory['version']
-        _add_namespace(namespaces, base, 'observed-directory')
+    def archived_candidates(index):
+        for url, artifact in index.get('artifacts', {}).items():
+            if official(url):
+                row = {**artifact, **candidates.get(url, {}), 'archive_captures': artifact.get('captures', {})}
+                row.pop('captures', None)
+                if artifact.get('version') != 'unknown':
+                    base = url.rsplit('/', 1)[0] + '/^' + artifact['version']
+                    _add_namespace(namespaces, base, 'archive-directory')
+                yield url, row
+
+    candidates.update(archived_candidates(archive))
     for url, row in static.items():
         candidates[url] = {**candidates.get(url, {}), **row}
     for row in list(candidates.values()):
@@ -534,14 +534,14 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
     prior_probes = state.get('probes', {})
     candidates.update(player_campaign_leads(candidates.values(), prior_probes))
     checks = {}
-    blocked = set(graph.get('blocked_hosts', []))
+    blocked = set(paused_hosts)
     def probe_due(row):
         previous = prior_probes.get(row['url'], {})
         return row.get('source') != 'derived-player-campaign' or previous.get('available') or due(previous)
 
-    rows = deque(sorted((row for row in candidates.values() if probe_due(row)),
-        key=lambda row: (row['url'] in prior_probes,
-                         prior_probes.get(row['url'], {}).get('attempt_sequence', 0))))
+    rows = deque(sorted((url for url, row in candidates.items() if probe_due(row)),
+        key=lambda url: (url in prior_probes, prior_probes.get(url, {}).get('attempt_sequence', 0))))
+    queued = set(rows)
     sequence = state.get('probe_sequence', 0)
 
     def check(row):
@@ -566,7 +566,69 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
             row['discovered_available'] = True
         if result.get('http_status') in {403, 429}:
             blocked.add(host)
+        if result.get('available') and on_available is not None:
+            blocked.update(on_available(result, frozenset(blocked)))
         time.sleep(.1)
+
+    def probe_next():
+        url = rows.popleft()
+        queued.remove(url)
+        if url not in checks:
+            check(candidates[url])
+
+    def enqueue(url, row, *, priority=False):
+        candidates[url] = {**candidates.get(url, {}), **row, **static.get(url, {})}
+        if url not in queued and url not in checks and probe_due(candidates[url]):
+            (rows.appendleft if priority else rows.append)(url)
+            queued.add(url)
+
+    def enqueue_with_counterpart(row, *, priority=False):
+        fields = {key: row.get(key) for key in Candidate.__dataclass_fields__}
+        counterpart = host_counterpart(Candidate(**fields))
+        if counterpart and counterpart.url not in candidates:
+            enqueue(counterpart.url, {**row, **asdict(counterpart), 'parent_url': row['url']}, priority=priority)
+        enqueue(row['url'], row, priority=priority)
+
+    historical_roots = deque()
+
+    def collect_history():
+        nonlocal archive, history
+        archive = history.result()
+        history = None
+        historical_roots.extend(dict.fromkeys(archive_roots(archive)))
+        for _, row in archived_candidates(archive):
+            enqueue_with_counterpart(row)
+
+    def after_manifest(found, paused):
+        blocked.update(paused)
+        if history is not None and history.done():
+            collect_history()
+        for candidate in reversed(tuple(found)):
+            enqueue_with_counterpart(asdict(candidate), priority=True)
+        if rows and not winding_down():
+            probe_next()
+        return blocked
+
+    def absorb_manifest_records(batch):
+        for records, field in ((manifests, 'manifests'), (documents, 'documents')):
+            for record in batch.get(field, []):
+                identity = record['url'], record['sha256']
+                records[identity] = {**records.get(identity, {}), **record}
+        for directory in batch.get('directories', []):
+            base = directory['directory'].rstrip('/') + '/^' + directory['version']
+            _add_namespace(namespaces, base, 'observed-directory')
+        blocked.update(batch.get('blocked_hosts', ()))
+
+    graph = crawl_manifests(observed, initial, [], evidence, explore_channels=True, fetch=fetch,
+                            paused_hosts=blocked, seen=seen, after_request=after_manifest)
+    manifests = {(m['url'], m['sha256']): m for m in state.get('manifests', [])}
+    documents = {(m['url'], m['sha256']): m for m in saved_documents}
+    absorb_manifest_records(graph)
+    graph.pop('candidates')
+    retry = set(graph['pending_manifest_urls'])
+    retry.update(row['url'] for row in graph['failures']
+                 if row.get('attempted') and row.get('status') not in {404, 410})
+    pivot_state['exact_done'].extend(url for url in priority_pivots if url not in retry)
 
     # Round-robin the open-ended sources. One work unit per source per turn
     # is fairness, not a quota: all sources can run for the entire shared
@@ -587,32 +649,13 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
             {},
             [{'url': url, **({'advertised_by': witness} if witness else {})}],
             [], evidence, explore_channels=True, fetch=fetch,
-            paused_hosts=blocked, seen=seen)
-        for record in batch['manifests']:
-            identity = record['url'], record['sha256']
-            manifests[identity] = {**manifests.get(identity, {}), **record}
-        for record in batch.get('documents', []):
-            identity = record['url'], record['sha256']
-            documents[identity] = {**documents.get(identity, {}), **record}
-        for found in batch.get('candidates', []):
-            if found.url not in candidates:
-                candidates[found.url] = asdict(found)
-                rows.append(candidates[found.url])
-                counterpart = host_counterpart(found)
-                if counterpart and counterpart.url not in candidates:
-                    candidates[counterpart.url] = {**asdict(counterpart),
-                                                    'parent_url': found.url}
-                    rows.append(candidates[counterpart.url])
-        for directory in batch.get('directories', []):
-            _add_namespace(namespaces, directory['directory'].rstrip('/') + '/^' + directory['version'],
-                           'observed-directory')
+            paused_hosts=blocked, seen=seen, after_request=after_manifest)
+        absorb_manifest_records(batch)
         for key in ('manifests', 'documents', 'edges', 'failures', 'directories', 'pending_manifest_urls'):
             graph.setdefault(key, []).extend(batch.get(key, []))
         graph.setdefault('advertised_sources', {}).update(batch.get('advertised_sources', {}))
         graph['blocked'] = graph.get('blocked', False) or batch.get('blocked', False)
         graph['deadline_reached'] = graph.get('deadline_reached', False) or batch.get('deadline_reached', False)
-        blocked.update(batch.get('blocked_hosts', []))
-        graph['blocked_hosts'] = sorted(blocked)
 
     def ingest_profile(profile, response):
         for url in protocol_roots(profile):
@@ -637,17 +680,22 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
     # The profile source runs independently. An endless numeric search cannot
     # prevent discovered manifests, pivot candidates, or package probes from
     # using the rest of the runner.
-    profile_pool = ThreadPoolExecutor(max_workers=1)
     profile_stop = Event()
-    profile_future = profile_pool.submit(discover_profiles, metadata, evidence, profile_catalog,
+    profile_future = workers.submit(discover_profiles, metadata, evidence, profile_catalog,
         stop=profile_stop,
         on_capture=lambda profile, captured: profile_events.put((profile, captured)),
         **({'fetch': profile_fetch} if profile_fetch else {}))
     try:
         while not winding_down():
             progress = False
+            if history is not None and history.done():
+                collect_history()
+                progress = True
             if rows:
-                check(rows.popleft())
+                probe_next()
+                progress = True
+            if historical_roots:
+                ingest_root(historical_roots.popleft())
                 progress = True
             if winding_down():
                 break
@@ -687,14 +735,18 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
                         candidates[row['url']] = {**row, 'inferred_only': True}
                     progress = True
             if not progress:
-                if profile_future.done() and pivot_stream is None and not rows and model_stream is None:
+                if profile_future.done() and history is None and pivot_stream is None and model_stream is None:
                     break
                 time.sleep(.05)
     finally:
         # Stop only between requests; an in-flight metadata request is allowed
         # to finish before retaining the checkpoint.
         profile_stop.set()
-        profile_pool.shutdown(wait=True)
+    if history is not None:
+        collect_history()
+    # An index request that completes at wind-down still leaves durable leads.
+    for url in historical_roots:
+        ingest_root(url)
     try:
         metadata = profile_future.result()
     except Exception as error:
@@ -718,6 +770,7 @@ def discover(state: dict, evidence: Path, *, fetch=None, probe_fn=None,
             if record['type'] == 7 and advertised_url(url, UPDATE_METADATA_URL):
                 _add_namespace(namespaces, url, 'metadata-base',
                                metadata_sha256=response['sha256'], advertised_by=UPDATE_METADATA_URL)
+    graph['blocked_hosts'] = sorted(blocked)
     retained = {url: {key: value for key, value in row.items() if key != 'advance_inference'}
                 for url, row in candidates.items() if not row.get('inferred_only') or row.get('discovered_available')}
     probes = {url: row for url, row in {**prior_probes, **checks}.items() if url in retained}

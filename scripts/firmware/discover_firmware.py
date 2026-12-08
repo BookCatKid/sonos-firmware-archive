@@ -18,13 +18,31 @@ from sonos_firmware import releases
 from sonos_firmware.frontier import discover, monitor_report, observed_artifacts
 from sonos_firmware.archive_index import discover_archives as discover_sources
 from sonos_firmware.firmware_archive import (
-    acquisition_state, archive_candidates, document_name, document_publication, register_document,
+    acquisition_state, archive_candidates, capture_due, document_name, document_publication, register_document,
 )
+from sonos_firmware.retry import RequestBackoff
 from sonos_firmware.releases import verified_asset
 from sonos_firmware.release_series import ReleaseSeries
 from sonos_firmware.metadata_sweep import discover_version_hints, discover_client_reports
 from sonos_firmware.forum_archive import discover_forum_archive
 from sonos_firmware.historical_firmware import replay_preserved_manifests
+
+
+def live_acquisition(root, repository, work, catalog_path):
+    """Hand a fresh availability observation to the normal acquisition path."""
+    ledger = acquisition_state(root)
+
+    def acquire(candidate, paused_hosts):
+        nonlocal ledger
+        observations = ledger.get('sources', {}).get(repository, {})
+        if capture_due(candidate, observations.get(candidate.get('acquisition_id') or candidate['url'])):
+            archive_candidates(root, repository, [candidate], work,
+                               catalog_path=catalog_path, paused_hosts=paused_hosts)
+            ledger = acquisition_state(root)
+        backoff = RequestBackoff(ledger, repository)
+        return {scope for scope in backoff.records if scope != 'publication' and backoff.paused(scope)}
+
+    return acquire
 
 
 def preserve(result, catalog_path, state_path, evidence, work, repository):
@@ -42,7 +60,7 @@ def preserve(result, catalog_path, state_path, evidence, work, repository):
     report = monitor_report(result, catalog, acquisition_state(archive_root), repository)
     candidates = report['available_uncatalogued_candidates'] + report['available_refresh_candidates']
     archived = archive_candidates(archive_root, repository, candidates, work,
-                                  catalog_path=catalog_path)
+                                  catalog_path=catalog_path, paused_hosts=result.get('blocked_hosts', ()))
     errors.extend(archived['errors'])
     catalog = json.loads(catalog_path.read_text())
     tag = 'manifest-snapshots-' + datetime.now(timezone.utc).date().isoformat()
@@ -129,15 +147,15 @@ def main():
     if not args.no_release_notes:
         hints = discover_version_hints(hints)
     catalog = json.loads(args.catalog.read_text()) if args.catalog.exists() else {}
+    archive_root = args.catalog.parent.parent if args.catalog.parent.name == 'data' else args.catalog.parent
+    work = args.work_dir or args.evidence_dir.parent / 'publish'
     replay = None
     if args.publish and not args.cold_start:
-        archive_root = args.catalog.parent.parent if args.catalog.parent.name == 'data' else args.catalog.parent
         args.evidence_dir.mkdir(parents=True, exist_ok=True)
         replay = replay_preserved_manifests(archive_root, args.evidence_dir, args.repository, old)
     known = []
     cross_source = {'candidates': [], 'installer_pivots': [], 'errors': []}
     if not args.cold_start:
-        archive_root = args.catalog.parent.parent if args.catalog.parent.name == 'data' else args.catalog.parent
         cross_source = observed_artifacts(archive_root)
         known.extend(cross_source['candidates'])
         for package in catalog.get('packages', []):
@@ -156,7 +174,9 @@ def main():
     result = discover(old, args.evidence_dir,
                       index_fetch=None if args.no_history_index else discover_sources, artifact_roots=args.artifact_root,
                       known_artifacts=known, version_hints=() if args.no_release_notes else hints.get('versions', []),
-                      installer_pivots=cross_source['installer_pivots'])
+                      installer_pivots=cross_source['installer_pivots'],
+                      on_available=live_acquisition(archive_root, args.repository, work, args.catalog)
+                      if args.publish else None)
     result['release_notes'] = hints
     if client_reports is not None:
         result['public_client_reports'] = client_reports
@@ -180,10 +200,8 @@ def main():
     write_json(args.report, monitor_report(result, catalog))
     failed = False
     if args.publish:
-        work = args.work_dir or args.evidence_dir.parent / 'publish'
         work.mkdir(parents=True, exist_ok=True)
         failed = preserve(result, args.catalog, args.state, args.evidence_dir, work, args.repository)
-        archive_root = args.catalog.parent.parent if args.catalog.parent.name == 'data' else args.catalog.parent
         catalog = json.loads(args.catalog.read_text())
         write_json(args.report, monitor_report(result, catalog, acquisition_state(archive_root), args.repository))
     print(f"manifests={len(result['manifests'])} candidates={len(result['candidates'])} checked={result['checked_this_run']} pending={len(result['pending_manifest_urls'])}")

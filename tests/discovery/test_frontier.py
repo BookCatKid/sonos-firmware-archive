@@ -8,9 +8,10 @@ import urllib.error
 from concurrent.futures import Future
 from dataclasses import asdict
 from pathlib import Path
+from threading import Event
 from unittest.mock import patch, Mock
 
-from sonos_firmware import frontier
+from sonos_firmware import crawl, frontier
 from sonos_firmware.crawl import crawl_manifests
 from tests.discovery.test_archive_index import scan_index
 
@@ -53,6 +54,49 @@ def scan_frontier(state, evidence, *, work_units=8, **options):
 
 
 class FrontierTests(unittest.TestCase):
+    def test_live_acquisition_runs_before_history_and_manifest_backlog_finish(self):
+        root = BASE + 'update.upm'
+        waiting = HOST + '/firmware/queued/update.upm'
+        late = HOST + '/firmware/historical/update.upm'
+        package = BASE + '1.2-345-1-17.upd'
+        ran_acquisition, deadline = Event(), Event()
+        visits, acquisitions = [], []
+
+        def index(_state):
+            if not ran_acquisition.wait(2):
+                self.fail('live acquisition was blocked behind the historical index')
+            return {'entries': {late: {}}, 'artifacts': {}, 'status': 'partial'}
+
+        def fetch(url):
+            visits.append(url)
+            return (f'<update_manifest version="1.1"><image model="17" version="1.2-345">'
+                    f'{package}</image></update_manifest>').encode()
+
+        def probe(candidate):
+            self.assertEqual(candidate.url, package)
+            return {'available': True, 'http_status': 200}
+
+        def acquire(row, _paused):
+            acquisitions.append(row['url'])
+            deadline.set()
+            ran_acquisition.set()
+            return ()
+
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(frontier, 'protocol_roots', return_value=[root]), \
+             patch.object(frontier, 'discover_profiles', return_value={'status': 'ok'}), \
+             patch.object(frontier, 'winding_down', deadline.is_set), \
+             patch.object(crawl, 'winding_down', deadline.is_set), patch.object(frontier.time, 'sleep'):
+            result = frontier.discover({'pending_manifest_urls': [waiting]}, Path(temporary),
+                fetch=fetch, probe_fn=probe, index_fetch=index, metadata_fetch=lambda: (b'', {}),
+                on_available=acquire)
+        self.assertEqual(visits, [root])
+        self.assertEqual(acquisitions, [package])
+        self.assertEqual(result['checked_urls'], [package])
+        self.assertIn(late, result['archive_index']['entries'])
+        self.assertIn(late, result['pending_manifest_urls'])
+        self.assertIn(waiting, result['pending_manifest_urls'])
+
     def test_only_observed_manifest_links_seed_the_historical_index(self):
         known = BASE+'documented/update.upm'
         guessed = [BASE+f'generated/{number}/update.upm' for number in range(500)]
@@ -325,6 +369,25 @@ class FrontierTests(unittest.TestCase):
 
 class PreservationTests(unittest.TestCase):
 
+
+    def test_fresh_probe_enters_acquisition_and_respects_its_receipt(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts/firmware'))
+        import discover_firmware as publisher
+        candidate = {'url': BASE+'1.2-345-1-17.upd', 'http_status': 200, 'version': '1.2-345'}
+        repo = 'example/firmware'
+        observed = {'sources': {repo: {candidate['url']: {'revision': {'http_status': 200, 'version': '1.2-345'}, 'next_attempt_at': '2099-01-01T00:00:00+00:00'}}},
+            'request_backoff': {repo: {'update.sonos.com': {'next_attempt_at': '2099-01-01T00:00:00+00:00'}}}}
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(publisher, 'acquisition_state', side_effect=[{}, observed]), \
+             patch.object(publisher, 'archive_candidates') as archive:
+            root = Path(temporary)
+            work, catalog = root/'work', root/'catalog.json'
+            acquire = publisher.live_acquisition(root, repo, work, catalog)
+            paused = frozenset({'update-stage.sonos.com'})
+            self.assertEqual(acquire(candidate, paused), {'update.sonos.com'})
+            self.assertEqual(acquire(candidate, paused), {'update.sonos.com'})
+            archive.assert_called_once_with(root, repo, [candidate], work,
+                                            catalog_path=catalog, paused_hosts=paused)
 
     def test_capture_failure_does_not_block_other_manifests_or_package_versions(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts/firmware'))

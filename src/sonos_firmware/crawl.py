@@ -56,18 +56,20 @@ def rejected_url_kind(url: str) -> str:
 
 def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
                     evidence_dir: Path, delay=.25, fetch=None, include_history=True,
-                    explore_channels=False, paused_hosts=(), seen=None) -> dict:
+                    explore_channels=False, paused_hosts=(), seen=None, after_request=None) -> dict:
     """Return raw snapshot receipts, source edges and failures.
 
     Only explicit seed/history links or the literal sibling update.upm are visited.
     Official-host redirects are checked before following, never after a disclosure.
+    after_request receives new candidates and paused hosts; returned pauses
+    also apply to the remaining manifest queue.
     """
     evidence_dir.mkdir(parents=True, exist_ok=True)
     queue = deque()
     if seen is None:
         seen = set()
     bodies = {normalize(m['url']): m['body'] for m in initial if m.get('body') is not None}
-    candidates = {}
+    candidates, found = {}, {}
     directories = set()
     edges = []
     failures = []
@@ -112,6 +114,10 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
             directories.add((version, folder))
         add(folder + '/update.upm', url, 'sibling-manifest')
 
+    def remember(candidate, *, overwrite=False):
+        if overwrite or candidate.url not in candidates:
+            candidates[candidate.url] = found[candidate.url] = candidate
+
     def artifact(url, parent, reason):
         url = normalize(url)
         if not advertised_url(url, authority(parent)):
@@ -122,7 +128,7 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
         match = PACKAGE.fullmatch(filename)
         candidate = Candidate(match[1] if match else 'unknown', int(match[2]) if match else None,
                               url, reason, filename, authority(parent))
-        candidates.setdefault(url, candidate)
+        remember(candidate)
         edges.append({'url': url, 'parent': parent, 'reason': reason})
         directory(url, candidate.version)
 
@@ -177,6 +183,7 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
         if urlsplit(url).hostname in blocked_hosts:
             deferred.append(url)
             continue
+        found.clear()
         attempts += 1
         snapshot = None
         digest = None
@@ -246,7 +253,7 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
                 if not advertised_url(c.url, authority(canonical)):
                     failures.append({'url': c.url, 'parent': url, 'kind': rejected_url_kind(c.url), 'error': 'non-official artifact URL'})
                     continue
-                candidates[c.url] = replace(c, advertised_by=authority(canonical))
+                remember(replace(c, advertised_by=authority(canonical)), overwrite=True)
                 edges.append({'url': c.url, 'parent': url, 'reason': c.source})
                 directory(c.url, c.version)
                 # A public production manifest sometimes advertises the same
@@ -258,7 +265,7 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
                         and document.path.startswith(('/firmware/Prod/', '/firmware/swgen/', '/releases/ga1/'))
                         and source.path.startswith('/firmware/Dev/') and LEGACY.fullmatch(prod_path)):
                     alternate = source._replace(path=prod_path).geturl()
-                    candidates.setdefault(alternate, replace(c, url=alternate,
+                    remember(replace(c, url=alternate,
                         source='manifest-production-counterpart', advertised_by=canonical))
                     edges.append({'url': alternate, 'parent': canonical, 'reason': 'manifest-production-counterpart'})
                 # A staging manifest can advertise a production URL whose bytes
@@ -266,7 +273,7 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
                 # observed host as a lead, never as proof of availability.
                 if official(c.url) and official(canonical) and source.netloc != document.netloc:
                     alternate = source._replace(netloc=document.netloc).geturl()
-                    candidates.setdefault(alternate, replace(c, url=alternate,
+                    remember(replace(c, url=alternate,
                         source='manifest-host-counterpart', advertised_by=canonical))
                     edges.append({'url': alternate, 'parent': canonical, 'reason': 'manifest-host-counterpart'})
                     directory(alternate, c.version)
@@ -285,6 +292,8 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
         finally:
             if url not in bodies and delay:
                 time.sleep(delay)
+            if after_request is not None:
+                blocked_hosts.update(after_request(found.values(), frozenset(blocked_hosts)))
     return {'manifests': manifests, 'documents': documents, 'candidates': list(candidates.values()),
             'directories': [{'version': v, 'directory': d} for v,d in sorted(directories)],
             'edges': edges, 'failures': failures, 'blocked': blocked,

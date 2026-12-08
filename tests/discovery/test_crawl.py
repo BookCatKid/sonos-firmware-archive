@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 import urllib.error
+from urllib.parse import urlsplit
 from pathlib import Path
 from sonos_firmware.crawl import crawl_manifests, official
 
@@ -41,6 +42,23 @@ class CrawlTests(unittest.TestCase):
             self.assertFalse(r['deadline_reached'])
             self.assertEqual(len(list(Path(d).glob('*.upm'))),2)
             self.assertIn(('28.1-83040',BASE.rstrip('/')),{(x['version'],x['directory']) for x in r['directories']})
+
+    def test_acquisition_backoff_pauses_subsequent_manifest_requests(self):
+        first = BASE + 'update.upm'
+        deferred = BASE + 'another.upm'
+        other = 'https://update-test.sonos.com/firmware/other/update.upm'
+        visited = []
+
+        def fetch(url):
+            visited.append(url)
+            return b'<update_manifest version="1.1"></update_manifest>'
+
+        with tempfile.TemporaryDirectory() as directory:
+            result = crawl_manifests({}, [{'url': url} for url in (first, deferred, other)], [],
+                Path(directory), fetch=fetch, delay=0,
+                after_request=lambda _found, _hosts: {urlsplit(first).hostname})
+        self.assertEqual(visited, [first, other])
+        self.assertEqual(result['pending_manifest_urls'], [deferred])
 
     def test_missing_unsupported_malformed_and_limits_visible(self):
         def fetch(url):
