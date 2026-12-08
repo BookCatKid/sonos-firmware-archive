@@ -4,41 +4,37 @@
   "provider": "firmware",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-07T15:22:34.857406+00:00",
+  "started_at": "2026-12-08T05:05:58.098472+00:00",
   "steps": [
     {
       "name": "archive-historical-firmware",
       "status": "ok",
       "exit_code": 0,
-      "output_tail": "{\n  \"attempted\": 0,\n  \"preserved\": 0,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 1,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
+      "output_tail": "{\n  \"attempted\": 0,\n  \"preserved\": 0,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 0,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
       "source_status": "ok"
     },
     {
       "name": "extract-firmware",
-      "status": "partial",
+      "status": "ok",
       "exit_code": 0,
-      "output_tail": ": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-33\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-34\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-36\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-37\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-38\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-40\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-41\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-42\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-46\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-49\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-51\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-52\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-83230-1-49\",\n      \"reason\": \"no matching recipient key is available\"\n    }\n  ],\n  \"errors\": [],\n  \"status\": \"partial\"\n}\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-64.3-19080\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-65.1-21040\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-66.4-23090\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-67.1-27100\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-73.0-42060\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-76.2-47270\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-80.1-55014\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-80.1-56190\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-81.1-58074\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-81.1-58210\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-82.2-59204\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-82.3-60160\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-90.0-67171\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-91.0-68261\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-91.0-69300\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-96.0-78270\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-96.1-79270\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-97.1-80312\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-98.0-82170\nreconciled 3 raw assets across 1 releases\n",
-      "source_status": "partial"
+      "output_tail": "{\n  \"encrypted_upd_packages\": 723,\n  \"unidentified_encrypted_packages\": 0,\n  \"missing_upd_section_manifests\": 0,\n  \"plaintext_upd_packages\": 25,\n  \"unique_recipients\": 34\n}\nprepared recipients=10; unavailable recipients=24\nno preserved packages are pending decryption\n",
+      "source_status": null
     },
     {
       "name": "discover_firmware",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "manifests=167 candidates=5551 checked=3283 pending=154893\n",
+      "output_tail": "manifests=167 candidates=5631 checked=0 pending=153322\n",
       "source_status": "partial"
     }
   ],
   "errors": [],
   "pending": [
     {
-      "step": "extract-firmware",
-      "reason": "source reports incomplete work"
-    },
-    {
       "step": "discover_firmware",
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-07T19:23:37.905579+00:00",
-  "next_due": "2026-12-07T20:23:37.905579+00:00"
+  "finished_at": "2026-12-08T09:06:26.022853+00:00",
+  "next_due": "2026-12-08T10:06:26.022853+00:00"
 }
