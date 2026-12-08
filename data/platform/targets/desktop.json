@@ -4,27 +4,27 @@
   "provider": "desktop",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-07T15:22:21.887975+00:00",
+  "started_at": "2026-12-08T05:02:24.466342+00:00",
   "steps": [
     {
       "name": "discover_desktop_installers",
       "status": "ok",
       "exit_code": 0,
-      "output_tail": "candidates=620 available=497\n",
+      "output_tail": "candidates=660 available=537\n",
       "source_status": "ok"
     },
     {
       "name": "archive_desktop_installers",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "verified artifacts=244 attempted=7 new=0\n",
+      "output_tail": "verified artifacts=264 attempted=51 new=20\n",
       "source_status": "partial"
     },
     {
       "name": "archive-installer-history",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "{\n  \"status\": \"partial\",\n  \"artifact_total\": 244,\n  \"attempted\": 0,\n  \"errors\": [\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController32.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:6a22b36bf91ea832120634586969fb60eb78e5dc80df22b897d3cc36a27d9eab\"\n    },\n    {\n      \"url\": \"https://update.sonos.com/software/mac/mdcr/SonosDesktopController37g.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:4620ab6fc8f17810e843ed308831d15238a0527d32ee159405f8c3d7ff15af29\"\n    },\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController32.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:72848acde56fd502ec083dbc359c60cfdbf751b51b514d4f4a277b95274a1074\"\n    },\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController362.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:f4d8569fd605bde935e0e3846d6d599fcf253a3da0aac6dcc2e8f1cbaebffa66\"\n    }\n  ],\n  \"pending\": 0,\n  \"index_status\": \"partial\"\n}\n",
+      "output_tail": "{\n  \"status\": \"partial\",\n  \"artifact_total\": 264,\n  \"attempted\": 0,\n  \"errors\": [\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController32.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:6a22b36bf91ea832120634586969fb60eb78e5dc80df22b897d3cc36a27d9eab\"\n    },\n    {\n      \"url\": \"https://update.sonos.com/software/mac/mdcr/SonosDesktopController37g.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:4620ab6fc8f17810e843ed308831d15238a0527d32ee159405f8c3d7ff15af29\"\n    },\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController32.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:72848acde56fd502ec083dbc359c60cfdbf751b51b514d4f4a277b95274a1074\"\n    },\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController362.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:f4d8569fd605bde935e0e3846d6d599fcf253a3da0aac6dcc2e8f1cbaebffa66\"\n    }\n  ],\n  \"pending\": 0,\n  \"index_status\": \"partial\"\n}\n",
       "source_status": "partial"
     }
   ],
@@ -39,6 +39,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-07T15:35:56.921348+00:00",
-  "next_due": "2026-12-07T16:35:56.921348+00:00"
+  "finished_at": "2026-12-08T06:11:50.949437+00:00",
+  "next_due": "2026-12-08T07:11:50.949437+00:00"
 }
