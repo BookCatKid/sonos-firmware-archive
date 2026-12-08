@@ -61,7 +61,11 @@ class ManifestInstallerTests(unittest.TestCase):
                 root = self.root/kind
                 url = ('https://new-downloads.sonos.com/firmware/observed/123.4-567-1-3.exe' if kind == 'desktop'
                        else 'https://new-downloads.sonos.com/software/Sonos_123.4-567.apk')
-                atomic_json(root/'data/discovery/firmware-frontier.json', {'candidates': [{'url': url}]})
+                manifest = 'https://update.sonos.com/firmware/observed/update.upm'
+                atomic_json(root/'data/discovery/firmware-frontier.json', {
+                    'candidates': [{'url': url}],
+                    'advertised_sources': {url: manifest},
+                })
                 script = Path(__file__).resolve().parents[2]/f'scripts/apps/discover_{kind}_installers.py'
                 spec = importlib.util.spec_from_file_location('native_'+kind, script)
                 module = importlib.util.module_from_spec(spec)
@@ -76,10 +80,10 @@ class ManifestInstallerTests(unittest.TestCase):
                 else:
                     stack.enter_context(patch.object(module, 'resolve_latest_redirect', return_value={}))
                 self.assertEqual(module.main(), 0)
-                found = {row['url'] for row in json.loads(output.read_text())['candidates']}
-                self.assertIn(url, found)
+                found = {row['url']: row for row in json.loads(output.read_text())['candidates']}
+                self.assertEqual(found[url]['advertised_by'], manifest)
                 if kind == 'desktop':
-                    self.assertEqual(found, {url, url.replace('-1-3.exe', '-1-4.dmg')})
+                    self.assertEqual(set(found), {url, url.replace('-1-3.exe', '-1-4.dmg')})
                     mac = url.replace('-1-3.exe', '-1-4.dmg')+'?download=1'
                     self.assertEqual(module.counterpart({'platform': 'macos', 'url': mac}), ('windows', url+'?download=1'))
                     self.assertIsNone(module.counterpart({'platform': 'windows', 'url': url.replace('-1-3.exe', '-1-9.exe')}))

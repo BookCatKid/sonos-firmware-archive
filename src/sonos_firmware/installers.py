@@ -412,7 +412,8 @@ def manifest_candidates(root, kind):
         try:
             document = json.loads(path.read_text())
             rows = document.get(field, [])
-            if not isinstance(rows, list):
+            advertised_sources = document.get('advertised_sources', {})
+            if not isinstance(rows, list) or not isinstance(advertised_sources, dict):
                 raise ValueError('invalid native manifest observations')
         except (OSError, ValueError, AttributeError) as error:
             errors.append({'source': relative, 'error': str(error)})
@@ -432,7 +433,8 @@ def manifest_candidates(root, kind):
                     suffix = urlsplit(url).path.rsplit('.', 1)[-1].lower()
                     if suffix not in (('exe', 'dmg') if kind == 'desktop' else ('apk',)):
                         continue
-                    witness = row.get('advertised_by') or row.get('advertised_sources', {}).get(url)
+                    witness = (row.get('advertised_by') or row.get('advertised_sources', {}).get(url)
+                               or advertised_sources.get(url))
                     candidate = _candidate(url, kind, advertised_by=witness,
                                            source='firmware-observation:'+relative)
                     if candidate['version'] == 'unknown' and isinstance(row.get('version'), str):
