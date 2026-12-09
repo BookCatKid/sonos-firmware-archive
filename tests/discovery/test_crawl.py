@@ -43,6 +43,41 @@ class CrawlTests(unittest.TestCase):
             self.assertEqual(len(list(Path(d).glob('*.upm'))),2)
             self.assertIn(('28.1-83040',BASE.rstrip('/')),{(x['version'],x['directory']) for x in r['directories']})
 
+    def test_manifest_aliases_share_outgoing_edges_without_losing_receipts(self):
+        from sonos_firmware.frontier import _distribution_scope
+        from sonos_firmware.frontier_checkpoint import read_frontier, write_frontier
+
+        first, second = BASE + 'request-one.upm', BASE + 'request-two.upm'
+        canonical = BASE + 'update.upm'
+        artifact = BASE + '28.1-83040-1-16.upd'
+        body = (b'<update_manifest version="1.1"><image model="16" version="28.1-83040">'
+                b'28.1-83040-1-16.upd</image></update_manifest>')
+
+        def fetch(url):
+            self.assertIn(url, (first, second))
+            return body, url, canonical
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            graph = crawl_manifests({}, [{'url': first}, {'url': second}], [], root,
+                                    fetch=fetch, delay=0)
+            receipts = {row['request_url']: row for row in graph['manifests']}
+            self.assertEqual(set(receipts), {first, second, canonical})
+            self.assertEqual({row['url'] for row in receipts.values()}, {canonical})
+            self.assertEqual(len({row['sha256'] for row in receipts.values()}), 1)
+            self.assertEqual({c.url for c in graph['candidates']}, {artifact})
+            self.assertEqual(graph['candidates'][0].advertised_by, canonical)
+            graph.pop('candidates')
+            checkpoint = root / 'checkpoint.json'
+            write_frontier(checkpoint, {'roots': [first, second], 'graph': graph})
+            state = read_frontier(checkpoint)
+            edges = state['graph']['edges']
+            self.assertEqual([edge['parent'] for edge in edges if edge['url'] == artifact], [canonical])
+            self.assertEqual({edge['parent'] for edge in edges
+                              if edge['url'] == canonical and edge['reason'] == 'content-location'},
+                             {first, second})
+            self.assertIn(artifact, _distribution_scope(state, root))
+
     def test_acquisition_backoff_pauses_subsequent_manifest_requests(self):
         first = BASE + 'update.upm'
         deferred = BASE + 'another.upm'

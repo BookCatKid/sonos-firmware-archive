@@ -246,15 +246,16 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
                     add(sibling, canonical, 'manifest-base')
                 elif path.endswith('.upm'):
                     add(base, canonical, 'manifest-base')
+            # Keep alias receipts and edges above; links belong to the resolved manifest.
             for c in items:
                 if landing_url(c.url):
-                    add(c.url, url, 'manifest-landing-page')
+                    add(c.url, canonical, 'manifest-landing-page')
                     continue
                 if not advertised_url(c.url, authority(canonical)):
                     failures.append({'url': c.url, 'parent': url, 'kind': rejected_url_kind(c.url), 'error': 'non-official artifact URL'})
                     continue
                 remember(replace(c, advertised_by=authority(canonical)), overwrite=True)
-                edges.append({'url': c.url, 'parent': url, 'reason': c.source})
+                edges.append({'url': c.url, 'parent': canonical, 'reason': c.source})
                 directory(c.url, c.version)
                 # A public production manifest sometimes advertises the same
                 # versioned package under /Dev/. Preserve the literal edge and
@@ -278,9 +279,9 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
                     edges.append({'url': alternate, 'parent': canonical, 'reason': 'manifest-host-counterpart'})
                     directory(alternate, c.version)
             for link in (metadata.get('manifest_links', []) if include_history else []):
-                add(link, url, 'manifest-link')
+                add(link, canonical, 'manifest-link')
             for link in metadata.get('landing_links', []):
-                add(link, url, 'manifest-store-link')
+                add(link, canonical, 'manifest-store-link')
         except Exception as error:
             status = getattr(error, 'code', None)
             failures.append({'url': url, 'attempted': True, 'status': status,
