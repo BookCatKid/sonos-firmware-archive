@@ -1,0 +1,111 @@
+{
+  "package_id": "36.4-42130-1-16",
+  "bytes": 4935592,
+  "sha256": "14d3fc6767110d061a4844ea3e0185c562858e30592bbb555f291542dbba3156",
+  "sections": [
+    {
+      "index": 0,
+      "offset": 0,
+      "section_type": 1,
+      "name": "unknown",
+      "length": 28,
+      "payload_length": 12,
+      "flags": 0,
+      "encrypted": false,
+      "sha256": "f78cfdcd7f487e8b88fd4f1557e1995a0a03ea402ef86cfce8f76a8168eab7ce",
+      "payload_magic": "2400000004000000",
+      "recipient_id": null
+    },
+    {
+      "index": 1,
+      "offset": 28,
+      "section_type": 2,
+      "name": "unknown",
+      "length": 44,
+      "payload_length": 28,
+      "flags": 0,
+      "encrypted": false,
+      "sha256": "540a25f8ed42fa68316687827c043d8bc00d4f7d93001db1260a62faed3491aa",
+      "payload_magic": "0100000010000000",
+      "recipient_id": null
+    },
+    {
+      "index": 2,
+      "offset": 72,
+      "section_type": 2,
+      "name": "unknown",
+      "length": 148,
+      "payload_length": 132,
+      "flags": 0,
+      "encrypted": false,
+      "sha256": "bc1fc7e08ef71ced21c4edaece4072f7c17dcf5b43211c02c9d96823148b4973",
+      "payload_magic": "fdffffff01000000",
+      "recipient_id": null
+    },
+    {
+      "index": 3,
+      "offset": 220,
+      "section_type": 2,
+      "name": "unknown",
+      "length": 44,
+      "payload_length": 28,
+      "flags": 0,
+      "encrypted": false,
+      "sha256": "72a07112f150b88982440cb3fadc7d51afb90e01956ddee8f82a9aa43370be1b",
+      "payload_magic": "feffffff30000000",
+      "recipient_id": null
+    },
+    {
+      "index": 4,
+      "offset": 264,
+      "section_type": 3,
+      "name": "preinstall",
+      "length": 175018,
+      "payload_length": 175002,
+      "flags": 4,
+      "encrypted": true,
+      "sha256": "5001fa79d62076bb978227ce73c9fea4349ee794d806b754754dfd31cbe6e6dc",
+      "payload_magic": "886499ca0000013a",
+      "recipient_id": "fd88f2642a9c89a44747c7b4342cdb483fe1d437"
+    },
+    {
+      "index": 5,
+      "offset": 175282,
+      "section_type": 6,
+      "name": "kernel",
+      "length": 708624,
+      "payload_length": 708608,
+      "flags": 0,
+      "encrypted": false,
+      "sha256": "44cc922c2f5c7b3d6d0b6271793f24ccef6c1c865fca9f9c998d0e0abfa4b64f",
+      "payload_magic": "480000057c6802a6",
+      "recipient_id": null
+    },
+    {
+      "index": 6,
+      "offset": 883906,
+      "section_type": 4,
+      "name": "rootfs",
+      "length": 4051306,
+      "payload_length": 4051290,
+      "flags": 4,
+      "encrypted": true,
+      "sha256": "71508b887bc95d00bc05276a7ea6316d28273d145aa1e4fc61fe56d41365d0f0",
+      "payload_magic": "886499ca0000013a",
+      "recipient_id": "fd88f2642a9c89a44747c7b4342cdb483fe1d437"
+    },
+    {
+      "index": 7,
+      "offset": 4935212,
+      "section_type": 17,
+      "name": "application",
+      "length": 380,
+      "payload_length": 364,
+      "flags": 1,
+      "encrypted": false,
+      "sha256": "1ac523920cddf186f7f072a5628c908f2897f66bcc993fe4be52bdb496265dac",
+      "payload_magic": "621da74d0000016c",
+      "recipient_id": null
+    }
+  ]
+}
