@@ -215,6 +215,42 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(package['source_urls'], sorted([old['url'], new['url']]))
             self.assertEqual(package['release_asset'], name)
 
+    def test_unbound_legacy_catalog_asset_is_reverified_before_reuse(self):
+        old, new = candidate('original'), candidate('alternate')
+        body = section(99, 0, b'legacy binary')
+        stored = captured(old, body)
+        tag, name = stored['release_tag'], old['filename']
+        publication = {'browser_download_url': f'https://github.com/owner/repo/releases/download/{tag}/{name}'}
+        stored['publication'] = archive.publication_receipt('owner/repo', tag, name, stored, publication)
+        for remote in ('legacy', 'foreign'):
+            with self.subTest(remote=remote), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                archive.register_capture(root, stored)
+                catalog_path = root/'data/catalog.json'
+                catalog = archive.catalog_at(catalog_path)
+                legacy, = catalog['packages']
+                legacy.pop('release_url')
+                legacy.pop('repository')
+                if remote == 'foreign':
+                    legacy['repository'] = 'another/repo'
+                    legacy['release_url'] = publication['browser_download_url'].replace('/owner/repo/', '/another/repo/')
+                atomic_json(catalog_path, catalog)
+                with patch.object(discovery, 'open_advertised', return_value=Response(body)), \
+                     patch.object(archive, 'verified_asset', return_value=publication) as verify, \
+                     patch.object(archive, 'ensure_release'), \
+                     patch.object(archive, 'publish_verified', return_value={
+                         'browser_download_url': 'https://github.com/owner/repo/releases/download/'+tag+'/'+stored['release_asset']}) as publish:
+                    result = run_archive(root, 'owner/repo', [new], root/'worker')
+                self.assertEqual(result['preserved'], 1)
+                if remote == 'legacy':
+                    verify.assert_called_once_with('owner/repo', tag, name, len(body), stored['sha256'])
+                    publish.assert_not_called()
+                    row, = archive.catalog_at(catalog_path)['packages']
+                    self.assertEqual(row['release_url'], publication['browser_download_url'])
+                else:
+                    verify.assert_not_called()
+                    publish.assert_called_once()
+
     def test_lost_upload_response_recovers_without_original_bytes_or_source(self):
         row = candidate()
         body = section(6, 0, b'kernel')

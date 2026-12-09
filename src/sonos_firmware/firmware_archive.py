@@ -488,8 +488,14 @@ def archive_candidates(root, repository, candidates, work, *, catalog_path=None,
     known_urls = {url for row in catalog.get('packages', []) if row.get('artifact_status') == 'preserved'
                   for url in [row.get('source_url'), *row.get('source_urls', [])] if url}
     content_key = lambda row: (row.get('sha256'), row.get('package_model'), row.get('filename'))
-    known_content = {content_key(row): row for row in catalog.get('packages', [])
-                     if row.get('artifact_status') == 'preserved' and receipt_matches_repository(row, repository)}
+    # Legacy rows name an asset but have no URL or repository receipt. Treat that
+    # name as a lookup hint, not proof: reuse still requires a live size/hash match.
+    known_content = {
+        content_key(row): row for row in catalog.get('packages', [])
+        if row.get('artifact_status') == 'preserved' and row.get('release_tag') and row.get('release_asset')
+        and (receipt_matches_repository(row, repository) if row.get('release_url')
+             else row.get('repository') in (None, repository))
+    }
     current_sources = {source_id(row) for row in candidates}
     available = {source_id(row): row for row in candidates}
     for url, row in observations.items():
