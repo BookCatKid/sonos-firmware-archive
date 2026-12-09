@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-08T16:47:16.603456+00:00",
+  "updated": "2026-12-09T02:52:37.877037+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 50,
   "gap_total": 45,
@@ -7046,14 +7046,14 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk": {
-        "checked_at": "2026-12-08T05:04:18.493324+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-15T05:04:18.493324+00:00",
+        "checked_at": "2026-12-09T02:38:55.705248+00:00",
+        "consecutive_failures": 5,
+        "next_attempt_at": "2026-12-16T02:38:55.705248+00:00",
         "candidate": {
           "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk",
           "family": "s2",
           "platform": "fireos-android-apk",
-          "version": "70.1-12345",
+          "version": "unknown",
           "sources": [
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
@@ -7064,7 +7064,7 @@
           "etag": null
         },
         "revision": {
-          "version": "70.1-12345",
+          "version": "unknown",
           "http_status": 404
         },
         "status": "not-found",
@@ -7073,14 +7073,14 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk": {
-        "checked_at": "2026-12-08T05:04:18.790023+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-15T05:04:18.790023+00:00",
+        "checked_at": "2026-12-09T02:38:56.074575+00:00",
+        "consecutive_failures": 5,
+        "next_attempt_at": "2026-12-16T02:38:56.074575+00:00",
         "candidate": {
           "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk",
           "family": "s2",
           "platform": "fireos-android-apk",
-          "version": "70.1-12345",
+          "version": "unknown",
           "sources": [
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
@@ -7091,7 +7091,7 @@
           "etag": null
         },
         "revision": {
-          "version": "70.1-12345",
+          "version": "unknown",
           "http_status": 404
         },
         "status": "not-found",
@@ -7139,6 +7139,7 @@
           "sources": [
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
+          "advertised_by": "https://update-beta.sonos.com/software/2rZ4DF8eqv/android.html",
           "current": false,
           "http_status": 200,
           "content_length": 86361394,
@@ -7167,6 +7168,7 @@
           "sources": [
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
+          "advertised_by": "https://update-beta.sonos.com/software/2rZ4DF8eqv/android.html",
           "current": false,
           "http_status": 200,
           "content_length": 88204582,
@@ -7195,6 +7197,7 @@
           "sources": [
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
+          "advertised_by": "https://update-beta.sonos.com/software/d278c50f-723f-494c-aab7-b3760c35ac96/passportAndroidBeta.html",
           "current": false,
           "http_status": 200,
           "content_length": 272448205,
@@ -7223,6 +7226,7 @@
           "sources": [
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
+          "advertised_by": "https://update-beta.sonos.com/software/76c26d7b-8406-4bcc-ba6a-fda233a64235/passportAndroidBeta.html",
           "current": false,
           "http_status": 200,
           "content_length": 339757559,
@@ -7251,6 +7255,7 @@
           "sources": [
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
+          "advertised_by": "https://update-beta.sonos.com/software/8c19852f-4ac8-45ca-91bd-a50c4c9e9aca/passportAndroidBeta.html",
           "current": false,
           "http_status": 200,
           "content_length": 339022164,
@@ -8083,9 +8088,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk": {
-        "checked_at": "2026-12-08T16:44:48.466909+00:00",
+        "checked_at": "2026-12-09T02:38:55.302090+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-08T22:44:48.466909+00:00",
+        "next_attempt_at": "2026-12-09T08:38:55.302090+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk",
           "family": "s2",
@@ -8125,6 +8130,7 @@
           "sources": [
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
+          "advertised_by": "https://update-beta.sonos.com/software/dmCadce79S/android.html",
           "current": false,
           "http_status": 200,
           "content_length": 86353202,
@@ -8154,6 +8160,7 @@
           "sources": [
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
+          "advertised_by": "https://update-beta.sonos.com/software/dmCadce79S/android.html",
           "current": false,
           "http_status": 200,
           "content_length": 88188198,
@@ -8419,5 +8426,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 5,
-  "discovery_error_total": 115
+  "discovery_error_total": 67
 }
