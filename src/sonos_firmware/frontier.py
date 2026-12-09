@@ -436,7 +436,8 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
     pivot_stream = _remaining_installer_roots(pivot_state, known_pivots)
     scoped_urls = _distribution_scope(state, evidence)
     saved_documents = [row for row in state.get('documents', []) if row['url'] in scoped_urls]
-    authorities = {url: witness for url, witness in state.get('advertised_sources', {}).items() if url in scoped_urls}
+    saved_authorities = state.get('advertised_sources', {})
+    authorities = {url: witness for url, witness in saved_authorities.items() if url in scoped_urls}
     for row in [*state.get('manifests', []), *saved_documents,
                 *state.get('candidates', []), *known_artifacts]:
         if row.get('advertised_by'):
@@ -776,6 +777,11 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
     probes = {url: row for url, row in {**prior_probes, **checks}.items() if url in retained}
     inference_pending = len(namespaces)
     authorities.update(graph.get('advertised_sources', {}))
+    # A retained artifact is not a crawl root, but its manifest remains evidence.
+    for url in retained:
+        witness = saved_authorities.get(url)
+        if url not in authorities and official(url) and official(witness):
+            authorities[url] = witness
     deferred = list(dict.fromkeys(graph['pending_manifest_urls'] + [f['url'] for f in graph['failures']
                         if f.get('attempted') and advertised_url(f['url'], authorities.get(f['url']))]))
     result = {'schema_version': 1, 'roots': roots, 'manifests': list(manifests.values()),

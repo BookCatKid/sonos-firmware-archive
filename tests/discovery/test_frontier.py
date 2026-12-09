@@ -116,6 +116,25 @@ class FrontierTests(unittest.TestCase):
         # Generated paths are still queued or tried by the live crawl.
         self.assertTrue(set(guessed).issubset(set(requests) | set(result['pending_manifest_urls'])))
 
+    def test_retained_installer_preserves_manifest_provenance_without_requeueing(self):
+        manifest = BASE + 'update.upm'
+        installer = BASE + 'client.dmg'
+        stale = BASE + 'removed.dmg'
+        state = {
+            'candidates': [{'url': installer, 'package_model': 4, 'version': '1.2-345',
+                            'filename': 'client.dmg', 'source': 'image'}],
+            'advertised_sources': {installer: manifest, stale: manifest},
+        }
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(frontier, 'winding_down', return_value=True), \
+             patch.object(frontier, 'protocol_roots', return_value=[]), \
+             patch.object(frontier, 'discover_profiles', return_value={'status': 'ok'}):
+            result = frontier.discover(state, Path(temporary),
+                                       metadata_fetch=lambda: (b'', {}))
+        self.assertIn(installer, [row['url'] for row in result['candidates']])
+        self.assertEqual(result['advertised_sources'], {installer: manifest})
+        self.assertNotIn(installer, result['pending_manifest_urls'])
+
     def test_cold_start_protocol_hosts_get_independent_index_queries_after_a_broad_timeout(self):
         from urllib.parse import parse_qs, urlsplit
         from sonos_firmware import archive_index, commoncrawl
