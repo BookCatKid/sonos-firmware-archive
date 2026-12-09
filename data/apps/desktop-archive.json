@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-09T02:49:54.029136+00:00",
+  "updated": "2026-12-09T17:22:41.381636+00:00",
   "discovery": "data/apps/desktop-history-index.json",
   "artifact_total": 264,
   "artifacts": [
@@ -24640,9 +24640,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/40G2W5Dpkq/Sonos_57.23-83121.dmg": {
-        "checked_at": "2026-12-09T02:39:49.222081+00:00",
+        "checked_at": "2026-12-09T16:46:27.276621+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-09T08:39:49.222081+00:00",
+        "next_attempt_at": "2026-12-09T22:46:27.276621+00:00",
         "candidate": {
           "family": "s1",
           "platform": "macos",
@@ -25224,9 +25224,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/40G2W5Dpkq/Sonos_57.23-83121.exe": {
-        "checked_at": "2026-12-09T02:39:50.250602+00:00",
+        "checked_at": "2026-12-09T16:46:28.663310+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-09T08:39:50.250602+00:00",
+        "next_attempt_at": "2026-12-09T22:46:28.663310+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -26156,9 +26156,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/vHbjDs9q4X/Sonos_90.0-82050.dmg": {
-        "checked_at": "2026-12-09T02:39:46.606931+00:00",
+        "checked_at": "2026-12-09T16:46:21.858493+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-09T08:39:46.606931+00:00",
+        "next_attempt_at": "2026-12-09T22:46:21.858493+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -27324,9 +27324,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/rT0797IawE/Sonos_90.0-77070.exe": {
-        "checked_at": "2026-12-09T02:39:45.378776+00:00",
+        "checked_at": "2026-12-09T16:46:20.175530+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-09T08:39:45.378776+00:00",
+        "next_attempt_at": "2026-12-09T22:46:20.175530+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -27574,6 +27574,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController40.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "homebrew-history:3fdfc96072ef7b21b24beb519098ae3a7792c077:Casks/sonos.rb",
@@ -27615,6 +27616,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController41.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "homebrew-history:563e7f18c957fcefc4f9174cc709693e267f2b38:Casks/sonos.rb",
             "derived-cross-platform"
@@ -27693,6 +27695,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController42.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "homebrew-history:764464cef18de056a2bb0022272e8d67fd15e0d0:Casks/sonos.rb",
@@ -27895,6 +27898,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController40.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -27928,6 +27932,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController41.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -27961,6 +27966,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController42.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -27994,6 +28000,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController43.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -28027,6 +28034,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController50.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -28060,6 +28068,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController51.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -28412,6 +28421,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/57.22-68080-v11.15.6-NUPz7mPXln-SP-8/57.22-68080-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -29059,6 +29069,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/57.22-65130-v11.15.3-2TxNp6BQia-SP-5/57.22-65130-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -29405,9 +29416,9 @@
         "release_asset": "Sonos_57.23-74170--3f055bfb1944.exe"
       },
       "package-metadata:854ea5eea32343eaaf1fafdba6324b4658a002a1a5a9d529f40c38cf638e9b57": {
-        "checked_at": "2026-12-09T02:39:50.543861+00:00",
+        "checked_at": "2026-12-09T16:46:29.393454+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-09T08:39:50.543861+00:00",
+        "next_attempt_at": "2026-12-09T22:46:29.393454+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -30555,9 +30566,9 @@
         "release_asset": "Sonos_90.0-81181--f4c49635cb06.dmg"
       },
       "package-metadata:0551a46a3a19ec52e79d166cf19ae4d9d990b442241e727e73972251a320afa7": {
-        "checked_at": "2026-12-09T02:39:47.604899+00:00",
+        "checked_at": "2026-12-09T16:46:24.839737+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-09T08:39:47.604899+00:00",
+        "next_attempt_at": "2026-12-09T22:46:24.839737+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -31604,9 +31615,9 @@
         "release_asset": "Sonos_90.0-68190--a5876796498a.exe"
       },
       "package-metadata:d2dded2d7775ea94bf763921eb11d92535f2a9816b948bac7d87ec22242586dc": {
-        "checked_at": "2026-12-09T02:39:48.137125+00:00",
+        "checked_at": "2026-12-09T16:46:25.763030+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-09T08:39:48.137125+00:00",
+        "next_attempt_at": "2026-12-09T22:46:25.763030+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -31663,7 +31674,7 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/28.1-86141-v5.3.2-twphva-LR-1/28.1-86141-1-4.dmg"
           ],
-          "advertised_by": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
+          "advertised_by": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 14570415,
@@ -31697,7 +31708,7 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-LR-1/34.16-37101-1-4.dmg"
           ],
-          "advertised_by": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
+          "advertised_by": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
           "current": false,
           "http_status": 404,
           "content_length": null,
@@ -31728,7 +31739,7 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/38.9-46251-v8.1.1-mvckho-LR-1/38.9-46251-1-4.dmg"
           ],
-          "advertised_by": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
+          "advertised_by": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
           "current": false,
           "http_status": 404,
           "content_length": null,
@@ -31760,7 +31771,7 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg"
           ],
-          "advertised_by": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
+          "advertised_by": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 33984908,
@@ -32340,6 +32351,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/90.0-67300-v17.2.1-Lp7WoQPkxr-RC-1/90.0-67300-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -32573,7 +32585,7 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-LR-1/34.16-37101-1-3.exe"
           ],
-          "advertised_by": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
+          "advertised_by": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
           "current": false,
           "http_status": 404,
           "content_length": null,
@@ -33317,6 +33329,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/90.0-79210-v17.2.3-HBVQeC4A1l-RC-1/90.0-79210-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -33378,6 +33391,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/90.0-82050-v17.2.5-vHbjDs9q4X-RC-1/90.0-82050-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -42626,6 +42640,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController101.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -42659,6 +42674,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController103.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43019,6 +43035,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController43.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43052,6 +43069,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController50.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43085,6 +43103,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController511.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43151,6 +43170,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController53.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43250,6 +43270,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController62.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43283,6 +43304,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController63.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43316,6 +43338,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController72.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43349,6 +43372,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController73.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43382,6 +43406,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController74.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43544,6 +43569,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController90.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -43608,6 +43634,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController91.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -43701,6 +43728,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController101.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43734,6 +43762,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController103.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43799,6 +43828,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController361.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43832,6 +43862,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController361b.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -43896,6 +43927,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController37.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43958,6 +43990,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController38.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -43991,6 +44024,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController511.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44024,6 +44058,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController52.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44057,6 +44092,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController53.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44090,6 +44126,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController54.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44123,6 +44160,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController60.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44156,6 +44194,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController62.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44189,6 +44228,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController63.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44222,6 +44262,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController72.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44255,6 +44296,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController73.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44288,6 +44330,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController74.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44321,6 +44364,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController811.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44354,6 +44398,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController84.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -44677,6 +44722,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/57.19-46310-v11.12-rozcvdwa-GA-1/57.19-46310-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -44709,6 +44755,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.19-46310-v11.12-rozcvdwa-GA-1/57.19-46310-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -44741,6 +44788,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.22-59130-v11.15-72ynP0v9lu-GA-2/57.22-59130-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -44773,6 +44821,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.22-65130-v11.15.3-2TxNp6BQia-SP-5/57.22-65130-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -44805,6 +44854,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.22-67080-v11.15.4-yNhAXS5QQR-SP-6/57.22-67080-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -44837,6 +44887,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.22-68080-v11.15.6-NUPz7mPXln-SP-8/57.22-68080-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -44997,6 +45048,7 @@
           "url": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/57.3-79060-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -45059,6 +45111,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -45091,6 +45144,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -45155,6 +45209,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController112.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -45285,6 +45340,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/57.19-46310-v11.12-rozcvdwa-GA-1/57.19-46310-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -45317,6 +45373,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.19-46310-v11.12-rozcvdwa-GA-1/57.19-46310-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -45349,6 +45406,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.22-59130-v11.15-72ynP0v9lu-GA-2/57.22-59130-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -45381,6 +45439,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.22-65130-v11.15.3-2TxNp6BQia-SP-5/57.22-65130-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -45413,6 +45472,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.22-67080-v11.15.4-yNhAXS5QQR-SP-6/57.22-67080-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -45634,6 +45694,7 @@
           "url": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/57.3-79060-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -45696,6 +45757,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -45728,6 +45790,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.5-87010-v11.2.6-aocdfj-GA-1/57.5-87010-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -45983,6 +46046,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Gold/28.1-86141-v5.3.2-MDCR-O1/28.1-86141-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46015,6 +46079,7 @@
           "url": "https://update-stage.sonos.com/firmware/Prod/28.1-86141-v5.3.2-twphva-LR-1/28.1-86141-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46048,6 +46113,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/28.1-86141-v5.3.2-twphva-LR-1/28.1-86141-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46081,6 +46147,7 @@
           "url": "https://update.sonos.com/firmware/Gold/28.1-86141-v5.3.2-MDCR-O1/28.1-86141-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46147,6 +46214,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Gold/34.16-37101-v7.1-nzhemz-GA1/34.16-37101-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46239,6 +46307,7 @@
           "url": "https://update.sonos.com/firmware/Gold/34.16-37101-v7.1-nzhemz-GA1/34.16-37101-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46301,6 +46370,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/36.4-41270-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46333,6 +46403,7 @@
           "url": "https://update.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/36.4-41270-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46513,6 +46584,7 @@
           "url": "https://update-stage.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46546,6 +46618,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46613,6 +46686,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/55.1-74250-v11.0-ytwbbr-GA-1/55.1-74250-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46645,6 +46719,7 @@
           "url": "https://update.sonos.com/firmware/Prod/55.1-74250-v11.0-ytwbbr-GA-1/55.1-74250-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -46854,6 +46929,7 @@
           "url": "https://update.sonos.com/firmware/Prod/64.3-19080-v13.2-udvsve-GA-1/64.3-19080-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47099,6 +47175,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/73.0-42060-v15.5-eqsrsbpq-GA-1/73.0-42060-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47131,6 +47208,7 @@
           "url": "https://update.sonos.com/firmware/Prod/73.0-42060-v15.5-eqsrsbpq-GA-1/73.0-42060-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47195,6 +47273,7 @@
           "url": "https://update.sonos.com/firmware/Prod/80.1-55014-v16.3-xqkmivn9QB-GA-1/80.1-55014-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47227,6 +47306,7 @@
           "url": "https://update.sonos.com/firmware/Dev/80.1-56190-v16.3.3-2rZ4DF8eqv-RC-2/80.1-56190-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47259,6 +47339,7 @@
           "url": "https://update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47291,6 +47372,7 @@
           "url": "https://update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47323,6 +47405,7 @@
           "url": "https://update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47355,6 +47438,7 @@
           "url": "https://update.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47474,6 +47558,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-67171-v17.2-ZethjbGivZ-GA-1/90.0-67171-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47538,6 +47623,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-67300-v17.2.1-Lp7WoQPkxr-RC-1/90.0-67300-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47628,6 +47714,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/90.0-75190-v17.2.3-lDpGfsxQdy-RC-5/90.0-75190-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47720,6 +47807,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-75190-v17.2.3-lDpGfsxQdy-RC-5/90.0-75190-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47752,6 +47840,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-77070-v17.2.3-rT0797IawE-RC-6/90.0-77070-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47784,6 +47873,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-79210-v17.2.3-HBVQeC4A1l-RC-1/90.0-79210-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47816,6 +47906,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-81181-v17.2.4-7GphjB3HVD-RC-1/90.0-81181-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -47848,6 +47939,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-82050-v17.2.5-vHbjDs9q4X-RC-1/90.0-82050-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -48056,6 +48148,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Gold/34.16-37101-v7.1-nzhemz-GA1/34.16-37101-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -48148,6 +48241,7 @@
           "url": "https://update.sonos.com/firmware/Gold/34.16-37101-v7.1-nzhemz-GA1/34.16-37101-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -48274,6 +48368,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/36.4-41272-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -48306,6 +48401,7 @@
           "url": "https://update.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/36.4-41272-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -48512,6 +48608,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/55.1-74250-v11.0-ytwbbr-GA-1/55.1-74250-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -48544,6 +48641,7 @@
           "url": "https://update.sonos.com/firmware/Prod/55.1-74250-v11.0-ytwbbr-GA-1/55.1-74250-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -48724,6 +48822,7 @@
           "url": "https://update.sonos.com/firmware/Prod/64.3-19080-v13.2-qelzft-LR-1/64.3-19080-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -48785,6 +48884,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/64.3-21150-v13.2.3-hkzgqn-LR-1/64.3-21150-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -48825,7 +48925,7 @@
           "advertised_urls": [
             "https://update.sonos.com/firmware/Prod/64.3-21150-v13.2.3-hkzgqn-LR-1/64.3-21150-1-3.exe"
           ],
-          "advertised_by": "https://update.sonos.com/firmware/Prod/Sonos-23-vNNWqcR4xJ-SP-1/update.upm",
+          "advertised_by": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 48124216,
@@ -49007,6 +49107,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/73.0-42060-v15.5-eqsrsbpq-GA-1/73.0-42060-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49039,6 +49140,7 @@
           "url": "https://update.sonos.com/firmware/Prod/73.0-42060-v15.5-eqsrsbpq-GA-1/73.0-42060-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49103,6 +49205,7 @@
           "url": "https://update.sonos.com/firmware/Prod/80.1-55014-v16.3-xqkmivn9QB-GA-1/80.1-55014-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49135,6 +49238,7 @@
           "url": "https://update.sonos.com/firmware/Dev/80.1-56190-v16.3.3-2rZ4DF8eqv-RC-2/80.1-56190-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49167,6 +49271,7 @@
           "url": "https://update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49199,6 +49304,7 @@
           "url": "https://update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49231,6 +49337,7 @@
           "url": "https://update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49263,6 +49370,7 @@
           "url": "https://update.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49382,6 +49490,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-67171-v17.2-ZethjbGivZ-GA-1/90.0-67171-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49414,6 +49523,7 @@
           "url": "https://update-test.sonos.com/firmware/Prod/90.0-67300-v17.2.1-Lp7WoQPkxr-RC-1/90.0-67300-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49447,6 +49557,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-67300-v17.2.1-Lp7WoQPkxr-RC-1/90.0-67300-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49480,6 +49591,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-68190-v17.2.2-y0RcLefNNu-RC-1/90.0-68190-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49541,6 +49653,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/90.0-75190-v17.2.3-lDpGfsxQdy-RC-5/90.0-75190-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49633,6 +49746,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-75190-v17.2.3-lDpGfsxQdy-RC-5/90.0-75190-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49665,6 +49779,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-77070-v17.2.3-rT0797IawE-RC-6/90.0-77070-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49698,6 +49813,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-79210-v17.2.3-HBVQeC4A1l-RC-1/90.0-79210-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49759,6 +49875,7 @@
           "url": "https://update.sonos.com/firmware/Prod/90.0-82050-v17.2.5-vHbjDs9q4X-RC-1/90.0-82050-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49849,6 +49966,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController101.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -49881,6 +49999,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController103.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50032,6 +50151,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController40.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50064,6 +50184,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController41.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50096,6 +50217,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController42.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50128,6 +50250,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController43.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50160,6 +50283,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController50.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50192,6 +50316,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController51.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50224,6 +50349,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController51.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -50257,6 +50383,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController511.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50321,6 +50448,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController53.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50417,6 +50545,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController62.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50449,6 +50578,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController63.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50481,6 +50611,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController72.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50513,6 +50644,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController73.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50545,6 +50677,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController74.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50670,6 +50803,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController101.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50702,6 +50836,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController103.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50734,6 +50869,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController361.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50766,6 +50902,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController37.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50827,6 +50964,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController38.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50859,6 +50997,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController40.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50891,6 +51030,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController41.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50923,6 +51063,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController42.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50955,6 +51096,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController43.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -50987,6 +51129,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController50.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51019,6 +51162,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController51.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51051,6 +51195,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController511.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51083,6 +51228,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController52.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51115,6 +51261,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController53.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51147,6 +51294,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController54.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51179,6 +51327,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController60.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51211,6 +51360,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController62.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51243,6 +51393,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController63.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51275,6 +51426,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController72.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51307,6 +51459,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController73.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51339,6 +51492,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController74.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51371,6 +51525,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController811.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51403,6 +51558,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController84.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51435,6 +51591,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController112.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51499,6 +51656,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/63.2-90210-v13.1.4-jaffit-GA-1/63.2-90210-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51531,6 +51689,7 @@
           "url": "https://update.sonos.com/firmware/Prod/63.2-90210-v13.1.4-jaffit-GA-1/63.2-90210-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51563,6 +51722,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/70.1-34112-v14.18-imaqiycw-GA-1/70.1-34112-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51595,6 +51755,7 @@
           "url": "https://update.sonos.com/firmware/Prod/70.1-34112-v14.18-imaqiycw-GA-1/70.1-34112-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51688,6 +51849,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/63.2-90210-v13.1.4-jaffit-GA-1/63.2-90210-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51720,6 +51882,7 @@
           "url": "https://update.sonos.com/firmware/Prod/63.2-90210-v13.1.4-jaffit-GA-1/63.2-90210-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51752,6 +51915,7 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/70.1-34112-v14.18-imaqiycw-GA-1/70.1-34112-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -51784,6 +51948,7 @@
           "url": "https://update.sonos.com/firmware/Prod/70.1-34112-v14.18-imaqiycw-GA-1/70.1-34112-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -53205,9 +53370,9 @@
         "status": "covered-by-live"
       },
       "commoncrawl:6a22b36bf91ea832120634586969fb60eb78e5dc80df22b897d3cc36a27d9eab": {
-        "checked_at": "2026-12-08T05:03:31.668443+00:00",
-        "consecutive_failures": 9,
-        "next_attempt_at": "2026-12-09T05:03:31.668443+00:00",
+        "checked_at": "2026-12-09T16:46:22.629080+00:00",
+        "consecutive_failures": 10,
+        "next_attempt_at": "2026-12-10T16:46:22.629080+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController32.dmg",
           "family": "legacy",
@@ -53425,7 +53590,7 @@
           "archive_capture": {
             "timestamp": "20141228201105",
             "digest": "NYGEH7HLMIFQX6WW4REBVRPCWAR6AZUJ",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2014-52-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2014-52-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController52.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2014-52/segments/1419447559592.38/warc/CC-MAIN-20141224185919-00062-ip-10-231-17-201.ec2.internal.warc.gz",
@@ -53797,6 +53962,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController64.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -53830,6 +53996,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController71.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -53863,6 +54030,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController64.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -53896,6 +54064,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController71.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -54036,9 +54205,9 @@
         "status": "covered-by-live"
       },
       "commoncrawl:4620ab6fc8f17810e843ed308831d15238a0527d32ee159405f8c3d7ff15af29": {
-        "checked_at": "2026-12-08T05:03:32.446258+00:00",
-        "consecutive_failures": 9,
-        "next_attempt_at": "2026-12-09T05:03:32.446258+00:00",
+        "checked_at": "2026-12-09T16:46:23.028682+00:00",
+        "consecutive_failures": 10,
+        "next_attempt_at": "2026-12-10T16:46:23.028682+00:00",
         "candidate": {
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController37g.dmg",
           "family": "legacy",
@@ -54970,9 +55139,9 @@
         "status": "covered-by-live"
       },
       "commoncrawl:72848acde56fd502ec083dbc359c60cfdbf751b51b514d4f4a277b95274a1074": {
-        "checked_at": "2026-12-08T05:03:32.882418+00:00",
-        "consecutive_failures": 9,
-        "next_attempt_at": "2026-12-09T05:03:32.882418+00:00",
+        "checked_at": "2026-12-09T16:46:23.425071+00:00",
+        "consecutive_failures": 10,
+        "next_attempt_at": "2026-12-10T16:46:23.425071+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController32.dmg",
           "family": "legacy",
@@ -55523,9 +55692,9 @@
         "status": "covered-by-live"
       },
       "commoncrawl:f4d8569fd605bde935e0e3846d6d599fcf253a3da0aac6dcc2e8f1cbaebffa66": {
-        "checked_at": "2026-12-08T05:03:33.266408+00:00",
-        "consecutive_failures": 9,
-        "next_attempt_at": "2026-12-09T05:03:33.266408+00:00",
+        "checked_at": "2026-12-09T16:46:23.829189+00:00",
+        "consecutive_failures": 10,
+        "next_attempt_at": "2026-12-10T16:46:23.829189+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController362.dmg",
           "family": "legacy",
@@ -56028,6 +56197,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56091,6 +56261,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController55.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56124,6 +56295,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController64.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -56156,6 +56328,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -56188,6 +56361,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController71.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -56220,6 +56394,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController81.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56253,6 +56428,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController82.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56286,6 +56462,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56319,6 +56496,7 @@
           "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController84.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56352,6 +56530,7 @@
           "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController90.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56414,6 +56593,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController100.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56476,6 +56656,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController55.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56509,6 +56690,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController64.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -56541,6 +56723,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController70.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56574,6 +56757,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController71.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -56606,6 +56790,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController81.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56639,6 +56824,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController82.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56672,6 +56858,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController831.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -56704,6 +56891,7 @@
           "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController84.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56737,6 +56925,7 @@
           "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController90.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -56769,6 +56958,7 @@
           "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController901.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -56952,7 +57142,7 @@
           "archive_capture": {
             "timestamp": "20200702135132",
             "digest": "FA6BGUPDWJ6R533MLPFQQVQUGJSKNAM5",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index?url=update-software.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1201.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2020-29/segments/1593655878753.12/warc/CC-MAIN-20200702111512-20200702141512-00326.warc.gz",
@@ -56976,6 +57166,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -57008,6 +57199,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController55.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -57040,6 +57232,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -57072,6 +57265,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController81.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -57104,6 +57298,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController82.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -57136,6 +57331,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -57168,6 +57364,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController100.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -57200,6 +57397,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController55.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -57232,6 +57430,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController70.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -57264,6 +57463,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController81.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -57296,6 +57496,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController82.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -57328,6 +57529,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController831.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -58004,7 +58206,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 49046390,
@@ -58071,7 +58272,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 37948432,
@@ -58138,7 +58338,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63895193,
@@ -58205,7 +58404,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 62691109,
@@ -58272,7 +58470,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 62771427,
@@ -58339,7 +58536,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63044254,
@@ -58406,7 +58602,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63004986,
@@ -58473,7 +58668,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63007644,
@@ -58540,7 +58734,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63012390,
@@ -58607,7 +58800,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63011014,
@@ -58674,7 +58866,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63014291,
@@ -58741,7 +58932,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57199264,
@@ -58808,7 +58998,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57200984,
@@ -58875,7 +59064,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57247032,
@@ -58942,7 +59130,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57533224,
@@ -59009,7 +59196,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57485256,
@@ -59076,7 +59262,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57494280,
@@ -59143,7 +59328,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57515136,
@@ -59210,7 +59394,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57513552,
@@ -59277,7 +59460,6 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57513168,
@@ -59362,7 +59544,7 @@
         "length": "524589"
       },
       "reason": "Common Crawl original Content-Length does not match its payload",
-      "checked_at": "2026-12-08T05:03:31.668443+00:00"
+      "checked_at": "2026-12-09T16:46:22.629080+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController32.dmg",
@@ -59384,7 +59566,7 @@
         "length": "2083602"
       },
       "reason": "Common Crawl original Content-Length does not match its payload",
-      "checked_at": "2026-12-08T05:03:32.882418+00:00"
+      "checked_at": "2026-12-09T16:46:23.425071+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController362.dmg",
@@ -59406,7 +59588,7 @@
         "length": "524537"
       },
       "reason": "Common Crawl original Content-Length does not match its payload",
-      "checked_at": "2026-12-08T05:03:33.266408+00:00"
+      "checked_at": "2026-12-09T16:46:23.829189+00:00"
     },
     {
       "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController37g.dmg",
@@ -59420,7 +59602,7 @@
       "archive_capture": {
         "timestamp": "20120521133153",
         "digest": "RG3BJ6PHVUQT4CH4ZEVLKUX5JBDZW5GK",
-        "index_url": "https://index.commoncrawl.org/CC-MAIN-2012-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+        "index_url": "https://index.commoncrawl.org/CC-MAIN-2012-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
         "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController37g.dmg",
         "provider": "commoncrawl",
         "filename": "parse-output/segment/1346876860798/1346941167369_2460.arc.gz",
@@ -59428,7 +59610,7 @@
         "length": "2089946"
       },
       "reason": "Common Crawl original Content-Length does not match its payload",
-      "checked_at": "2026-12-08T05:03:32.446258+00:00"
+      "checked_at": "2026-12-09T16:46:23.028682+00:00"
     },
     {
       "family": "s2",
@@ -59855,5 +60037,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 123,
-  "discovery_error_total": 291
+  "discovery_error_total": 282
 }
