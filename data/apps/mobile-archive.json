@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-09T16:55:05.230428+00:00",
+  "updated": "2026-12-10T07:02:57.473840+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 50,
   "gap_total": 45,
@@ -7199,6 +7199,7 @@
           "platform": "fireos-android-apk",
           "version": "80.28.33",
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
           "advertised_by": "https://update-beta.sonos.com/software/d278c50f-723f-494c-aab7-b3760c35ac96/passportAndroidBeta.html",
@@ -7258,6 +7259,7 @@
           "platform": "fireos-android-apk",
           "version": "88.01.9",
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
           "advertised_by": "https://update-beta.sonos.com/software/8c19852f-4ac8-45ca-91bd-a50c4c9e9aca/passportAndroidBeta.html",
@@ -8094,9 +8096,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk": {
-        "checked_at": "2026-12-09T16:48:48.612506+00:00",
+        "checked_at": "2026-12-10T06:54:17.677015+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-09T22:48:48.612506+00:00",
+        "next_attempt_at": "2026-12-10T12:54:17.677015+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk",
           "family": "s2",
@@ -8135,6 +8137,7 @@
           "platform": "fireos-android-apk",
           "version": "83.1-61210_32bit",
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
           "advertised_by": "https://update-beta.sonos.com/software/dmCadce79S/android.html",
@@ -8165,6 +8168,7 @@
           "platform": "fireos-android-apk",
           "version": "83.1-61210_64bit",
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
           "advertised_by": "https://update-beta.sonos.com/software/dmCadce79S/android.html",
@@ -8433,5 +8437,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 5,
-  "discovery_error_total": 64
+  "discovery_error_total": 55
 }
