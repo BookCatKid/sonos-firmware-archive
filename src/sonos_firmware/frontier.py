@@ -538,7 +538,7 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
     blocked = set(paused_hosts)
     def probe_due(row):
         previous = prior_probes.get(row['url'], {})
-        return row.get('source') != 'derived-player-campaign' or previous.get('available') or due(previous)
+        return previous.get('available') or due(previous)
 
     rows = deque(sorted((url for url, row in candidates.items() if probe_due(row)),
         key=lambda url: (url in prior_probes, prior_probes.get(url, {}).get('attempt_sequence', 0))))
@@ -558,7 +558,8 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
         result = {**row, **(probe_fn or probe)(Candidate(**fields))}
         sequence += 1
         result['attempt_sequence'] = sequence
-        if row.get('source') == 'derived-player-campaign' and not result.get('available'):
+        if not result.get('available') and (result.get('http_status') in {404, 410}
+                or row.get('source') == 'derived-player-campaign'):
             result.update(checkpoint(prior_probes.get(row['url']),
                                      negative=result.get('http_status') in {404, 410}))
         checks[row['url']] = result

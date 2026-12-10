@@ -208,6 +208,37 @@ class FrontierTests(unittest.TestCase):
         self.assertTrue(any('/bad/' in url for url in seen))
         self.assertTrue(any('/good/' in url for url in seen))
 
+    def test_negative_artifact_probes_are_retried_after_cooldown(self):
+        from datetime import timedelta
+        from sonos_firmware import retry
+        from tests.apps.test_app_archive import NOW
+        url = HOST + "/firmware/known/1.2-345-1-17.upd"
+        row = {"url": url, "filename": "1.2-345-1-17.upd",
+               "version": "1.2-345", "package_model": 17, "source": "image"}
+        calls = []
+        def probe(candidate):
+            calls.append(candidate.url)
+            available = len(calls) > 2
+            return {"available": available, "http_status": 200 if available else 404}
+        with tempfile.TemporaryDirectory() as temporary, patch.object(frontier, "protocol_roots", return_value=[]),              patch.object(frontier.time, "sleep"):
+            state = {}
+            for days in (0, 1, 7):
+                with patch.object(retry, "_now", return_value=NOW+timedelta(days=days)):
+                    state = scan_frontier(state, Path(temporary), known_artifacts=[row],
+                        metadata_fetch=lambda: (b"", {}), probe_fn=probe)
+                if days == 0:
+                    original = state["probes"][url]
+                    self.assertFalse(original["available"])
+                    self.assertEqual(original["http_status"], 404)
+                    self.assertEqual(original["next_attempt_at"], (NOW+timedelta(days=7)).isoformat())
+                elif days == 1:
+                    self.assertEqual(state["probes"][url], original)
+                    self.assertNotIn(url, state["checked_urls"])
+                else:
+                    self.assertIn(url, state["checked_urls"])
+                    self.assertTrue(state["probes"][url]["available"])
+                    self.assertEqual(calls.count(url), 2)
+
     def test_indexed_packages_enter_discovery_without_any_available_manifest(self):
         known = HOST+'/firmware/history/1.2-345-1-17.upd'
         unknown = HOST+'/firmware/history/opaque.upd'
