@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-11T00:26:28.412160+00:00",
+  "updated": "2026-12-11T15:19:23.039673+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 50,
   "gap_total": 45,
@@ -1047,6 +1047,7 @@
         "https://update-software.sonos.com/software/android/acr/SonosAndroidController1201.apk"
       ],
       "sources": [
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "public-archive-index"
       ],
@@ -1065,6 +1066,7 @@
           "platform": "fireos-android-apk",
           "version": "1201",
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "public-archive-index"
           ],
@@ -6368,9 +6370,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "wayback:a943167035d5e2c89537897b71d8fbaab8341dcbf86d9187a8fa700989191598": {
-        "checked_at": "2026-12-04T06:03:10.275171+00:00",
+        "checked_at": "2026-12-11T15:17:24.592831+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-11T06:03:10.275171+00:00",
+        "next_attempt_at": "2026-12-18T15:17:24.592831+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController133.apk",
           "family": "legacy",
@@ -7778,9 +7780,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/android/acr/SonosAndroidController1201.apk": {
-        "checked_at": "2026-12-04T06:03:10.239617+00:00",
+        "checked_at": "2026-12-11T15:17:24.223590+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-11T06:03:10.239617+00:00",
+        "next_attempt_at": "2026-12-18T15:17:24.223590+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1201.apk",
           "family": "legacy",
@@ -7804,6 +7806,7 @@
         },
         "status": "preserved",
         "sha256": "3e38a493f73435b4dae21b600bff48c5c88f7ba27cb2146e227dae2797bbabd7",
+        "fetched_from": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1201.apk",
         "release_asset": "SonosAndroidController1201--3e38a493f73435b4dae21b600bff48c5c88f7ba27cb2146e227dae2797bbabd7.apk",
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
@@ -8160,9 +8163,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk": {
-        "checked_at": "2026-12-11T00:21:02.164772+00:00",
+        "checked_at": "2026-12-11T15:17:31.371499+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-11T06:21:02.164772+00:00",
+        "next_attempt_at": "2026-12-11T21:17:31.371499+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk",
           "family": "s2",
