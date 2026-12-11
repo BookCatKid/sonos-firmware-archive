@@ -505,7 +505,7 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
                for url in dict.fromkeys(priority + pending + roots + known_urls)
                if advertised_url(url, authorities.get(url))]
     paused_hosts = {urlsplit(UPDATE_METADATA_URL).hostname} if any(
-        error.get('http_status') in {403, 429} for error in bootstrap_errors) else set()
+        error.get('http_status') in {403, 429, 503} for error in bootstrap_errors) else set()
     observed = {'packages': [{'source_url': row['url'], 'version': row['version']} for row in known_artifacts]}
     seen = set()
     candidates = {c['url']: c for c in state.get('candidates', [])
@@ -558,15 +558,14 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
         result = {**row, **(probe_fn or probe)(Candidate(**fields))}
         sequence += 1
         result['attempt_sequence'] = sequence
-        if not result.get('available') and (result.get('http_status') in {404, 410}
-                or row.get('source') == 'derived-player-campaign'):
+        if not result.get('available'):
             result.update(checkpoint(prior_probes.get(row['url']),
                                      negative=result.get('http_status') in {404, 410}))
         checks[row['url']] = result
         _advance_namespace(namespaces, row, result)
         if result.get('available'):
             row['discovered_available'] = True
-        if result.get('http_status') in {403, 429}:
+        if result.get('http_status') in {403, 429, 503}:
             blocked.add(host)
         if result.get('available') and on_available is not None:
             blocked.update(on_available(result, frozenset(blocked)))

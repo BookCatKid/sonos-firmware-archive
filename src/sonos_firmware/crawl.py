@@ -287,7 +287,7 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
             failures.append({'url': url, 'attempted': True, 'status': status,
                              'kind': 'not-found' if status == 404 else 'error', 'error': str(error),
                              'snapshot': str(snapshot) if snapshot else None, 'sha256': digest})
-            if status in {403, 429}:
+            if status in {403, 429, 503}:
                 blocked = True
                 blocked_hosts.add(urlsplit(url).hostname)
         finally:

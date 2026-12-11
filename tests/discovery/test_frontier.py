@@ -184,6 +184,47 @@ class FrontierTests(unittest.TestCase):
         self.assertEqual(calls, [prod])
         self.assertIn(dev, graph['pending_manifest_urls'])
 
+    def test_service_unavailable_pauses_manifest_and_artifact_requests(self):
+        first = HOST + '/firmware/first/update.upm'
+        second = HOST + '/firmware/second/update.upm'
+        healthy = 'https://update-firmware.sonos.com/firmware/healthy/update.upm'
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if url == first:
+                raise urllib.error.HTTPError(url, 503, 'service unavailable', {}, None)
+            return b'<update_manifest version="1.1"></update_manifest>'
+        with tempfile.TemporaryDirectory() as temporary:
+            result = crawl_manifests({}, [{'url': url} for url in (first, second, healthy)],
+                                     [], Path(temporary), fetch=fetch, delay=0)
+        self.assertEqual(calls, [first, healthy])
+        self.assertIn(second, result['pending_manifest_urls'])
+        self.assertEqual(result['failures'][0]['status'], 503)
+
+        from sonos_firmware import retry
+        from tests.apps.test_app_archive import NOW
+        from datetime import timedelta
+        urls = [HOST + '/firmware/first/1.2-345-1-17.upd',
+                HOST + '/firmware/second/1.2-345-1-17.upd',
+                healthy.replace('update.upm', '1.2-345-1-17.upd')]
+        rows = [dict(url=url, filename='1.2-345-1-17.upd', version='1.2-345',
+                     package_model=17, source='image') for url in urls]
+        calls.clear()
+        def probe(candidate):
+            calls.append(candidate.url)
+            return {'available': False, 'http_status': 503 if candidate.url == urls[0] else 404}
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(frontier, 'protocol_roots', return_value=[]), patch.object(frontier.time, 'sleep'), \
+             patch.object(retry, '_now', return_value=NOW):
+            state = scan_frontier({}, Path(temporary), known_artifacts=rows,
+                metadata_fetch=lambda: (b'', {}), probe_fn=probe)
+        self.assertIn(urls[0], calls)
+        self.assertNotIn(urls[1], calls)
+        self.assertIn(urls[2], calls)
+        self.assertEqual(state['probes'][urls[0]]['next_attempt_at'],
+                         (NOW+timedelta(hours=1)).isoformat())
+        self.assertIn('update.sonos.com', state['blocked_hosts'])
+
     def test_inference_continues_other_namespaces_after_one_fails(self):
         from datetime import timedelta
         from sonos_firmware import retry

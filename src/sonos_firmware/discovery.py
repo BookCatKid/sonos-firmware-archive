@@ -190,7 +190,7 @@ def probe_all(candidates: list[Candidate]) -> list[dict]:
             continue
         row = probe(candidate)
         results.append(row)
-        if row.get("http_status") in {403, 429}:
+        if row.get("http_status") in {403, 429, 503}:
             blocked_hosts.add(urlsplit(candidate.url).hostname)
             row["error"] = "source host is cooling down"
         else:
