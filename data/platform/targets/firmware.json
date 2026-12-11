@@ -4,38 +4,37 @@
   "provider": "firmware",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-10T06:54:17.039788+00:00",
+  "started_at": "2026-12-11T00:11:56.395847+00:00",
   "steps": [
     {
       "name": "archive-historical-firmware",
       "status": "ok",
       "exit_code": 0,
-      "output_tail": "{\n  \"attempted\": 0,\n  \"preserved\": 0,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 0,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
+      "output_tail": "{\n  \"attempted\": 1,\n  \"preserved\": 1,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 15,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
       "source_status": "ok"
     },
     {
       "name": "extract-firmware",
-      "status": "partial",
+      "status": "ok",
       "exit_code": 0,
-      "output_tail": " 7 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-86.10-81100\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-86.10-81100\nreconciled 11 raw assets across 1 releases\nregistered 10 raw components from 1 receipts\nverified 10 raw assets in firmware-86.12-83150\nreconciled 10 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-86.12-83150\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-86.12-83150\nreconciled 11 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-97.2-81220\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-97.2-81220\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-97.2-81220\nreconciled 11 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 14 raw components from 1 receipts\nverified 14 raw assets in firmware-97.2-81220\nreconciled 14 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-97.2-81220\nreconciled 7 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-86.4-73277\nreconciled 11 raw assets across 1 releases\nregistered 10 raw components from 1 receipts\nverified 10 raw assets in firmware-86.4-73207\nreconciled 10 raw assets across 1 releases\n",
-      "source_status": "partial"
+      "output_tail": "{\n  \"encrypted_upd_packages\": 1085,\n  \"unidentified_encrypted_packages\": 0,\n  \"missing_upd_section_manifests\": 0,\n  \"plaintext_upd_packages\": 31,\n  \"unique_recipients\": 34\n}\nprepared recipients=10; unavailable recipients=24\nno preserved packages are pending decryption\n",
+      "source_status": null
     },
     {
       "name": "discover_firmware",
-      "status": "skipped"
+      "status": "partial",
+      "exit_code": 0,
+      "output_tail": "manifests=167 candidates=5631 checked=1757 pending=159129\n",
+      "source_status": "partial"
     }
   ],
   "errors": [],
   "pending": [
     {
-      "step": "extract-firmware",
-      "reason": "source reports incomplete work"
-    },
-    {
       "step": "discover_firmware",
-      "reason": "four-hour soft wind-down requested"
+      "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-10T11:04:33.062935+00:00",
-  "next_due": "2026-12-10T12:04:33.062935+00:00"
+  "finished_at": "2026-12-11T04:12:56.908595+00:00",
+  "next_due": "2026-12-11T05:12:56.908595+00:00"
 }
