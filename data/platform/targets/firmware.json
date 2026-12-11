@@ -4,37 +4,41 @@
   "provider": "firmware",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-11T00:11:56.395847+00:00",
+  "started_at": "2026-12-11T15:17:10.651497+00:00",
   "steps": [
     {
       "name": "archive-historical-firmware",
       "status": "ok",
       "exit_code": 0,
-      "output_tail": "{\n  \"attempted\": 1,\n  \"preserved\": 1,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 15,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
+      "output_tail": "{\n  \"attempted\": 0,\n  \"preserved\": 0,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 7,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
       "source_status": "ok"
     },
     {
       "name": "extract-firmware",
-      "status": "ok",
+      "status": "partial",
       "exit_code": 0,
-      "output_tail": "{\n  \"encrypted_upd_packages\": 1085,\n  \"unidentified_encrypted_packages\": 0,\n  \"missing_upd_section_manifests\": 0,\n  \"plaintext_upd_packages\": 31,\n  \"unique_recipients\": 34\n}\nprepared recipients=10; unavailable recipients=24\nno preserved packages are pending decryption\n",
-      "source_status": null
+      "output_tail": "hing recipient key is available\"\n    },\n    {\n      \"package_id\": \"97.1-80312-1-40\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"97.1-80312-1-41\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"97.1-80312-1-42\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"97.1-80312-1-46\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"97.1-80312-1-49\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"97.1-80312-1-51\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"97.1-80312-1-52\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-21\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-23\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-24\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-25\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-29\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-30\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-32\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-33\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-34\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-36\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-37\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-38\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-40\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-41\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-42\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-46\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-49\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-51\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-82170-1-52\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"98.0-83230-1-49\",\n      \"reason\": \"no matching recipient key is available\"\n    },\n    {\n      \"package_id\": \"86.12-83150-1-13\",\n      \"section_index\": 6,\n      \"section_type\": 3,\n      \"recipient_id\": \"87da92d5173e329c366300810f9d94f525bf2d65\",\n      \"reason\": \"no matching model key\"\n    },\n    {\n      \"package_id\": \"86.12-83150-1-13\",\n      \"section_index\": 7,\n      \"section_type\": 6,\n      \"recipient_id\": \"87da92d5173e329c366300810f9d94f525bf2d65\",\n      \"reason\": \"no matching model key\"\n    },\n    {\n      \"package_id\": \"86.12-83150-1-13\",\n      \"section_index\": 8,\n      \"section_type\": 4,\n      \"recipient_id\": \"87da92d5173e329c366300810f9d94f525bf2d65\",\n      \"reason\": \"no matching model key\"\n    },\n    {\n      \"package_id\": \"86.12-83150-1-13\",\n      \"section_index\": 9,\n      \"section_type\": 15,\n      \"recipient_id\": \"87da92d5173e329c366300810f9d94f525bf2d65\",\n      \"reason\": \"no matching model key\"\n    }\n  ],\n  \"errors\": [],\n  \"status\": \"partial\"\n}\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-86.12-83150\nreconciled 7 raw assets across 1 releases\n",
+      "source_status": "partial"
     },
     {
       "name": "discover_firmware",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "manifests=167 candidates=5631 checked=1757 pending=159129\n",
+      "output_tail": "manifests=167 candidates=5631 checked=4932 pending=153604\n",
       "source_status": "partial"
     }
   ],
   "errors": [],
   "pending": [
     {
+      "step": "extract-firmware",
+      "reason": "source reports incomplete work"
+    },
+    {
       "step": "discover_firmware",
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-11T04:12:56.908595+00:00",
-  "next_due": "2026-12-11T05:12:56.908595+00:00"
+  "finished_at": "2026-12-11T19:18:01.005109+00:00",
+  "next_due": "2026-12-11T20:18:01.005109+00:00"
 }
