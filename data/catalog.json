@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "source_manifests": [
     {
       "version": "80.1-56190",
@@ -3089,7 +3089,7 @@
       "sha256": "e7ffac98d4e2757bab25c3643d99469f1b0314676fbf8bceaa6eea4dfd7f0dff",
       "bytes": 6362,
       "source_url": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
-      "advertised_by": "https://update.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=57&cmin=22&cbld=68080&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=41&cmin=0&cbld=48092&subm=100&rev=1&reg=2",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -3122,7 +3122,7 @@
       "sha256": "014e44af9216545561c2be346cf988b5c885d1b460e48f3ee0094882c19d73b5",
       "bytes": 5829,
       "source_url": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/update.upm",
-      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=1314&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=1&subm=100&rev=1&reg=1557",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -3155,7 +3155,7 @@
       "sha256": "9cb9145e9e276706d2ba0cde06548b2dfbf8e433d9eb551982b66dd06fc58888",
       "bytes": 5654,
       "source_url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
-      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=1314&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=1&subm=100&rev=1&reg=1557",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -3188,7 +3188,7 @@
       "sha256": "2524e17d818e3764a7e2c7c4bf7c7202a6e87e962b3167626713ba8aab69efce",
       "bytes": 14366,
       "source_url": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
-      "advertised_by": "https://update-test.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=1314&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update-test.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=1&subm=100&rev=1&reg=1557",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -6270,7 +6270,7 @@
       "sha256": "5697de63074999fdc8c0b70208f1b6fa75d117e2fd7cdef705860731eafe818a",
       "bytes": 14217,
       "source_url": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
-      "advertised_by": "https://update.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=194&cmin=53&cbld=68&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=98&cmin=1&cbld=83231&subm=100&rev=1&reg=2",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -87658,6 +87658,48 @@
         },
         {
           "url": "https://update.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/86.12-83150-1-14.upd"
+        }
+      ],
+      "embedded_version": "86.12-83150",
+      "extraction_policy": "all-sections"
+    },
+    {
+      "id": "86.12-83150-1-17",
+      "version": "86.12-83150",
+      "advertised_versions": [
+        "86.12-83150"
+      ],
+      "package_model": 17,
+      "product": "Connect",
+      "model_number": null,
+      "filename": "86.12-83150-1-17.upd",
+      "advertised_filenames": [
+        "86.12-83150-1-17.upd"
+      ],
+      "artifact_type": "upd",
+      "bytes": 20897305,
+      "sha256": "8894d2434841c3e16b7e03f573ef883038b4e7604b6546206d443d65f6059853",
+      "artifact_status": "preserved",
+      "raw_status": "pending",
+      "source_url": "https://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/86.12-83150-1-17.upd",
+      "source_urls": [
+        "https://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/86.12-83150-1-17.upd",
+        "https://update.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/86.12-83150-1-17.upd"
+      ],
+      "release_tag": "firmware-86.12-83150",
+      "release_asset": "86.12-83150-1-17--8894d2434841c3e16b7e03f573ef883038b4e7604b6546206d443d65f6059853.upd",
+      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.12-83150/86.12-83150-1-17--8894d2434841c3e16b7e03f573ef883038b4e7604b6546206d443d65f6059853.upd",
+      "repository": "BookCatKid/sonos-firmware-archive",
+      "advertised_sources": {
+        "https://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/86.12-83150-1-17.upd": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
+        "https://update.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/86.12-83150-1-17.upd": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm"
+      },
+      "retrievals": [
+        {
+          "url": "https://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/86.12-83150-1-17.upd"
+        },
+        {
+          "url": "https://update.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/86.12-83150-1-17.upd"
         }
       ],
       "embedded_version": "86.12-83150",
