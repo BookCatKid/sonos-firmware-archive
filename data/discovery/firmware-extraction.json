@@ -6147,18 +6147,32 @@
         }
       },
       "86.12-83150-1-14": {
-        "checked_at": "2026-12-12T10:13:26.330651+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-12T11:13:26.330651+00:00",
-        "status": "failed",
+        "checked_at": "2026-12-13T03:46:53.279384+00:00",
+        "consecutive_failures": 0,
+        "next_attempt_at": "2026-12-13T04:46:53.279384+00:00",
+        "status": "extracted",
         "revision": {
           "sha256": "ad203cc9dba312011fad56466ac30a1307f77ce20b2e7cf867c37e76d55e08a3",
           "recipient": null,
           "key_available": false,
           "ready_recipients": [],
           "policy": "all-sections"
-        },
-        "error": "GitHub Release download unavailable: firmware-86.12-83150/86.12-83150-1-14--ad203cc9dba312011fad56466ac30a1307f77ce20b2e7cf867c37e76d55e08a3.upd"
+        }
+      },
+      "86.12-83150-1-17": {
+        "checked_at": "2026-12-13T03:46:54.832592+00:00",
+        "consecutive_failures": 0,
+        "next_attempt_at": "2026-12-13T04:46:54.832592+00:00",
+        "status": "extracted",
+        "revision": {
+          "sha256": "8894d2434841c3e16b7e03f573ef883038b4e7604b6546206d443d65f6059853",
+          "recipient": "f2acc70d8db3ee388c534d99d4bff64d9dab8154",
+          "key_available": true,
+          "ready_recipients": [
+            "f2acc70d8db3ee388c534d99d4bff64d9dab8154"
+          ],
+          "policy": "all-sections"
+        }
       }
     }
   }
