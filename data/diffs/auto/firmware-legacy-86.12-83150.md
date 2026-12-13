@@ -15,6 +15,8 @@ At [archive checkpoint a6e1e0f](https://github.com/BookCatKid/sonos-firmware-arc
 
 All six package digests changed. Models 8 and 17 stayed the same size. Models 9 and 14 grew by 4,096 bytes each, and models 12 and 13 shrank by 176 and 16 bytes respectively. The section-type sequence stayed the same for all six pairs. A changed inventory label for the same type and index is not evidence of a rename.
 
+[Archive run #57](https://github.com/BookCatKid/sonos-firmware-archive/actions/runs/49049725732) published additional inventories for models 14 and 17. They are indexed in the [archive checkpoint](https://github.com/BookCatKid/sonos-firmware-archive/blob/da95604beb315a8789b4a327dacbfd8d56ed18b3/data/discovery/firmware-inventories.json). These are derived records for the same packages, not new firmware packages. The added evidence shows that model 17's `anacapad` executable changed without growing and pins down where model 14's package growth shifts later sections.
+
 ## Container comparison
 
 Section numbers and layout come from the existing archive records. Match by position only after verifying the complete type sequence of each pair. Sizes are reported for ordinary public metadata and application sections, plus the container lengths that account for the package-size differences on models 13 and 14. Digital-signature data, protected payloads and unrecognized sections are not compared for content. This comparison is based on container metadata and does not infer runtime changes.
@@ -106,6 +108,7 @@ Section numbers and layout come from the existing archive records. Match by posi
 
 - Previous package SHA-256: `322a1fdabf4e080c340e5bd6fa85290618fc8f29c9d4a03925caeaf8059a12a7` ([inventory](https://github.com/BookCatKid/sonos-firmware-archive/blob/da674dfdde0b3d204c7425fcc49223af0031b345/data/upd/86.11-82170-1-14.json)).
 - New package SHA-256: `ad203cc9dba312011fad56466ac30a1307f77ce20b2e7cf867c37e76d55e08a3` ([inventory](https://github.com/BookCatKid/sonos-firmware-archive/blob/da674dfdde0b3d204c7425fcc49223af0031b345/data/upd/86.12-83150-1-14.json)). Both complete public Sonos downloads matched their catalog receipts and GitHub Release assets.
+- Additional evidence: [previous release inventory](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.11-82170/inventory-322a1fdabf4e080c340e5bd6fa85290618fc8f29c9d4a03925caeaf8059a12a7-6b7ea6fb6c43e7b196136023ce690fcc39e5d3c2908f44126fe8753e07756f23.json) and [new release inventory](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.12-83150/inventory-ad203cc9dba312011fad56466ac30a1307f77ce20b2e7cf867c37e76d55e08a3-ce0ade22d947edcf6d2ceb5c938bc2676f5c1dcb35e4c6596d285b23c1649efb.json). Both inventory files match their release digests and reference the package hashes above. The new inventory is partial.
 
 | Index | Section type | Reported label old → new | Stored bytes old → new | Public section comparison |
 | ---: | ---: | --- | ---: | --- |
@@ -118,16 +121,26 @@ Section numbers and layout come from the existing archive records. Match by posi
 | 6 | 3 | preinstall | Not reported | Not compared; type retained |
 | 7 | 6 | kernel | Not reported | Not compared; type retained |
 | 8 | 4 | rootfs | 17,158,506 → 17,162,602 | Container length only; 4,096 more stored bytes |
-| 9 | 15 | protected payload | Not reported | Not compared; type retained |
-| 10 | 16 | metadata | Not reported | Not compared; type retained |
+| 9 | 15 | protected payload | 659,994 → 659,994 | Layout only; content not compared |
+| 10 | 16 | metadata | 36,090 → 36,090 | Layout only; content not compared |
 | 11 | 17 | application | 380 → 380 | Changed; payload 364 → 364 bytes |
 
-2 of 12 section contents compared by archived digest: 1 changed, 1 unchanged. No section types were added or removed. The root filesystem section's stored length accounts for the full 4,096-byte package growth, so the following three sections start 4,096 bytes later. No file-level comparison or behavior change is established by this metadata.
+2 of 12 section contents compared by archived digest: 1 changed, 1 unchanged. No section types were added or removed. The root filesystem section's stored length accounts for the full 4,096-byte package growth. These are the affected offsets:
+
+| Index | Old offset | New offset | Delta |
+| ---: | ---: | ---: | ---: |
+| 8 | 3,647,539 | 3,647,539 | 0 |
+| 9 | 20,806,045 | 20,810,141 | +4,096 |
+| 10 | 21,466,039 | 21,470,135 | +4,096 |
+| 11 | 21,502,129 | 21,506,225 | +4,096 |
+
+No file-level or behavior change is established by this metadata.
 
 ### Model 17
 
 - Previous package SHA-256: `2808a492a67580101cc3521f051cd4de29652c3c1c4f2781a2463edd4265f5a8` ([inventory](https://github.com/BookCatKid/sonos-firmware-archive/blob/a6e1e0f36086c6acfeae1a4c92a30a7742e3eb58/data/upd/86.11-82170-1-17.json)).
 - New package SHA-256: `8894d2434841c3e16b7e03f573ef883038b4e7604b6546206d443d65f6059853` ([inventory](https://github.com/BookCatKid/sonos-firmware-archive/blob/a6e1e0f36086c6acfeae1a4c92a30a7742e3eb58/data/upd/86.12-83150-1-17.json)). Both complete public Sonos downloads matched their catalog receipts and GitHub Release assets.
+- Additional evidence: [previous release inventory](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.11-82170/inventory-2808a492a67580101cc3521f051cd4de29652c3c1c4f2781a2463edd4265f5a8-e5eae7d83ed2d763d1d5bf435bd3203e2ec3cd560a18c361d504073d463eab71.json) and [new release inventory](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.12-83150/inventory-8894d2434841c3e16b7e03f573ef883038b4e7604b6546206d443d65f6059853-ae8030fa5835fb5836ea5b2cd465186f6b74c32bf11ddbb8e6dfe4845ebdfb4a.json). Both inventory files match their release digests and reference the package hashes above.
 
 | Index | Section type | Reported label old → new | Stored bytes old → new | Public section comparison |
 | ---: | ---: | --- | ---: | --- |
@@ -137,10 +150,19 @@ Section numbers and layout come from the existing archive records. Match by posi
 | 3 | 2 | unknown | Not reported | Not compared; type retained |
 | 4 | 2 | unknown | Not reported | Not compared; type retained |
 | 5 | 22 | signature | Not reported | Not compared; type retained |
-| 6 | 23 | unknown → application-archive | 14,182,416 → 14,182,416 | Label changed; same type, offset, and length. Not a confirmed rename |
+| 6 | 23 | unknown → application-archive | 14,182,416 → 14,182,416 | Changed; payload 14,182,400 → 14,182,400 bytes. Not a confirmed rename |
 | 7 | 3 | preinstall | Not reported | Not compared; type retained |
 | 8 | 6 | kernel | Not reported | Not compared; type retained |
 | 9 | 4 | rootfs | Not reported | Not compared; type retained |
 | 10 | 17 | application | 380 → 380 | Changed; payload 364 → 364 bytes |
 
-2 of 11 section contents compared by archived digest: 1 changed, 1 unchanged. All 11 section types, offsets, and lengths match. The type 23 label changed in the inventory; its content was not compared. No safe file-level comparison is available, and the metadata does not establish a behavior change.
+3 of 11 section contents compared by archived digest: 2 changed, 1 unchanged. All 11 section types, offsets, and lengths match.
+
+The application archive's two member records match in path, type, size, mode and ownership. The only file listed changed by digest; no paths were added or removed:
+
+| Member | Type | Bytes old → new | Mode old → new | UID:GID old → new | SHA-256 prefixes old → new |
+| --- | --- | ---: | --- | --- | --- |
+| `bin/` | Directory | 0 → 0 | 0755 → 0755 | 0:0 → 0:0 | Not applicable |
+| `bin/anacapad` | File | 14,176,160 → 14,176,160 | 0755 → 0755 | 0:0 → 0:0 | `e01f92731df9` → `a23450bcfc7e` |
+
+This is a file-level comparison within the application archive only. Protected sections were not compared, and the file digest does not establish a behavior change.
