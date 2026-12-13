@@ -561,15 +561,19 @@ def archive_apps(apps, destination, receipt, repository, *, capture_id=None, upl
                                       'complete any Sonos sign-in verification.'}]
                     save()
                     continue
+                print(f"{app}: sign-in verified")
                 cleared_attention = bool(state.get('user_actions')) or (
                     observations.get(app, {}).get('status') == 'needs-attention')
                 state.pop('user_actions', None)
                 observations.setdefault(app, {}).pop('auth_retry', None)
             else:
                 if app == 'controller' and actionable_ci:
-                    state['user_actions'] = [{
+                    actions = [{
                         'service': 'Sonos web controller', 'reason': 'credentials-not-configured',
                         'action': 'Set GitHub Actions secrets SONOS_WEB_EMAIL and SONOS_WEB_PASSWORD.'}]
+                    if state.get('user_actions') != actions:
+                        state['user_actions'] = actions
+                        save()
                 document, metadata = capture(app, destination, capture_id,
                                              pending_urls=pending_urls)
             document['repository'] = repository

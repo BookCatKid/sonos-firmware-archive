@@ -1,5 +1,9 @@
 """First-time web capture and interrupted publication use the real publisher."""
+from contextlib import redirect_stdout
 import hashlib
+import io
+import json
+import os
 import tempfile
 import unittest
 import subprocess
@@ -7,7 +11,7 @@ import urllib.error
 from pathlib import Path
 from unittest.mock import patch
 
-from sonos_firmware import releases, release_series, web_archive as web
+from sonos_firmware import releases, release_series, web_archive as web, web_auth
 from tests.apps.test_app_archive import FakeGitHub
 
 
@@ -86,9 +90,9 @@ class WebArchiveTests(unittest.TestCase):
             for row in result['deployments'][0]['resources']))
 
 
-    def run_archive(self, apps=('pro',), **kwargs):
+    def run_archive(self, apps=('pro',), *, capture_id='fixture', **kwargs):
         return web.archive_apps(apps, self.root/'worker', self.receipt, 'fresh/archive',
-                                capture_id='fixture', upload=True, **kwargs)
+                                capture_id=capture_id, upload=True, **kwargs)
 
     def test_empty_archive_creates_its_own_release_and_verifies_every_capture(self):
         self.assertEqual(self.github.releases, {})
@@ -119,6 +123,48 @@ class WebArchiveTests(unittest.TestCase):
         self.assertEqual(self.uploads, previous_uploads)
         self.assertEqual(self.receipt.read_bytes(), first_receipt)
         self.assertEqual(repeated['deployments'][0]['capture_id'], prior['capture_id'])
+
+    def test_missing_login_is_saved_even_when_public_captures_are_unchanged(self):
+        with patch.dict(os.environ, GITHUB_ACTIONS='false',
+                        SONOS_WEB_EMAIL='', SONOS_WEB_PASSWORD=''):
+            baseline = self.run_archive(('controller', 'pro'))
+        self.assertNotIn('user_actions', baseline)
+        previous_uploads = self.uploads[:]
+        with patch.dict(os.environ, GITHUB_ACTIONS='true', GITHUB_REPOSITORY='fresh/archive',
+                        SONOS_WEB_EMAIL='', SONOS_WEB_PASSWORD=''):
+            self.run_archive(('controller', 'pro'), capture_id='missing')
+            first = self.receipt.read_bytes()
+            persisted = json.loads(first)
+            self.assertEqual(persisted['user_actions'][0]['reason'], 'credentials-not-configured')
+            self.assertEqual(persisted['status'], 'partial')
+            self.assertEqual(persisted['deployments'], baseline['deployments'])
+            self.run_archive(('controller', 'pro'), capture_id='still-missing')
+        self.assertEqual(self.receipt.read_bytes(), first)
+        self.assertEqual(self.uploads, previous_uploads)
+
+    def test_unchanged_authenticated_capture_reports_fresh_sign_in(self):
+        def captured(app, destination, capture_id, pending_urls, _email, _password):
+            return web.capture(app, destination, capture_id, pending_urls=pending_urls, authenticated=True)
+
+        with patch.dict(os.environ, SONOS_WEB_EMAIL='fixture', SONOS_WEB_PASSWORD='fixture'):
+            with patch.object(web_auth, 'capture_authenticated', side_effect=captured):
+                first = self.run_archive(('controller',))
+                previous_uploads = self.uploads[:]
+                prior_receipt = self.receipt.read_bytes()
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    self.run_archive(('controller',), capture_id='unchanged')
+                self.assertIn('controller: sign-in verified', output.getvalue().splitlines())
+                self.assertEqual(self.receipt.read_bytes(), prior_receipt)
+                self.assertEqual(self.uploads, previous_uploads)
+            output = io.StringIO()
+            with patch.object(web_auth, 'capture_authenticated',
+                              side_effect=web_auth.LoginRequired('interactive-verification-required')):
+                with redirect_stdout(output):
+                    blocked = self.run_archive(('controller',))
+        self.assertNotIn('controller: sign-in verified', output.getvalue().splitlines())
+        self.assertEqual(blocked['user_actions'][0]['reason'], 'interactive-verification-required')
+        self.assertEqual(blocked['deployments'], first['deployments'])
 
     def test_reusing_identical_bytes_at_another_url_only_uploads_once(self):
         self.run_archive()
