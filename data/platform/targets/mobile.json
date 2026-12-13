@@ -4,20 +4,20 @@
   "provider": "mobile",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-12T08:14:10.933438+00:00",
+  "started_at": "2026-12-13T01:12:06.921929+00:00",
   "steps": [
     {
       "name": "discover_mobile_installers",
       "status": "ok",
       "exit_code": 0,
-      "output_tail": "candidates=55 live=50\n",
+      "output_tail": "candidates=56 live=51\n",
       "source_status": "ok"
     },
     {
       "name": "archive_mobile_installers",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "hash-verified artifacts=50 signature-checked=50 attempted=31 new=0\n",
+      "output_tail": "hash-verified artifacts=51 signature-checked=51 attempted=2 new=1\n",
       "source_status": "partial"
     },
     {
@@ -39,6 +39,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-12T08:28:47.274020+00:00",
-  "next_due": "2026-12-12T09:28:47.274020+00:00"
+  "finished_at": "2026-12-13T01:22:08.077343+00:00",
+  "next_due": "2026-12-13T02:22:08.077343+00:00"
 }
