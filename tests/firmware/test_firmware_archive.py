@@ -273,6 +273,7 @@ class PublicationTests(unittest.TestCase):
 
     def test_pending_publication_waits_for_its_own_source(self):
         from sonos_firmware import releases
+        from scripts.firmware.discover_firmware import live_acquisition
         from tests.apps.test_app_archive import FakeGitHub
         github = FakeGitHub()
         old, fresh = candidate('old'), candidate('fresh')
@@ -289,14 +290,14 @@ class PublicationTests(unittest.TestCase):
             previous = state['sources']['owner/repo'][old['url']]
             previous['next_attempt_at'] = ''
             atomic_json(archive.acquisition_path(root), state)
-            run_archive(root, 'owner/repo', [], root/'worker')
+            acquire = live_acquisition(root, 'owner/repo', root/'worker', root/'data/catalog.json')
             self.assertEqual(archive.acquisition_state(root)['sources']['owner/repo'][old['url']], previous)
-            run_archive(root, 'owner/repo', [fresh], root/'worker', reconcile_pending=False)
+            acquire(fresh, frozenset())
             self.assertEqual(archive.acquisition_state(root)['sources']['owner/repo'][old['url']], previous)
-            result = run_archive(root, 'owner/repo', [old], root/'worker', reconcile_pending=False)
-            self.assertEqual(result['preserved'], 1, result)
+            acquire(old, frozenset())
+            rows = archive.acquisition_state(root)['sources']['owner/repo']
+            self.assertEqual({row['status'] for row in rows.values()}, {'preserved'})
             self.assertEqual(github.uploads[-1][3], body)
-            self.assertEqual(result['pending'], 0)
             self.assertEqual(validate_catalog(root), [])
 
     def test_same_name_different_bytes_or_models_do_not_overwrite_catalog(self):

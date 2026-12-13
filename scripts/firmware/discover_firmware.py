@@ -31,6 +31,10 @@ from sonos_firmware.historical_firmware import replay_preserved_manifests
 def live_acquisition(root, repository, work, catalog_path):
     """Hand a fresh availability observation to the normal acquisition path."""
     ledger = acquisition_state(root)
+    if (any(row.get('pending_publication') for row in ledger.get('sources', {}).get(repository, {}).values())
+            or any(row.get('repository') == repository for row in ledger.get('unpublished_captures', []))):
+        archive_candidates(root, repository, [], work, catalog_path=catalog_path)
+        ledger = acquisition_state(root)
 
     def acquire(candidate, paused_hosts):
         nonlocal ledger

@@ -478,7 +478,7 @@ class PreservationTests(unittest.TestCase):
             self.assertEqual(acquire(candidate, paused), {'update.sonos.com'})
             self.assertEqual(acquire(candidate, paused), {'update.sonos.com'})
             archive.assert_called_once_with(root, repo, [candidate], work,
-                                            catalog_path=catalog, paused_hosts=paused)
+                                            catalog_path=catalog, paused_hosts=paused, reconcile_pending=False)
 
     def test_capture_failure_does_not_block_other_manifests_or_package_versions(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts/firmware'))
