@@ -37,7 +37,7 @@ def live_acquisition(root, repository, work, catalog_path):
         observations = ledger.get('sources', {}).get(repository, {})
         if capture_due(candidate, observations.get(candidate.get('acquisition_id') or candidate['url'])):
             archive_candidates(root, repository, [candidate], work,
-                               catalog_path=catalog_path, paused_hosts=paused_hosts)
+                               catalog_path=catalog_path, paused_hosts=paused_hosts, reconcile_pending=False)
             ledger = acquisition_state(root)
         backoff = RequestBackoff(ledger, repository)
         return {scope for scope in backoff.records if scope != 'publication' and backoff.paused(scope)}

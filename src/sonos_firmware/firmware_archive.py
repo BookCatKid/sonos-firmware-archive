@@ -477,7 +477,7 @@ def register_capture(root, capture, *, catalog_path=None):
 
 
 def archive_candidates(root, repository, candidates, work, *, catalog_path=None, state_path=None,
-                       paused_hosts=()):
+                       paused_hosts=(), reconcile_pending=True):
     """Acquire eligible sources, retaining progress and exact interrupted captures."""
     state_path = state_path or acquisition_path(root)
     state = acquisition_state(root, state_path)
@@ -499,7 +499,7 @@ def archive_candidates(root, repository, candidates, work, *, catalog_path=None,
     current_sources = {source_id(row) for row in candidates}
     available = {source_id(row): row for row in candidates}
     for url, row in observations.items():
-        if row.get('pending_publication') and url not in available:
+        if reconcile_pending and row.get('pending_publication') and url not in available:
             available[url] = row['candidate']
     candidates = list(available.values())
     # Mutable protocol roots can change while versioned backlog is draining.
@@ -528,7 +528,7 @@ def archive_candidates(root, repository, candidates, work, *, catalog_path=None,
 
     # Older captures at a mutable source URL remain independently reconcilable.
     backlog = state.setdefault('unpublished_captures', [])
-    pending = [row for row in backlog if row.get('repository') == repository]
+    pending = [row for row in backlog if reconcile_pending and row.get('repository') == repository]
     def selectable(candidate):
         host = capture_host(candidate['archive_capture']) if candidate.get('archive_capture') is not None else urlsplit(candidate['url']).hostname
         previous = observations[source_id(candidate)]
@@ -608,7 +608,7 @@ def archive_candidates(root, repository, candidates, work, *, catalog_path=None,
                     if host in blocked or backoff.paused(host):
                         continue
                     if url not in current_sources:
-                        raise ValueError('pending asset not visible; waiting for source availability')
+                        continue
                     with tempfile.TemporaryDirectory(dir=work, prefix='firmware-') as directory:
                         phase = 'acquisition'
                         artifact = download(candidate, Path(directory))

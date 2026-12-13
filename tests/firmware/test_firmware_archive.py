@@ -271,6 +271,34 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(result['preserved'], 1)
             self.assertEqual(validate_catalog(root), [])
 
+    def test_pending_publication_waits_for_its_own_source(self):
+        from sonos_firmware import releases
+        from tests.apps.test_app_archive import FakeGitHub
+        github = FakeGitHub()
+        old, fresh = candidate('old'), candidate('fresh')
+        body = section(99, 0, b'original firmware bytes')
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(discovery, 'open_advertised', side_effect=lambda request, **kw:
+                 Response(body if request.full_url == old['url'] else section(99, 0, b'fresh firmware'))), \
+             patch.object(releases, 'remote_assets', side_effect=github.assets), \
+             patch.object(releases.subprocess, 'run', side_effect=github.command):
+            root = Path(temporary)
+            with patch.object(archive, 'publish_verified', side_effect=OSError('lost upload')):
+                run_archive(root, 'owner/repo', [old], root/'worker')
+            state = archive.acquisition_state(root)
+            previous = state['sources']['owner/repo'][old['url']]
+            previous['next_attempt_at'] = ''
+            atomic_json(archive.acquisition_path(root), state)
+            run_archive(root, 'owner/repo', [], root/'worker')
+            self.assertEqual(archive.acquisition_state(root)['sources']['owner/repo'][old['url']], previous)
+            run_archive(root, 'owner/repo', [fresh], root/'worker', reconcile_pending=False)
+            self.assertEqual(archive.acquisition_state(root)['sources']['owner/repo'][old['url']], previous)
+            result = run_archive(root, 'owner/repo', [old], root/'worker', reconcile_pending=False)
+            self.assertEqual(result['preserved'], 1, result)
+            self.assertEqual(github.uploads[-1][3], body)
+            self.assertEqual(result['pending'], 0)
+            self.assertEqual(validate_catalog(root), [])
+
     def test_same_name_different_bytes_or_models_do_not_overwrite_catalog(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
