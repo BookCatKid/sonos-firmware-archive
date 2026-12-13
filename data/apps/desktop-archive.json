@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-12T08:15:51.727484+00:00",
+  "updated": "2026-12-13T01:29:54.520501+00:00",
   "discovery": "data/apps/desktop-history-index.json",
   "artifact_total": 264,
   "artifacts": [
@@ -769,6 +769,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
@@ -788,6 +789,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -807,6 +809,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -1539,6 +1542,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
@@ -1558,6 +1562,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController55.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -1577,6 +1582,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController55.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -1872,7 +1878,7 @@
       "release_asset": "SonosDesktopController64--1158ec0dba41f739b9dcb24cef8f5230d78c99857abdb67586705d02199f205f.dmg",
       "acquired_at": "2026-11-27T19:27:57.958196+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-macos/SonosDesktopController64--1158ec0dba41f739b9dcb24cef8f5230d78c99857abdb67586705d02199f205f.dmg",
-      "fetched_from": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController64.dmg",
+      "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController64.dmg",
       "versions": [
         "classic-64"
       ],
@@ -1904,6 +1910,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController64.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -1930,6 +1937,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-legacy-macos",
@@ -1948,6 +1956,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -1966,6 +1975,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -2000,7 +2010,7 @@
       "release_asset": "SonosDesktopController71--29193badf9b96ff41811796ddf0da979dbac9516af02a7cc4ffbee2e62aafc7d.dmg",
       "acquired_at": "2026-11-27T19:28:00.536097+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-macos/SonosDesktopController71--29193badf9b96ff41811796ddf0da979dbac9516af02a7cc4ffbee2e62aafc7d.dmg",
-      "fetched_from": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController71.dmg",
+      "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController71.dmg",
       "versions": [
         "classic-71"
       ],
@@ -2032,6 +2042,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController71.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -2322,6 +2333,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
@@ -2341,6 +2353,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController81.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -2360,6 +2373,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController81.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -2451,6 +2465,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
@@ -2470,6 +2485,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController82.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -2489,6 +2505,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController82.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -2515,6 +2532,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
@@ -2534,6 +2552,7 @@
           "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -2553,6 +2572,7 @@
           "url": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -2588,7 +2608,7 @@
       "release_asset": "SonosDesktopController84--b45e12c6ad381abbebe0623936c2d12354e95a4302dc1d6b99c20e478ab57f11.dmg",
       "acquired_at": "2026-11-27T04:47:44.965439+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-macos/SonosDesktopController84--b45e12c6ad381abbebe0623936c2d12354e95a4302dc1d6b99c20e478ab57f11.dmg",
-      "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController84.dmg",
+      "fetched_from": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController84.dmg",
       "versions": [
         "classic-84"
       ],
@@ -2638,6 +2658,7 @@
           "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController84.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -2764,7 +2785,7 @@
       "release_asset": "SonosDesktopController90--da033560d4a52444293a51d0f2010916745c629de2a06eb5e95c9b12e33577c3.dmg",
       "acquired_at": "2026-11-27T04:47:57.072142+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-macos/SonosDesktopController90--da033560d4a52444293a51d0f2010916745c629de2a06eb5e95c9b12e33577c3.dmg",
-      "fetched_from": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController90.dmg",
+      "fetched_from": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController90.dmg",
       "versions": [
         "classic-90"
       ],
@@ -2813,6 +2834,7 @@
           "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController90.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -3435,6 +3457,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
@@ -3454,6 +3477,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController100.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -3473,6 +3497,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController100.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -4893,6 +4918,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
@@ -4912,6 +4938,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController55.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -4931,6 +4958,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController55.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -5245,7 +5273,7 @@
       "release_asset": "SonosDesktopController64--bb574ec87c5d8303396ea14df8aa91214b7b4a55d1573868a10864a8012c3595.exe",
       "acquired_at": "2026-11-27T19:28:02.523025+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-windows/SonosDesktopController64--bb574ec87c5d8303396ea14df8aa91214b7b4a55d1573868a10864a8012c3595.exe",
-      "fetched_from": "https://update.sonos.com/software/pc/dcr/SonosDesktopController64.exe",
+      "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController64.exe",
       "versions": [
         "classic-64"
       ],
@@ -5277,6 +5305,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController64.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -5303,6 +5332,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
@@ -5322,6 +5352,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController70.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -5341,6 +5372,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController70.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -5375,7 +5407,7 @@
       "release_asset": "SonosDesktopController71--56a131bd3cee5718c070a7971b78357563737b5c9cd09a6d51f10c9bdbde3d81.exe",
       "acquired_at": "2026-11-27T19:28:05.210907+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-windows/SonosDesktopController71--56a131bd3cee5718c070a7971b78357563737b5c9cd09a6d51f10c9bdbde3d81.exe",
-      "fetched_from": "https://update.sonos.com/software/pc/dcr/SonosDesktopController71.exe",
+      "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController71.exe",
       "versions": [
         "classic-71"
       ],
@@ -5407,6 +5439,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController71.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -5715,6 +5748,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
@@ -5734,6 +5768,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController81.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -5753,6 +5788,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController81.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -5867,6 +5903,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
@@ -5886,6 +5923,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController82.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -5905,6 +5943,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController82.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -5931,6 +5970,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-legacy-windows",
@@ -5949,6 +5989,7 @@
           "url": "https://update.sonos.com/software/pc/dcr/SonosDesktopController831.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -5967,6 +6008,7 @@
           "url": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController831.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -6005,7 +6047,7 @@
       "release_asset": "SonosDesktopController84--830fcf84a5791591ab9e5783370ef8a572f90eea76b843e5546b173ae5bb32dd.exe",
       "acquired_at": "2026-11-27T04:47:04.880550+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-windows/SonosDesktopController84--830fcf84a5791591ab9e5783370ef8a572f90eea76b843e5546b173ae5bb32dd.exe",
-      "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController84.exe",
+      "fetched_from": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController84.exe",
       "versions": [
         "classic-84"
       ],
@@ -6074,6 +6116,7 @@
           "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController84.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -6199,7 +6242,7 @@
       "release_asset": "SonosDesktopController90--bd03bba5432d71bb486af610de56492b94adf8d9f56cf0545eba94f1eaf5d8e9.exe",
       "acquired_at": "2026-11-27T04:48:49.271491+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-windows/SonosDesktopController90--bd03bba5432d71bb486af610de56492b94adf8d9f56cf0545eba94f1eaf5d8e9.exe",
-      "fetched_from": "https://update.sonos.com/software/pc/dcr/SonosDesktopController90.exe",
+      "fetched_from": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController90.exe",
       "versions": [
         "classic-90"
       ],
@@ -6249,6 +6292,7 @@
           "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController90.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -6274,6 +6318,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json",
         "saved-installer-index"
       ],
@@ -6293,6 +6338,7 @@
           "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController901.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "saved-installer-index",
             "derived-cross-platform"
@@ -25096,9 +25142,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/40G2W5Dpkq/Sonos_57.23-83121.dmg": {
-        "checked_at": "2026-12-12T08:15:21.095732+00:00",
+        "checked_at": "2026-12-13T01:14:01.533333+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T14:15:21.095732+00:00",
+        "next_attempt_at": "2026-12-13T07:14:01.533333+00:00",
         "candidate": {
           "family": "s1",
           "platform": "macos",
@@ -25696,9 +25742,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/40G2W5Dpkq/Sonos_57.23-83121.exe": {
-        "checked_at": "2026-12-12T08:15:22.147536+00:00",
+        "checked_at": "2026-12-13T01:14:02.880896+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T14:15:22.147536+00:00",
+        "next_attempt_at": "2026-12-13T07:14:02.880896+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -26654,9 +26700,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/vHbjDs9q4X/Sonos_90.0-82050.dmg": {
-        "checked_at": "2026-12-12T08:15:17.010532+00:00",
+        "checked_at": "2026-12-13T01:13:33.125165+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T14:15:17.010532+00:00",
+        "next_attempt_at": "2026-12-13T07:13:33.125165+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -27855,9 +27901,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/rT0797IawE/Sonos_90.0-77070.exe": {
-        "checked_at": "2026-12-12T08:15:15.747076+00:00",
+        "checked_at": "2026-12-13T01:13:31.482141+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T14:15:15.747076+00:00",
+        "next_attempt_at": "2026-12-13T07:13:31.482141+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -30001,9 +30047,9 @@
         "release_asset": "Sonos_57.23-74170--3f055bfb1944.exe"
       },
       "package-metadata:854ea5eea32343eaaf1fafdba6324b4658a002a1a5a9d529f40c38cf638e9b57": {
-        "checked_at": "2026-12-12T08:15:22.978672+00:00",
+        "checked_at": "2026-12-13T01:14:03.809626+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T14:15:22.978672+00:00",
+        "next_attempt_at": "2026-12-13T07:14:03.809626+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -31155,9 +31201,9 @@
         "release_asset": "Sonos_90.0-81181--f4c49635cb06.dmg"
       },
       "package-metadata:0551a46a3a19ec52e79d166cf19ae4d9d990b442241e727e73972251a320afa7": {
-        "checked_at": "2026-12-12T08:15:19.166199+00:00",
+        "checked_at": "2026-12-13T01:13:59.144067+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T14:15:19.166199+00:00",
+        "next_attempt_at": "2026-12-13T07:13:59.144067+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -32210,9 +32256,9 @@
         "release_asset": "Sonos_90.0-68190--a5876796498a.exe"
       },
       "package-metadata:d2dded2d7775ea94bf763921eb11d92535f2a9816b948bac7d87ec22242586dc": {
-        "checked_at": "2026-12-12T08:15:19.823289+00:00",
+        "checked_at": "2026-12-13T01:14:00.145716+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T14:15:19.823289+00:00",
+        "next_attempt_at": "2026-12-13T07:14:00.145716+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -32269,7 +32315,7 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/28.1-86141-v5.3.2-twphva-LR-1/28.1-86141-1-4.dmg"
           ],
-          "advertised_by": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
+          "advertised_by": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 14570415,
@@ -32304,7 +32350,7 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-LR-1/34.16-37101-1-4.dmg"
           ],
-          "advertised_by": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
+          "advertised_by": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
           "current": false,
           "http_status": 404,
           "content_length": null,
@@ -32336,7 +32382,7 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/38.9-46251-v8.1.1-mvckho-LR-1/38.9-46251-1-4.dmg"
           ],
-          "advertised_by": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
+          "advertised_by": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
           "current": false,
           "http_status": 404,
           "content_length": null,
@@ -32369,7 +32415,7 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg"
           ],
-          "advertised_by": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
+          "advertised_by": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 33984908,
@@ -33226,7 +33272,7 @@
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-LR-1/34.16-37101-1-3.exe"
           ],
-          "advertised_by": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
+          "advertised_by": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
           "current": false,
           "http_status": 404,
           "content_length": null,
@@ -53423,7 +53469,7 @@
           "archive_capture": {
             "timestamp": "20141124041224",
             "digest": "R6ZNOA4IGH47L4RMQSDREUFAXEIQ6XGO",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2014-49-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2014-49-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController511.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2014-49/segments/1416400380358.68/warc/CC-MAIN-20141119123300-00104-ip-10-235-23-156.ec2.internal.warc.gz",
@@ -53452,7 +53498,7 @@
           "archive_capture": {
             "timestamp": "20150401101047",
             "digest": "CUGBEXKQOTIXV4RGBM6FYTFYO6ZIYSLT",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2015-14-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2015-14-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController53.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2015-14/segments/1427131304412.34/warc/CC-MAIN-20150323172144-00275-ip-10-168-14-71.ec2.internal.warc.gz",
@@ -53510,7 +53556,7 @@
           "archive_capture": {
             "timestamp": "20150602202003",
             "digest": "YAUDF5EBENMXNWWKVRLLSLP4ETNUNJ4B",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2015-22-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2015-22-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController53.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2015-22/segments/1433195036266.4/warc/CC-MAIN-20150601214356-00027-ip-10-180-206-219.ec2.internal.warc.gz",
@@ -53597,7 +53643,7 @@
           "archive_capture": {
             "timestamp": "20160831213957",
             "digest": "VDOFDBBFGIQKH2DJUNR4FLVJA6K7RNFS",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController63.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-36/segments/1471982939756.54/warc/CC-MAIN-20160823200859-00170-ip-10-153-172-175.ec2.internal.warc.gz",
@@ -53626,7 +53672,7 @@
           "archive_capture": {
             "timestamp": "20160901040953",
             "digest": "6GOBVV5UW7Q67GO6LXO5HN6DGJ7JYADS",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController63.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-36/segments/1471982958896.58/warc/CC-MAIN-20160823200918-00170-ip-10-153-172-175.ec2.internal.warc.gz",
@@ -53684,7 +53730,7 @@
           "archive_capture": {
             "timestamp": "20170122162048",
             "digest": "OYHABTQJSV722IXNF53E3KOKP3KTCSKY",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-04-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-04-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController63.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2017-04/segments/1484560281450.93/warc/CC-MAIN-20170116095121-00202-ip-10-171-10-70.ec2.internal.warc.gz",
@@ -53945,7 +53991,7 @@
           "archive_capture": {
             "timestamp": "20141228201637",
             "digest": "REXJ4GRQ4PUAOLQANB5NO3S2D26YFMMM",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2014-52-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2014-52-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController52.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2014-52/segments/1419447559592.38/warc/CC-MAIN-20141224185919-00065-ip-10-231-17-201.ec2.internal.warc.gz",
@@ -53974,7 +54020,7 @@
           "archive_capture": {
             "timestamp": "20150505044713",
             "digest": "MVBAEZZM3KLFLSOPVQ4BABRQBF6VTT2H",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2015-18-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2015-18-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController53.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2015-18/segments/1430455230916.59/warc/CC-MAIN-20150501044030-00086-ip-10-235-10-82.ec2.internal.warc.gz",
@@ -54003,7 +54049,7 @@
           "archive_capture": {
             "timestamp": "20150604002027",
             "digest": "V2NWFYTXWMEI5SAGIH2EKS54Q6L4E7E2",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2015-22-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2015-22-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController53.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2015-22/segments/1433195037030.16/warc/CC-MAIN-20150601214357-00110-ip-10-180-206-219.ec2.internal.warc.gz",
@@ -54032,7 +54078,7 @@
           "archive_capture": {
             "timestamp": "20160626081401",
             "digest": "U7WXMQG2LTRXZBY7BVXAZYVR5U6ZWCLN",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-26-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-26-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController60.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-26/segments/1466783395039.24/warc/CC-MAIN-20160624154955-00182-ip-10-164-35-72.ec2.internal.warc.gz",
@@ -54061,7 +54107,7 @@
           "archive_capture": {
             "timestamp": "20160724104031",
             "digest": "OH27GXHTVPTK2WPL3L5AJSCMZD3NWUVI",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-30-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-30-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController60.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-30/segments/1469257823996.40/warc/CC-MAIN-20160723071023-00285-ip-10-185-27-174.ec2.internal.warc.gz",
@@ -54090,7 +54136,7 @@
           "archive_capture": {
             "timestamp": "20160827184121",
             "digest": "D54TMEUNKJJFPY4JRU2HKDHYLVUUKOJ4",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController60.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-36/segments/1471982924728.51/warc/CC-MAIN-20160823200844-00250-ip-10-153-172-175.ec2.internal.warc.gz",
@@ -54119,7 +54165,7 @@
           "archive_capture": {
             "timestamp": "20161001204708",
             "digest": "3DSXWZHA4V2W3F6PLDIH6RGVHJQIW6DJ",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-40-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-40-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController60.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-40/segments/1474738663247.66/warc/CC-MAIN-20160924173743-00174-ip-10-143-35-109.ec2.internal.warc.gz",
@@ -54148,7 +54194,7 @@
           "archive_capture": {
             "timestamp": "20170122162043",
             "digest": "VLBVC5PMY5ASTARLYBBYYWS2XHGV5MLD",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-04-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-04-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController60.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2017-04/segments/1484560281450.93/warc/CC-MAIN-20170116095121-00426-ip-10-171-10-70.ec2.internal.warc.gz",
@@ -54177,7 +54223,7 @@
           "archive_capture": {
             "timestamp": "20170221050614",
             "digest": "ZE26OEESTWEIUJHT6JWOJZ7K3MMSDQAE",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController60.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2017-09/segments/1487501170651.78/warc/CC-MAIN-20170219104610-00210-ip-10-171-10-108.ec2.internal.warc.gz",
@@ -54264,7 +54310,7 @@
           "archive_capture": {
             "timestamp": "20160730145832",
             "digest": "JQFG3BWAROTCKAL4KEMN44DMEAYIYVXY",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-30-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-30-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController63.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-30/segments/1469258918071.75/warc/CC-MAIN-20160723072838-00177-ip-10-185-27-174.ec2.internal.warc.gz",
@@ -54293,7 +54339,7 @@
           "archive_capture": {
             "timestamp": "20160828021431",
             "digest": "O2ERLB76BERKW3K45IRMWGIW7U4JAXCN",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController63.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-36/segments/1471982932803.39/warc/CC-MAIN-20160823200852-00009-ip-10-153-172-175.ec2.internal.warc.gz",
@@ -54322,7 +54368,7 @@
           "archive_capture": {
             "timestamp": "20160925085839",
             "digest": "QNHNHILGBHIDSPQU3KY7PDXME7I63Z34",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-40-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-40-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController63.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-40/segments/1474738660158.72/warc/CC-MAIN-20160924173740-00302-ip-10-143-35-109.ec2.internal.warc.gz",
@@ -54351,7 +54397,7 @@
           "archive_capture": {
             "timestamp": "20170122162036",
             "digest": "SZTK7VKFKSWKXLFD5O5MEST7PZUIFQHU",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-04-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-04-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController63.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2017-04/segments/1484560281450.93/warc/CC-MAIN-20170116095121-00057-ip-10-171-10-70.ec2.internal.warc.gz",
@@ -54380,7 +54426,7 @@
           "archive_capture": {
             "timestamp": "20170221050607",
             "digest": "GQOAPDOIL3Q5UIWXXRMIWVP5ZQIZODTB",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController63.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2017-09/segments/1487501170651.78/warc/CC-MAIN-20170219104610-00425-ip-10-171-10-108.ec2.internal.warc.gz",
@@ -54759,7 +54805,7 @@
           "archive_capture": {
             "timestamp": "20160630192939",
             "digest": "OS6DIU4ZORTQ7IV33WEFCTYXZZ2BZJPM",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-26-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-26-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController60.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-26/segments/1466783399117.38/warc/CC-MAIN-20160624154959-00199-ip-10-164-35-72.ec2.internal.warc.gz",
@@ -54817,7 +54863,7 @@
           "archive_capture": {
             "timestamp": "20160901014845",
             "digest": "K3OWGHCZBT3CEKH47N3UAXXO3AEG4C73",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-36-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController60.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-36/segments/1471982956861.76/warc/CC-MAIN-20160823200916-00113-ip-10-153-172-175.ec2.internal.warc.gz",
@@ -54875,7 +54921,7 @@
           "archive_capture": {
             "timestamp": "20170122162052",
             "digest": "RYN6K62KUEJIHGTTG3H42MTKS6JFKXXC",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-04-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-04-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController60.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2017-04/segments/1484560281450.93/warc/CC-MAIN-20170116095121-00571-ip-10-171-10-70.ec2.internal.warc.gz",
@@ -54991,7 +55037,7 @@
           "archive_capture": {
             "timestamp": "20161001190408",
             "digest": "Z2O5KBSWX56X6EQ3466SARTVLFMWYOTK",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-40-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-40-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController64.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-40/segments/1474738663202.87/warc/CC-MAIN-20160924173743-00058-ip-10-143-35-109.ec2.internal.warc.gz",
@@ -55049,7 +55095,7 @@
           "archive_capture": {
             "timestamp": "20170228031918",
             "digest": "624UT2ND5V5XEOMFUNXRZTAWTLYHWHD6",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-09-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController71.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2017-09/segments/1487501174124.9/warc/CC-MAIN-20170219104614-00330-ip-10-171-10-108.ec2.internal.warc.gz",
@@ -55218,7 +55264,7 @@
           "archive_capture": {
             "timestamp": "20201021101939",
             "digest": "NJVGXEZFH4YWBFUFHFWNETFUTR657I5X",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2020-45-index?url=update-software.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2020-45-index?url=update-software.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController1123.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2020-45/segments/1603107876307.21/warc/CC-MAIN-20201021093214-20201021123214-00509.warc.gz",
@@ -55247,7 +55293,7 @@
           "archive_capture": {
             "timestamp": "20201021104507",
             "digest": "TWLVLFMRM2NJVRHP3O7DKPQVE2IVB7KL",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2020-45-index?url=update-software.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2020-45-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1123.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2020-45/segments/1603107876307.21/warc/CC-MAIN-20201021093214-20201021123214-00240.warc.gz",
@@ -55426,7 +55472,7 @@
           "archive_capture": {
             "timestamp": "20141022214017",
             "digest": "AYE3FEJBDXFHVT6ZQL365IM674WJWVR4",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2014-42-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2014-42-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController511.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2014-42/segments/1413507447657.38/warc/CC-MAIN-20141017005727-00081-ip-10-16-133-185.ec2.internal.warc.gz",
@@ -55455,7 +55501,7 @@
           "archive_capture": {
             "timestamp": "20141031203521",
             "digest": "ITWSLU2UK4BF6HQM2SVCG425UCO62J54",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2014-42-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2014-42-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController511.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2014-42/segments/1414637900248.22/warc/CC-MAIN-20141030025820-00174-ip-10-16-133-185.ec2.internal.warc.gz",
@@ -55513,7 +55559,7 @@
           "archive_capture": {
             "timestamp": "20161024050452",
             "digest": "IZ3LE3CXMAWXDZWUMKJJUECASOQB5GC4",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController63.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-44/segments/1476988719468.5/warc/CC-MAIN-20161020183839-00291-ip-10-171-6-4.ec2.internal.warc.gz",
@@ -55600,7 +55646,7 @@
           "archive_capture": {
             "timestamp": "20170527133408",
             "digest": "2K7R3MDO7ZEONGEQKRNWBYGHPE3JT77X",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-22-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-22-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController63.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2017-22/segments/1495463608954.74/warc/CC-MAIN-20170527133144-20170527153144-00042.warc.gz",
@@ -55629,7 +55675,7 @@
           "archive_capture": {
             "timestamp": "20170524095045",
             "digest": "XUELT5FJSR7N2PJMSJ3WWHPLHIECMJR5",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-22-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-22-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController72.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2017-22/segments/1495463607811.15/warc/CC-MAIN-20170524093528-20170524113528-00213.warc.gz",
@@ -55658,7 +55704,7 @@
           "archive_capture": {
             "timestamp": "20170528044831",
             "digest": "GELQNUEQBKAPO2NTCPRQNBB2AKCCX3AQ",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-22-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-22-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController72.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2017-22/segments/1495463609598.5/warc/CC-MAIN-20170528043426-20170528063426-00328.warc.gz",
@@ -55805,7 +55851,7 @@
           "archive_capture": {
             "timestamp": "20131210104641",
             "digest": "BG2RK5HEK2KAAXD22ENUACSKX35OIFKA",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2013-48-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2013-48-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController42.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2013-48/segments/1386164015892/warc/CC-MAIN-20131204133335-00014-ip-10-33-133-15.ec2.internal.warc.gz",
@@ -55950,7 +55996,7 @@
           "archive_capture": {
             "timestamp": "20160527121158",
             "digest": "7QNCOJVFEIEWPF2UQKNNXYORMYI7JSC4",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-22-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-22-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController60.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-22/segments/1464049276759.73/warc/CC-MAIN-20160524002116-00124-ip-10-185-217-139.ec2.internal.warc.gz",
@@ -55979,7 +56025,7 @@
           "archive_capture": {
             "timestamp": "20161022174745",
             "digest": "OA7TMFUMRAFV2XCPNS4TVAWDXDURLBBI",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController60.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-44/segments/1476988719033.33/warc/CC-MAIN-20161020183839-00180-ip-10-171-6-4.ec2.internal.warc.gz",
@@ -56008,7 +56054,7 @@
           "archive_capture": {
             "timestamp": "20161203234631",
             "digest": "E3CGSJ7AYC7YQ6PEWMDAEDSWV4DAAA27",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-50-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-50-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController60.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-50/segments/1480698541142.66/warc/CC-MAIN-20161202170901-00042-ip-10-31-129-80.ec2.internal.warc.gz",
@@ -56095,7 +56141,7 @@
           "archive_capture": {
             "timestamp": "20161023175000",
             "digest": "X7QHAOD5UCEFNC3GYUUVZKUSCU2ML2ZU",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController63.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-44/segments/1476988719397.0/warc/CC-MAIN-20161020183839-00381-ip-10-171-6-4.ec2.internal.warc.gz",
@@ -56124,7 +56170,7 @@
           "archive_capture": {
             "timestamp": "20161203234626",
             "digest": "KWIPSY24ZW46U6TIH7QP2MCLYIZLNBM4",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-50-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-50-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController63.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-50/segments/1480698541142.66/warc/CC-MAIN-20161202170901-00173-ip-10-31-129-80.ec2.internal.warc.gz",
@@ -56329,7 +56375,7 @@
           "archive_capture": {
             "timestamp": "20160207013349",
             "digest": "U4LQIP5VU2LNJR267LPNAJF6X3Z6GOLR",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-07-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-07-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController60.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-07/segments/1454701148428.26/warc/CC-MAIN-20160205193908-00252-ip-10-236-182-209.ec2.internal.warc.gz",
@@ -56387,7 +56433,7 @@
           "archive_capture": {
             "timestamp": "20161027005456",
             "digest": "J6L3IDRUPS4SS4XXN4HFPZ4JDTQXZ34M",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController60.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-44/segments/1476988721027.15/warc/CC-MAIN-20161020183841-00090-ip-10-171-6-4.ec2.internal.warc.gz",
@@ -56474,7 +56520,7 @@
           "archive_capture": {
             "timestamp": "20170527133258",
             "digest": "FSX3AAZAXXRS5GURJBS73AGICAQWSVMC",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-22-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2017-22-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController60.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2017-22/segments/1495463608954.74/warc/CC-MAIN-20170527133144-20170527153144-00423.warc.gz",
@@ -56503,7 +56549,7 @@
           "archive_capture": {
             "timestamp": "20161023115928",
             "digest": "DSCLXLMJXG6BZOUHNNODD7ZGDMH2YTTW",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController64.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-44/segments/1476988719273.37/warc/CC-MAIN-20161020183839-00169-ip-10-171-6-4.ec2.internal.warc.gz",
@@ -56561,7 +56607,7 @@
           "archive_capture": {
             "timestamp": "20161023144123",
             "digest": "3YZAOFLBHAB7JWX3IUG76AAOY2P4TE5K",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-44-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController64.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-44/segments/1476988719273.38/warc/CC-MAIN-20161020183839-00259-ip-10-171-6-4.ec2.internal.warc.gz",
@@ -56648,7 +56694,7 @@
           "archive_capture": {
             "timestamp": "20180719231427",
             "digest": "6FKZVGNVFRL7QGPH7VNYLDWUEW4OB2AJ",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2018-30-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2018-30-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update-software.sonos.com/software/pc/dcr/SonosDesktopController901.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2018-30/segments/1531676591332.73/warc/CC-MAIN-20180719222958-20180720002958-00242.warc.gz",
@@ -56677,7 +56723,7 @@
           "archive_capture": {
             "timestamp": "20180720104807",
             "digest": "6FKZVGNVFRL7QGPH7VNYLDWUEW4OB2AJ",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2018-30-index?url=www.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=2",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2018-30-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update-software.sonos.com/software/pc/dcr/SonosDesktopController901.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2018-30/segments/1531676591578.1/warc/CC-MAIN-20180720100114-20180720120114-00242.warc.gz",
@@ -56706,7 +56752,7 @@
           "archive_capture": {
             "timestamp": "20190216153020",
             "digest": "IQAWEQFS2ADVT7WB4VCDB6J37CLVN6Q4",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2019-09/segments/1550247480622.9/warc/CC-MAIN-20190216145907-20190216171907-00324.warc.gz",
@@ -56735,7 +56781,7 @@
           "archive_capture": {
             "timestamp": "20190217221216",
             "digest": "IQAWEQFS2ADVT7WB4VCDB6J37CLVN6Q4",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index?url=update.sonos.com%2Fsoftware%2Fmac%2Fmdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2019-09/segments/1550247482788.21/warc/CC-MAIN-20190217213235-20190217235235-00324.warc.gz",
@@ -56807,9 +56853,9 @@
         "status": "covered-by-live"
       },
       "commoncrawl:f4d8569fd605bde935e0e3846d6d599fcf253a3da0aac6dcc2e8f1cbaebffa66": {
-        "checked_at": "2026-12-11T00:15:52.590679+00:00",
-        "consecutive_failures": 11,
-        "next_attempt_at": "2026-12-12T00:15:52.590679+00:00",
+        "checked_at": "2026-12-13T01:13:57.960599+00:00",
+        "consecutive_failures": 12,
+        "next_attempt_at": "2026-12-14T01:13:57.960599+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController362.dmg",
           "family": "legacy",
@@ -56940,7 +56986,7 @@
           "archive_capture": {
             "timestamp": "20151006155918",
             "digest": "SFNKBVPFI532HTMQDHYCDMUZ4BS33NT6",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2015-40-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2015-40-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController55.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2015-40/segments/1443736678818.13/warc/CC-MAIN-20151001215758-00190-ip-10-137-6-227.ec2.internal.warc.gz",
@@ -56969,7 +57015,7 @@
           "archive_capture": {
             "timestamp": "20161206221337",
             "digest": "EASUTLTZOY3OY2LZM45BA2ASRUKCMPLX",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-50-index?url=update.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2016-50-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update.sonos.com/software/pc/dcr/SonosDesktopController70.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2016-50/segments/1480698542002.53/warc/CC-MAIN-20161202170902-00201-ip-10-31-129-80.ec2.internal.warc.gz",
@@ -57302,9 +57348,9 @@
         "status": "covered-by-live"
       },
       "https://update.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg": {
-        "checked_at": "2026-12-05T10:36:58.259922+00:00",
+        "checked_at": "2026-12-13T01:13:06.221577+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:36:58.259922+00:00",
+        "next_attempt_at": "2026-12-20T01:13:06.221577+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57333,12 +57379,13 @@
         },
         "status": "preserved",
         "sha256": "5ffefc590221a1e3f2e9a0d818b30842113eca2f53bed6a1d6cd04cb61d2a43d",
+        "fetched_from": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg",
         "release_asset": "SonosDesktopController100--5ffefc590221a1e3f2e9a0d818b30842113eca2f53bed6a1d6cd04cb61d2a43d.dmg"
       },
       "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController362.dmg": {
-        "checked_at": "2026-12-05T10:36:58.566628+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-12T10:36:58.566628+00:00",
+        "checked_at": "2026-12-13T01:13:06.552629+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-20T01:13:06.552629+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57363,12 +57410,13 @@
           "http_status": 404
         },
         "status": "not-found",
+        "failure_phase": "acquisition",
         "http_status": 404
       },
       "https://update.sonos.com/software/mac/mdcr/SonosDesktopController55.dmg": {
-        "checked_at": "2026-12-05T10:36:59.620260+00:00",
+        "checked_at": "2026-12-13T01:13:08.434423+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:36:59.620260+00:00",
+        "next_attempt_at": "2026-12-20T01:13:08.434423+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57397,12 +57445,13 @@
         },
         "status": "preserved",
         "sha256": "9832155244002ebf5136cc9451c317f65e89994354b59e6061f1d957c475c651",
+        "fetched_from": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController55.dmg",
         "release_asset": "SonosDesktopController55--9832155244002ebf5136cc9451c317f65e89994354b59e6061f1d957c475c651.dmg"
       },
       "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController64.dmg": {
-        "checked_at": "2026-12-05T10:37:00.643399+00:00",
+        "checked_at": "2026-12-13T01:13:35.043461+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:00.643399+00:00",
+        "next_attempt_at": "2026-12-20T01:13:35.043461+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57430,12 +57479,13 @@
         },
         "status": "preserved",
         "sha256": "1158ec0dba41f739b9dcb24cef8f5230d78c99857abdb67586705d02199f205f",
+        "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController64.dmg",
         "release_asset": "SonosDesktopController64--1158ec0dba41f739b9dcb24cef8f5230d78c99857abdb67586705d02199f205f.dmg"
       },
       "https://update.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg": {
-        "checked_at": "2026-12-05T10:37:01.823730+00:00",
+        "checked_at": "2026-12-13T01:13:36.926297+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:01.823730+00:00",
+        "next_attempt_at": "2026-12-20T01:13:36.926297+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57463,12 +57513,13 @@
         },
         "status": "preserved",
         "sha256": "dafb416be7d0c97cb6f1478ef35254cd5f07b3f091cc172b5bdf3f2b44959f72",
+        "fetched_from": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg",
         "release_asset": "SonosDesktopController70--dafb416be7d0c97cb6f1478ef35254cd5f07b3f091cc172b5bdf3f2b44959f72.dmg"
       },
       "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController71.dmg": {
-        "checked_at": "2026-12-05T10:37:02.974283+00:00",
+        "checked_at": "2026-12-13T01:13:38.721859+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:02.974283+00:00",
+        "next_attempt_at": "2026-12-20T01:13:38.721859+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57496,12 +57547,13 @@
         },
         "status": "preserved",
         "sha256": "29193badf9b96ff41811796ddf0da979dbac9516af02a7cc4ffbee2e62aafc7d",
+        "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController71.dmg",
         "release_asset": "SonosDesktopController71--29193badf9b96ff41811796ddf0da979dbac9516af02a7cc4ffbee2e62aafc7d.dmg"
       },
       "https://update.sonos.com/software/mac/mdcr/SonosDesktopController81.dmg": {
-        "checked_at": "2026-12-05T10:37:03.810673+00:00",
+        "checked_at": "2026-12-13T01:13:10.286444+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:03.810673+00:00",
+        "next_attempt_at": "2026-12-20T01:13:10.286444+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57530,12 +57582,13 @@
         },
         "status": "preserved",
         "sha256": "a0530b7e023f94df84072b6c7e29e8704d07672f4f8da04581c5b619845e82c8",
+        "fetched_from": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController81.dmg",
         "release_asset": "SonosDesktopController81--a0530b7e023f94df84072b6c7e29e8704d07672f4f8da04581c5b619845e82c8.dmg"
       },
       "https://update.sonos.com/software/mac/mdcr/SonosDesktopController82.dmg": {
-        "checked_at": "2026-12-05T10:37:04.822119+00:00",
+        "checked_at": "2026-12-13T01:13:12.131614+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:04.822119+00:00",
+        "next_attempt_at": "2026-12-20T01:13:12.131614+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57564,12 +57617,13 @@
         },
         "status": "preserved",
         "sha256": "29b84485e301602bf435c4a10f156c2496d78c64fab4855e37f4f4f82b55f029",
+        "fetched_from": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController82.dmg",
         "release_asset": "SonosDesktopController82--29b84485e301602bf435c4a10f156c2496d78c64fab4855e37f4f4f82b55f029.dmg"
       },
       "https://update.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg": {
-        "checked_at": "2026-12-05T10:37:06.177823+00:00",
+        "checked_at": "2026-12-13T01:13:14.127746+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:06.177823+00:00",
+        "next_attempt_at": "2026-12-20T01:13:14.127746+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57598,12 +57652,13 @@
         },
         "status": "preserved",
         "sha256": "681766a0447b01d33e95470c32e2250e03e71b292f8e8538bd66e9bcbcf4fa16",
+        "fetched_from": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg",
         "release_asset": "SonosDesktopController831--681766a0447b01d33e95470c32e2250e03e71b292f8e8538bd66e9bcbcf4fa16.dmg"
       },
       "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController84.dmg": {
-        "checked_at": "2026-12-05T10:37:07.604461+00:00",
+        "checked_at": "2026-12-13T01:13:16.024109+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:07.604461+00:00",
+        "next_attempt_at": "2026-12-20T01:13:16.024109+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57632,12 +57687,13 @@
         },
         "status": "preserved",
         "sha256": "b45e12c6ad381abbebe0623936c2d12354e95a4302dc1d6b99c20e478ab57f11",
+        "fetched_from": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController84.dmg",
         "release_asset": "SonosDesktopController84--b45e12c6ad381abbebe0623936c2d12354e95a4302dc1d6b99c20e478ab57f11.dmg"
       },
       "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController90.dmg": {
-        "checked_at": "2026-12-05T10:37:08.957973+00:00",
+        "checked_at": "2026-12-13T01:13:18.088168+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:08.957973+00:00",
+        "next_attempt_at": "2026-12-20T01:13:18.088168+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57666,12 +57722,13 @@
         },
         "status": "preserved",
         "sha256": "da033560d4a52444293a51d0f2010916745c629de2a06eb5e95c9b12e33577c3",
+        "fetched_from": "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController90.dmg",
         "release_asset": "SonosDesktopController90--da033560d4a52444293a51d0f2010916745c629de2a06eb5e95c9b12e33577c3.dmg"
       },
       "https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController901.dmg": {
-        "checked_at": "2026-12-05T10:37:09.250673+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-12T10:37:09.250673+00:00",
+        "checked_at": "2026-12-13T01:13:38.969677+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-20T01:13:38.969677+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -57695,12 +57752,13 @@
           "http_status": 404
         },
         "status": "not-found",
+        "failure_phase": "acquisition",
         "http_status": 404
       },
       "https://update.sonos.com/software/pc/dcr/SonosDesktopController100.exe": {
-        "checked_at": "2026-12-05T10:37:11.043035+00:00",
+        "checked_at": "2026-12-13T01:13:20.206771+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:11.043035+00:00",
+        "next_attempt_at": "2026-12-20T01:13:20.206771+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -57729,12 +57787,13 @@
         },
         "status": "preserved",
         "sha256": "7c78491eb6e7112df6e8957ce999cb1ac51d9996c19f7c314dd5800486e8d15a",
+        "fetched_from": "https://update.sonos.com/software/pc/dcr/SonosDesktopController100.exe",
         "release_asset": "SonosDesktopController100--7c78491eb6e7112df6e8957ce999cb1ac51d9996c19f7c314dd5800486e8d15a.exe"
       },
       "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController362.exe": {
-        "checked_at": "2026-12-05T10:37:11.283393+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-12T10:37:11.283393+00:00",
+        "checked_at": "2026-12-13T01:13:39.296313+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-20T01:13:39.296313+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -57758,12 +57817,13 @@
           "http_status": 404
         },
         "status": "not-found",
+        "failure_phase": "acquisition",
         "http_status": 404
       },
       "https://update.sonos.com/software/pc/dcr/SonosDesktopController55.exe": {
-        "checked_at": "2026-12-05T10:37:12.447812+00:00",
+        "checked_at": "2026-12-13T01:13:21.916238+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:12.447812+00:00",
+        "next_attempt_at": "2026-12-20T01:13:21.916238+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -57792,12 +57852,13 @@
         },
         "status": "preserved",
         "sha256": "74710c4c0e1a1c139c1012bbbb76b6092f680a95ebeacfb93c5d92de7b4fb88e",
+        "fetched_from": "https://update.sonos.com/software/pc/dcr/SonosDesktopController55.exe",
         "release_asset": "SonosDesktopController55--74710c4c0e1a1c139c1012bbbb76b6092f680a95ebeacfb93c5d92de7b4fb88e.exe"
       },
       "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController64.exe": {
-        "checked_at": "2026-12-05T10:37:13.760471+00:00",
+        "checked_at": "2026-12-13T01:13:41.040902+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:13.760471+00:00",
+        "next_attempt_at": "2026-12-20T01:13:41.040902+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -57825,12 +57886,13 @@
         },
         "status": "preserved",
         "sha256": "bb574ec87c5d8303396ea14df8aa91214b7b4a55d1573868a10864a8012c3595",
+        "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController64.exe",
         "release_asset": "SonosDesktopController64--bb574ec87c5d8303396ea14df8aa91214b7b4a55d1573868a10864a8012c3595.exe"
       },
       "https://update.sonos.com/software/pc/dcr/SonosDesktopController70.exe": {
-        "checked_at": "2026-12-05T10:37:14.884704+00:00",
+        "checked_at": "2026-12-13T01:13:23.270052+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:14.884704+00:00",
+        "next_attempt_at": "2026-12-20T01:13:23.270052+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -57859,12 +57921,13 @@
         },
         "status": "preserved",
         "sha256": "1799da2641cab6a254d7553c2cf2158351ddb2742d470221fcad86d28f72c67e",
+        "fetched_from": "https://update.sonos.com/software/pc/dcr/SonosDesktopController70.exe",
         "release_asset": "SonosDesktopController70--1799da2641cab6a254d7553c2cf2158351ddb2742d470221fcad86d28f72c67e.exe"
       },
       "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController71.exe": {
-        "checked_at": "2026-12-05T10:37:16.227929+00:00",
+        "checked_at": "2026-12-13T01:13:42.233295+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:16.227929+00:00",
+        "next_attempt_at": "2026-12-20T01:13:42.233295+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -57892,12 +57955,13 @@
         },
         "status": "preserved",
         "sha256": "56a131bd3cee5718c070a7971b78357563737b5c9cd09a6d51f10c9bdbde3d81",
+        "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController71.exe",
         "release_asset": "SonosDesktopController71--56a131bd3cee5718c070a7971b78357563737b5c9cd09a6d51f10c9bdbde3d81.exe"
       },
       "https://update.sonos.com/software/pc/dcr/SonosDesktopController81.exe": {
-        "checked_at": "2026-12-05T10:37:17.781761+00:00",
+        "checked_at": "2026-12-13T01:13:25.054164+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:17.781761+00:00",
+        "next_attempt_at": "2026-12-20T01:13:25.054164+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -57926,12 +57990,13 @@
         },
         "status": "preserved",
         "sha256": "7799465e2d7e262e20c287422ffab275cbaca4c28ebe4637f023adfb9082d76e",
+        "fetched_from": "https://update.sonos.com/software/pc/dcr/SonosDesktopController81.exe",
         "release_asset": "SonosDesktopController81--7799465e2d7e262e20c287422ffab275cbaca4c28ebe4637f023adfb9082d76e.exe"
       },
       "https://update.sonos.com/software/pc/dcr/SonosDesktopController82.exe": {
-        "checked_at": "2026-12-05T10:37:19.042329+00:00",
+        "checked_at": "2026-12-13T01:13:26.431189+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:19.042329+00:00",
+        "next_attempt_at": "2026-12-20T01:13:26.431189+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -57960,12 +58025,13 @@
         },
         "status": "preserved",
         "sha256": "e592c79d9230f7e939f2edbbf2717652174696a19939655a3368b08a260e3cae",
+        "fetched_from": "https://update.sonos.com/software/pc/dcr/SonosDesktopController82.exe",
         "release_asset": "SonosDesktopController82--e592c79d9230f7e939f2edbbf2717652174696a19939655a3368b08a260e3cae.exe"
       },
       "https://update.sonos.com/software/pc/dcr/SonosDesktopController831.exe": {
-        "checked_at": "2026-12-05T10:37:20.663173+00:00",
+        "checked_at": "2026-12-13T01:13:44.209936+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:20.663173+00:00",
+        "next_attempt_at": "2026-12-20T01:13:44.209936+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -57993,12 +58059,13 @@
         },
         "status": "preserved",
         "sha256": "8d2117b43ff6d346e983f6f9f4125767ab66efd2233153d911c8037f8692f384",
+        "fetched_from": "https://update.sonos.com/software/pc/dcr/SonosDesktopController831.exe",
         "release_asset": "SonosDesktopController831--8d2117b43ff6d346e983f6f9f4125767ab66efd2233153d911c8037f8692f384.exe"
       },
       "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController84.exe": {
-        "checked_at": "2026-12-05T10:37:22.291694+00:00",
+        "checked_at": "2026-12-13T01:13:28.320664+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:22.291694+00:00",
+        "next_attempt_at": "2026-12-20T01:13:28.320664+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -58027,12 +58094,13 @@
         },
         "status": "preserved",
         "sha256": "830fcf84a5791591ab9e5783370ef8a572f90eea76b843e5546b173ae5bb32dd",
+        "fetched_from": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController84.exe",
         "release_asset": "SonosDesktopController84--830fcf84a5791591ab9e5783370ef8a572f90eea76b843e5546b173ae5bb32dd.exe"
       },
       "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController90.exe": {
-        "checked_at": "2026-12-05T10:37:24.049248+00:00",
+        "checked_at": "2026-12-13T01:13:45.991397+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:24.049248+00:00",
+        "next_attempt_at": "2026-12-20T01:13:45.991397+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -58060,12 +58128,13 @@
         },
         "status": "preserved",
         "sha256": "bd03bba5432d71bb486af610de56492b94adf8d9f56cf0545eba94f1eaf5d8e9",
+        "fetched_from": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController90.exe",
         "release_asset": "SonosDesktopController90--bd03bba5432d71bb486af610de56492b94adf8d9f56cf0545eba94f1eaf5d8e9.exe"
       },
       "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController901.exe": {
-        "checked_at": "2026-12-05T10:37:25.872301+00:00",
+        "checked_at": "2026-12-13T01:13:30.066860+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T10:37:25.872301+00:00",
+        "next_attempt_at": "2026-12-20T01:13:30.066860+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -58094,6 +58163,7 @@
         },
         "status": "preserved",
         "sha256": "c30da836a5c44ba9c92097dcd710d7c72dc3fe9270ae58ed834b41e4c1a802c3",
+        "fetched_from": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController901.exe",
         "release_asset": "SonosDesktopController901--c30da836a5c44ba9c92097dcd710d7c72dc3fe9270ae58ed834b41e4c1a802c3.exe"
       },
       "commoncrawl:9afaa326d323c21a329b9a50c525e442fe6c8af7a30b373ea882ea322b5b515b": {
@@ -58170,7 +58240,7 @@
           "archive_capture": {
             "timestamp": "20200702130743",
             "digest": "P2DWOQ5LVHLUNIDZTSZOS5ZTCCLD5KIU",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index?url=update-software.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2020-29-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController1201.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2020-29/segments/1593655878753.12/warc/CC-MAIN-20200702111512-20200702141512-00529.warc.gz",
@@ -58199,7 +58269,7 @@
           "archive_capture": {
             "timestamp": "20181018125026",
             "digest": "5WAI5W7TS2GK75R7U4VGDFOT2EE2VEIM",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2018-43-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2018-43-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update-software.sonos.com/software/pc/dcr/SonosDesktopController92.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2018-43/segments/1539583511806.8/warc/CC-MAIN-20181018105742-20181018131242-00393.warc.gz",
@@ -58228,7 +58298,7 @@
           "archive_capture": {
             "timestamp": "20181020022422",
             "digest": "5WAI5W7TS2GK75R7U4VGDFOT2EE2VEIM",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2018-43-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=1",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2018-43-index?url=update-software.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "http://update-software.sonos.com/software/pc/dcr/SonosDesktopController92.exe",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2018-43/segments/1539583512501.27/warc/CC-MAIN-20181020013721-20181020035221-00393.warc.gz",
@@ -58271,9 +58341,9 @@
         "status": "covered-by-live"
       },
       "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg": {
-        "checked_at": "2026-12-05T19:14:35.325006+00:00",
+        "checked_at": "2026-12-13T01:13:46.951328+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:35.325006+00:00",
+        "next_attempt_at": "2026-12-20T01:13:46.951328+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -58301,12 +58371,13 @@
         },
         "status": "preserved",
         "sha256": "5ffefc590221a1e3f2e9a0d818b30842113eca2f53bed6a1d6cd04cb61d2a43d",
+        "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg",
         "release_asset": "SonosDesktopController100--5ffefc590221a1e3f2e9a0d818b30842113eca2f53bed6a1d6cd04cb61d2a43d.dmg"
       },
       "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController55.dmg": {
-        "checked_at": "2026-12-05T19:14:37.248772+00:00",
+        "checked_at": "2026-12-13T01:13:47.896185+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:37.248772+00:00",
+        "next_attempt_at": "2026-12-20T01:13:47.896185+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -58334,12 +58405,13 @@
         },
         "status": "preserved",
         "sha256": "9832155244002ebf5136cc9451c317f65e89994354b59e6061f1d957c475c651",
+        "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController55.dmg",
         "release_asset": "SonosDesktopController55--9832155244002ebf5136cc9451c317f65e89994354b59e6061f1d957c475c651.dmg"
       },
       "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg": {
-        "checked_at": "2026-12-05T19:14:38.445032+00:00",
+        "checked_at": "2026-12-13T01:13:48.864946+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:38.445032+00:00",
+        "next_attempt_at": "2026-12-20T01:13:48.864946+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -58367,12 +58439,13 @@
         },
         "status": "preserved",
         "sha256": "dafb416be7d0c97cb6f1478ef35254cd5f07b3f091cc172b5bdf3f2b44959f72",
+        "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController70.dmg",
         "release_asset": "SonosDesktopController70--dafb416be7d0c97cb6f1478ef35254cd5f07b3f091cc172b5bdf3f2b44959f72.dmg"
       },
       "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController81.dmg": {
-        "checked_at": "2026-12-05T19:14:38.600088+00:00",
+        "checked_at": "2026-12-13T01:13:49.798704+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:38.600088+00:00",
+        "next_attempt_at": "2026-12-20T01:13:49.798704+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -58400,12 +58473,13 @@
         },
         "status": "preserved",
         "sha256": "a0530b7e023f94df84072b6c7e29e8704d07672f4f8da04581c5b619845e82c8",
+        "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController81.dmg",
         "release_asset": "SonosDesktopController81--a0530b7e023f94df84072b6c7e29e8704d07672f4f8da04581c5b619845e82c8.dmg"
       },
       "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController82.dmg": {
-        "checked_at": "2026-12-05T19:14:39.211550+00:00",
+        "checked_at": "2026-12-13T01:13:50.693573+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:39.211550+00:00",
+        "next_attempt_at": "2026-12-20T01:13:50.693573+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -58433,12 +58507,13 @@
         },
         "status": "preserved",
         "sha256": "29b84485e301602bf435c4a10f156c2496d78c64fab4855e37f4f4f82b55f029",
+        "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController82.dmg",
         "release_asset": "SonosDesktopController82--29b84485e301602bf435c4a10f156c2496d78c64fab4855e37f4f4f82b55f029.dmg"
       },
       "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg": {
-        "checked_at": "2026-12-05T19:14:39.893535+00:00",
+        "checked_at": "2026-12-13T01:13:51.783568+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:39.893535+00:00",
+        "next_attempt_at": "2026-12-20T01:13:51.783568+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -58466,12 +58541,13 @@
         },
         "status": "preserved",
         "sha256": "681766a0447b01d33e95470c32e2250e03e71b292f8e8538bd66e9bcbcf4fa16",
+        "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController831.dmg",
         "release_asset": "SonosDesktopController831--681766a0447b01d33e95470c32e2250e03e71b292f8e8538bd66e9bcbcf4fa16.dmg"
       },
       "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController100.exe": {
-        "checked_at": "2026-12-05T19:14:41.387204+00:00",
+        "checked_at": "2026-12-13T01:13:52.766736+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:41.387204+00:00",
+        "next_attempt_at": "2026-12-20T01:13:52.766736+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -58499,12 +58575,13 @@
         },
         "status": "preserved",
         "sha256": "7c78491eb6e7112df6e8957ce999cb1ac51d9996c19f7c314dd5800486e8d15a",
+        "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController100.exe",
         "release_asset": "SonosDesktopController100--7c78491eb6e7112df6e8957ce999cb1ac51d9996c19f7c314dd5800486e8d15a.exe"
       },
       "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController55.exe": {
-        "checked_at": "2026-12-05T19:14:41.480094+00:00",
+        "checked_at": "2026-12-13T01:13:53.669698+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:41.480094+00:00",
+        "next_attempt_at": "2026-12-20T01:13:53.669698+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -58532,12 +58609,13 @@
         },
         "status": "preserved",
         "sha256": "74710c4c0e1a1c139c1012bbbb76b6092f680a95ebeacfb93c5d92de7b4fb88e",
+        "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController55.exe",
         "release_asset": "SonosDesktopController55--74710c4c0e1a1c139c1012bbbb76b6092f680a95ebeacfb93c5d92de7b4fb88e.exe"
       },
       "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController70.exe": {
-        "checked_at": "2026-12-05T19:14:41.885647+00:00",
+        "checked_at": "2026-12-13T01:13:54.576918+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:41.885647+00:00",
+        "next_attempt_at": "2026-12-20T01:13:54.576918+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -58565,12 +58643,13 @@
         },
         "status": "preserved",
         "sha256": "1799da2641cab6a254d7553c2cf2158351ddb2742d470221fcad86d28f72c67e",
+        "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController70.exe",
         "release_asset": "SonosDesktopController70--1799da2641cab6a254d7553c2cf2158351ddb2742d470221fcad86d28f72c67e.exe"
       },
       "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController81.exe": {
-        "checked_at": "2026-12-05T19:14:42.559317+00:00",
+        "checked_at": "2026-12-13T01:13:55.434179+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:42.559317+00:00",
+        "next_attempt_at": "2026-12-20T01:13:55.434179+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -58598,12 +58677,13 @@
         },
         "status": "preserved",
         "sha256": "7799465e2d7e262e20c287422ffab275cbaca4c28ebe4637f023adfb9082d76e",
+        "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController81.exe",
         "release_asset": "SonosDesktopController81--7799465e2d7e262e20c287422ffab275cbaca4c28ebe4637f023adfb9082d76e.exe"
       },
       "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController82.exe": {
-        "checked_at": "2026-12-05T19:14:43.183524+00:00",
+        "checked_at": "2026-12-13T01:13:56.385076+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:43.183524+00:00",
+        "next_attempt_at": "2026-12-20T01:13:56.385076+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -58631,12 +58711,13 @@
         },
         "status": "preserved",
         "sha256": "e592c79d9230f7e939f2edbbf2717652174696a19939655a3368b08a260e3cae",
+        "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController82.exe",
         "release_asset": "SonosDesktopController82--e592c79d9230f7e939f2edbbf2717652174696a19939655a3368b08a260e3cae.exe"
       },
       "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController831.exe": {
-        "checked_at": "2026-12-05T19:14:43.726865+00:00",
+        "checked_at": "2026-12-13T01:13:57.269529+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-12T19:14:43.726865+00:00",
+        "next_attempt_at": "2026-12-20T01:13:57.269529+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -58664,6 +58745,7 @@
         },
         "status": "preserved",
         "sha256": "8d2117b43ff6d346e983f6f9f4125767ab66efd2233153d911c8037f8692f384",
+        "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController831.exe",
         "release_asset": "SonosDesktopController831--8d2117b43ff6d346e983f6f9f4125767ab66efd2233153d911c8037f8692f384.exe"
       },
       "commoncrawl:f63873e44646e7739cae4603eb3dcea02838a3d6e08f969668d67a8db6f3998c": {
@@ -60763,7 +60845,7 @@
         "length": "524537"
       },
       "reason": "Common Crawl original Content-Length does not match its payload",
-      "checked_at": "2026-12-11T00:15:52.590679+00:00"
+      "checked_at": "2026-12-13T01:13:57.960599+00:00"
     },
     {
       "url": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController37g.dmg",
@@ -61212,5 +61294,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 123,
-  "discovery_error_total": 268
+  "discovery_error_total": 131
 }
