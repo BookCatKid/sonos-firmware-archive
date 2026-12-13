@@ -25234,7 +25234,7 @@
       "source_kind": "google-play-direct",
       "source_version_selector": "1270500033",
       "source_url": "https://play.google.com/store/apps/details?id=com.sonos.acr2",
-      "acquired_at": "2026-12-04T19:25:50.918492+00:00",
+      "acquired_at": "2026-12-13T14:32:55.847657+00:00",
       "acquisition_tool": {
         "name": "sonos-firmware-archive",
         "backend": "google-play-device-anonymous",
@@ -25246,7 +25246,7 @@
       },
       "delivery_profile": {
         "arch": "armv7",
-        "device": "iq",
+        "device": "p6",
         "authentication": "anonymous",
         "split_apk": true,
         "include_dex_metadata": true,
@@ -25361,6 +25361,22 @@
       "repository": "BookCatKid/sonos-firmware-archive",
       "delivery_sha256": "75b0ad9cdeb1522a754d4e317e30b4d9e0254a355b177142ea7cec4d533ce3e6",
       "delivery_profiles": [
+        {
+          "arch": "armv7",
+          "device": "p6",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "p6",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
         {
           "arch": "armv7",
           "device": "iq",
@@ -25899,11 +25915,11 @@
       "delivery_sha256": "2778ca0f9e26aef34cd7ae74e0d3f9702f00143b5f672de70b213398a4240b9b"
     }
   ],
-  "updated": "2026-12-04T19:28:25.924726+00:00",
+  "updated": "2026-12-13T14:32:56.568177+00:00",
   "artifact_total": 134,
   "pending_captures": [],
   "repository": "BookCatKid/sonos-firmware-archive",
-  "source_kind": "apkpure-recovery",
+  "source_kind": "google-play-direct",
   "pending_total": 0,
   "status": "ok",
   "errors": []
