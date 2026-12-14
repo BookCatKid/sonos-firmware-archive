@@ -1,0 +1,4143 @@
+{
+  "old_version": "98.0-82170",
+  "new_version": "98.1-83231",
+  "evidence_commit": "8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7",
+  "scope": "public release receipts, manifest routing and safe section inventory metadata",
+  "models_expected": [
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    40,
+    41,
+    42,
+    46,
+    49,
+    51,
+    52
+  ],
+  "models_compared": 23,
+  "cataloged_new_models": 22,
+  "manifest": {
+    "previous": {
+      "url": "https://update.sonos.com/firmware/Prod/2026-Sonos-22-DlQxSDS4vj-GA-2/update.upm",
+      "sha256": "d0b236c591073dfd5ba71d13838c4837f8ad295f32412a04013d1f1505556b1b",
+      "bytes": 13853,
+      "fields": {
+        "version": "1.1",
+        "revision": "c54be54d-31fb-4294-800e-6e8b31d8cf45",
+        "system_version": "98.0-82170",
+        "default_version": "98.0-82170",
+        "base_url": "http://update-firmware.sonos.com/firmware/Prod/98.0-82170-v27.3-p6xYFYVxwZ-RC-1/^98.0-82170",
+        "sys_flags": "0x1",
+        "swgen": "2",
+        "sonos_version": "27.4"
+      },
+      "snapshot": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-11-26-part-2/manifest-d0b236c591073dfd5ba71d13838c4837f8ad295f32412a04013d1f1505556b1b-ca54742798f1a8599604f717d0eb5be5878b37b3fd948495a9aaa2a1b409d649.upm"
+    },
+    "current": {
+      "url": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
+      "sha256": "5697de63074999fdc8c0b70208f1b6fa75d117e2fd7cdef705860731eafe818a",
+      "bytes": 14217,
+      "fields": {
+        "version": "1.1",
+        "revision": "872267ae-fcdb-44ed-bc85-db363d68fbfd",
+        "system_version": "98.1-83231",
+        "default_version": "98.1-83231",
+        "base_url": "http://update-firmware.sonos.com/firmware/products/players/cep25/prod/98.1-83231-5436DF1B5D79FDCA-RC-2/^98.1-83231",
+        "sys_flags": "0x1",
+        "swgen": "2",
+        "sonos_version": "27.5"
+      },
+      "snapshot": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-07/manifest-5697de63074999fdc8c0b70208f1b6fa75d117e2fd7cdef705860731eafe818a-b6f31215729c1cea2ebf90ace9c8255bb946546a75ed43c7d6e322d9ba818c83.upm"
+    },
+    "total_rows_before": 72,
+    "total_rows_after": 72,
+    "identical_routing_rows": 55,
+    "selector_order_unchanged": true,
+    "supported_models_by_software_generation": [
+      {
+        "swgen": "1",
+        "old_count": 29,
+        "new_count": 29,
+        "added": [],
+        "removed": []
+      },
+      {
+        "swgen": "2",
+        "old_count": 34,
+        "new_count": 34,
+        "added": [],
+        "removed": []
+      }
+    ],
+    "routing_changes": [
+      {
+        "selector": {
+          "fromver_max": "57.99-99999",
+          "fromver_min": "57.19-46310",
+          "model": "12"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_max": "57.99-99999",
+          "fromver_min": "57.19-46310",
+          "model": "17",
+          "submodel_max": "3",
+          "submodel_min": "3"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_max": "57.99-99999",
+          "fromver_min": "57.19-46310",
+          "model": "17",
+          "submodel_max": "5",
+          "submodel_min": "5"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_max": "57.99-99999",
+          "fromver_min": "57.19-46310",
+          "model": "8"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_min": "34.16-37101",
+          "model": "9"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_min": "54.2-71230",
+          "model": "13"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_min": "54.2-71230",
+          "model": "14"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_min": "54.2-71230",
+          "model": "20"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_min": "54.2-71230",
+          "model": "22"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_min": "73.0-42060",
+          "model": "12"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_min": "73.0-42060",
+          "model": "17",
+          "submodel_max": "3",
+          "submodel_min": "3"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_min": "73.0-42060",
+          "model": "17",
+          "submodel_max": "5",
+          "submodel_min": "5"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "fromver_min": "73.0-42060",
+          "model": "8"
+        },
+        "old": [
+          {
+            "target_version": "86.11-82170",
+            "target_path": "http://update-firmware.sonos.com/firmware/Prod/86.11-82170-v27.3-CsuS1t5Ahk-RC-1/^86.11-82170",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "86.12-83150",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/players/cep20/prod/86.12-83150-5436158E388189AB-RC-1/^86.12-83150",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "is_store": "1",
+          "model": "47"
+        },
+        "old": [
+          {
+            "target_version": "91.01.0",
+            "target_path": "market://details?id=com.sonos.acr2",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "91.01.11",
+            "target_path": "market://details?id=com.sonos.acr2",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "is_store": "1",
+          "model": "48"
+        },
+        "old": [
+          {
+            "target_version": "91.01.0",
+            "target_path": "https://www.sonos.com/icr2_appstore",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "92.00.38",
+            "target_path": "https://www.sonos.com/icr2_appstore",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "model": "44"
+        },
+        "old": [
+          {
+            "target_version": "3.9.9",
+            "target_path": "https://update-firmware.sonos.com/firmware/Duke/Prod/3.9.9-01c251022-SP-1/QCC518X_dfu_file_encrypted_3.9.9-01c251022.bin",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "3.9.9",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/headphones/ace/prod/3.9.9-01c251022-SP-1/QCC518X_dfu_file_encrypted_3.9.9-01c251022.bin",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "selector": {
+          "model": "53"
+        },
+        "old": [
+          {
+            "target_version": "3.0.11",
+            "target_path": "https://update-firmware.sonos.com/firmware/Roundhouse/Prod/3.0.11-bd8880683-RC-1/round_dfu_3.0.11-bd8880683-prod.bin",
+            "count": 1
+          }
+        ],
+        "new": [
+          {
+            "target_version": "3.0.11",
+            "target_path": "http://update-firmware.sonos.com/firmware/products/headphones/roundhouse/prod/3.0.11-bd8880683-RC-1/round_dfu_3.0.11-bd8880683-prod.bin",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "models": [
+    {
+      "model": 21,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 69282188,
+        "sha256": "bd32fa63f0da61113e55b993d11020aa7da95ab3ed16b30e469cbc4cf9c86ec5",
+        "release_asset_id": 853402223,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-21--bd32fa63f0da61113e55b993d11020aa7da95ab3ed16b30e469cbc4cf9c86ec5.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-21.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 71481724,
+        "sha256": "867de79ee744d8e32253483c4dac4a1140fcf03f9cb461469c1b13bfca668380",
+        "release_asset_id": 878440907,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-21--867de79ee744d8e32253483c4dac4a1140fcf03f9cb461469c1b13bfca668380.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/discovery/firmware-acquisition.json",
+        "receipt_status": "catalog entry pending; acquisition receipt verified against release"
+      },
+      "package_bytes_delta": 2199536,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 5576106,
+            "payload_length": 5576090
+          },
+          "new": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 5576090,
+            "payload_length": 5576074
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 62947690,
+            "payload_length": 62947674
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 65147242,
+            "payload_length": 65147226
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 23,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 81514096,
+        "sha256": "fb3b4e13c3ec24c3d96ffc265a3024da30cf8181ae093e7c4fa061dbdb098c58",
+        "release_asset_id": 853403030,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-23--fb3b4e13c3ec24c3d96ffc265a3024da30cf8181ae093e7c4fa061dbdb098c58.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-23.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 83689072,
+        "sha256": "f473b7cab80437de0b25b01f21900ca3bc1b52e3637c5cc4b7892655efc3c334",
+        "release_asset_id": 878441430,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-23--f473b7cab80437de0b25b01f21900ca3bc1b52e3637c5cc4b7892655efc3c334.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-23.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2174976,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        18,
+        19,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        18,
+        19,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 75141482,
+            "payload_length": 75141466
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 77316458,
+            "payload_length": 77316442
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 12,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 12,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        },
+        {
+          "old_index": 10,
+          "new_index": 10,
+          "section_type": 18
+        },
+        {
+          "old_index": 11,
+          "new_index": 11,
+          "section_type": 19
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 24,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 40469287,
+        "sha256": "ed7ec3899207375dba93078da85328f55f6e84eefbd183d508d9964ecb198305",
+        "release_asset_id": 853403584,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-24--ed7ec3899207375dba93078da85328f55f6e84eefbd183d508d9964ecb198305.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-24.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 40461095,
+        "sha256": "43bb4b7461e34980148bc836cd8dd130188d56e34011ad4f0d4d2bfbbcec3a98",
+        "release_asset_id": 878441830,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-24--43bb4b7461e34980148bc836cd8dd130188d56e34011ad4f0d4d2bfbbcec3a98.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-24.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": -8192,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        18,
+        19,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        18,
+        19,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 248,
+            "payload_length": 232
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 248,
+            "payload_length": 232
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 34029930,
+            "payload_length": 34029914
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 34021738,
+            "payload_length": 34021722
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 12,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 12,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        },
+        {
+          "old_index": 10,
+          "new_index": 10,
+          "section_type": 18
+        },
+        {
+          "old_index": 11,
+          "new_index": 11,
+          "section_type": 19
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 25,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 103431662,
+        "sha256": "74099575e8fbc18d98d12c00182e618aa19705afed0aa1090c01039f2cc954eb",
+        "release_asset_id": 853404312,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-25--74099575e8fbc18d98d12c00182e618aa19705afed0aa1090c01039f2cc954eb.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-25.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 105889262,
+        "sha256": "3edc0eaa8e5c9b27818eb821836ea3a6643ad8a3200a1beaaf5535881d173454",
+        "release_asset_id": 878442264,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-25--3edc0eaa8e5c9b27818eb821836ea3a6643ad8a3200a1beaaf5535881d173454.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-25.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2457600,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 179,
+            "payload_length": 163
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 179,
+            "payload_length": 163
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 93311338,
+            "payload_length": 93311322
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 95768938,
+            "payload_length": 95768922
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 26,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 94718156,
+        "sha256": "8f6d24332ad988985774b0e27f4d98d746fab8b70a1767f1ee09fd78f97c4f14",
+        "release_asset_id": 853405013,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-26--8f6d24332ad988985774b0e27f4d98d746fab8b70a1767f1ee09fd78f97c4f14.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-26.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 97171660,
+        "sha256": "6afa5699d7e3ea6a1854e66fd9853956e6ca72c717451f6f0cfd3abceb9d1eb9",
+        "release_asset_id": 878442940,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-26--6afa5699d7e3ea6a1854e66fd9853956e6ca72c717451f6f0cfd3abceb9d1eb9.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-26.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2453504,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 177,
+            "payload_length": 161
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 177,
+            "payload_length": 161
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 84545898,
+            "payload_length": 84545882
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 86999402,
+            "payload_length": 86999386
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 27,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 118836762,
+        "sha256": "14a740a804917e463b99175997246b4794ed908a9b6330069ac1b8609851cef4",
+        "release_asset_id": 853405784,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-27--14a740a804917e463b99175997246b4794ed908a9b6330069ac1b8609851cef4.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-27.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 121294362,
+        "sha256": "c27b7fc4b04545d105926a2ed76588d596611ecf4e6298ddcdd9a8c254ee9f7c",
+        "release_asset_id": 878443446,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-27--c27b7fc4b04545d105926a2ed76588d596611ecf4e6298ddcdd9a8c254ee9f7c.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-27.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2457600,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 207,
+            "payload_length": 191
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 207,
+            "payload_length": 191
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 108171626,
+            "payload_length": 108171610
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 110629226,
+            "payload_length": 110629210
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 28,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 33483774,
+        "sha256": "86479b4dc9385da692ce09706d254ea456addbf25084ee0e1cf3248c0f454ee2",
+        "release_asset_id": 853406570,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-28--86479b4dc9385da692ce09706d254ea456addbf25084ee0e1cf3248c0f454ee2.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-28.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 33467390,
+        "sha256": "5e05374af2850092d96df3845f847c794634c77e565a53d857467ba3cbd2d99c",
+        "release_asset_id": 878443987,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-28--5e05374af2850092d96df3845f847c794634c77e565a53d857467ba3cbd2d99c.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-28.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": -16384,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 179,
+            "payload_length": 163
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 179,
+            "payload_length": 163
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 27042154,
+            "payload_length": 27042138
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 27025770,
+            "payload_length": 27025754
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 29,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 29972284,
+        "sha256": "e16b63ba35caf8fe0363d0adc60a3603015f8079914d8aea60faed82bed558ba",
+        "release_asset_id": 853407237,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-29--e16b63ba35caf8fe0363d0adc60a3603015f8079914d8aea60faed82bed558ba.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-29.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 29959996,
+        "sha256": "149bee3015f9f64b77e25bdb0ecf0753ff5145496a3b152159fc7ce54860a017",
+        "release_asset_id": 878444376,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-29--149bee3015f9f64b77e25bdb0ecf0753ff5145496a3b152159fc7ce54860a017.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-29.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": -12288,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 193,
+            "payload_length": 177
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 193,
+            "payload_length": 177
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 23462250,
+            "payload_length": 23462234
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 23449962,
+            "payload_length": 23449946
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 30,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 32309582,
+        "sha256": "aabec45fedc2116f6037e7019ce6f8858e2bb22af31c35e0a284217a446e667a",
+        "release_asset_id": 853407730,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-30--aabec45fedc2116f6037e7019ce6f8858e2bb22af31c35e0a284217a446e667a.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-30.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 32293198,
+        "sha256": "65c644731a01cae3a61388af8ef644c96d824cca3258212c983e3d9db589d80a",
+        "release_asset_id": 878444861,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-30--65c644731a01cae3a61388af8ef644c96d824cca3258212c983e3d9db589d80a.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-30.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": -16384,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        18,
+        19,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        18,
+        19,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 207,
+            "payload_length": 191
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 207,
+            "payload_length": 191
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 25936234,
+            "payload_length": 25936218
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 25919850,
+            "payload_length": 25919834
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 12,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 12,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        },
+        {
+          "old_index": 10,
+          "new_index": 10,
+          "section_type": 18
+        },
+        {
+          "old_index": 11,
+          "new_index": 11,
+          "section_type": 19
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 32,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 30356307,
+        "sha256": "1ca47035070f92eb34dae94afb2f4142e342ea905cfff070fd112ea1301cf0a5",
+        "release_asset_id": 853408250,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-32--1ca47035070f92eb34dae94afb2f4142e342ea905cfff070fd112ea1301cf0a5.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-32.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 30344019,
+        "sha256": "c1157b0aaf85849245e1a9abc22ec80e3b7d790b6930cc65923fd5bc1688c45a",
+        "release_asset_id": 878445348,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-32--c1157b0aaf85849245e1a9abc22ec80e3b7d790b6930cc65923fd5bc1688c45a.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-32.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": -12288,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 184,
+            "payload_length": 168
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 184,
+            "payload_length": 168
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 23851370,
+            "payload_length": 23851354
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 23839082,
+            "payload_length": 23839066
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 33,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 107010240,
+        "sha256": "edb6507108d7a4181dbf5ab726338dcfa424e43b8eb45dae13e050076cff063a",
+        "release_asset_id": 853408827,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-33--edb6507108d7a4181dbf5ab726338dcfa424e43b8eb45dae13e050076cff063a.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-33.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 109463744,
+        "sha256": "be2c9643f0dfd4d3ba6ae9b517a76d1fe3d0d39aae9f7bebb43b47570523f2fe",
+        "release_asset_id": 878445819,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-33--be2c9643f0dfd4d3ba6ae9b517a76d1fe3d0d39aae9f7bebb43b47570523f2fe.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-33.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2453504,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 293,
+            "payload_length": 277
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 293,
+            "payload_length": 277
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 95433066,
+            "payload_length": 95433050
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 97886570,
+            "payload_length": 97886554
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 34,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 30937996,
+        "sha256": "04b982f5d97afc6d6af39b20351915fe97aebc20935f8097c6807c1103c2eca4",
+        "release_asset_id": 853409730,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-34--04b982f5d97afc6d6af39b20351915fe97aebc20935f8097c6807c1103c2eca4.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-34.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 30925708,
+        "sha256": "d142f1f99a0d5c49f4c8c0a88f3227f02678990506409841baed1e16415a381e",
+        "release_asset_id": 878446721,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-34--d142f1f99a0d5c49f4c8c0a88f3227f02678990506409841baed1e16415a381e.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-34.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": -12288,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 24531306,
+            "payload_length": 24531290
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 24519018,
+            "payload_length": 24519002
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 35,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 109695817,
+        "sha256": "41303b97a12ee493aa7dcd92f882c3adf18c498cc8cd46ca1d07f88eb4e9524b",
+        "release_asset_id": 853410504,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-35--41303b97a12ee493aa7dcd92f882c3adf18c498cc8cd46ca1d07f88eb4e9524b.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-35.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 111776585,
+        "sha256": "d2a3951674d746c15689e1f543bf4e09df4a9ca80cd9b7c8c6b6ae2d6db0d773",
+        "release_asset_id": 878447287,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-35--d2a3951674d746c15689e1f543bf4e09df4a9ca80cd9b7c8c6b6ae2d6db0d773.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-35.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2080768,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        18,
+        19,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        18,
+        19,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 286,
+            "payload_length": 270
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 286,
+            "payload_length": 270
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 9,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 100434282,
+            "payload_length": 100434266
+          },
+          "new": {
+            "index": 9,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 102515050,
+            "payload_length": 102515034
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 13,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 13,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 2
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 22
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 3
+        },
+        {
+          "old_index": 8,
+          "new_index": 8,
+          "section_type": 6
+        },
+        {
+          "old_index": 10,
+          "new_index": 10,
+          "section_type": 15
+        },
+        {
+          "old_index": 11,
+          "new_index": 11,
+          "section_type": 18
+        },
+        {
+          "old_index": 12,
+          "new_index": 12,
+          "section_type": 19
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 36,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 59421679,
+        "sha256": "148d5fde1c03985391b366bfdacf1416a591005914fc064f61cd77929e9375a2",
+        "release_asset_id": 853411395,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-36--148d5fde1c03985391b366bfdacf1416a591005914fc064f61cd77929e9375a2.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-36.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 59413487,
+        "sha256": "a3923ecf7938bd73889f6b4c496869383453d958151f86155491c4ae3ed3cad1",
+        "release_asset_id": 878448096,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-36--a3923ecf7938bd73889f6b4c496869383453d958151f86155491c4ae3ed3cad1.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-36.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": -8192,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 196,
+            "payload_length": 180
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 196,
+            "payload_length": 180
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 49258858,
+            "payload_length": 49258842
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 49250666,
+            "payload_length": 49250650
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 37,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 29576044,
+        "sha256": "f4c733d7ed259251776a884fd28f62d61dfdf0a572cfa67d0bf2ad4f5971ed34",
+        "release_asset_id": 853412024,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-37--f4c733d7ed259251776a884fd28f62d61dfdf0a572cfa67d0bf2ad4f5971ed34.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-37.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 29567852,
+        "sha256": "f896575ea39e2c2372375719f223b3f46a107db38ac451a7409c5f513225ad39",
+        "release_asset_id": 878448857,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-37--f896575ea39e2c2372375719f223b3f46a107db38ac451a7409c5f513225ad39.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-37.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": -8192,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 23032170,
+            "payload_length": 23032154
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 23023978,
+            "payload_length": 23023962
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 7,
+          "new_index": 7,
+          "section_type": 6
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 38,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 103971578,
+        "sha256": "5707a0f8b1c665cc8885f8c9a8602acc64e9ab28b5cc8e0eb3e2bd9947a9cd78",
+        "release_asset_id": 853412774,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-38--5707a0f8b1c665cc8885f8c9a8602acc64e9ab28b5cc8e0eb3e2bd9947a9cd78.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-38.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 106433930,
+        "sha256": "bfedc363e3b58a067c69d6a317445f9fc9834f24e4a0a628551124b076a88ff0",
+        "release_asset_id": 878449507,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-38--bfedc363e3b58a067c69d6a317445f9fc9834f24e4a0a628551124b076a88ff0.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-38.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2462352,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 303,
+            "payload_length": 287
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 303,
+            "payload_length": 287
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 14101306,
+            "payload_length": 14101290
+          },
+          "new": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 14101962,
+            "payload_length": 14101946
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 87589226,
+            "payload_length": 87589210
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 90050922,
+            "payload_length": 90050906
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 40,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 105409021,
+        "sha256": "842d815304f01cc1a34c3e6cf9f54d7e3e48d40733e1b5b8f342364ef5d9f69e",
+        "release_asset_id": 853413661,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-40--842d815304f01cc1a34c3e6cf9f54d7e3e48d40733e1b5b8f342364ef5d9f69e.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-40.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 107871357,
+        "sha256": "ea989b44ddc441cef0309a86840a6e6f449fdab58bdc4d05d847b7cab49d90b5",
+        "release_asset_id": 878450273,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-40--ea989b44ddc441cef0309a86840a6e6f449fdab58bdc4d05d847b7cab49d90b5.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-40.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2462336,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 226,
+            "payload_length": 210
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 226,
+            "payload_length": 210
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 12739210,
+            "payload_length": 12739194
+          },
+          "new": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 12739850,
+            "payload_length": 12739834
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 90616170,
+            "payload_length": 90616154
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 93077866,
+            "payload_length": 93077850
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 41,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 135120828,
+        "sha256": "f361dfbbd299ad3385de2d39d0ffcc0b45f4cf69bdaa84ce8252da6162ef0882",
+        "release_asset_id": 853414560,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-41--f361dfbbd299ad3385de2d39d0ffcc0b45f4cf69bdaa84ce8252da6162ef0882.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-41.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 137583180,
+        "sha256": "4ff69394d0ca8440085ba2101021a7be9ca03a137f453367f33f7586f0446d18",
+        "release_asset_id": 878450991,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-41--4ff69394d0ca8440085ba2101021a7be9ca03a137f453367f33f7586f0446d18.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-41.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2462352,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 12746026,
+            "payload_length": 12746010
+          },
+          "new": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 12746682,
+            "payload_length": 12746666
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 120299882,
+            "payload_length": 120299866
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 122761578,
+            "payload_length": 122761562
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 42,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 50922988,
+        "sha256": "4f750f774ff85481bca6166601aaedc27624170080586a61c16d1f8d394ae790",
+        "release_asset_id": 853415571,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-42--4f750f774ff85481bca6166601aaedc27624170080586a61c16d1f8d394ae790.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-42.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 50907260,
+        "sha256": "777239f1a9e0e59b6261d7f0c16d49fba311f1a41ef1fa41d150b476ce93a103",
+        "release_asset_id": 878451713,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-42--777239f1a9e0e59b6261d7f0c16d49fba311f1a41ef1fa41d150b476ce93a103.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-42.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": -15728,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 161,
+            "payload_length": 145
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 12729850,
+            "payload_length": 12729834
+          },
+          "new": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 12730506,
+            "payload_length": 12730490
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 36577642,
+            "payload_length": 36577626
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 36561258,
+            "payload_length": 36561242
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 46,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 55574795,
+        "sha256": "2d4e78a29b3dbc13c97a2782f9a826a856f826bf4097903c30842b8cfce7a74a",
+        "release_asset_id": 853416294,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-46--2d4e78a29b3dbc13c97a2782f9a826a856f826bf4097903c30842b8cfce7a74a.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-46.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 55563163,
+        "sha256": "40b8ad09c5cb3b7aa1a064b6536387a257feee9e88aeb8f8f59ea1f05396b020",
+        "release_asset_id": 878452134,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-46--40b8ad09c5cb3b7aa1a064b6536387a257feee9e88aeb8f8f59ea1f05396b020.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-46.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": -11632,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        16,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        16,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 246,
+            "payload_length": 230
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 246,
+            "payload_length": 230
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 13355194,
+            "payload_length": 13355178
+          },
+          "new": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 13355850,
+            "payload_length": 13355834
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 40104298,
+            "payload_length": 40104282
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 40092010,
+            "payload_length": 40091994
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 11,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 11,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        },
+        {
+          "old_index": 10,
+          "new_index": 10,
+          "section_type": 16
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 49,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 97789380,
+        "sha256": "333d32fd1953937197dcd0b4e01388e0ea4979edb1cd5e4dabc023182bf07ba1",
+        "release_asset_id": 853417138,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-49--333d32fd1953937197dcd0b4e01388e0ea4979edb1cd5e4dabc023182bf07ba1.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-49.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 100247056,
+        "sha256": "cad78cc426132ed0d6a119864bb776385361b7b21fd063d56a43df74944ad5a9",
+        "release_asset_id": 878452508,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-49--cad78cc426132ed0d6a119864bb776385361b7b21fd063d56a43df74944ad5a9.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-49.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2457676,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 2
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 233,
+            "payload_length": 217
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 261,
+            "payload_length": 245
+          },
+          "public_content_status": "changed"
+        },
+        {
+          "old": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 10388554,
+            "payload_length": 10388538
+          },
+          "new": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 10388602,
+            "payload_length": 10388586
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 83825002,
+            "payload_length": 83824986
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 86282602,
+            "payload_length": 86282586
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 51,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 104797663,
+        "sha256": "622146afc339fde5553a50bc5ee7c9470d90b02d9854288c37180ba3c070e36f",
+        "release_asset_id": 853417944,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-51--622146afc339fde5553a50bc5ee7c9470d90b02d9854288c37180ba3c070e36f.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-51.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 107255339,
+        "sha256": "164b94be7a6a06c06df947685c729784c399a14079b0be857dc902ace4b1648d",
+        "release_asset_id": 878452932,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-51--164b94be7a6a06c06df947685c729784c399a14079b0be857dc902ace4b1648d.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-51.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2457676,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 2
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 228,
+            "payload_length": 212
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 256,
+            "payload_length": 240
+          },
+          "public_content_status": "changed"
+        },
+        {
+          "old": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 10326634,
+            "payload_length": 10326618
+          },
+          "new": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 10326682,
+            "payload_length": 10326666
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 91136362,
+            "payload_length": 91136346
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 93593962,
+            "payload_length": 93593946
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 10,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    },
+    {
+      "model": 52,
+      "old": {
+        "version": "98.0-82170",
+        "bytes": 127693776,
+        "sha256": "567ee5386284ff738d3e9445e74ebf64def0b8dfeca0ab7ad0b10f574a860c9c",
+        "release_asset_id": 853418804,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.0-82170/98.0-82170-1-52--567ee5386284ff738d3e9445e74ebf64def0b8dfeca0ab7ad0b10f574a860c9c.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.0-82170-1-52.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "new": {
+        "version": "98.1-83231",
+        "bytes": 130143824,
+        "sha256": "544047fd0c76469994a4a4d3d51d6ba6e49a2c6d89d1404562f4d4117c4b4443",
+        "release_asset_id": 878453424,
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-98.1-83231/98.1-83231-1-52--544047fd0c76469994a4a4d3d51d6ba6e49a2c6d89d1404562f4d4117c4b4443.upd",
+        "inventory_evidence": "https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/98.1-83231-1-52.json",
+        "receipt_status": "catalog and release verified"
+      },
+      "package_bytes_delta": 2450048,
+      "package_digest_changed": true,
+      "section_type_sequence_old": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        16,
+        17
+      ],
+      "section_type_sequence_new": [
+        1,
+        21,
+        2,
+        2,
+        2,
+        22,
+        3,
+        6,
+        4,
+        15,
+        16,
+        17
+      ],
+      "alignment": "same type sequence; paired by index",
+      "added_type_instances": {},
+      "removed_type_instances": {},
+      "compared_public_section_contents": {
+        "changed": 1,
+        "unchanged": 1
+      },
+      "matched_section_details": [
+        {
+          "old": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 203,
+            "payload_length": 187
+          },
+          "new": {
+            "index": 1,
+            "section_type": 21,
+            "name": "capabilities",
+            "length": 203,
+            "payload_length": 187
+          },
+          "public_content_status": "unchanged"
+        },
+        {
+          "old": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 12843946,
+            "payload_length": 12843930
+          },
+          "new": {
+            "index": 7,
+            "section_type": 6,
+            "name": "kernel",
+            "length": 12844586,
+            "payload_length": 12844570
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 112734570,
+            "payload_length": 112734554
+          },
+          "new": {
+            "index": 8,
+            "section_type": 4,
+            "name": "rootfs",
+            "length": 115183978,
+            "payload_length": 115183962
+          },
+          "public_content_status": "not compared"
+        },
+        {
+          "old": {
+            "index": 11,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "new": {
+            "index": 11,
+            "section_type": 17,
+            "name": "application",
+            "length": 380,
+            "payload_length": 364
+          },
+          "public_content_status": "changed"
+        }
+      ],
+      "matched_unchanged_metadata": [
+        {
+          "old_index": 0,
+          "new_index": 0,
+          "section_type": 1
+        },
+        {
+          "old_index": 2,
+          "new_index": 2,
+          "section_type": 2
+        },
+        {
+          "old_index": 3,
+          "new_index": 3,
+          "section_type": 2
+        },
+        {
+          "old_index": 4,
+          "new_index": 4,
+          "section_type": 2
+        },
+        {
+          "old_index": 5,
+          "new_index": 5,
+          "section_type": 22
+        },
+        {
+          "old_index": 6,
+          "new_index": 6,
+          "section_type": 3
+        },
+        {
+          "old_index": 9,
+          "new_index": 9,
+          "section_type": 15
+        },
+        {
+          "old_index": 10,
+          "new_index": 10,
+          "section_type": 16
+        }
+      ],
+      "unaligned_old": [],
+      "unaligned_new": []
+    }
+  ]
+}

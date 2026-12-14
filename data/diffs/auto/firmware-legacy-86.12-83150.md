@@ -2,7 +2,7 @@
 
 Sonos lists **86.12-83150** as the legacy system release dated December 2, 2026 in its [system release notes](https://support.sonos.com/en-us/article/release-notes-sonos-system-updates). Those notes do not list legacy component or behavior changes.
 
-At [archive checkpoint a6e1e0f](https://github.com/BookCatKid/sonos-firmware-archive/commit/a6e1e0f36086c6acfeae1a4c92a30a7742e3eb58), six of eight expected models have verified packages: 8, 9, 12, 13, 14, and 17. Models 20 and 22 were not available for comparison. These pairs use the same legacy stream, package type and model; the GitHub asset digest and size match the archived package inventory.
+At [archive checkpoint a6e1e0f](https://github.com/BookCatKid/sonos-firmware-archive/commit/a6e1e0f36086c6acfeae1a4c92a30a7742e3eb58), six of eight expected models have verified packages: 8, 9, 12, 13, 14, and 17. Both remaining models, 20 and 22, also matched their GitHub Release assets and published section inventories at [archive checkpoint 8fc2b2a](https://github.com/BookCatKid/sonos-firmware-archive/commit/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7), bringing verified package coverage to 8 of 8. These pairs use the same legacy stream, package type and model; the GitHub asset digest and size match the archived package inventory.
 
 | Model | Previous bytes | New bytes | Delta | Sections old → new | Verified release assets |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -12,8 +12,10 @@ At [archive checkpoint a6e1e0f](https://github.com/BookCatKid/sonos-firmware-arc
 | 13 | 25,479,875 | 25,479,859 | -16 | 11 → 11 | [previous](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.11-82170/86.11-82170-1-13--80a9b07ee15d81f7699d1b38672014701af8b96d951f56f19e5a90a564d03b3f.upd), [new](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.12-83150/86.12-83150-1-13--ad5f174882e42d860c5222c2573181769a547f8b4d503edf9bffe5c16d930aec.upd) |
 | 14 | 21,502,509 | 21,506,605 | +4,096 | 12 → 12 | [previous](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.11-82170/86.11-82170-1-14--322a1fdabf4e080c340e5bd6fa85290618fc8f29c9d4a03925caeaf8059a12a7.upd), [new](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.12-83150/86.12-83150-1-14--ad203cc9dba312011fad56466ac30a1307f77ce20b2e7cf867c37e76d55e08a3.upd) |
 | 17 | 20,897,305 | 20,897,305 | +0 | 11 → 11 | [previous](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.11-82170/86.11-82170-1-17--2808a492a67580101cc3521f051cd4de29652c3c1c4f2781a2463edd4265f5a8.upd), [new](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.12-83150/86.12-83150-1-17--8894d2434841c3e16b7e03f573ef883038b4e7604b6546206d443d65f6059853.upd) |
+| 20 | 25,003,267 | 25,007,363 | +4,096 | 11 → 11 | [previous](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.11-82170/86.11-82170-1-20--1083475fa0fb3431204eb3b2a73c02f367bfa493fde6809e36f8c509be9a4f91.upd), [new](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.12-83150/86.12-83150-1-20--c451c28210a51d4ac05387f70ca1e8b48bb60abd1b660d6a54a41f3a91c68048.upd) |
+| 22 | 23,414,483 | 23,418,579 | +4,096 | 11 → 11 | [previous](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.11-82170/86.11-82170-1-22--a96026931779c565fc430224d33280fd7537023eb41dd09d9aabfca3555fc239.upd), [new](https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-86.12-83150/86.12-83150-1-22--a822383e214eab81a34f907803db0416d9ee0abe970f6103b68b78dc64274b02.upd) |
 
-All six package digests changed. Models 8 and 17 stayed the same size. Models 9 and 14 grew by 4,096 bytes each, and models 12 and 13 shrank by 176 and 16 bytes respectively. The section-type sequence stayed the same for all six pairs. A changed inventory label for the same type and index is not evidence of a rename.
+All eight package digests changed. Models 8 and 17 stayed the same size. Models 9 and 14 grew by 4,096 bytes each, and models 12 and 13 shrank by 176 and 16 bytes respectively. The six comparisons at the first checkpoint retained the same section-type sequence. Layouts for models 20 and 22 are accounted for below. A changed inventory label for the same type and index is not evidence of a rename.
 
 [Archive run #57](https://github.com/BookCatKid/sonos-firmware-archive/actions/runs/49049725732) published additional inventories for models 14 and 17. They are indexed in the [archive checkpoint](https://github.com/BookCatKid/sonos-firmware-archive/blob/da95604beb315a8789b4a327dacbfd8d56ed18b3/data/discovery/firmware-inventories.json). These are derived records for the same packages, not new firmware packages. The added evidence shows that model 17's `anacapad` executable changed without growing and pins down where model 14's package growth shifts later sections.
 
@@ -166,3 +168,29 @@ The application archive's two member records match in path, type, size, mode and
 | `bin/anacapad` | File | 14,176,160 → 14,176,160 | 0755 → 0755 | 0:0 → 0:0 | `e01f92731df9` → `a23450bcfc7e` |
 
 This is a file-level comparison within the application archive only. Protected sections were not compared, and the file digest does not establish a behavior change.
+
+### Model 20
+
+- Previous package SHA-256: `1083475fa0fb3431204eb3b2a73c02f367bfa493fde6809e36f8c509be9a4f91` ([inventory](https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/86.11-82170-1-20.json)).
+- New package SHA-256: `c451c28210a51d4ac05387f70ca1e8b48bb60abd1b660d6a54a41f3a91c68048` ([inventory](https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/86.12-83150-1-20.json)).
+
+| Index old → new | Section type | Label old → new | Stored bytes old → new | Public comparison |
+| --- | ---: | --- | --- | --- |
+| 1 | 21 | capabilities | 144 → 144 | Unchanged |
+| 8 | 4 | rootfs | 18,657,642 → 18,661,738 | Not compared |
+| 10 | 17 | application | 380 → 380 | Changed |
+
+11 sections aligned; 8 other section headers matched in type, index, and size. Of the public section contents compared, 1 changed and 1 were unchanged. Unaligned section counts: 0 old, 0 new.
+
+### Model 22
+
+- Previous package SHA-256: `a96026931779c565fc430224d33280fd7537023eb41dd09d9aabfca3555fc239` ([inventory](https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/86.11-82170-1-22.json)).
+- New package SHA-256: `a822383e214eab81a34f907803db0416d9ee0abe970f6103b68b78dc64274b02` ([inventory](https://github.com/BookCatKid/sonos-firmware-archive/blob/8fc2b2accac0ce3b98118aebc3e55fe58f86eeb7/data/upd/86.12-83150-1-22.json)).
+
+| Index old → new | Section type | Label old → new | Stored bytes old → new | Public comparison |
+| --- | ---: | --- | --- | --- |
+| 1 | 21 | capabilities | 144 → 144 | Unchanged |
+| 8 | 4 | rootfs | 17,060,202 → 17,064,298 | Not compared |
+| 10 | 17 | application | 380 → 380 | Changed |
+
+11 sections aligned; 8 other section headers matched in type, index, and size. Of the public section contents compared, 1 changed and 1 were unchanged. Unaligned section counts: 0 old, 0 new.
