@@ -4,13 +4,13 @@
   "provider": "firmware",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-13T14:31:26.545877+00:00",
+  "started_at": "2026-12-14T05:41:47.708733+00:00",
   "steps": [
     {
       "name": "archive-historical-firmware",
       "status": "ok",
       "exit_code": 0,
-      "output_tail": "{\n  \"attempted\": 0,\n  \"preserved\": 0,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 0,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
+      "output_tail": "{\n  \"attempted\": 1,\n  \"preserved\": 1,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 1,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
       "source_status": "ok"
     },
     {
@@ -24,7 +24,7 @@
       "name": "discover_firmware",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "manifests=167 candidates=5633 checked=3321 pending=149709\n",
+      "output_tail": "asset under the same name already exists: [98.1-83231-1-21--867de79ee744d8e32253483c4dac4a1140fcf03f9cb461469c1b13bfca668380.upd]\nasset under the same name already exists: [25.1-33280-1-2--9a75a4b569e6a5cab5b2580ed9c687334c79e7f6579db90da74f8f6c11f12996.upd]\nmanifests=167 candidates=5633 checked=3321 pending=155417\n",
       "source_status": "partial"
     }
   ],
@@ -35,6 +35,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-13T18:32:30.177280+00:00",
-  "next_due": "2026-12-13T19:32:30.177280+00:00"
+  "finished_at": "2026-12-14T09:42:30.955340+00:00",
+  "next_due": "2026-12-14T10:42:30.955340+00:00"
 }
