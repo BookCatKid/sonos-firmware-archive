@@ -23071,7 +23071,7 @@
       "source_kind": "google-play-direct",
       "source_version_selector": "572383121",
       "source_url": "https://play.google.com/store/apps/details?id=com.sonos.acr",
-      "acquired_at": "2026-11-26T07:29:44.459844+00:00",
+      "acquired_at": "2026-12-14T05:52:17.197655+00:00",
       "acquisition_tool": {
         "name": "sonos-firmware-archive",
         "backend": "google-play-device-anonymous",
@@ -23082,8 +23082,8 @@
         }
       },
       "delivery_profile": {
-        "arch": "armv7",
-        "device": "IV",
+        "arch": "arm64",
+        "device": "F-",
         "authentication": "anonymous",
         "split_apk": true,
         "include_dex_metadata": true,
@@ -23139,7 +23139,39 @@
         }
       ],
       "repository": "BookCatKid/sonos-firmware-archive",
-      "delivery_sha256": "32fac8ad0857d412ce1b3131a48eeb83352476a443f3cef9b395995a15dd1ba6"
+      "delivery_sha256": "32fac8ad0857d412ce1b3131a48eeb83352476a443f3cef9b395995a15dd1ba6",
+      "delivery_profiles": [
+        {
+          "arch": "arm64",
+          "device": "F-",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "F-",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "IV",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        }
+      ],
+      "source_urls": [
+        "https://play.google.com/store/apps/details?id=com.sonos.acr"
+      ],
+      "source_version_selectors": [
+        "572383121"
+      ]
     },
     {
       "source_kind": "google-play-direct",
@@ -25915,7 +25947,7 @@
       "delivery_sha256": "2778ca0f9e26aef34cd7ae74e0d3f9702f00143b5f672de70b213398a4240b9b"
     }
   ],
-  "updated": "2026-12-13T14:32:56.568177+00:00",
+  "updated": "2026-12-14T05:52:17.842702+00:00",
   "artifact_total": 134,
   "pending_captures": [],
   "repository": "BookCatKid/sonos-firmware-archive",
