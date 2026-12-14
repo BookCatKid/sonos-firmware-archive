@@ -208,10 +208,12 @@ def publish_verified(repository: str, tag: str, path: Path, size: int, digest: s
     """Publish without clobbering and return only a size/hash-reconciled asset."""
     remote = verified_asset(repository, tag, path.name, size, digest)
     if remote is None:
-        subprocess.run(['gh', 'release', 'upload', tag, str(path), '--repo', repository], check=True)
+        result = subprocess.run(['gh', 'release', 'upload', tag, str(path), '--repo', repository], check=False)
+        # A nonzero exit can follow a stored upload. Only verified remote bytes count.
         remote = verified_asset(repository, tag, path.name, size, digest)
-    if remote is None:
-        raise RuntimeError(f'GitHub asset missing after upload: {tag}/{path.name}')
+        if remote is None:
+            result.check_returncode()
+            raise RuntimeError(f'GitHub asset missing after upload: {tag}/{path.name}')
     return remote
 
 

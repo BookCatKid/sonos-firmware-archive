@@ -88,6 +88,26 @@ class ReleaseDownloadTests(unittest.TestCase):
             self.assertEqual(target.read_bytes(), b'original')
 
 
+class ReleaseUploadTests(unittest.TestCase):
+    def test_unconfirmed_upload_does_not_become_success(self):
+        name, digest = 'fixture.upd', 'a'*64
+        for status, after, error in (
+            (1, {}, subprocess.CalledProcessError),
+            (0, {}, RuntimeError),
+            (1, {name: {'name': name, 'size': 12, 'digest': 'sha256:'+'b'*64,
+                        'browser_download_url': 'https://github.com/owner/archive/releases/download/tag/fixture.upd'}},
+             RuntimeError),
+        ):
+            with self.subTest(status=status, after=after), \
+                 patch.object(releases, 'remote_assets', side_effect=[{}, after]) as inventory, \
+                 patch.object(releases.subprocess, 'run',
+                              return_value=subprocess.CompletedProcess(['gh'], status)) as upload:
+                with self.assertRaises(error):
+                    releases.publish_verified('owner/archive', 'tag', Path(name), 12, digest)
+                upload.assert_called_once()
+                self.assertEqual(inventory.call_count, 2)
+
+
 class ReleaseCreationTests(unittest.TestCase):
     def command(self, status, message=''):
         return subprocess.CompletedProcess(['gh'], status, '', message)

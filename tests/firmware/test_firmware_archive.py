@@ -1,6 +1,7 @@
 import hashlib
 import io
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -250,6 +251,36 @@ class PublicationTests(unittest.TestCase):
                 else:
                     verify.assert_not_called()
                     publish.assert_called_once()
+
+    def test_duplicate_reply_after_upload_registers_verified_capture_in_same_run(self):
+        from sonos_firmware import releases
+        from tests.apps.test_app_archive import FakeGitHub
+
+        row = candidate()
+        body = section(99, 0, b'firmware publication fixture')
+        github = FakeGitHub()
+
+        def command(args, **kwargs):
+            result = github.command(args, **kwargs)
+            if args[2] != 'upload':
+                return result
+            # GitHub stored the exact file, but the CLI exited with a conflict.
+            rejected = subprocess.CompletedProcess(args, 1)
+            if kwargs.get('check'):
+                rejected.check_returncode()
+            return rejected
+
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(discovery, 'open_advertised', return_value=Response(body)), \
+             patch.object(releases, 'remote_assets', side_effect=github.assets), \
+             patch.object(releases.subprocess, 'run', side_effect=command):
+            root = Path(temporary)
+            result = run_archive(root, 'owner/repo', [row], root/'worker')
+            self.assertEqual(result, {'attempted': 1, 'preserved': 1, 'errors': [], 'pending': 0})
+            self.assertEqual(len(github.uploads), 1)
+            package, = archive.catalog_at(root/'data/catalog.json')['packages']
+            self.assertEqual(package['sha256'], hashlib.sha256(body).hexdigest())
+            self.assertEqual(validate_catalog(root), [])
 
     def test_lost_upload_response_recovers_without_original_bytes_or_source(self):
         row = candidate()
