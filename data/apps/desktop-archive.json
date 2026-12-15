@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-15T01:50:14.325353+00:00",
+  "updated": "2026-12-15T21:44:37.677388+00:00",
   "discovery": "data/apps/desktop-history-index.json",
   "artifact_total": 264,
   "artifacts": [
@@ -6874,6 +6874,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-s1-macos",
@@ -6892,13 +6893,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 49046390,
@@ -6911,6 +6912,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -9890,6 +9892,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-s1-windows",
@@ -9908,13 +9911,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 37948432,
@@ -9927,6 +9930,7 @@
           "url": "https://update.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -20181,6 +20185,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-macos",
@@ -20199,13 +20204,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63895193,
@@ -20218,6 +20223,7 @@
           "url": "https://update.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -20244,6 +20250,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-macos",
@@ -20262,13 +20269,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 62691109,
@@ -20281,6 +20288,7 @@
           "url": "https://update.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -20408,6 +20416,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-macos",
@@ -20426,13 +20435,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 62771427,
@@ -20445,6 +20454,7 @@
           "url": "https://update.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -20551,6 +20561,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-macos",
@@ -20569,13 +20580,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63044254,
@@ -20588,6 +20599,7 @@
           "url": "https://update.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -20614,6 +20626,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-macos",
@@ -20632,13 +20645,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63004986,
@@ -20651,6 +20664,7 @@
           "url": "https://update.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -20677,6 +20691,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-macos",
@@ -20695,13 +20710,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63007644,
@@ -20714,6 +20729,7 @@
           "url": "https://update.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -21142,6 +21158,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-macos",
@@ -21160,13 +21177,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63012390,
@@ -21179,6 +21196,7 @@
           "url": "https://update.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -21205,6 +21223,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-macos",
@@ -21223,13 +21242,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63011014,
@@ -21242,6 +21261,7 @@
           "url": "https://update.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -21268,6 +21288,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-macos",
@@ -21286,13 +21307,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-4.dmg"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 63014291,
@@ -21305,6 +21326,7 @@
           "url": "https://update.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-4.dmg",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -22845,6 +22867,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-windows",
@@ -22863,13 +22886,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57199264,
@@ -22882,6 +22905,7 @@
           "url": "https://update.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -22908,6 +22932,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-windows",
@@ -22926,13 +22951,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57200984,
@@ -22945,6 +22970,7 @@
           "url": "https://update.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -23059,6 +23085,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-windows",
@@ -23077,13 +23104,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57247032,
@@ -23096,6 +23123,7 @@
           "url": "https://update.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -23189,6 +23217,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-windows",
@@ -23207,13 +23236,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57533224,
@@ -23226,6 +23255,7 @@
           "url": "https://update.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -23252,6 +23282,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-windows",
@@ -23270,13 +23301,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57485256,
@@ -23289,6 +23320,7 @@
           "url": "https://update.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -23315,6 +23347,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-windows",
@@ -23333,13 +23366,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57494280,
@@ -23352,6 +23385,7 @@
           "url": "https://update.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -23780,6 +23814,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-windows",
@@ -23798,13 +23833,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57515136,
@@ -23817,6 +23852,7 @@
           "url": "https://update.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -23843,6 +23879,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-windows",
@@ -23861,13 +23898,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57513552,
@@ -23880,6 +23917,7 @@
           "url": "https://update.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -23906,6 +23944,7 @@
       ],
       "sources": [
         "derived-cross-platform",
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-unknown-windows",
@@ -23924,13 +23963,13 @@
           "url": "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
           "advertised_urls": [
             "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-3.exe"
           ],
-          "advertised_by": "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/update.upm",
           "current": false,
           "http_status": 200,
           "content_length": 57513168,
@@ -23943,6 +23982,7 @@
           "url": "https://update.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-3.exe",
           "expected_sha256": null,
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json",
             "derived-cross-platform"
           ],
@@ -25142,9 +25182,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/40G2W5Dpkq/Sonos_57.23-83121.dmg": {
-        "checked_at": "2026-12-15T01:45:22.037839+00:00",
+        "checked_at": "2026-12-15T21:44:04.264000+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T07:45:22.037839+00:00",
+        "next_attempt_at": "2026-12-16T03:44:04.264000+00:00",
         "candidate": {
           "family": "s1",
           "platform": "macos",
@@ -25742,9 +25782,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/40G2W5Dpkq/Sonos_57.23-83121.exe": {
-        "checked_at": "2026-12-15T01:45:23.264429+00:00",
+        "checked_at": "2026-12-15T21:44:05.347662+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T07:45:23.264429+00:00",
+        "next_attempt_at": "2026-12-16T03:44:05.347662+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -26700,9 +26740,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/vHbjDs9q4X/Sonos_90.0-82050.dmg": {
-        "checked_at": "2026-12-15T01:45:16.440462+00:00",
+        "checked_at": "2026-12-15T21:43:05.748396+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T07:45:16.440462+00:00",
+        "next_attempt_at": "2026-12-16T03:43:05.748396+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -27901,9 +27941,9 @@
         "inspection_revision": "desktop-metadata-5"
       },
       "https://update-software.sonos.com/software/rT0797IawE/Sonos_90.0-77070.exe": {
-        "checked_at": "2026-12-15T01:45:15.211302+00:00",
+        "checked_at": "2026-12-15T21:43:04.327221+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T07:45:15.211302+00:00",
+        "next_attempt_at": "2026-12-16T03:43:04.327221+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -30047,9 +30087,9 @@
         "release_asset": "Sonos_57.23-74170--3f055bfb1944.exe"
       },
       "package-metadata:854ea5eea32343eaaf1fafdba6324b4658a002a1a5a9d529f40c38cf638e9b57": {
-        "checked_at": "2026-12-15T01:45:23.991542+00:00",
+        "checked_at": "2026-12-15T21:44:06.523732+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T07:45:23.991542+00:00",
+        "next_attempt_at": "2026-12-16T03:44:06.523732+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -31201,9 +31241,9 @@
         "release_asset": "Sonos_90.0-81181--f4c49635cb06.dmg"
       },
       "package-metadata:0551a46a3a19ec52e79d166cf19ae4d9d990b442241e727e73972251a320afa7": {
-        "checked_at": "2026-12-15T01:45:20.118270+00:00",
+        "checked_at": "2026-12-15T21:44:02.207010+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T07:45:20.118270+00:00",
+        "next_attempt_at": "2026-12-16T03:44:02.207010+00:00",
         "candidate": {
           "family": "s2",
           "platform": "macos",
@@ -32256,9 +32296,9 @@
         "release_asset": "Sonos_90.0-68190--a5876796498a.exe"
       },
       "package-metadata:d2dded2d7775ea94bf763921eb11d92535f2a9816b948bac7d87ec22242586dc": {
-        "checked_at": "2026-12-15T01:45:20.915991+00:00",
+        "checked_at": "2026-12-15T21:44:03.081700+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T07:45:20.915991+00:00",
+        "next_attempt_at": "2026-12-16T03:44:03.081700+00:00",
         "candidate": {
           "family": "s2",
           "platform": "windows",
@@ -59407,9 +59447,9 @@
         "http_status": 404
       },
       "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-4.dmg": {
-        "checked_at": "2026-12-08T05:03:45.284558+00:00",
+        "checked_at": "2026-12-15T21:43:07.642839+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:03:45.284558+00:00",
+        "next_attempt_at": "2026-12-22T21:43:07.642839+00:00",
         "candidate": {
           "family": "s1",
           "platform": "macos",
@@ -59441,9 +59481,9 @@
         "release_asset": "57.18-44230-1-4--3ace7d55daa9a66be88ac49cc494fd14949603c586159947d77fc4fc16486abf.dmg"
       },
       "https://update.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-4.dmg": {
-        "checked_at": "2026-12-08T05:03:46.270292+00:00",
+        "checked_at": "2026-12-15T21:43:08.536936+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:03:46.270292+00:00",
+        "next_attempt_at": "2026-12-22T21:43:08.536936+00:00",
         "candidate": {
           "family": "s1",
           "platform": "macos",
@@ -59475,9 +59515,9 @@
         "release_asset": "57.18-44230-1-4--3ace7d55daa9a66be88ac49cc494fd14949603c586159947d77fc4fc16486abf.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-3.exe": {
-        "checked_at": "2026-12-08T05:03:51.283657+00:00",
+        "checked_at": "2026-12-15T21:43:10.468355+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:03:51.283657+00:00",
+        "next_attempt_at": "2026-12-22T21:43:10.468355+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -59509,9 +59549,9 @@
         "release_asset": "57.18-44230-1-3--a22f3e4e0808df65af7e077da591ead2308672a127887307cbf00b578a88786c.exe"
       },
       "https://update.sonos.com/firmware/Prod/57.18-44230-v11.11-rdiahrpn-GA-1/57.18-44230-1-3.exe": {
-        "checked_at": "2026-12-08T05:03:52.257761+00:00",
+        "checked_at": "2026-12-15T21:43:10.936173+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:03:52.257761+00:00",
+        "next_attempt_at": "2026-12-22T21:43:10.936173+00:00",
         "candidate": {
           "family": "s1",
           "platform": "windows",
@@ -59543,9 +59583,9 @@
         "release_asset": "57.18-44230-1-3--a22f3e4e0808df65af7e077da591ead2308672a127887307cbf00b578a88786c.exe"
       },
       "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-4.dmg": {
-        "checked_at": "2026-12-08T05:03:59.354603+00:00",
+        "checked_at": "2026-12-15T21:43:13.528500+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:03:59.354603+00:00",
+        "next_attempt_at": "2026-12-22T21:43:13.528500+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59577,9 +59617,9 @@
         "release_asset": "70.3-35070-1-4--02bb81c1f24e40491511cf3e3e13c20256cbe9eb562c00d53dce9cd675be6347.dmg"
       },
       "https://update.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-4.dmg": {
-        "checked_at": "2026-12-08T05:04:00.473156+00:00",
+        "checked_at": "2026-12-15T21:43:14.402722+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:00.473156+00:00",
+        "next_attempt_at": "2026-12-22T21:43:14.402722+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59611,9 +59651,9 @@
         "release_asset": "70.3-35070-1-4--02bb81c1f24e40491511cf3e3e13c20256cbe9eb562c00d53dce9cd675be6347.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-4.dmg": {
-        "checked_at": "2026-12-08T05:04:06.112590+00:00",
+        "checked_at": "2026-12-15T21:43:16.138967+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:06.112590+00:00",
+        "next_attempt_at": "2026-12-22T21:43:16.138967+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59645,9 +59685,9 @@
         "release_asset": "73.0-41050-1-4--3925b4f116e90318752e120ab8739133fe8daca5c92094a8145982f10fc696a1.dmg"
       },
       "https://update.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-4.dmg": {
-        "checked_at": "2026-12-08T05:04:07.343774+00:00",
+        "checked_at": "2026-12-15T21:43:17.943600+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:07.343774+00:00",
+        "next_attempt_at": "2026-12-22T21:43:17.943600+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59679,9 +59719,9 @@
         "release_asset": "73.0-41050-1-4--3925b4f116e90318752e120ab8739133fe8daca5c92094a8145982f10fc696a1.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-4.dmg": {
-        "checked_at": "2026-12-08T05:04:13.357939+00:00",
+        "checked_at": "2026-12-15T21:43:19.570688+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:13.357939+00:00",
+        "next_attempt_at": "2026-12-22T21:43:19.570688+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59713,9 +59753,9 @@
         "release_asset": "75.1-46030-1-4--7e173a1d693cd22a097245adf5246da443165b88ee61d8d97b66c94aa2877a96.dmg"
       },
       "https://update.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-4.dmg": {
-        "checked_at": "2026-12-08T05:04:14.536585+00:00",
+        "checked_at": "2026-12-15T21:43:20.415412+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:14.536585+00:00",
+        "next_attempt_at": "2026-12-22T21:43:20.415412+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59747,9 +59787,9 @@
         "release_asset": "75.1-46030-1-4--7e173a1d693cd22a097245adf5246da443165b88ee61d8d97b66c94aa2877a96.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-4.dmg": {
-        "checked_at": "2026-12-08T05:04:20.877051+00:00",
+        "checked_at": "2026-12-15T21:43:22.532912+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:20.877051+00:00",
+        "next_attempt_at": "2026-12-22T21:43:22.532912+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59781,9 +59821,9 @@
         "release_asset": "77.4-49290-1-4--56cd4b46ab02b3eb2e3c3d94e53881465a12e6e881b5cab6d4c655adf4d84955.dmg"
       },
       "https://update.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-4.dmg": {
-        "checked_at": "2026-12-08T05:04:22.218404+00:00",
+        "checked_at": "2026-12-15T21:43:23.362712+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:22.218404+00:00",
+        "next_attempt_at": "2026-12-22T21:43:23.362712+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59815,9 +59855,9 @@
         "release_asset": "77.4-49290-1-4--56cd4b46ab02b3eb2e3c3d94e53881465a12e6e881b5cab6d4c655adf4d84955.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-4.dmg": {
-        "checked_at": "2026-12-08T05:04:28.951055+00:00",
+        "checked_at": "2026-12-15T21:43:25.210613+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:28.951055+00:00",
+        "next_attempt_at": "2026-12-22T21:43:25.210613+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59849,9 +59889,9 @@
         "release_asset": "78.1-51030-1-4--3c141f4b46b6f7372819634b89288cdb41fd425e57f17370d50da2e84e51c921.dmg"
       },
       "https://update.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-4.dmg": {
-        "checked_at": "2026-12-08T05:04:30.307098+00:00",
+        "checked_at": "2026-12-15T21:43:26.299687+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:30.307098+00:00",
+        "next_attempt_at": "2026-12-22T21:43:26.299687+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59883,9 +59923,9 @@
         "release_asset": "78.1-51030-1-4--3c141f4b46b6f7372819634b89288cdb41fd425e57f17370d50da2e84e51c921.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-4.dmg": {
-        "checked_at": "2026-12-08T05:04:37.049698+00:00",
+        "checked_at": "2026-12-15T21:43:26.979361+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:37.049698+00:00",
+        "next_attempt_at": "2026-12-22T21:43:26.979361+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59917,9 +59957,9 @@
         "release_asset": "79.0-52294-1-4--e23a4a69511f9ed67f75ebb7fc45bc2c434643a4790a33305e429f7570ce0dd4.dmg"
       },
       "https://update.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-4.dmg": {
-        "checked_at": "2026-12-08T05:04:38.135187+00:00",
+        "checked_at": "2026-12-15T21:43:28.100062+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:38.135187+00:00",
+        "next_attempt_at": "2026-12-22T21:43:28.100062+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59951,9 +59991,9 @@
         "release_asset": "79.0-52294-1-4--e23a4a69511f9ed67f75ebb7fc45bc2c434643a4790a33305e429f7570ce0dd4.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-4.dmg": {
-        "checked_at": "2026-12-08T05:06:45.886386+00:00",
+        "checked_at": "2026-12-15T21:43:30.333223+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:06:45.886386+00:00",
+        "next_attempt_at": "2026-12-22T21:43:30.333223+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -59985,9 +60025,9 @@
         "release_asset": "83.1-61210-1-4--659e02edf693b3191c25dad6a9c73b1654f38337b21cf707ef921c3bf6c9b6a4.dmg"
       },
       "https://update.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-4.dmg": {
-        "checked_at": "2026-12-08T05:06:47.179099+00:00",
+        "checked_at": "2026-12-15T21:43:30.985131+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:06:47.179099+00:00",
+        "next_attempt_at": "2026-12-22T21:43:30.985131+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -60019,9 +60059,9 @@
         "release_asset": "83.1-61210-1-4--659e02edf693b3191c25dad6a9c73b1654f38337b21cf707ef921c3bf6c9b6a4.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-4.dmg": {
-        "checked_at": "2026-12-08T05:06:53.994918+00:00",
+        "checked_at": "2026-12-15T21:43:32.884586+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:06:53.994918+00:00",
+        "next_attempt_at": "2026-12-22T21:43:32.884586+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -60053,9 +60093,9 @@
         "release_asset": "84.1-63110-1-4--9cf3dc666edb0d7a4c30555170fb84727fbe62d82415bfd16e35379d38d73b50.dmg"
       },
       "https://update.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-4.dmg": {
-        "checked_at": "2026-12-08T05:06:55.208252+00:00",
+        "checked_at": "2026-12-15T21:43:33.666514+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:06:55.208252+00:00",
+        "next_attempt_at": "2026-12-22T21:43:33.666514+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -60087,9 +60127,9 @@
         "release_asset": "84.1-63110-1-4--9cf3dc666edb0d7a4c30555170fb84727fbe62d82415bfd16e35379d38d73b50.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-4.dmg": {
-        "checked_at": "2026-12-08T05:07:01.460695+00:00",
+        "checked_at": "2026-12-15T21:43:35.578049+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:01.460695+00:00",
+        "next_attempt_at": "2026-12-22T21:43:35.578049+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -60121,9 +60161,9 @@
         "release_asset": "85.0-64200-1-4--1b8322ddeb1240989594775f1944f72f5bf363495fa909f5cfb3cb34f885858c.dmg"
       },
       "https://update.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-4.dmg": {
-        "checked_at": "2026-12-08T05:07:02.802579+00:00",
+        "checked_at": "2026-12-15T21:43:36.358801+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:02.802579+00:00",
+        "next_attempt_at": "2026-12-22T21:43:36.358801+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -60155,9 +60195,9 @@
         "release_asset": "85.0-64200-1-4--1b8322ddeb1240989594775f1944f72f5bf363495fa909f5cfb3cb34f885858c.dmg"
       },
       "https://update-firmware.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:09.379560+00:00",
+        "checked_at": "2026-12-15T21:43:39.238533+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:09.379560+00:00",
+        "next_attempt_at": "2026-12-22T21:43:39.238533+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60189,9 +60229,9 @@
         "release_asset": "70.3-35070-1-3--92b51e70a449156e3195621c07dd1bbb0dd4fdc007cbc84ac4b73451f4cf66b9.exe"
       },
       "https://update.sonos.com/firmware/Prod/70.3-35070-v14.19-epqbkaso-GA-1/70.3-35070-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:10.636166+00:00",
+        "checked_at": "2026-12-15T21:43:40.104868+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:10.636166+00:00",
+        "next_attempt_at": "2026-12-22T21:43:40.104868+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60223,9 +60263,9 @@
         "release_asset": "70.3-35070-1-3--92b51e70a449156e3195621c07dd1bbb0dd4fdc007cbc84ac4b73451f4cf66b9.exe"
       },
       "https://update-firmware.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:16.638237+00:00",
+        "checked_at": "2026-12-15T21:43:41.953548+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:16.638237+00:00",
+        "next_attempt_at": "2026-12-22T21:43:41.953548+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60257,9 +60297,9 @@
         "release_asset": "73.0-41050-1-3--0281d45a5be4956709d0811cf19947fbe8be384d2a7b4ab9d1d9fb98eebd7196.exe"
       },
       "https://update.sonos.com/firmware/Prod/73.0-41050-v15.4-iwkvpnqy-GA-1/73.0-41050-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:17.807140+00:00",
+        "checked_at": "2026-12-15T21:43:42.709433+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:17.807140+00:00",
+        "next_attempt_at": "2026-12-22T21:43:42.709433+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60291,9 +60331,9 @@
         "release_asset": "73.0-41050-1-3--0281d45a5be4956709d0811cf19947fbe8be384d2a7b4ab9d1d9fb98eebd7196.exe"
       },
       "https://update-firmware.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:24.214557+00:00",
+        "checked_at": "2026-12-15T21:43:44.376766+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:24.214557+00:00",
+        "next_attempt_at": "2026-12-22T21:43:44.376766+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60325,9 +60365,9 @@
         "release_asset": "75.1-46030-1-3--73c29e25bb109531814ec88c3eb55f1e1e17e3ef2424a3bc989ff0e60877c541.exe"
       },
       "https://update.sonos.com/firmware/Prod/75.1-46030-v15.9-irbxsaud-GA-1/75.1-46030-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:25.420350+00:00",
+        "checked_at": "2026-12-15T21:43:45.110061+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:25.420350+00:00",
+        "next_attempt_at": "2026-12-22T21:43:45.110061+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60359,9 +60399,9 @@
         "release_asset": "75.1-46030-1-3--73c29e25bb109531814ec88c3eb55f1e1e17e3ef2424a3bc989ff0e60877c541.exe"
       },
       "https://update-firmware.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:32.043559+00:00",
+        "checked_at": "2026-12-15T21:43:46.967733+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:32.043559+00:00",
+        "next_attempt_at": "2026-12-22T21:43:46.967733+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60393,9 +60433,9 @@
         "release_asset": "77.4-49290-1-3--8343f7e1fb97059038dadff52b2185623ba173110e33001a40af6872b2c2c191.exe"
       },
       "https://update.sonos.com/firmware/Prod/77.4-49290-v16.0-IkQJJWUcVE-GA-1/77.4-49290-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:33.268391+00:00",
+        "checked_at": "2026-12-15T21:43:47.715819+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:33.268391+00:00",
+        "next_attempt_at": "2026-12-22T21:43:47.715819+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60427,9 +60467,9 @@
         "release_asset": "77.4-49290-1-3--8343f7e1fb97059038dadff52b2185623ba173110e33001a40af6872b2c2c191.exe"
       },
       "https://update-firmware.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:39.151989+00:00",
+        "checked_at": "2026-12-15T21:43:49.513536+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:39.151989+00:00",
+        "next_attempt_at": "2026-12-22T21:43:49.513536+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60461,9 +60501,9 @@
         "release_asset": "78.1-51030-1-3--03041f39d4f183e5c523e3d63997063afcfad5d4cc956f5f478a59e6c80b62a8.exe"
       },
       "https://update.sonos.com/firmware/Prod/78.1-51030-v16.1-nvasc21FQF-GA-1/78.1-51030-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:40.320131+00:00",
+        "checked_at": "2026-12-15T21:43:50.366183+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:40.320131+00:00",
+        "next_attempt_at": "2026-12-22T21:43:50.366183+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60495,9 +60535,9 @@
         "release_asset": "78.1-51030-1-3--03041f39d4f183e5c523e3d63997063afcfad5d4cc956f5f478a59e6c80b62a8.exe"
       },
       "https://update-firmware.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:46.738571+00:00",
+        "checked_at": "2026-12-15T21:43:52.114317+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:46.738571+00:00",
+        "next_attempt_at": "2026-12-22T21:43:52.114317+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60529,9 +60569,9 @@
         "release_asset": "79.0-52294-1-3--540a642aca3f97b7ac70aa564217ff399b90487d3d907b5714c55449b6e78e2e.exe"
       },
       "https://update.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:48.482615+00:00",
+        "checked_at": "2026-12-15T21:43:52.973727+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:48.482615+00:00",
+        "next_attempt_at": "2026-12-22T21:43:52.973727+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60563,9 +60603,9 @@
         "release_asset": "79.0-52294-1-3--540a642aca3f97b7ac70aa564217ff399b90487d3d907b5714c55449b6e78e2e.exe"
       },
       "https://update-firmware.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:56.724251+00:00",
+        "checked_at": "2026-12-15T21:43:54.564585+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:56.724251+00:00",
+        "next_attempt_at": "2026-12-22T21:43:54.564585+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60597,9 +60637,9 @@
         "release_asset": "83.1-61210-1-3--d3dcbfb41537ff8dd953430ea0d54dbce05167b67ff7d3c53a0db3d5ea273be1.exe"
       },
       "https://update.sonos.com/firmware/Prod/83.1-61210-v16.6-m4BvN2Mx7s-GA-1/83.1-61210-1-3.exe": {
-        "checked_at": "2026-12-08T05:07:58.442445+00:00",
+        "checked_at": "2026-12-15T21:43:55.535264+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:07:58.442445+00:00",
+        "next_attempt_at": "2026-12-22T21:43:55.535264+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60631,9 +60671,9 @@
         "release_asset": "83.1-61210-1-3--d3dcbfb41537ff8dd953430ea0d54dbce05167b67ff7d3c53a0db3d5ea273be1.exe"
       },
       "https://update-firmware.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-3.exe": {
-        "checked_at": "2026-12-08T05:08:05.597695+00:00",
+        "checked_at": "2026-12-15T21:43:57.581496+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:08:05.597695+00:00",
+        "next_attempt_at": "2026-12-22T21:43:57.581496+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60665,9 +60705,9 @@
         "release_asset": "84.1-63110-1-3--32cb1aa032ff288e98ed51b0f531efc3d9c0c5aa2a0626135a40ec69b7d0c362.exe"
       },
       "https://update.sonos.com/firmware/Prod/84.1-63110-v16.7-20BaICzCKO-GA-1/84.1-63110-1-3.exe": {
-        "checked_at": "2026-12-08T05:08:07.437744+00:00",
+        "checked_at": "2026-12-15T21:43:58.527165+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:08:07.437744+00:00",
+        "next_attempt_at": "2026-12-22T21:43:58.527165+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60699,9 +60739,9 @@
         "release_asset": "84.1-63110-1-3--32cb1aa032ff288e98ed51b0f531efc3d9c0c5aa2a0626135a40ec69b7d0c362.exe"
       },
       "https://update-firmware.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-3.exe": {
-        "checked_at": "2026-12-08T05:08:15.240461+00:00",
+        "checked_at": "2026-12-15T21:44:00.412509+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:08:15.240461+00:00",
+        "next_attempt_at": "2026-12-22T21:44:00.412509+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
@@ -60733,9 +60773,9 @@
         "release_asset": "85.0-64200-1-3--9ebae60536b74ed97066744bbd4eb75335cf28e498fd410c6f69a8174651d2cf.exe"
       },
       "https://update.sonos.com/firmware/Dev/85.0-64200-v17.0-2dVdiIkMSm-RC-1/85.0-64200-1-3.exe": {
-        "checked_at": "2026-12-08T05:08:16.881048+00:00",
+        "checked_at": "2026-12-15T21:44:01.014779+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:08:16.881048+00:00",
+        "next_attempt_at": "2026-12-22T21:44:01.014779+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "windows",
