@@ -2,19 +2,19 @@
   "status": "ok",
   "errors": [],
   "schema_version": 1,
-  "checked": "2026-12-15T01:44:14.620960+00:00",
+  "checked": "2026-12-15T21:42:16.249350+00:00",
   "current_only": false,
   "official_redirect": {
     "url": "https://www.sonos.com/redir/controller_software_android2",
     "live_http_status": 302,
-    "location": "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk",
+    "location": "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk",
     "location_source": "live"
   },
   "wayback": {
     "provider": "shared-installer-history"
   },
-  "candidate_total": 57,
-  "available_live_total": 52,
+  "candidate_total": 58,
+  "available_live_total": 53,
   "candidates": [
     {
       "url": "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController104.apk",
@@ -819,14 +819,26 @@
       "version": "92.00.33",
       "sources": [
         "firmware-observation:data/catalog.json",
-        "firmware-observation:data/discovery/firmware-frontier.json",
+        "firmware-observation:data/discovery/firmware-frontier.json"
+      ],
+      "current": false,
+      "http_status": 200,
+      "content_length": 262865199,
+      "etag": "\"aed3736ae6d8f3d2f94587489b822cfe-32\""
+    },
+    {
+      "family": "s2",
+      "platform": "fireos-android-apk",
+      "version": "92.01.7",
+      "url": "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk",
+      "sources": [
         "official-current-fireos-redirect"
       ],
       "advertised_by": "https://www.sonos.com/redir/controller_software_android2",
       "current": true,
       "http_status": 200,
-      "content_length": 262865199,
-      "etag": "\"aed3736ae6d8f3d2f94587489b822cfe-32\""
+      "content_length": 262852911,
+      "etag": "\"fb9dd9111dc6dc63e56aa707daf33289-32\""
     },
     {
       "url": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-arm64-v8a.apk",

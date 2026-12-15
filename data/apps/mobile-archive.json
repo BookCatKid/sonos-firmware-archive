@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-15T02:20:33.607332+00:00",
+  "updated": "2026-12-15T22:13:39.332413+00:00",
   "discovery": "data/apps/mobile-history-index.json",
-  "artifact_total": 51,
+  "artifact_total": 52,
   "gap_total": 45,
   "gaps": [
     {
@@ -3702,6 +3702,7 @@
         "https://update-beta.sonos.com/software/dmCadce79S/Sonos_83.1-61210_32bit.apk"
       ],
       "sources": [
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-fireos-s2",
@@ -3719,6 +3720,7 @@
           "platform": "fireos-android-apk",
           "version": "83.1-61210_32bit",
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
           "advertised_by": "https://update-beta.sonos.com/software/dmCadce79S/android.html",
@@ -3762,6 +3764,7 @@
         "https://update-beta.sonos.com/software/dmCadce79S/Sonos_83.1-61210_64bit.apk"
       ],
       "sources": [
+        "firmware-observation:data/catalog.json",
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "release_tag": "apps-fireos-s2",
@@ -3779,6 +3782,7 @@
           "platform": "fireos-android-apk",
           "version": "83.1-61210_64bit",
           "sources": [
+            "firmware-observation:data/catalog.json",
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
           "advertised_by": "https://update-beta.sonos.com/software/dmCadce79S/android.html",
@@ -4542,11 +4546,9 @@
           "version": "92.00.33",
           "sources": [
             "firmware-observation:data/catalog.json",
-            "firmware-observation:data/discovery/firmware-frontier.json",
-            "official-current-fireos-redirect"
+            "firmware-observation:data/discovery/firmware-frontier.json"
           ],
-          "advertised_by": "https://www.sonos.com/redir/controller_software_android2",
-          "current": true,
+          "current": false,
           "http_status": 200,
           "content_length": 262865199,
           "etag": "\"aed3736ae6d8f3d2f94587489b822cfe-32\""
@@ -4570,6 +4572,65 @@
         "version_name": "92.00.33-release+20261120.530dc72",
         "split": null,
         "advertised_version": "92.00.33",
+        "matches_store_signer": true
+      },
+      "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
+    },
+    {
+      "family": "s2",
+      "platform": "fireos-android-apk",
+      "version": "92.01.7",
+      "original_filename": "Sonos_92.01.7.apk",
+      "bytes": 262852911,
+      "sha256": "b041b7f3fa5e88b2937bcdc635d8306972fc62b7486524706b1d626a33c31a6e",
+      "source_urls": [
+        "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk"
+      ],
+      "sources": [
+        "official-current-fireos-redirect"
+      ],
+      "release_tag": "apps-fireos-s2",
+      "release_asset": "Sonos_92.01.7--b041b7f3fa5e88b2937bcdc635d8306972fc62b7486524706b1d626a33c31a6e.apk",
+      "acquired_at": "2026-12-15T21:42:45.592273+00:00",
+      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-fireos-s2/Sonos_92.01.7--b041b7f3fa5e88b2937bcdc635d8306972fc62b7486524706b1d626a33c31a6e.apk",
+      "fetched_from": "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk",
+      "versions": [
+        "92.01.7"
+      ],
+      "acquisitions": [
+        {
+          "family": "s2",
+          "platform": "fireos-android-apk",
+          "version": "92.01.7",
+          "url": "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk",
+          "sources": [
+            "official-current-fireos-redirect"
+          ],
+          "advertised_by": "https://www.sonos.com/redir/controller_software_android2",
+          "current": true,
+          "http_status": 200,
+          "content_length": 262852911,
+          "etag": "\"fb9dd9111dc6dc63e56aa707daf33289-32\""
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+        "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+        "signers": [
+          {
+            "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+            "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+          }
+        ],
+        "schemes": [
+          "v3"
+        ],
+        "package": "com.sonos.acr2",
+        "version_code": "1270601007",
+        "version_name": "92.01.7-release+20261209.fe0834b",
+        "split": null,
+        "advertised_version": "92.01.7",
         "matches_store_signer": true
       },
       "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
@@ -8239,9 +8300,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk": {
-        "checked_at": "2026-12-15T01:49:22.803315+00:00",
+        "checked_at": "2026-12-15T21:42:39.250285+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T07:49:22.803315+00:00",
+        "next_attempt_at": "2026-12-22T21:42:39.250285+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk",
           "family": "s2",
@@ -8249,11 +8310,9 @@
           "version": "92.00.33",
           "sources": [
             "firmware-observation:data/catalog.json",
-            "firmware-observation:data/discovery/firmware-frontier.json",
-            "official-current-fireos-redirect"
+            "firmware-observation:data/discovery/firmware-frontier.json"
           ],
-          "advertised_by": "https://www.sonos.com/redir/controller_software_android2",
-          "current": true,
+          "current": false,
           "http_status": 200,
           "content_length": 262865199,
           "etag": "\"aed3736ae6d8f3d2f94587489b822cfe-32\""
@@ -8271,9 +8330,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-beta.sonos.com/software/dmCadce79S/Sonos_83.1-61210_32bit.apk": {
-        "checked_at": "2026-12-08T05:04:29.478826+00:00",
+        "checked_at": "2026-12-15T21:42:26.293608+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:29.478826+00:00",
+        "next_attempt_at": "2026-12-22T21:42:26.293608+00:00",
         "candidate": {
           "url": "https://update-beta.sonos.com/software/dmCadce79S/Sonos_83.1-61210_32bit.apk",
           "family": "s2",
@@ -8302,9 +8361,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-beta.sonos.com/software/dmCadce79S/Sonos_83.1-61210_64bit.apk": {
-        "checked_at": "2026-12-08T05:04:40.036075+00:00",
+        "checked_at": "2026-12-15T21:42:32.818352+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-15T05:04:40.036075+00:00",
+        "next_attempt_at": "2026-12-22T21:42:32.818352+00:00",
         "candidate": {
           "url": "https://update-beta.sonos.com/software/dmCadce79S/Sonos_83.1-61210_64bit.apk",
           "family": "s2",
@@ -8414,6 +8473,36 @@
         "sha256": "8103b96bca9eb6c975ed08ea99642e30486f95ced03eed81f3c1f15dc98c8c36",
         "fetched_from": "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController104.apk",
         "release_asset": "SonosAndroidController104--8103b96bca9eb6c975ed08ea99642e30486f95ced03eed81f3c1f15dc98c8c36.apk",
+        "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
+      },
+      "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk": {
+        "checked_at": "2026-12-15T21:42:58.797421+00:00",
+        "consecutive_failures": 0,
+        "next_attempt_at": "2026-12-16T03:42:58.797421+00:00",
+        "candidate": {
+          "family": "s2",
+          "platform": "fireos-android-apk",
+          "version": "92.01.7",
+          "url": "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk",
+          "sources": [
+            "official-current-fireos-redirect"
+          ],
+          "advertised_by": "https://www.sonos.com/redir/controller_software_android2",
+          "current": true,
+          "http_status": 200,
+          "content_length": 262852911,
+          "etag": "\"fb9dd9111dc6dc63e56aa707daf33289-32\""
+        },
+        "revision": {
+          "version": "92.01.7",
+          "etag": "\"fb9dd9111dc6dc63e56aa707daf33289-32\"",
+          "content_length": 262852911,
+          "http_status": 200
+        },
+        "status": "preserved",
+        "sha256": "b041b7f3fa5e88b2937bcdc635d8306972fc62b7486524706b1d626a33c31a6e",
+        "fetched_from": "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk",
+        "release_asset": "Sonos_92.01.7--b041b7f3fa5e88b2937bcdc635d8306972fc62b7486524706b1d626a33c31a6e.apk",
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       }
     }
@@ -8664,5 +8753,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 5,
-  "discovery_error_total": 180
+  "discovery_error_total": 159
 }
