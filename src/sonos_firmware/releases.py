@@ -5,6 +5,7 @@ Imports are side-effect free. Network access happens only when called by a worke
 import hashlib
 import json
 import mimetypes
+import re
 import subprocess
 import tempfile
 import time
@@ -25,6 +26,11 @@ AUTHENTICATED_FALLBACK_STATUSES = frozenset({403, 429})
 
 class ReleaseDownloadUnavailable(OSError):
     """A verified source could not be fetched from GitHub at this time."""
+
+
+def _cli_error(stderr: str) -> str:
+    # Redirected asset URLs can contain temporary signed credentials.
+    return re.sub(r"https?://[^\s\"<>]+", "[URL]", stderr).strip()[:1000]
 
 
 def public_release(repository: str, tag: str) -> dict:
@@ -260,7 +266,13 @@ def publish_collection(repository: str, tag: str, files: list[tuple[Path, dict]]
     if missing:
         release = public_release(repository, tag)
         for name, path in missing:
-            upload_streaming(repository, release['id'], name, path)
+            try:
+                upload_streaming(repository, release['id'], name, path)
+            except subprocess.CalledProcessError:
+                remote = remote_assets(repository, tag).get(name)
+                if remote is None:
+                    raise
+                matches(name, remote)
             time.sleep(1.1)
         for attempt in range(10):
             observed = remote_assets(repository, tag)
@@ -302,7 +314,8 @@ def download_verified(source, destination, repository):
         payload = Path(temporary)/'payload'
         command = ['gh', 'release', 'download', '--repo', repository, '--pattern='+pattern,
                    '--output', str(payload), '--', source['release_tag']]
-        with subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as process:
+        with tempfile.TemporaryFile() as stderr, subprocess.Popen(
+                command, stdout=subprocess.DEVNULL, stderr=stderr) as process:
             try:
                 while process.poll() is None:
                     if payload.exists() and payload.stat().st_size > size:
@@ -312,8 +325,10 @@ def download_verified(source, destination, repository):
                     # A failed GitHub download is source unavailability, not an
                     # internal decoder error. Callers checkpoint it and retry
                     # without discarding other verified package work.
+                    stderr.seek(0)
+                    detail = _cli_error(stderr.read(4096).decode(errors="replace"))
                     raise ReleaseDownloadUnavailable(
-                        f'GitHub Release download unavailable: {source["release_tag"]}/{name}')
+                        f'GitHub Release download unavailable: {source["release_tag"]}/{name}: {detail or process.returncode}')
             finally:
                 if process.poll() is None:
                     process.kill()
@@ -346,5 +361,10 @@ def upload_streaming(repository: str, release_id: int, name: str, path: Path) ->
         "gh", "api", "--method", "POST",
         "-H", f"Content-Type: {mimetypes.guess_type(name)[0] or 'application/octet-stream'}",
         "--input", str(path), f"https://uploads.github.com/{endpoint}",
-    ], check=True, capture_output=True, text=True)
+    ], capture_output=True, text=True)
+    try:
+        response.check_returncode()
+    except subprocess.CalledProcessError as error:
+        error.add_note(_cli_error(response.stderr))
+        raise
     return json.loads(response.stdout)

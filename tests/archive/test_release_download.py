@@ -70,9 +70,10 @@ class ReleaseDownloadTests(unittest.TestCase):
             def unavailable(command, **kwargs):
                 process = self.process(command, b'incomplete')
                 process.returncode = 1
+                kwargs['stderr'].write(b'gh: HTTP 503')
                 return process
             with patch.object(releases.subprocess, 'Popen', side_effect=unavailable):
-                with self.assertRaisesRegex(releases.ReleaseDownloadUnavailable, 'GitHub Release download unavailable: -literal-tag'):
+                with self.assertRaisesRegex(releases.ReleaseDownloadUnavailable, 'GitHub Release download unavailable: -literal-tag/.*: gh: HTTP 503'):
                     releases.download_verified(self.receipt(b'correct'), target, 'owner/archive')
             self.assertFalse(target.exists())
             self.assertEqual(list(Path(temporary).iterdir()), [])
@@ -89,6 +90,29 @@ class ReleaseDownloadTests(unittest.TestCase):
 
 
 class ReleaseUploadTests(unittest.TestCase):
+    def test_collection_reconciles_failed_upload_only_if_exact_bytes_are_visible(self):
+        body = b'fixture'
+        digest = hashlib.sha256(body).hexdigest()
+        name = 'fixture.bin'
+        capture = {'release_asset': name, 'bytes': len(body), 'sha256': digest}
+        asset = {'size': len(body), 'digest': 'sha256:'+digest,
+                 'browser_download_url': 'https://example.invalid/fixture'}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/name
+            path.write_bytes(body)
+            for remote, error in (({name: asset}, None), ({}, subprocess.CalledProcessError),
+                                  ({name: {**asset, 'digest': 'sha256:'+'0'*64}}, RuntimeError)):
+                with (self.subTest(error=error),
+                      patch.object(releases, 'remote_assets', side_effect=[{}, remote, remote]),
+                      patch.object(releases, 'public_release', return_value={'id': 7}),
+                      patch.object(releases, 'upload_streaming', side_effect=subprocess.CalledProcessError(1, ['gh'])),
+                      patch.object(releases.time, 'sleep')):
+                    if error:
+                        with self.assertRaises(error):
+                            releases.publish_collection('owner/archive', 'tag', [(path, capture)])
+                    else:
+                        self.assertEqual(releases.publish_collection('owner/archive', 'tag', [(path, capture)]), remote)
+
     def test_unconfirmed_upload_does_not_become_success(self):
         name, digest = 'fixture.upd', 'a'*64
         for status, after, error in (
