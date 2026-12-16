@@ -195,6 +195,22 @@ class PlaySweepTests(unittest.TestCase):
         self.assertTrue(all(item['next_attempt_at'] == (self.clock.current+timedelta(days=7)).isoformat()
                             for item in state['attempts']))
 
+    def test_listing_errors_are_grouped_without_losing_profile_retry_state(self):
+        unavailable = Mock(side_effect=StoreError('GooglePlayAnonymousListingUnavailable'))
+        acquire = Mock(side_effect=AssertionError('no discovered versions'))
+        self.run_sweep(acquire, unavailable)
+        state = json.loads(self.ledger.read_text())
+        keys = list(state['discovery'])
+        self.assertEqual(len(keys), 2)
+        self.assertEqual(state['discovery_errors'], [{
+            'package': 'com.sonos.acr2', 'error': 'GooglePlayAnonymousListingUnavailable',
+            'status_code': None, 'retry_after': None, 'profiles': keys}])
+        self.assertTrue(all(record['consecutive_failures'] == 1 for record in state['discovery'].values()))
+        unavailable.reset_mock()
+        self.run_sweep(acquire, unavailable)
+        unavailable.assert_not_called()
+        self.assertEqual(json.loads(self.ledger.read_text())['discovery_errors'], state['discovery_errors'])
+
     def test_long_cooldown_survives_worker_exit_and_blocks_other_profile_requests(self):
         def throttled(*args):
             raise StoreError('RateLimitedError', status_code=429, retry_after=900)

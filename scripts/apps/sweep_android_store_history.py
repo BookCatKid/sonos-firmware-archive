@@ -67,6 +67,17 @@ def profile_identity(row):
     return '|'.join(fields)
 
 
+def discovery_failures(discovery):
+    groups = {}
+    for key, record in discovery.items():
+        if not record.get('error'):
+            continue
+        identity = (key.split('|', 1)[0], record['error'], record.get('status_code'), record.get('retry_after'))
+        group = groups.setdefault(identity, dict(zip(('package', 'error', 'status_code', 'retry_after'), identity)))
+        group.setdefault('profiles', []).append(key)
+    return list(groups.values())
+
+
 def cooldown(state, error):
     """Pause a source on 429 or server timing; changing jobs cannot bypass it."""
     status = error.get('status_code')
@@ -205,7 +216,7 @@ def main() -> int:
                      archived_total=sum(row['status'] == 'archived' for row in attempts),
                      failed_total=sum(row['status'] == 'failed' for row in attempts),
                      unavailable_total=sum(row['status'] == 'unavailable' for row in attempts),
-                     discovery_errors=errors, pending_total=len(pending),
+                     discovery_errors=[*errors, *discovery_failures(discovery)], pending_total=len(pending),
                      status='partial' if errors or pending or state.get('sdk_index', {}).get('error') or
                          any(row.get('error') for row in discovery.values()) else 'ok')
         atomic_json(args.ledger, state)
@@ -308,20 +319,18 @@ def main() -> int:
                     discovery[key] = record
                     if parse_errors:
                         discovery[key].update(error='APKPureDiscoveryIncomplete', source_errors=parse_errors)
-                        errors.append({'package': job['package'], 'error': 'APKPureDiscoveryIncomplete'})
                     state['cooldown_failures'] = 0
                     save()
                     break
                 except StoreError as sanitized:
-                    record = {'package': job['package'], 'error': str(sanitized),
+                    record = {'error': str(sanitized),
                               'status_code': sanitized.status_code, 'retry_after': sanitized.retry_after}
                     if cooldown(state, record):
-                        discovery[key] = {**discovery.get(key, {}), **retry.checkpoint(discovery.get(key)), 'error': record['error'],
+                        discovery[key] = {**discovery.get(key, {}), **retry.checkpoint(discovery.get(key)), **record,
                                           'next_attempt_at': state['next_request_at']}
                         save()
                         continue
-                    discovery[key] = {**discovery.get(key, {}), **retry.checkpoint(discovery.get(key)), 'error': record['error']}
-                    errors.append(record)
+                    discovery[key] = {**discovery.get(key, {}), **retry.checkpoint(discovery.get(key)), **record}
                     save()
                     break
             if not retry.due({'next_attempt_at': state.get('next_request_at')}):
