@@ -1,4 +1,6 @@
-# Sonos S2 for Fire OS: 92.00.33 to 92.01.7
+# Sonos S2 for Fire OS: 92.00.33 to 92.01.7 (package inventory)
+
+**No feature changes verified for Fire OS.** Sonos lists an Android build with the same version number but does not describe Fire OS changes. The package metadata below cannot establish additions, removals, or fixes in the app. See the [27.6 feature notes](sonos-27.6-2026-12-15-store-metadata.md) for platform-specific announcements.
 
 The new APK is **12,288 bytes smaller**. Among 2,874 comparable files, **11 changed and 2,863 matched on ZIP metadata**, with no additions or removals. All 94 compared native-library files matched on the same metadata. The packaged manifest, six DEX entries, compiled resource table, two baseline profile entries, and one debug metadata entry changed. This does not establish what changed at runtime.
 
