@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-15",
+  "generated": "2026-12-16",
   "source_manifests": [
     {
       "version": "80.1-56190",
@@ -3089,7 +3089,7 @@
       "sha256": "e7ffac98d4e2757bab25c3643d99469f1b0314676fbf8bceaa6eea4dfd7f0dff",
       "bytes": 6362,
       "source_url": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
-      "advertised_by": "https://update.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=255&cmin=1&cbld=1&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=25&cmin=0&cbld=34",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -3122,7 +3122,7 @@
       "sha256": "014e44af9216545561c2be346cf988b5c885d1b460e48f3ee0094882c19d73b5",
       "bytes": 5829,
       "source_url": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/update.upm",
-      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=903&cbld=1&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=1&subm=100&rev=1&reg=522",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -3155,7 +3155,7 @@
       "sha256": "9cb9145e9e276706d2ba0cde06548b2dfbf8e433d9eb551982b66dd06fc58888",
       "bytes": 5654,
       "source_url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
-      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=903&cbld=1&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=1&subm=100&rev=1&reg=522",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -3188,7 +3188,7 @@
       "sha256": "2524e17d818e3764a7e2c7c4bf7c7202a6e87e962b3167626713ba8aab69efce",
       "bytes": 14366,
       "source_url": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
-      "advertised_by": "https://update-test.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=1&subm=304&rev=1&reg=2",
+      "advertised_by": "https://update-test.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=1&subm=100&rev=522&reg=2",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -6270,7 +6270,7 @@
       "sha256": "5697de63074999fdc8c0b70208f1b6fa75d117e2fd7cdef705860731eafe818a",
       "bytes": 14217,
       "source_url": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
-      "advertised_by": "https://update.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=255&cmin=1&cbld=1&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=81&cmin=0&cbld=52",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -7385,6 +7385,171 @@
         "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-07/manifest-f19cf894ed651f1bd3b99413c12e11ab70216caece725669a16954bb5a2634ce-cd770b8717cea23eca42b0e2871c6464bb922911e4ab7d1d1baf7a0a10cee861.upm",
         "sha256": "f19cf894ed651f1bd3b99413c12e11ab70216caece725669a16954bb5a2634ce",
         "bytes": 8505
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "ef1d6fa99f0b4f25cc8df100da31ddf5392ac77f899c97bb3f35d02668cd0718",
+      "bytes": 6647,
+      "source_url": "https://update.sonos.com/firmware/Prod/62.1-88070-v13.0.5-lqipsm-GA-1/update.upm",
+      "advertised_by": "https://update.sonos.com/firmware/Prod/62.1-88070-v13.0.5-lqipsm-GA-1/update.upm",
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-16",
+          "release_asset": "manifest-ef1d6fa99f0b4f25cc8df100da31ddf5392ac77f899c97bb3f35d02668cd0718-b7e024322aac5cdff4bdb9f417af7b78ba8cc3f61f8fb67cc8c7dd2bb9d1b514.upm",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-16/manifest-ef1d6fa99f0b4f25cc8df100da31ddf5392ac77f899c97bb3f35d02668cd0718-b7e024322aac5cdff4bdb9f417af7b78ba8cc3f61f8fb67cc8c7dd2bb9d1b514.upm",
+          "sha256": "ef1d6fa99f0b4f25cc8df100da31ddf5392ac77f899c97bb3f35d02668cd0718",
+          "bytes": 6647
+        }
+      },
+      "version": "62.1-88070",
+      "default_version": "62.1-86220",
+      "revision": "1618497574",
+      "filename": "manifest-ef1d6fa99f0b4f25cc8df100da31ddf5392ac77f899c97bb3f35d02668cd0718-b7e024322aac5cdff4bdb9f417af7b78ba8cc3f61f8fb67cc8c7dd2bb9d1b514.upm",
+      "release_tag": "manifest-snapshots-2026-12-16",
+      "release_asset": "manifest-ef1d6fa99f0b4f25cc8df100da31ddf5392ac77f899c97bb3f35d02668cd0718-b7e024322aac5cdff4bdb9f417af7b78ba8cc3f61f8fb67cc8c7dd2bb9d1b514.upm",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-16",
+        "release_asset": "manifest-ef1d6fa99f0b4f25cc8df100da31ddf5392ac77f899c97bb3f35d02668cd0718-b7e024322aac5cdff4bdb9f417af7b78ba8cc3f61f8fb67cc8c7dd2bb9d1b514.upm",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-16/manifest-ef1d6fa99f0b4f25cc8df100da31ddf5392ac77f899c97bb3f35d02668cd0718-b7e024322aac5cdff4bdb9f417af7b78ba8cc3f61f8fb67cc8c7dd2bb9d1b514.upm",
+        "sha256": "ef1d6fa99f0b4f25cc8df100da31ddf5392ac77f899c97bb3f35d02668cd0718",
+        "bytes": 6647
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "13fc26cf152eee701ab85fc9355c6a6a37ae232aa074b9a479b73930b540488a",
+      "bytes": 13885,
+      "source_url": "https://update.sonos.com/firmware/Prod/86.10-81100-v17.2.7-q1e6TdHTIb-RC-2-SP1/update.upm",
+      "advertised_by": "https://update.sonos.com/firmware/Prod/86.10-81100-v17.2.7-q1e6TdHTIb-RC-2-SP1/update.upm",
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-16",
+          "release_asset": "manifest-13fc26cf152eee701ab85fc9355c6a6a37ae232aa074b9a479b73930b540488a-f4d428b4e30d19affac39f562cff79a0d7f377ed1f94a3842f31d56d38a2f024.upm",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-16/manifest-13fc26cf152eee701ab85fc9355c6a6a37ae232aa074b9a479b73930b540488a-f4d428b4e30d19affac39f562cff79a0d7f377ed1f94a3842f31d56d38a2f024.upm",
+          "sha256": "13fc26cf152eee701ab85fc9355c6a6a37ae232aa074b9a479b73930b540488a",
+          "bytes": 13885
+        }
+      },
+      "version": "97.2-81220",
+      "default_version": "97.2-81220",
+      "revision": "6e8e4e89-89a3-4a8c-8dc0-d515bf384a5b",
+      "filename": "manifest-13fc26cf152eee701ab85fc9355c6a6a37ae232aa074b9a479b73930b540488a-f4d428b4e30d19affac39f562cff79a0d7f377ed1f94a3842f31d56d38a2f024.upm",
+      "release_tag": "manifest-snapshots-2026-12-16",
+      "release_asset": "manifest-13fc26cf152eee701ab85fc9355c6a6a37ae232aa074b9a479b73930b540488a-f4d428b4e30d19affac39f562cff79a0d7f377ed1f94a3842f31d56d38a2f024.upm",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-16",
+        "release_asset": "manifest-13fc26cf152eee701ab85fc9355c6a6a37ae232aa074b9a479b73930b540488a-f4d428b4e30d19affac39f562cff79a0d7f377ed1f94a3842f31d56d38a2f024.upm",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-16/manifest-13fc26cf152eee701ab85fc9355c6a6a37ae232aa074b9a479b73930b540488a-f4d428b4e30d19affac39f562cff79a0d7f377ed1f94a3842f31d56d38a2f024.upm",
+        "sha256": "13fc26cf152eee701ab85fc9355c6a6a37ae232aa074b9a479b73930b540488a",
+        "bytes": 13885
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "40ea4c26f0402feabdb08d39c6a130b9ab644a2a1f949949b44648d23e83e584",
+      "bytes": 13223,
+      "source_url": "https://update.sonos.com/firmware/Prod/97.2-81220-v27.1-eX9W4Ux6xI-RC-3/update.upm",
+      "advertised_by": "https://update.sonos.com/firmware/Prod/97.2-81220-v27.1-eX9W4Ux6xI-RC-3/update.upm",
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-16",
+          "release_asset": "manifest-40ea4c26f0402feabdb08d39c6a130b9ab644a2a1f949949b44648d23e83e584-3353511e9bbed89a202fd6813b5e47d54dcc9c97babecec8a7b5b93d9d610b2a.upm",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-16/manifest-40ea4c26f0402feabdb08d39c6a130b9ab644a2a1f949949b44648d23e83e584-3353511e9bbed89a202fd6813b5e47d54dcc9c97babecec8a7b5b93d9d610b2a.upm",
+          "sha256": "40ea4c26f0402feabdb08d39c6a130b9ab644a2a1f949949b44648d23e83e584",
+          "bytes": 13223
+        }
+      },
+      "version": "97.2-81220",
+      "default_version": "97.2-81220",
+      "revision": "8b7c4dd0-cc75-4a3c-8ebb-7fb4769896f7",
+      "filename": "manifest-40ea4c26f0402feabdb08d39c6a130b9ab644a2a1f949949b44648d23e83e584-3353511e9bbed89a202fd6813b5e47d54dcc9c97babecec8a7b5b93d9d610b2a.upm",
+      "release_tag": "manifest-snapshots-2026-12-16",
+      "release_asset": "manifest-40ea4c26f0402feabdb08d39c6a130b9ab644a2a1f949949b44648d23e83e584-3353511e9bbed89a202fd6813b5e47d54dcc9c97babecec8a7b5b93d9d610b2a.upm",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-16",
+        "release_asset": "manifest-40ea4c26f0402feabdb08d39c6a130b9ab644a2a1f949949b44648d23e83e584-3353511e9bbed89a202fd6813b5e47d54dcc9c97babecec8a7b5b93d9d610b2a.upm",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-16/manifest-40ea4c26f0402feabdb08d39c6a130b9ab644a2a1f949949b44648d23e83e584-3353511e9bbed89a202fd6813b5e47d54dcc9c97babecec8a7b5b93d9d610b2a.upm",
+        "sha256": "40ea4c26f0402feabdb08d39c6a130b9ab644a2a1f949949b44648d23e83e584",
+        "bytes": 13223
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "a3285e663b01f2f6dd0e908795406d0a920676dea34b35bda9fbb5e37c37c614",
+      "bytes": 6648,
+      "source_url": "https://update.sonos.com/firmware/Prod/62.1-87200-v13.0.2-vqwxip-GA-1/update.upm",
+      "advertised_by": "https://update.sonos.com/firmware/Prod/62.1-87200-v13.0.2-vqwxip-GA-1/update.upm",
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-16",
+          "release_asset": "manifest-a3285e663b01f2f6dd0e908795406d0a920676dea34b35bda9fbb5e37c37c614-547af67b099f7fc6630bc94a51e821a61dbc8d4d7b461faf3996b8adbd02e86e.upm",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-16/manifest-a3285e663b01f2f6dd0e908795406d0a920676dea34b35bda9fbb5e37c37c614-547af67b099f7fc6630bc94a51e821a61dbc8d4d7b461faf3996b8adbd02e86e.upm",
+          "sha256": "a3285e663b01f2f6dd0e908795406d0a920676dea34b35bda9fbb5e37c37c614",
+          "bytes": 6648
+        }
+      },
+      "version": "62.1-87200",
+      "default_version": "62.1-86220",
+      "revision": "1615979919",
+      "filename": "manifest-a3285e663b01f2f6dd0e908795406d0a920676dea34b35bda9fbb5e37c37c614-547af67b099f7fc6630bc94a51e821a61dbc8d4d7b461faf3996b8adbd02e86e.upm",
+      "release_tag": "manifest-snapshots-2026-12-16",
+      "release_asset": "manifest-a3285e663b01f2f6dd0e908795406d0a920676dea34b35bda9fbb5e37c37c614-547af67b099f7fc6630bc94a51e821a61dbc8d4d7b461faf3996b8adbd02e86e.upm",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-16",
+        "release_asset": "manifest-a3285e663b01f2f6dd0e908795406d0a920676dea34b35bda9fbb5e37c37c614-547af67b099f7fc6630bc94a51e821a61dbc8d4d7b461faf3996b8adbd02e86e.upm",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-16/manifest-a3285e663b01f2f6dd0e908795406d0a920676dea34b35bda9fbb5e37c37c614-547af67b099f7fc6630bc94a51e821a61dbc8d4d7b461faf3996b8adbd02e86e.upm",
+        "sha256": "a3285e663b01f2f6dd0e908795406d0a920676dea34b35bda9fbb5e37c37c614",
+        "bytes": 6648
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "60781f7844d3b4c21c2c6b6c3e52d4a8e022271ca35895e605c9823f7daa544d",
+      "bytes": 6847,
+      "source_url": "https://update.sonos.com/firmware/Prod/66.4-23130-v13.4-ezhbor-GA-2/update.upm",
+      "advertised_by": "https://update.sonos.com/firmware/Prod/66.4-23130-v13.4-ezhbor-GA-2/update.upm",
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-16",
+          "release_asset": "manifest-60781f7844d3b4c21c2c6b6c3e52d4a8e022271ca35895e605c9823f7daa544d-2736accb47650c111f3cdfcfacfb08add5bd4756aa63bcb6eeb7c8321ed32875.upm",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-16/manifest-60781f7844d3b4c21c2c6b6c3e52d4a8e022271ca35895e605c9823f7daa544d-2736accb47650c111f3cdfcfacfb08add5bd4756aa63bcb6eeb7c8321ed32875.upm",
+          "sha256": "60781f7844d3b4c21c2c6b6c3e52d4a8e022271ca35895e605c9823f7daa544d",
+          "bytes": 6847
+        }
+      },
+      "version": "66.4-23130",
+      "default_version": "66.4-23090",
+      "revision": "1636988261",
+      "filename": "manifest-60781f7844d3b4c21c2c6b6c3e52d4a8e022271ca35895e605c9823f7daa544d-2736accb47650c111f3cdfcfacfb08add5bd4756aa63bcb6eeb7c8321ed32875.upm",
+      "release_tag": "manifest-snapshots-2026-12-16",
+      "release_asset": "manifest-60781f7844d3b4c21c2c6b6c3e52d4a8e022271ca35895e605c9823f7daa544d-2736accb47650c111f3cdfcfacfb08add5bd4756aa63bcb6eeb7c8321ed32875.upm",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-16",
+        "release_asset": "manifest-60781f7844d3b4c21c2c6b6c3e52d4a8e022271ca35895e605c9823f7daa544d-2736accb47650c111f3cdfcfacfb08add5bd4756aa63bcb6eeb7c8321ed32875.upm",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-16/manifest-60781f7844d3b4c21c2c6b6c3e52d4a8e022271ca35895e605c9823f7daa544d-2736accb47650c111f3cdfcfacfb08add5bd4756aa63bcb6eeb7c8321ed32875.upm",
+        "sha256": "60781f7844d3b4c21c2c6b6c3e52d4a8e022271ca35895e605c9823f7daa544d",
+        "bytes": 6847
       },
       "provenance": "independent-public-protocol-discovery"
     }
@@ -10759,7 +10924,7 @@
       "repository": "BookCatKid/sonos-firmware-archive",
       "advertised_sources": {
         "https://update.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-7.upd": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
-        "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-7.upd": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/update.upm",
+        "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-7.upd": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
         "https://update-stage.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-7.upd": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/update.upm",
         "https://update-test.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-7.upd": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
         "https://update-firmware.sonos.com/firmware/Gold/34.16-37101-v7.1-nzhemz-GA1/34.16-37101-1-7.upd": "https://update-firmware.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/update_1498092878.upm"
@@ -10849,7 +11014,7 @@
       "repository": "BookCatKid/sonos-firmware-archive",
       "advertised_sources": {
         "https://update.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-8.upd": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
-        "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-8.upd": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
+        "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-8.upd": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
         "https://update-stage.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-8.upd": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/update.upm",
         "https://update-test.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-8.upd": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
         "https://update-firmware.sonos.com/firmware/Gold/34.16-37101-v7.1-nzhemz-GA1/34.16-37101-1-8.upd": "https://update-firmware.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/update_1498092878.upm"
@@ -10939,7 +11104,7 @@
       "repository": "BookCatKid/sonos-firmware-archive",
       "advertised_sources": {
         "https://update.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-9.upd": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
-        "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-9.upd": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
+        "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-9.upd": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
         "https://update-stage.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-9.upd": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/update.upm",
         "https://update-test.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-9.upd": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
         "https://update-firmware.sonos.com/firmware/Gold/34.16-37101-v7.1-nzhemz-GA1/34.16-37101-1-9.upd": "https://update-firmware.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/update_1498092878.upm"
@@ -11029,7 +11194,7 @@
       "repository": "BookCatKid/sonos-firmware-archive",
       "advertised_sources": {
         "https://update.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-12.upd": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
-        "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-12.upd": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
+        "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-12.upd": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
         "https://update-stage.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-12.upd": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/update.upm",
         "https://update-test.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-12.upd": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
         "https://update-firmware.sonos.com/firmware/Gold/34.16-37101-v7.1-nzhemz-GA1/34.16-37101-1-12.upd": "https://update-firmware.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/update_1498092878.upm"
@@ -11119,7 +11284,7 @@
       "repository": "BookCatKid/sonos-firmware-archive",
       "advertised_sources": {
         "https://update.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-13.upd": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
-        "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-13.upd": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
+        "https://update-firmware.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-13.upd": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
         "https://update-stage.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-13.upd": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/update.upm",
         "https://update-test.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-MS-1/34.16-37101-1-13.upd": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
         "https://update-firmware.sonos.com/firmware/Gold/34.16-37101-v7.1-nzhemz-GA1/34.16-37101-1-13.upd": "https://update-firmware.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/update_1498092878.upm"
@@ -12894,7 +13059,7 @@
       "repository": "BookCatKid/sonos-firmware-archive",
       "advertised_sources": {
         "https://update.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
-        "https://update-firmware.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
+        "https://update-firmware.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
         "https://update-stage.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/update.upm",
         "https://update-test.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm"
       },
