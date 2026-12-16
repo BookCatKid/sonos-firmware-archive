@@ -1,8 +1,23 @@
-# Sonos S2 for Fire OS: 92.00.33 to 92.01.7 (package inventory)
+# Sonos S2 for Fire OS: 92.00.33 to 92.01.7
 
-**No feature changes verified for Fire OS.** Sonos lists an Android build with the same version number but does not describe Fire OS changes. The package metadata below cannot establish additions, removals, or fixes in the app. See the [27.6 feature notes](sonos-27.6-2026-12-15-store-metadata.md) for platform-specific announcements.
+## Fixed: links in Sonos Voice Control setup
 
-The new APK is **12,288 bytes smaller**. Among 2,874 comparable files, **11 changed and 2,863 matched on ZIP metadata**, with no additions or removals. All 94 compared native-library files matched on the same metadata. The packaged manifest, six DEX entries, compiled resource table, two baseline profile entries, and one debug metadata entry changed. This does not establish what changed at runtime.
+The new build corrects malformed link markup in the Voice Control setup terms and 27voice Early Access consent screens. The destinations already existed in the old strings; what changed is whether they were written as valid links. This is a localization fix, not a new voice feature. The exact affected strings are:
+
+| Locale | Setup text | Repair |
+| --- | --- | --- |
+| Danish | Terms, alternate text | Terms link: restored the missing opening parenthesis. |
+| Spanish | Terms, main text | Terms link: moved intervening words inside the label. |
+| Finnish | Terms, alternate text | Privacy link: restored the missing closing bracket. |
+| Japanese | Terms, main and alternate text | Replaced full-width delimiters around URL targets. |
+| Japanese | Early Access consent, main and alternate text | Same delimiter fix for the Early Access terms and Voice Control addendum. |
+| Korean | Terms, alternate text | Privacy link: restored the missing opening parenthesis. |
+| Dutch | Terms, main text | Privacy link: removed the space between label and target. |
+| Polish | Early Access consent, main and alternate text | Removed label/target gaps and fixed the addendum label. |
+| Turkish | Terms, main text | Removed intervening text or spacing between both labels and targets; preserved the possessive suffix outside the linked text. |
+| Traditional Chinese (Hong Kong and Taiwan) | Terms, main text | Replaced full-width delimiters on the terms and privacy links. |
+
+**What was checked:** Extracted the compiled string tables from the two hash-verified APKs and compared by locale and resource key. Across 109,326 string values in 22 locale configurations, 14 changed across 10 configurations, with none added or removed. The default 4,985 strings were identical. The 1,963 ordinary files under the resource directory and 98 files under the native-library directory matched byte-for-byte; one opaque resource was excluded. No new feature or removal was established. This is static evidence: the app was not run against a live system, so on-device rendering and code outside the checked paths are not covered.
 
 ## Package identity
 
@@ -39,5 +54,5 @@ Both size columns give bytes. CRC-32 changed for every entry below; the storage 
 ## Evidence and coverage
 
 - Both GitHub Release asset sizes and SHA-256 digests match their [archive receipts](https://github.com/BookCatKid/sonos-firmware-archive/blob/11cd8db1bf8ee6322b92e2eb3b9b6d21c77db252/data/apps/mobile-archive.json). Both first-party endpoints separately reported the expected size.
-- Read only the ZIP central directories using HTTP byte ranges against the two first-party sources. Matched unique paths and compared uncompressed size, stored size, CRC-32, and compression method. The 2,863 matches are not per-file cryptographic proofs.
-- Excluded 175 records per APK, including directory records and signing, sensitive, or opaque entries. No contents were extracted or disassembled. Declared permissions, dependencies, and behavioral differences were not compared; no release notes for these exact packages were used.
+- Read only the ZIP central directories using HTTP byte ranges against the two first-party sources. Matched unique paths and compared uncompressed size, stored size, CRC-32, and compression method. Those 2,863 ZIP metadata matches are not a cryptographic proof for every entry; the resource and library subsets above were independently hashed.
+- Excluded 175 records per APK, including directory records and signing, sensitive, or opaque entries. No contents were extracted or disassembled. The package comparison does not rely on vendor prose.
