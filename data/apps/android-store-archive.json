@@ -25945,13 +25945,457 @@
       ],
       "repository": "BookCatKid/sonos-firmware-archive",
       "delivery_sha256": "2778ca0f9e26aef34cd7ae74e0d3f9702f00143b5f672de70b213398a4240b9b"
+    },
+    {
+      "source_kind": "apkpure-recovery",
+      "source_version_selector": "20261209.fe0834b",
+      "source_url": "https://apkpure.com/sonos/com.sonos.acr2",
+      "acquired_at": "2026-12-16T09:54:05.708741+00:00",
+      "acquisition_tool": {
+        "name": "apkeep",
+        "version": "1.0.0",
+        "backend": "apk-pure"
+      },
+      "delivery_profile": null,
+      "family": "s2",
+      "package": "com.sonos.acr2",
+      "version_code": "1270601007",
+      "version_name": "92.01.7-release+20261209.fe0834b",
+      "release_tag": "apps-google-play-recovery-s2",
+      "complete_wrapper": {
+        "bytes": 144396013,
+        "sha256": "d0473184ea663953b95f7a280d89844fcddd26c62126d6a90a3478219e40d1bc",
+        "release_tag": "apps-google-play-recovery-s2",
+        "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--complete--d0473184ea663953b95f7a280d89844fcddd26c62126d6a90a3478219e40d1bc.xapk",
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--complete--d0473184ea663953b95f7a280d89844fcddd26c62126d6a90a3478219e40d1bc.xapk"
+      },
+      "components": [
+        {
+          "name": "com.sonos.acr2.apk",
+          "bytes": 80743004,
+          "sha256": "74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d",
+          "path": "com.sonos.acr2.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": "92.01.7-release+20261209.fe0834b",
+            "split": null
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--base--74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--base--74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d.apk"
+        },
+        {
+          "name": "config.armeabi_v7a.apk",
+          "bytes": 55535909,
+          "sha256": "2aced9b18846ce169835013d7dd749b0b5a3c180c10442892b999742b0b06c1f",
+          "path": "config.armeabi_v7a.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.armeabi_v7a"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.armeabi_v7a--2aced9b18846ce169835013d7dd749b0b5a3c180c10442892b999742b0b06c1f.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.armeabi_v7a--2aced9b18846ce169835013d7dd749b0b5a3c180c10442892b999742b0b06c1f.apk"
+        },
+        {
+          "name": "config.de.apk",
+          "bytes": 680146,
+          "sha256": "9e4381b92d261c4f990a5b9604f862ac2e9e19ddd1eb6be6c90835b7d23443f0",
+          "path": "config.de.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.de"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.de--9e4381b92d261c4f990a5b9604f862ac2e9e19ddd1eb6be6c90835b7d23443f0.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.de--9e4381b92d261c4f990a5b9604f862ac2e9e19ddd1eb6be6c90835b7d23443f0.apk"
+        },
+        {
+          "name": "config.es.apk",
+          "bytes": 663762,
+          "sha256": "f9f9ab1388ae81330fd4788586dba17162c0a3b03bbe2f63fd7dc8e0ff76e94b",
+          "path": "config.es.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.es"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.es--f9f9ab1388ae81330fd4788586dba17162c0a3b03bbe2f63fd7dc8e0ff76e94b.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.es--f9f9ab1388ae81330fd4788586dba17162c0a3b03bbe2f63fd7dc8e0ff76e94b.apk"
+        },
+        {
+          "name": "config.fr.apk",
+          "bytes": 696530,
+          "sha256": "5a69662705ef3c753c8eb86e36c3a49000ba4f5fcb0e4f121b0222f7a55dc8ec",
+          "path": "config.fr.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.fr"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.fr--5a69662705ef3c753c8eb86e36c3a49000ba4f5fcb0e4f121b0222f7a55dc8ec.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.fr--5a69662705ef3c753c8eb86e36c3a49000ba4f5fcb0e4f121b0222f7a55dc8ec.apk"
+        },
+        {
+          "name": "config.it.apk",
+          "bytes": 667858,
+          "sha256": "82827c140c4178fd0f29b876a745cfba2be11d418998bf55142c646bc6bbc8e7",
+          "path": "config.it.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.it"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.it--82827c140c4178fd0f29b876a745cfba2be11d418998bf55142c646bc6bbc8e7.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.it--82827c140c4178fd0f29b876a745cfba2be11d418998bf55142c646bc6bbc8e7.apk"
+        },
+        {
+          "name": "config.ja.apk",
+          "bytes": 717010,
+          "sha256": "0465bc4a53e20f89675eefe0de11f65037d67ec41b9adc86756d98e8364d21a3",
+          "path": "config.ja.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.ja"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.ja--0465bc4a53e20f89675eefe0de11f65037d67ec41b9adc86756d98e8364d21a3.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.ja--0465bc4a53e20f89675eefe0de11f65037d67ec41b9adc86756d98e8364d21a3.apk"
+        },
+        {
+          "name": "config.ko.apk",
+          "bytes": 680146,
+          "sha256": "e6f5dfcb75d079455bcb513f31524e84ff92bccca45c69ccfc47e145d64c0f4a",
+          "path": "config.ko.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.ko"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.ko--e6f5dfcb75d079455bcb513f31524e84ff92bccca45c69ccfc47e145d64c0f4a.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.ko--e6f5dfcb75d079455bcb513f31524e84ff92bccca45c69ccfc47e145d64c0f4a.apk"
+        },
+        {
+          "name": "config.mdpi.apk",
+          "bytes": 304363,
+          "sha256": "5f71023d43d9551345bf43502728a525a44d30b66de3f83f1fad4eb69b0e679a",
+          "path": "config.mdpi.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.mdpi"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.mdpi--5f71023d43d9551345bf43502728a525a44d30b66de3f83f1fad4eb69b0e679a.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.mdpi--5f71023d43d9551345bf43502728a525a44d30b66de3f83f1fad4eb69b0e679a.apk"
+        },
+        {
+          "name": "config.pt.apk",
+          "bytes": 1003730,
+          "sha256": "6a60da76765394e11f7d572e6a2558cfde3d95c34a6d3534bf2f8571315e4601",
+          "path": "config.pt.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.pt"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.pt--6a60da76765394e11f7d572e6a2558cfde3d95c34a6d3534bf2f8571315e4601.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.pt--6a60da76765394e11f7d572e6a2558cfde3d95c34a6d3534bf2f8571315e4601.apk"
+        },
+        {
+          "name": "config.ru.apk",
+          "bytes": 884946,
+          "sha256": "1fdd2bd28798f4515afa85265c2fb71b3c6ea6acec9b8021b7f1ea6a49fb7184",
+          "path": "config.ru.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.ru"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.ru--1fdd2bd28798f4515afa85265c2fb71b3c6ea6acec9b8021b7f1ea6a49fb7184.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.ru--1fdd2bd28798f4515afa85265c2fb71b3c6ea6acec9b8021b7f1ea6a49fb7184.apk"
+        },
+        {
+          "name": "config.tr.apk",
+          "bytes": 659666,
+          "sha256": "fa04d5cca599f344305cacdc5aa1bca349da3959834ecef7f6ce0dda00a60704",
+          "path": "config.tr.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.tr"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.tr--fa04d5cca599f344305cacdc5aa1bca349da3959834ecef7f6ce0dda00a60704.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.tr--fa04d5cca599f344305cacdc5aa1bca349da3959834ecef7f6ce0dda00a60704.apk"
+        },
+        {
+          "name": "config.zh.apk",
+          "bytes": 1147090,
+          "sha256": "adf730d5956152920b5d99a6bdbe2c98f40d6e6e82afa0df633e6db7ee08e6b6",
+          "path": "config.zh.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.zh"
+          },
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.zh--adf730d5956152920b5d99a6bdbe2c98f40d6e6e82afa0df633e6db7ee08e6b6.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.zh--adf730d5956152920b5d99a6bdbe2c98f40d6e6e82afa0df633e6db7ee08e6b6.apk"
+        },
+        {
+          "name": "icon.png",
+          "bytes": 7525,
+          "sha256": "bf5a5bb225804b2a3ddf82389fc5d2662018145658866bcb9619bfe1e4354c7c",
+          "path": "icon.png",
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--icon--bf5a5bb225804b2a3ddf82389fc5d2662018145658866bcb9619bfe1e4354c7c.png",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--icon--bf5a5bb225804b2a3ddf82389fc5d2662018145658866bcb9619bfe1e4354c7c.png"
+        },
+        {
+          "name": "manifest.json",
+          "bytes": 2349,
+          "sha256": "5e082685bb56d96fe8dbe7fc2f37cf4bfc616833a1d6119d225da6d9e18dcdfb",
+          "path": "manifest.json",
+          "release_tag": "apps-google-play-recovery-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--manifest--5e082685bb56d96fe8dbe7fc2f37cf4bfc616833a1d6119d225da6d9e18dcdfb.json",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-recovery-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--manifest--5e082685bb56d96fe8dbe7fc2f37cf4bfc616833a1d6119d225da6d9e18dcdfb.json"
+        }
+      ],
+      "repository": "BookCatKid/sonos-firmware-archive",
+      "delivery_sha256": "c73b6f0cbfc7c4846ca4ff8523231b110b709f81bfdbf57f6b30724238d63bb2",
+      "delivery_profiles": [
+        {},
+        {
+          "arch": "armeabi-v7a",
+          "variant": "96558378fe75fd1153cf688cedae3592-95a33326c8444ba17298957e0d0985e328cbe33d7002fbe2e91ad5a1b8c0980e"
+        }
+      ],
+      "source_urls": [
+        "https://apkpure.com/sonos/com.sonos.acr2",
+        "https://data.winudf.com/XAPK/Y29tLnNvbm9zLmFjcjJfMTI3MDYwMTAwN182MDkwNTFiMw?filename=Sonos.xapk&is_hot=false&k=b9c93b500fb871d767fdad26d142a5666b250244&package_name=com.sonos.acr2&token=1797414724-d535f72aef-0-fd62c79df2fa156a06c3688894f1eca2"
+      ],
+      "source_version_selectors": [
+        "20261209.fe0834b",
+        "92.01.7-release+20261209.fe0834b"
+      ]
     }
   ],
-  "updated": "2026-12-14T05:52:17.842702+00:00",
-  "artifact_total": 134,
+  "updated": "2026-12-16T09:54:10.923369+00:00",
+  "artifact_total": 135,
   "pending_captures": [],
   "repository": "BookCatKid/sonos-firmware-archive",
-  "source_kind": "google-play-direct",
+  "source_kind": "apkpure-recovery",
   "pending_total": 0,
   "status": "ok",
   "errors": []
