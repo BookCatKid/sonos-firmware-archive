@@ -1,8 +1,8 @@
 # Sonos S2 for Fire OS: 92.00.33 to 92.01.7
 
-## Fixed: links in Sonos Voice Control setup
+## Corrected link markup in Sonos Voice Control setup
 
-The new build corrects malformed link markup in the Voice Control setup terms and 27voice Early Access consent screens. The destinations already existed in the old strings; what changed is whether they were written as valid links. This is a localization fix, not a new voice feature. The exact affected strings are:
+The new build corrects malformed link markup in the Voice Control setup terms and 27voice Early Access consent screens. The destinations already existed in the old strings; what changed is whether the packaged strings use conventional inline-link markup. The report verifies that formatting change, not whether the old or new links were clickable on screen. This is a localization fix, not a new voice feature. The exact affected strings are:
 
 | Locale | Setup text | Repair |
 | --- | --- | --- |
@@ -54,5 +54,5 @@ Both size columns give bytes. CRC-32 changed for every entry below; the storage 
 ## Evidence and coverage
 
 - Both GitHub Release asset sizes and SHA-256 digests match their [archive receipts](https://github.com/BookCatKid/sonos-firmware-archive/blob/11cd8db1bf8ee6322b92e2eb3b9b6d21c77db252/data/apps/mobile-archive.json). Both first-party endpoints separately reported the expected size.
-- Read only the ZIP central directories using HTTP byte ranges against the two first-party sources. Matched unique paths and compared uncompressed size, stored size, CRC-32, and compression method. Those 2,863 ZIP metadata matches are not a cryptographic proof for every entry; the resource and library subsets above were independently hashed.
-- Excluded 175 records per APK, including directory records and signing, sensitive, or opaque entries. No contents were extracted or disassembled. The package comparison does not rely on vendor prose.
+- The ZIP inventory pass read only the central directories using HTTP byte ranges against the two first-party sources. Matched unique paths and compared uncompressed size, stored size, CRC-32, and compression method. Those 2,863 ZIP metadata matches are not a cryptographic proof for every entry; the resource and library subsets above were independently hashed.
+- The inventory pass excluded 175 records per APK, including directory records and signing, sensitive, or opaque entries. Separately, the resource pass decoded the compiled string tables and compared the stated resource and native-library subsets by SHA-256. This report does not establish which DEX call sites or formatter consume the changed strings, or how the links render on a device. No vendor release notes were used for these findings.
