@@ -338,6 +338,43 @@ class FrontierTests(unittest.TestCase):
         self.assertEqual(state['model_exploration']['policy'], 'unbounded-model-cursors')
 
 
+    def test_installer_worker_ownership_keeps_provenance_without_duplicate_probes(self):
+        from scripts.firmware.discover_firmware import installer_owned_urls
+        from sonos_firmware.storage import atomic_json
+        repository = "owner/repo"
+        base = "https://update-software.sonos.com/software/android/acr/"
+        owned, pending, historical, forum = [base + name + ".apk" for name in
+                                             ("owned", "pending", "historical", "forum")]
+        rows = [{"url": url, "version": "unknown", "filename": url.rsplit("/", 1)[-1],
+                 "package_model": None, "source": "archive-observation"} for url in
+                (owned, pending, historical, forum)]
+        rows[-1]["source"] = "forum-archive"
+        previous = {"candidates": rows, "probes": {owned: {**rows[0], "available": True,
+                                                          "http_status": 200}}}
+        with tempfile.TemporaryDirectory() as temporary,              patch.object(frontier, "protocol_roots", return_value=[]),              patch.object(frontier.time, "sleep"):
+            root = Path(temporary)
+            atomic_json(root/"data/apps/mobile-archive.json", {"source_observations": {repository: {
+                owned: {"candidate": {"url": owned}, "status": "preserved"},
+                pending: {"candidate": {"url": pending}, "status": "preserved"},
+                historical: {"candidate": {"url": historical, "archive_capture": {"source": "wayback"}}},
+            }}})
+            atomic_json(root/"data/discovery/firmware-acquisition.json", {"sources": {repository: {
+                pending: {"candidate": rows[1], "status": "failed", "pending_publication": {}},
+            }}})
+            ownership = installer_owned_urls(root, repository)
+            self.assertEqual(ownership, {owned})
+            requested = []
+            def probe(candidate):
+                requested.append(candidate.url)
+                return {"available": True, "http_status": 200}
+            state = scan_frontier(previous, root/"evidence", installer_urls=ownership,
+                                  known_artifacts=rows, probe_fn=probe,
+                                  metadata_fetch=lambda: (b"", {}))
+        self.assertEqual(set(requested), {pending, historical})
+        self.assertEqual(state["probes"][owned], previous["probes"][owned])
+        self.assertEqual({row["url"] for row in state["candidates"]}, {owned, pending, historical, forum})
+        self.assertEqual(state["unchecked_this_run"], 0)
+
     def test_own_installer_observations_expand_speaker_directories_without_a_manifest(self):
         row = {'version': '91.0-69300', 'package_model': 3, 'filename': 'Sonos.dmg',
                'url': HOST+'/firmware/Gold/known/Sonos.dmg', 'source': 'saved-archive-observation'}

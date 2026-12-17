@@ -28,6 +28,24 @@ from sonos_firmware.forum_archive import discover_forum_archive
 from sonos_firmware.historical_firmware import replay_preserved_manifests
 
 
+def installer_owned_urls(root, repository):
+    # The installer workers retain live observations and refresh them independently.
+    # Leave historical captures and outstanding firmware publications with their owner.
+    owned = set()
+    for kind, extensions in (("desktop", (".exe", ".dmg")), ("mobile", (".apk",))):
+        path = root / f"data/apps/{kind}-archive.json"
+        if path.exists():
+            rows = json.loads(path.read_text()).get("source_observations", {}).get(repository, {})
+            owned.update(url for url, row in rows.items()
+                         if row.get("candidate", {}).get("url") == url
+                         and not row["candidate"].get("archive_capture")
+                         and urlsplit(url).path.lower().endswith(extensions))
+    ledger = acquisition_state(root)
+    owned.difference_update(row["candidate"]["url"] for row in ledger.get("sources", {}).get(repository, {}).values()
+                            if row.get("status") != "preserved" or row.get("pending_publication"))
+    return owned
+
+
 def live_acquisition(root, repository, work, catalog_path):
     """Hand a fresh availability observation to the normal acquisition path."""
     ledger = acquisition_state(root)
@@ -179,6 +197,7 @@ def main():
                       index_fetch=None if args.no_history_index else discover_sources, artifact_roots=args.artifact_root,
                       known_artifacts=known, version_hints=() if args.no_release_notes else hints.get('versions', []),
                       installer_pivots=cross_source['installer_pivots'],
+                      installer_urls=installer_owned_urls(archive_root, args.repository) if not args.cold_start else (),
                       on_available=live_acquisition(archive_root, args.repository, work, args.catalog)
                       if args.publish else None)
     result['release_notes'] = hints

@@ -397,7 +397,7 @@ def discover(state: dict, evidence: Path, **sources):
 
 def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
               metadata_fetch=fetch_update_metadata, index_fetch=None, artifact_roots=(), known_artifacts=(),
-              profile_fetch=None, version_hints=(), installer_pivots=(), on_available=None):
+              profile_fetch=None, version_hints=(), installer_pivots=(), installer_urls=(), on_available=None):
     # Every source cooperatively follows the same workflow wind-down signal.
     # There is no independent local or per-phase runtime budget.
     namespaces = {key: dict(row) for key, row in state.get('inferred_namespaces', {}).items()}
@@ -537,6 +537,8 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
     checks = {}
     blocked = set(paused_hosts)
     def probe_due(row):
+        if row['url'] in installer_urls or row.get('source') == 'forum-archive':
+            return False
         previous = prior_probes.get(row['url'], {})
         return previous.get('available') or due(previous)
 
@@ -548,7 +550,7 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
     def check(row):
         nonlocal sequence
         host = urlsplit(row['url']).hostname
-        if host in blocked or row.get('source') == 'forum-archive':
+        if host in blocked:
             return
         namespace = namespaces.get(row.get('inferred_namespace'))
         if row.get('advance_inference') and (not namespace or
