@@ -13,6 +13,7 @@ import shutil
 import tarfile
 import tempfile
 import zipfile
+import zlib
 from pathlib import Path
 
 from sonos_firmware.gpl_archive import file_sha256, valid_version
@@ -86,6 +87,7 @@ def _scan_stream(stream, *, entry: str | None, result: dict) -> int:
     carry = b""
     seen = set()
     consumed = 0
+    member_evidence = {}
     while data := stream.read(CHUNK_BYTES):
         offset = consumed - len(carry)
         chunk = carry + data
@@ -102,9 +104,12 @@ def _scan_stream(stream, *, entry: str | None, result: dict) -> int:
                     continue
                 seen.add(key)
                 evidence = {"entry": entry, "format": fmt, "offset": position}
-                result.setdefault("version_evidence", {}).setdefault(version, []).append(evidence)
+                member_evidence.setdefault(version, []).append(evidence)
         consumed += len(data)
         carry = chunk[-CARRY_BYTES:]
+    # A ZIP member can fail its integrity check on the final read.
+    for version, refs in member_evidence.items():
+        result["version_evidence"].setdefault(version, []).extend(refs)
     return consumed
 
 
@@ -149,7 +154,7 @@ def scan_binary(path: Path, *, _ancestry=()) -> dict:
                             scanned = 0
                         else:
                             scanned = _scan_stream(stream, entry=info.filename, result=result)
-                except (OSError, RuntimeError, EOFError, zipfile.BadZipFile) as error:
+                except (OSError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error) as error:
                     result["complete"] = False
                     result["limitations"].append(f"unreadable archive member: {info.filename} ({type(error).__name__})")
                     continue

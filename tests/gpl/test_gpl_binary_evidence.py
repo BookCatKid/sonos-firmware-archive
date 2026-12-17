@@ -1,11 +1,12 @@
 """Offline fixture tests for archived controller formats and binary references."""
 from __future__ import annotations
 
+import io
+import struct
+import tarfile
 import tempfile
 import unittest
 import zipfile
-import io
-import tarfile
 from pathlib import Path
 
 from sonos_firmware.gpl_binary_evidence import scan_binary
@@ -98,6 +99,44 @@ class GPLBinaryReferenceTests(unittest.TestCase):
             self.assertEqual(report['version_evidence']['22.17'][0]['format'], 'ascii')
             self.assertEqual(report['format'], 'zip')
             self.assertGreater(report['bytes_scanned'], 0)
+
+    def test_invalid_deflate_keeps_scanning_other_zip_members(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'controller.apk'
+            good = b'/documents/gpl/22.17/gpl.html'
+            with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as archive:
+                archive.writestr('broken.txt', b'/documents/gpl/19.17/gpl.html')
+                archive.writestr('good.txt', good)
+                header = archive.getinfo('broken.txt').header_offset
+            payload = bytearray(path.read_bytes())
+            name_size, extra_size = struct.unpack_from('<HH', payload, header + 26)
+            data_offset = header + 30 + name_size + extra_size
+            # DEFLATE reserves block type 3. Leave the ZIP directory intact.
+            payload[data_offset] = (payload[data_offset] & ~6) | 6
+            path.write_bytes(payload)
+
+            result = scan_binary(path)
+            self.assertFalse(result['complete'])
+            self.assertEqual(result['entries_scanned'], 1)
+            self.assertEqual(result['bytes_scanned'], len(good))
+            self.assertEqual(set(result['version_evidence']), {'22.17'})
+            self.assertIn('unreadable archive member: broken.txt (error)', result['limitations'])
+
+    def test_bad_zip_crc_discards_evidence_seen_before_final_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'controller.zip'
+            bad = b'/documents/gpl/19.17/gpl.html' + b'x' * (1024 * 1024 + 4096)
+            marker = b'last few payload bytes'
+            with zipfile.ZipFile(path, 'w', zipfile.ZIP_STORED) as archive:
+                archive.writestr('broken.txt', bad + marker)
+                archive.writestr('good.txt', b'/documents/gpl/22.17/gpl.html')
+            path.write_bytes(path.read_bytes().replace(marker, marker.upper(), 1))
+
+            result = scan_binary(path)
+            self.assertFalse(result['complete'])
+            self.assertEqual(result['entries_scanned'], 1)
+            self.assertEqual(set(result['version_evidence']), {'22.17'})
+            self.assertIn('unreadable archive member: broken.txt (BadZipFile)', result['limitations'])
 
     def test_invalid_ipa_container_is_not_claimed_as_a_complete_app_scan(self):
         with tempfile.TemporaryDirectory() as tmp:
