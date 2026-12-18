@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-18T00:42:45.984473+00:00",
+  "updated": "2026-12-18T06:40:10.325843+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 62,
   "gap_total": 50,
@@ -18,8 +18,8 @@
       "http_status": 200,
       "content_length": 8847654,
       "etag": "\"1079a96d195e1f6e5181eca9f962363e-2\"",
-      "reason": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-sixgbgmi/sonos-app-archive-mmu8brxl/tmp4d1ajmd_/SonosAndroidController512.apk']' returned non-zero exit status 1.",
-      "checked_at": "2026-12-17T20:35:07.718761+00:00"
+      "reason": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-w2vseenb/sonos-app-archive-0n5164ir/tmp5wkdfrr1/SonosAndroidController512.apk']' returned non-zero exit status 1.",
+      "checked_at": "2026-12-18T06:36:52.231362+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1201.apk",
@@ -1007,7 +1007,7 @@
         "length": "1046402"
       },
       "reason": "Common Crawl capture is truncated or has a non-200 original status",
-      "checked_at": "2026-12-18T00:41:58.972125+00:00"
+      "checked_at": "2026-12-18T06:36:52.669562+00:00"
     },
     {
       "url": "https://update.sonos.com/software/android/acr/SonosAndroidController512.apk",
@@ -9538,7 +9538,7 @@
           "archive_capture": {
             "timestamp": "20211022084736",
             "digest": "6RVI5II4HZCRD7EFL4X26EM4ULDNOKMJ",
-            "index_url": "https://index.commoncrawl.org/CC-MAIN-2021-43-index?url=update-software.sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
+            "index_url": "https://index.commoncrawl.org/CC-MAIN-2021-43-index?url=update-software.sonos.com%2Fsoftware%2Fandroid%2Facr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28apk%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
             "original_url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1332.apk",
             "provider": "commoncrawl",
             "filename": "crawl-data/CC-MAIN-2021-43/segments/1634323585504.90/warc/CC-MAIN-20211022084005-20211022114005-00610.warc.gz",
@@ -9871,9 +9871,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "commoncrawl:5f674d8bc442ab4e216f0b60bf87e172876e4f907b2911ab224eb4236e883845": {
-        "checked_at": "2026-12-18T00:41:58.972125+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-18T04:41:58.972125+00:00",
+        "checked_at": "2026-12-18T06:36:52.669562+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-18T14:36:52.669562+00:00",
         "candidate": {
           "url": "https://update.sonos.com/software/android/acr/SonosAndroidController104.apk",
           "family": "legacy",
@@ -11855,9 +11855,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController512.apk": {
-        "checked_at": "2026-12-17T20:35:07.718761+00:00",
-        "consecutive_failures": 4,
-        "next_attempt_at": "2026-12-18T04:35:07.718761+00:00",
+        "checked_at": "2026-12-18T06:36:52.231362+00:00",
+        "consecutive_failures": 5,
+        "next_attempt_at": "2026-12-18T22:36:52.231362+00:00",
         "candidate": {
           "url": "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController512.apk",
           "family": "legacy",
@@ -11880,7 +11880,7 @@
         },
         "status": "failed",
         "failure_phase": "acquisition",
-        "error": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-sixgbgmi/sonos-app-archive-mmu8brxl/tmp4d1ajmd_/SonosAndroidController512.apk']' returned non-zero exit status 1.",
+        "error": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-w2vseenb/sonos-app-archive-0n5164ir/tmp5wkdfrr1/SonosAndroidController512.apk']' returned non-zero exit status 1.",
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController52.apk": {
@@ -12446,7 +12446,7 @@
     },
     {
       "url": "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController512.apk",
-      "error": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-sixgbgmi/sonos-app-archive-mmu8brxl/tmp4d1ajmd_/SonosAndroidController512.apk']' returned non-zero exit status 1."
+      "error": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-w2vseenb/sonos-app-archive-0n5164ir/tmp5wkdfrr1/SonosAndroidController512.apk']' returned non-zero exit status 1."
     }
   ],
   "pending_total": 0,
@@ -12456,5 +12456,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 19,
-  "discovery_error_total": 65
+  "discovery_error_total": 56
 }
