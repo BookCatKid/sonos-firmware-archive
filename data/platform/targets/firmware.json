@@ -4,13 +4,13 @@
   "provider": "firmware",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-18T00:36:39.332457+00:00",
+  "started_at": "2026-12-18T06:36:51.478388+00:00",
   "steps": [
     {
       "name": "archive-historical-firmware",
       "status": "ok",
       "exit_code": 0,
-      "output_tail": "{\n  \"attempted\": 1,\n  \"preserved\": 1,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 15,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
+      "output_tail": "{\n  \"attempted\": 0,\n  \"preserved\": 0,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 0,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
       "source_status": "ok"
     },
     {
@@ -24,7 +24,7 @@
       "name": "discover_firmware",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "manifests=172 candidates=5658 checked=2820 pending=153787\n",
+      "output_tail": "manifests=172 candidates=5658 checked=3446 pending=156002\n",
       "source_status": "partial"
     }
   ],
@@ -35,6 +35,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-18T04:37:28.034695+00:00",
-  "next_due": "2026-12-18T05:37:28.034695+00:00"
+  "finished_at": "2026-12-18T10:38:16.731783+00:00",
+  "next_due": "2026-12-18T11:38:16.731783+00:00"
 }
