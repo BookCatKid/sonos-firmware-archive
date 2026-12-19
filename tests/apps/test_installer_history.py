@@ -325,6 +325,11 @@ class InstallerHistoryTests(unittest.TestCase):
         self.assertEqual(failures[0]['url'], url)
         self.assertIn('Wayback capture is truncated', failures[0]['reason'])
         self.assertEqual(result['status'], 'partial')
+        self.run_history('mobile', now=NOW+timedelta(days=6))
+        self.assertEqual(self.replays.count(replay), 1)
+        self.assertEqual(self.receipt('mobile')['gaps'], failures)
+        self.run_history('mobile', now=NOW+timedelta(days=7))
+        self.assertEqual(self.replays.count(replay), 2)
 
     def test_mobile_capture_variants_share_the_same_publisher_and_validate_zip(self):
         url = URL.replace('.exe', '.apk')

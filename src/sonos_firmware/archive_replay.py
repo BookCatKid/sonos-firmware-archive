@@ -8,6 +8,10 @@ from urllib.parse import urlsplit, urlunsplit
 from .discovery import USER_AGENT, official_firmware_url
 
 
+class IncompleteCapture(ValueError):
+    """The archived original response is known to be incomplete."""
+
+
 class ReplayPaused(ValueError):
     """A replay access challenge should pause this host for the current run."""
     pause_replay = True
@@ -93,7 +97,7 @@ def open_capture(original, capture, *, timeout=60, allowed=official_firmware_url
         if (not original_encoding and isinstance(crawler_size, str) and crawler_size.isdecimal()
                 and isinstance(retained_size, str) and retained_size.isdecimal()
                 and int(crawler_size) > int(retained_size)):
-            raise ValueError('Wayback capture is truncated: saved response is shorter than the original crawler length')
+            raise IncompleteCapture('Wayback capture is truncated: saved response is shorter than the original crawler length')
         if 'html' in response.headers.get('Content-Type', '').lower():
             raise ReplayPaused('archive returned an HTML page instead of firmware or manifest bytes')
         return response

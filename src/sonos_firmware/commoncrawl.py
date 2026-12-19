@@ -62,7 +62,7 @@ class _ExactRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def open_capture(original, capture, *, allowed, timeout=60):
-    from .archive_replay import canonical_source
+    from .archive_replay import canonical_source, IncompleteCapture
     from warcio.archiveiterator import ArchiveIterator
     url = capture_url(capture)
     source = capture.get('original_url') or original
@@ -104,7 +104,7 @@ def open_capture(original, capture, *, allowed, timeout=60):
             if datetime.fromisoformat(date.replace('Z', '+00:00')).astimezone(timezone.utc).strftime('%Y%m%d%H%M%S') != timestamp:
                 raise ValueError('Common Crawl record contains another capture date')
             if record.rec_headers.get_header('WARC-Truncated') or record.http_headers.get_statuscode() != '200':
-                raise ValueError('Common Crawl capture is truncated or has a non-200 original status')
+                raise IncompleteCapture('Common Crawl capture is truncated or has a non-200 original status')
             expected = capture.get('digest', '')
             recorded = record.rec_headers.get_header('WARC-Payload-Digest') or ''
             if recorded and expected and expected != '-' and expected.upper().removeprefix('SHA1:') != recorded.upper().removeprefix('SHA1:'):
@@ -127,7 +127,7 @@ def open_capture(original, capture, *, allowed, timeout=60):
             declared = record.http_headers.get_header('Content-Length')
             encoded = record.http_headers.get_header('Content-Encoding') or record.http_headers.get_header('Transfer-Encoding')
             if declared is not None and not encoded and int(declared) != output.tell():
-                raise ValueError('Common Crawl original Content-Length does not match its payload')
+                raise IncompleteCapture('Common Crawl original Content-Length does not match its payload')
             content_type = record.http_headers.get_header('Content-Type') or 'application/octet-stream'
             if 'html' in content_type.lower():
                 raise ValueError('Common Crawl captured an HTML page instead of a software payload')

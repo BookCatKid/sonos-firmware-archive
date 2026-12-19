@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 from .releases import ensure_release, publish_verified, receipt_matches_repository, verified_asset, download_verified
 from .retry import checkpoint, select, error_checkpoint, RequestBackoff
 from .storage import atomic_json, file_sha256
-from .archive_replay import capture_host
+from .archive_replay import capture_host, IncompleteCapture
 from .deadline import winding_down
 from .source_urls import sonos_url
 
@@ -515,7 +515,8 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
                     identity = acquisition_id(candidate)
                     not_found = (phase == 'acquisition' and not archived and
                                  isinstance(error, urllib.error.HTTPError) and error.code in {404, 410})
-                    observations[identity] = {**error_checkpoint(error, previous, negative=not_found),
+                    incomplete_capture = phase == 'acquisition' and archived and isinstance(error, IncompleteCapture)
+                    observations[identity] = {**error_checkpoint(error, previous, negative=not_found or incomplete_capture),
                                          'candidate': candidate, 'revision': {**previous.get('revision', {}), **revision(candidate)},
                                          'status': 'not-found' if not_found else 'failed', 'failure_phase': phase,
                                          **({'http_status': error.code} if not_found else {'error': str(error)})}

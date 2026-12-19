@@ -420,8 +420,13 @@ class CommonCrawlReplayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'index and record payload digests differ'):
             self.replay(full, {**record, 'digest': 'WRONGSHA1HASH'})
         partial, record = arc_capture(declared_length=len(body)+50)
-        with self.assertRaisesRegex(ValueError, 'original Content-Length'):
+        with self.assertRaisesRegex(archive_replay.IncompleteCapture, 'original Content-Length'):
             self.replay(partial, record)
+
+    def test_explicit_warc_truncation_is_negative_capture_evidence(self):
+        data, capture = warc(extra={'WARC-Truncated': 'length'})
+        with self.assertRaises(archive_replay.IncompleteCapture):
+            self.replay(data, capture)
 
     def test_wrong_record_identity_timestamp_truncation_and_digest_are_rejected(self):
         examples = [warc(source=SOURCE.replace('Sonos.exe', 'another.exe')),
