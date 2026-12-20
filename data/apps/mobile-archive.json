@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-20T01:07:45.823618+00:00",
+  "updated": "2026-12-20T06:27:53.416343+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 62,
   "gap_total": 50,
@@ -1068,7 +1068,7 @@
       "release_asset": "SonosAndroidController104--8103b96bca9eb6c975ed08ea99642e30486f95ced03eed81f3c1f15dc98c8c36.apk",
       "acquired_at": "2026-12-13T01:12:28.518640+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-fireos-legacy/SonosAndroidController104--8103b96bca9eb6c975ed08ea99642e30486f95ced03eed81f3c1f15dc98c8c36.apk",
-      "fetched_from": "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController104.apk",
+      "fetched_from": "https://update.sonos.com/software/android/acr/SonosAndroidController104.apk",
       "versions": [
         "104"
       ],
@@ -1079,6 +1079,8 @@
           "platform": "fireos-android-apk",
           "version": "104",
           "sources": [
+            "firmware-observation:data/catalog.json",
+            "firmware-observation:data/discovery/firmware-frontier.json",
             "public-archive-index"
           ],
           "current": false,
@@ -9903,9 +9905,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update.sonos.com/software/android/acr/SonosAndroidController104.apk": {
-        "checked_at": "2026-12-13T01:12:32.627314+00:00",
+        "checked_at": "2026-12-20T06:20:43.477727+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-20T01:12:32.627314+00:00",
+        "next_attempt_at": "2026-12-27T06:20:43.477727+00:00",
         "candidate": {
           "url": "https://update.sonos.com/software/android/acr/SonosAndroidController104.apk",
           "family": "legacy",
@@ -9964,9 +9966,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk": {
-        "checked_at": "2026-12-19T22:10:28.016889+00:00",
+        "checked_at": "2026-12-20T06:20:50.182274+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-20T04:10:28.016889+00:00",
+        "next_attempt_at": "2026-12-20T12:20:50.182274+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk",
           "family": "s2",
@@ -12462,5 +12464,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 19,
-  "discovery_error_total": 42
+  "discovery_error_total": 38
 }
