@@ -49,7 +49,8 @@ class FakeGitHub:
         if operation == 'view':
             exists = (repo, tag) in self.releases
             return SimpleNamespace(returncode=0 if exists else 1,
-                                   stderr='' if exists else 'release not found')
+                                   stderr='' if exists else 'release not found',
+                                   stdout=json.dumps({'databaseId': tag}) if exists else '')
         if operation == 'create':
             self.releases[(repo, tag)] = {}
         elif operation == 'upload':

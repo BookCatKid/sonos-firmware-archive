@@ -45,6 +45,15 @@ class ReleaseSeriesTests(unittest.TestCase):
     def fill(self, tag):
         self.github.releases[(self.repo, tag)] = {f'old-{i}': {'size': 1} for i in range(1000)}
 
+    def test_new_release_does_not_depend_on_anonymous_read_after_create(self):
+        path, capture = self.capture()
+        with patch.object(releases, 'public_release', side_effect=urllib.error.HTTPError(
+                'https://api.github.com/fixture', 404, 'not visible yet', {}, None)) as public:
+            proof = self.series.publish(path, capture)
+        public.assert_not_called()
+        self.assertEqual(proof['sha256'], capture['sha256'])
+        self.assertEqual(self.github.uploads, [(self.repo, self.base, path.name, path.read_bytes())])
+
     def test_multiple_full_partitions_continue_past_single_digit_ordinals(self):
         self.fill(self.base)
         for number in range(2, 12):

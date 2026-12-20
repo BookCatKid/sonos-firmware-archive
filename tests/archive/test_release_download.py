@@ -134,7 +134,7 @@ class ReleaseUploadTests(unittest.TestCase):
 
 class ReleaseCreationTests(unittest.TestCase):
     def command(self, status, message=''):
-        return subprocess.CompletedProcess(['gh'], status, '', message)
+        return subprocess.CompletedProcess(['gh'], status, '{"databaseId": 123}', message)
 
     def test_existing_release_does_not_trigger_creation(self):
         with patch.object(releases.subprocess, 'run', return_value=self.command(0)) as run:
@@ -144,10 +144,9 @@ class ReleaseCreationTests(unittest.TestCase):
 
     def test_missing_release_is_created(self):
         with patch.object(releases.subprocess, 'run', side_effect=[
-            self.command(1, 'release not found'), self.command(0)]) as run:
-            releases.ensure_release('owner/archive', 'new', 'New release', 'Note')
-        self.assertEqual(run.call_count, 2)
-        self.assertEqual(run.call_args.args[0][:4], ['gh', 'release', 'create', 'new'])
+            self.command(1, 'release not found'), self.command(0), self.command(0)]) as run:
+            self.assertEqual(releases.ensure_release('owner/archive', 'new', 'New release', 'Note'), 123)
+        self.assertEqual([c.args[0][2] for c in run.call_args_list], ['view', 'create', 'view'])
 
     def test_rate_limit_is_never_a_reason_to_create_an_existing_release(self):
         for error in ('HTTP 403: You have exceeded a secondary rate limit',

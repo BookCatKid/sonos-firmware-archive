@@ -109,8 +109,7 @@ class ReleaseSeries:
                 self._tags.append(tag)
                 self._assets[tag] = {}
             if tag not in self._ids:
-                releases.ensure_release(self.repository, tag, self.title, self.notes)
-                self._ids[tag] = releases.public_release(self.repository, tag)['id']
+                self._ids[tag] = releases.ensure_release(self.repository, tag, self.title, self.notes)
             try:
                 remote = releases.upload_streaming(self.repository, self._ids[tag], path.name, path)
             except Exception as error:

@@ -165,8 +165,8 @@ def receipt_matches_repository(record: dict, repository: str) -> bool:
     return all(entry.get('release_url', '').lower().startswith(prefix) for entry in entries)
 
 
-def ensure_release(repository: str, tag: str, title: str, notes: str) -> None:
-    """Create only a confirmed missing release; a throttled lookup is not absence."""
+def ensure_release(repository: str, tag: str, title: str, notes: str) -> int:
+    """Return the authenticated release ID, creating only confirmed missing releases."""
     def checked(command):
         result = subprocess.run(command, capture_output=True, text=True)
         if result.returncode and any(term in (result.stderr or '').lower() for term in
@@ -175,19 +175,22 @@ def ensure_release(repository: str, tag: str, title: str, notes: str) -> None:
             raise OSError('GitHub Release API is temporarily unavailable')
         return result
 
-    view = ['gh', 'release', 'view', tag, '--repo', repository]
+    view = ['gh', 'release', 'view', tag, '--repo', repository, '--json', 'databaseId']
     result = checked(view)
     if result.returncode == 0:
-        return
+        return json.loads(result.stdout)['databaseId']
     if 'release not found' not in (result.stderr or '').lower():
         raise subprocess.CalledProcessError(result.returncode, view, stderr=result.stderr)
     create = ['gh', 'release', 'create', tag, '--repo', repository,
               '--title', title, '--notes', notes]
     result = checked(create)
-    if result.returncode:
-        if 'already exists' in (result.stderr or '').lower() and checked(view).returncode == 0:
-            return  # Another worker created this release between our lookup and creation.
+    if result.returncode and 'already exists' not in (result.stderr or '').lower():
         raise subprocess.CalledProcessError(result.returncode, create, stderr=result.stderr)
+    # The public tag endpoint can still hold a negative response immediately after creation.
+    result = checked(view)
+    if result.returncode:
+        raise subprocess.CalledProcessError(result.returncode, view, stderr=result.stderr)
+    return json.loads(result.stdout)['databaseId']
 
 
 def verified_asset(repository: str, tag: str, name: str, size: int, digest: str, *, inventory=None) -> dict | None:
