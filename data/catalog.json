@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "source_manifests": [
     {
       "version": "80.1-56190",
@@ -3089,7 +3089,7 @@
       "sha256": "e7ffac98d4e2757bab25c3643d99469f1b0314676fbf8bceaa6eea4dfd7f0dff",
       "bytes": 6362,
       "source_url": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
-      "advertised_by": "https://update.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=41&cmin=0&cbld=48092&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=25&cmin=0&cbld=34",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -3122,7 +3122,7 @@
       "sha256": "014e44af9216545561c2be346cf988b5c885d1b460e48f3ee0094882c19d73b5",
       "bytes": 5829,
       "source_url": "https://update-stage.sonos.com/firmware/Prod/57.3-79200-v11.2.2-vjulqe-GA-1/update.upm",
-      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=3108169&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=2088&cbld=1&subm=100&rev=1&reg=2",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -3155,7 +3155,7 @@
       "sha256": "9cb9145e9e276706d2ba0cde06548b2dfbf8e433d9eb551982b66dd06fc58888",
       "bytes": 5654,
       "source_url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
-      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=2065&cbld=1&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update-stage.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=4355569&subm=100&rev=1&reg=2",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -3188,7 +3188,7 @@
       "sha256": "2524e17d818e3764a7e2c7c4bf7c7202a6e87e962b3167626713ba8aab69efce",
       "bytes": 14366,
       "source_url": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
-      "advertised_by": "https://update-test.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=1&cbld=1&subm=2008&rev=1&reg=2",
+      "advertised_by": "https://update-test.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=2257&cbld=1&subm=100&rev=1&reg=2",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -6270,7 +6270,7 @@
       "sha256": "5697de63074999fdc8c0b70208f1b6fa75d117e2fd7cdef705860731eafe818a",
       "bytes": 14217,
       "source_url": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
-      "advertised_by": "https://update.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=98&cmin=1&cbld=83231&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=81&cmin=0&cbld=52",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -250794,6 +250794,340 @@
         "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-20/page-3f4c5a757914081c83c601f8aa4b577ad3bf9817a1d460604c893bff2dc6eb4a-10f421e9d72858f3f0d5a534b1d2e8d50214fd05a3b16c2a810d365dd64eb3a3.js",
         "sha256": "3f4c5a757914081c83c601f8aa4b577ad3bf9817a1d460604c893bff2dc6eb4a",
         "bytes": 8464
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "291182d7894a9dff36d06b012abb5913d45888bef44a14b1e2f612f3c31a075c",
+      "bytes": 52890,
+      "source_url": "https://intercom.help/_next/static/chunks/3665-4870fdc342a96ef3.js",
+      "advertised_by": "https://www.sonos.com/icr2_appstore",
+      "document_type": "landing-page",
+      "metadata": {
+        "format": "js",
+        "links": [
+          "https://intercom.help/_next/static/chunks/3665-4870fdc342a96ef3.js"
+        ],
+        "warnings": [],
+        "out_of_scope_link_total": 1,
+        "link_scope": "software-distribution"
+      },
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-21",
+          "release_asset": "page-291182d7894a9dff36d06b012abb5913d45888bef44a14b1e2f612f3c31a075c-510ba211f9bc60c12e334b40cc1572cb34c1b98eed26a26b2352d4eaa255718d.js",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-291182d7894a9dff36d06b012abb5913d45888bef44a14b1e2f612f3c31a075c-510ba211f9bc60c12e334b40cc1572cb34c1b98eed26a26b2352d4eaa255718d.js",
+          "sha256": "291182d7894a9dff36d06b012abb5913d45888bef44a14b1e2f612f3c31a075c",
+          "bytes": 52890
+        }
+      },
+      "version": "unknown",
+      "default_version": null,
+      "revision": null,
+      "filename": "page-291182d7894a9dff36d06b012abb5913d45888bef44a14b1e2f612f3c31a075c-510ba211f9bc60c12e334b40cc1572cb34c1b98eed26a26b2352d4eaa255718d.js",
+      "release_tag": "manifest-snapshots-2026-12-21",
+      "release_asset": "page-291182d7894a9dff36d06b012abb5913d45888bef44a14b1e2f612f3c31a075c-510ba211f9bc60c12e334b40cc1572cb34c1b98eed26a26b2352d4eaa255718d.js",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-21",
+        "release_asset": "page-291182d7894a9dff36d06b012abb5913d45888bef44a14b1e2f612f3c31a075c-510ba211f9bc60c12e334b40cc1572cb34c1b98eed26a26b2352d4eaa255718d.js",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-291182d7894a9dff36d06b012abb5913d45888bef44a14b1e2f612f3c31a075c-510ba211f9bc60c12e334b40cc1572cb34c1b98eed26a26b2352d4eaa255718d.js",
+        "sha256": "291182d7894a9dff36d06b012abb5913d45888bef44a14b1e2f612f3c31a075c",
+        "bytes": 52890
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "9c9a69cf595071d809d95f95f4029759873bf07788ffd2e73e4a67c47f931de5",
+      "bytes": 36754,
+      "source_url": "https://intercom.help/_next/static/chunks/4610-28ba988c08998ed6.js",
+      "advertised_by": "https://www.sonos.com/icr2_appstore",
+      "document_type": "landing-page",
+      "metadata": {
+        "format": "js",
+        "links": [],
+        "warnings": [],
+        "out_of_scope_link_total": 0,
+        "link_scope": "software-distribution"
+      },
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-21",
+          "release_asset": "page-9c9a69cf595071d809d95f95f4029759873bf07788ffd2e73e4a67c47f931de5-3b137df90530c0dbc3d7e80173c65956cc90fb6f21c13b8f7c216f1b6ccef956.js",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-9c9a69cf595071d809d95f95f4029759873bf07788ffd2e73e4a67c47f931de5-3b137df90530c0dbc3d7e80173c65956cc90fb6f21c13b8f7c216f1b6ccef956.js",
+          "sha256": "9c9a69cf595071d809d95f95f4029759873bf07788ffd2e73e4a67c47f931de5",
+          "bytes": 36754
+        }
+      },
+      "version": "unknown",
+      "default_version": null,
+      "revision": null,
+      "filename": "page-9c9a69cf595071d809d95f95f4029759873bf07788ffd2e73e4a67c47f931de5-3b137df90530c0dbc3d7e80173c65956cc90fb6f21c13b8f7c216f1b6ccef956.js",
+      "release_tag": "manifest-snapshots-2026-12-21",
+      "release_asset": "page-9c9a69cf595071d809d95f95f4029759873bf07788ffd2e73e4a67c47f931de5-3b137df90530c0dbc3d7e80173c65956cc90fb6f21c13b8f7c216f1b6ccef956.js",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-21",
+        "release_asset": "page-9c9a69cf595071d809d95f95f4029759873bf07788ffd2e73e4a67c47f931de5-3b137df90530c0dbc3d7e80173c65956cc90fb6f21c13b8f7c216f1b6ccef956.js",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-9c9a69cf595071d809d95f95f4029759873bf07788ffd2e73e4a67c47f931de5-3b137df90530c0dbc3d7e80173c65956cc90fb6f21c13b8f7c216f1b6ccef956.js",
+        "sha256": "9c9a69cf595071d809d95f95f4029759873bf07788ffd2e73e4a67c47f931de5",
+        "bytes": 36754
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "468086af6832ffdb217aab189c52ecb12ab14ff984c0914b507d72a4aadc2743",
+      "bytes": 17556,
+      "source_url": "https://intercom.help/_next/static/chunks/3283-174c45a13a4bf4a1.js",
+      "advertised_by": "https://www.sonos.com/icr2_appstore",
+      "document_type": "landing-page",
+      "metadata": {
+        "format": "js",
+        "links": [],
+        "warnings": [],
+        "out_of_scope_link_total": 1,
+        "link_scope": "software-distribution"
+      },
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-21",
+          "release_asset": "page-468086af6832ffdb217aab189c52ecb12ab14ff984c0914b507d72a4aadc2743-197949966490d6fcba55242fd49757d02ae6a9638bf2f997e32e3c3cd521e1c8.js",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-468086af6832ffdb217aab189c52ecb12ab14ff984c0914b507d72a4aadc2743-197949966490d6fcba55242fd49757d02ae6a9638bf2f997e32e3c3cd521e1c8.js",
+          "sha256": "468086af6832ffdb217aab189c52ecb12ab14ff984c0914b507d72a4aadc2743",
+          "bytes": 17556
+        }
+      },
+      "version": "unknown",
+      "default_version": null,
+      "revision": null,
+      "filename": "page-468086af6832ffdb217aab189c52ecb12ab14ff984c0914b507d72a4aadc2743-197949966490d6fcba55242fd49757d02ae6a9638bf2f997e32e3c3cd521e1c8.js",
+      "release_tag": "manifest-snapshots-2026-12-21",
+      "release_asset": "page-468086af6832ffdb217aab189c52ecb12ab14ff984c0914b507d72a4aadc2743-197949966490d6fcba55242fd49757d02ae6a9638bf2f997e32e3c3cd521e1c8.js",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-21",
+        "release_asset": "page-468086af6832ffdb217aab189c52ecb12ab14ff984c0914b507d72a4aadc2743-197949966490d6fcba55242fd49757d02ae6a9638bf2f997e32e3c3cd521e1c8.js",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-468086af6832ffdb217aab189c52ecb12ab14ff984c0914b507d72a4aadc2743-197949966490d6fcba55242fd49757d02ae6a9638bf2f997e32e3c3cd521e1c8.js",
+        "sha256": "468086af6832ffdb217aab189c52ecb12ab14ff984c0914b507d72a4aadc2743",
+        "bytes": 17556
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "a001ccce3447aa641bd613da253b9369e84abcde6f25449aa48df786fe316497",
+      "bytes": 19849,
+      "source_url": "https://intercom.help/_next/static/chunks/6761-40cf546a09237149.js",
+      "advertised_by": "https://www.sonos.com/icr2_appstore",
+      "document_type": "landing-page",
+      "metadata": {
+        "format": "js",
+        "links": [],
+        "warnings": [],
+        "out_of_scope_link_total": 2,
+        "link_scope": "software-distribution"
+      },
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-21",
+          "release_asset": "page-a001ccce3447aa641bd613da253b9369e84abcde6f25449aa48df786fe316497-083126b40dc5ada5e430e4986ce7b4072668baacb9d5846bfc2d57a4806b64ef.js",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-a001ccce3447aa641bd613da253b9369e84abcde6f25449aa48df786fe316497-083126b40dc5ada5e430e4986ce7b4072668baacb9d5846bfc2d57a4806b64ef.js",
+          "sha256": "a001ccce3447aa641bd613da253b9369e84abcde6f25449aa48df786fe316497",
+          "bytes": 19849
+        }
+      },
+      "version": "unknown",
+      "default_version": null,
+      "revision": null,
+      "filename": "page-a001ccce3447aa641bd613da253b9369e84abcde6f25449aa48df786fe316497-083126b40dc5ada5e430e4986ce7b4072668baacb9d5846bfc2d57a4806b64ef.js",
+      "release_tag": "manifest-snapshots-2026-12-21",
+      "release_asset": "page-a001ccce3447aa641bd613da253b9369e84abcde6f25449aa48df786fe316497-083126b40dc5ada5e430e4986ce7b4072668baacb9d5846bfc2d57a4806b64ef.js",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-21",
+        "release_asset": "page-a001ccce3447aa641bd613da253b9369e84abcde6f25449aa48df786fe316497-083126b40dc5ada5e430e4986ce7b4072668baacb9d5846bfc2d57a4806b64ef.js",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-a001ccce3447aa641bd613da253b9369e84abcde6f25449aa48df786fe316497-083126b40dc5ada5e430e4986ce7b4072668baacb9d5846bfc2d57a4806b64ef.js",
+        "sha256": "a001ccce3447aa641bd613da253b9369e84abcde6f25449aa48df786fe316497",
+        "bytes": 19849
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "d848975dec54e69439af851117da367f5c35ffc085e3967b0045e482768d7e85",
+      "bytes": 11631,
+      "source_url": "https://intercom.help/_next/static/chunks/pages/live-data-preview-758025036d1c1bf8.js",
+      "advertised_by": "https://www.sonos.com/icr2_appstore",
+      "document_type": "landing-page",
+      "metadata": {
+        "format": "js",
+        "links": [],
+        "warnings": [],
+        "out_of_scope_link_total": 22,
+        "link_scope": "software-distribution"
+      },
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-21",
+          "release_asset": "page-d848975dec54e69439af851117da367f5c35ffc085e3967b0045e482768d7e85-44a7f3b4d92321128ba8d4cc9a8d07e1d7de49951a0288158605dc920fd91f9d.js",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-d848975dec54e69439af851117da367f5c35ffc085e3967b0045e482768d7e85-44a7f3b4d92321128ba8d4cc9a8d07e1d7de49951a0288158605dc920fd91f9d.js",
+          "sha256": "d848975dec54e69439af851117da367f5c35ffc085e3967b0045e482768d7e85",
+          "bytes": 11631
+        }
+      },
+      "version": "unknown",
+      "default_version": null,
+      "revision": null,
+      "filename": "page-d848975dec54e69439af851117da367f5c35ffc085e3967b0045e482768d7e85-44a7f3b4d92321128ba8d4cc9a8d07e1d7de49951a0288158605dc920fd91f9d.js",
+      "release_tag": "manifest-snapshots-2026-12-21",
+      "release_asset": "page-d848975dec54e69439af851117da367f5c35ffc085e3967b0045e482768d7e85-44a7f3b4d92321128ba8d4cc9a8d07e1d7de49951a0288158605dc920fd91f9d.js",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-21",
+        "release_asset": "page-d848975dec54e69439af851117da367f5c35ffc085e3967b0045e482768d7e85-44a7f3b4d92321128ba8d4cc9a8d07e1d7de49951a0288158605dc920fd91f9d.js",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-d848975dec54e69439af851117da367f5c35ffc085e3967b0045e482768d7e85-44a7f3b4d92321128ba8d4cc9a8d07e1d7de49951a0288158605dc920fd91f9d.js",
+        "sha256": "d848975dec54e69439af851117da367f5c35ffc085e3967b0045e482768d7e85",
+        "bytes": 11631
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "444b233f47b8d7771a3a75104306f066e019ea3e94c4a059f1837da7e22b3ed5",
+      "bytes": 3165,
+      "source_url": "https://intercom.help/_next/static/chunks/pages/not-authorized-aedd8e23322df3a9.js",
+      "advertised_by": "https://www.sonos.com/icr2_appstore",
+      "document_type": "landing-page",
+      "metadata": {
+        "format": "js",
+        "links": [],
+        "warnings": [],
+        "out_of_scope_link_total": 1,
+        "link_scope": "software-distribution"
+      },
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-21",
+          "release_asset": "page-444b233f47b8d7771a3a75104306f066e019ea3e94c4a059f1837da7e22b3ed5-4798a7ff4a2d21a618fe5bbe6562aecb2752ee25f40f18760ac7e2e65eb5f260.js",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-444b233f47b8d7771a3a75104306f066e019ea3e94c4a059f1837da7e22b3ed5-4798a7ff4a2d21a618fe5bbe6562aecb2752ee25f40f18760ac7e2e65eb5f260.js",
+          "sha256": "444b233f47b8d7771a3a75104306f066e019ea3e94c4a059f1837da7e22b3ed5",
+          "bytes": 3165
+        }
+      },
+      "version": "unknown",
+      "default_version": null,
+      "revision": null,
+      "filename": "page-444b233f47b8d7771a3a75104306f066e019ea3e94c4a059f1837da7e22b3ed5-4798a7ff4a2d21a618fe5bbe6562aecb2752ee25f40f18760ac7e2e65eb5f260.js",
+      "release_tag": "manifest-snapshots-2026-12-21",
+      "release_asset": "page-444b233f47b8d7771a3a75104306f066e019ea3e94c4a059f1837da7e22b3ed5-4798a7ff4a2d21a618fe5bbe6562aecb2752ee25f40f18760ac7e2e65eb5f260.js",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-21",
+        "release_asset": "page-444b233f47b8d7771a3a75104306f066e019ea3e94c4a059f1837da7e22b3ed5-4798a7ff4a2d21a618fe5bbe6562aecb2752ee25f40f18760ac7e2e65eb5f260.js",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-444b233f47b8d7771a3a75104306f066e019ea3e94c4a059f1837da7e22b3ed5-4798a7ff4a2d21a618fe5bbe6562aecb2752ee25f40f18760ac7e2e65eb5f260.js",
+        "sha256": "444b233f47b8d7771a3a75104306f066e019ea3e94c4a059f1837da7e22b3ed5",
+        "bytes": 3165
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "8b4f06c89338469e0461f578eed03cc056179d29b6631976100e3c02b8fca01e",
+      "bytes": 3224,
+      "source_url": "https://intercom.help/_next/static/chunks/pages/not-found-f33eb2acc6d970fb.js",
+      "advertised_by": "https://www.sonos.com/icr2_appstore",
+      "document_type": "landing-page",
+      "metadata": {
+        "format": "js",
+        "links": [],
+        "warnings": [],
+        "out_of_scope_link_total": 1,
+        "link_scope": "software-distribution"
+      },
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-21",
+          "release_asset": "page-8b4f06c89338469e0461f578eed03cc056179d29b6631976100e3c02b8fca01e-c129ac0ca3e93c5911728acc02cc6af2d63b72e53898932e9bc7f82cd335cfcb.js",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-8b4f06c89338469e0461f578eed03cc056179d29b6631976100e3c02b8fca01e-c129ac0ca3e93c5911728acc02cc6af2d63b72e53898932e9bc7f82cd335cfcb.js",
+          "sha256": "8b4f06c89338469e0461f578eed03cc056179d29b6631976100e3c02b8fca01e",
+          "bytes": 3224
+        }
+      },
+      "version": "unknown",
+      "default_version": null,
+      "revision": null,
+      "filename": "page-8b4f06c89338469e0461f578eed03cc056179d29b6631976100e3c02b8fca01e-c129ac0ca3e93c5911728acc02cc6af2d63b72e53898932e9bc7f82cd335cfcb.js",
+      "release_tag": "manifest-snapshots-2026-12-21",
+      "release_asset": "page-8b4f06c89338469e0461f578eed03cc056179d29b6631976100e3c02b8fca01e-c129ac0ca3e93c5911728acc02cc6af2d63b72e53898932e9bc7f82cd335cfcb.js",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-21",
+        "release_asset": "page-8b4f06c89338469e0461f578eed03cc056179d29b6631976100e3c02b8fca01e-c129ac0ca3e93c5911728acc02cc6af2d63b72e53898932e9bc7f82cd335cfcb.js",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-8b4f06c89338469e0461f578eed03cc056179d29b6631976100e3c02b8fca01e-c129ac0ca3e93c5911728acc02cc6af2d63b72e53898932e9bc7f82cd335cfcb.js",
+        "sha256": "8b4f06c89338469e0461f578eed03cc056179d29b6631976100e3c02b8fca01e",
+        "bytes": 3224
+      },
+      "provenance": "independent-public-protocol-discovery"
+    },
+    {
+      "sha256": "3c2c39ad9dac795362c612cf28fa9076ef973b232c932aed0bf652f368cf44eb",
+      "bytes": 533869,
+      "source_url": "https://www.gstatic.com/_/atari/_/js/k=atari.vw.en_US.nN5wmyGM9EI.O/am=gAAAAMAAQA/d=1/rs=AGEqA5nRMdhNj845pq0avkGe6Nz-woXELw/m=view",
+      "advertised_by": "https://www.sonos.com/icr2_appstore",
+      "document_type": "landing-page",
+      "metadata": {
+        "format": "html",
+        "links": [
+          "https://www.gstatic.com/_/atari/_/js/k=atari.vw.en_US.nN5wmyGM9EI.O/am=gAAAAMAAQA/d=1/rs=AGEqA5nRMdhNj845pq0avkGe6Nz-woXELw/'+_.M(_.Du(x))+'",
+          "https://www.gstatic.com/_/atari/_/js/k=atari.vw.en_US.nN5wmyGM9EI.O/am=gAAAAMAAQA/d=1/rs=AGEqA5nRMdhNj845pq0avkGe6Nz-woXELw/+_.sda(c)+",
+          "https://www.gstatic.com/_/atari/_/js/k=atari.vw.en_US.nN5wmyGM9EI.O/am=gAAAAMAAQA/d=1/rs=AGEqA5nRMdhNj845pq0avkGe6Nz-woXELw/m=view"
+        ],
+        "warnings": [],
+        "out_of_scope_link_total": 15,
+        "link_scope": "software-distribution"
+      },
+      "publications": {
+        "BookCatKid/sonos-firmware-archive": {
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_tag": "manifest-snapshots-2026-12-21",
+          "release_asset": "page-3c2c39ad9dac795362c612cf28fa9076ef973b232c932aed0bf652f368cf44eb-f4c7383fc5bb902787df3607060d3961820d7fec7520198e314cac60c67831f5.html",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-3c2c39ad9dac795362c612cf28fa9076ef973b232c932aed0bf652f368cf44eb-f4c7383fc5bb902787df3607060d3961820d7fec7520198e314cac60c67831f5.html",
+          "sha256": "3c2c39ad9dac795362c612cf28fa9076ef973b232c932aed0bf652f368cf44eb",
+          "bytes": 533869
+        }
+      },
+      "version": "unknown",
+      "default_version": null,
+      "revision": null,
+      "filename": "page-3c2c39ad9dac795362c612cf28fa9076ef973b232c932aed0bf652f368cf44eb-f4c7383fc5bb902787df3607060d3961820d7fec7520198e314cac60c67831f5.html",
+      "release_tag": "manifest-snapshots-2026-12-21",
+      "release_asset": "page-3c2c39ad9dac795362c612cf28fa9076ef973b232c932aed0bf652f368cf44eb-f4c7383fc5bb902787df3607060d3961820d7fec7520198e314cac60c67831f5.html",
+      "publication": {
+        "status": "verified",
+        "repository": "BookCatKid/sonos-firmware-archive",
+        "release_tag": "manifest-snapshots-2026-12-21",
+        "release_asset": "page-3c2c39ad9dac795362c612cf28fa9076ef973b232c932aed0bf652f368cf44eb-f4c7383fc5bb902787df3607060d3961820d7fec7520198e314cac60c67831f5.html",
+        "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/manifest-snapshots-2026-12-21/page-3c2c39ad9dac795362c612cf28fa9076ef973b232c932aed0bf652f368cf44eb-f4c7383fc5bb902787df3607060d3961820d7fec7520198e314cac60c67831f5.html",
+        "sha256": "3c2c39ad9dac795362c612cf28fa9076ef973b232c932aed0bf652f368cf44eb",
+        "bytes": 533869
       },
       "provenance": "independent-public-protocol-discovery"
     }
