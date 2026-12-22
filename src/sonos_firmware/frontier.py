@@ -21,7 +21,7 @@ from .discovery import Candidate, probe, expand_metadata_base, host_counterpart,
 from .firmware_archive import capture_due, candidate_is_preserved
 from .metadata import fetch_update_metadata, UPDATE_METADATA_URL
 from .metadata_sweep import discover_profiles, capture_response
-from .source_urls import advertised_url
+from .source_urls import advertised_url, sonos_url
 from .source_links import distribution_url, distribution_urls
 from .retry import checkpoint, due
 from .deadline import run_cooperatively, winding_down
@@ -83,13 +83,9 @@ def _distribution_scope(state, evidence):
     reachable.update(url for url in state.get('pending_manifest_urls', [])
                      if urlsplit(url).path.lower().endswith('.upm') or
                      re.fullmatch(r'update_\d+(?:[.]\w+)?', urlsplit(url).path.lower().rsplit('/', 1)[-1]))
-    direct_storefronts = {normalize(link) for rows in manifests.values()
-                          for row in rows for link in row.get('metadata', {}).get('landing_links', [])
-                          if urlsplit(link).hostname in {'apps.apple.com', 'play.google.com'}}
-    reachable.update(url for url, revisions in documents.items()
-                     if (urlsplit(url).hostname not in {'apps.apple.com', 'play.google.com'}
-                         or url in direct_storefronts)
-                     and any(row.get('metadata', {}).get('link_scope') == 'software-distribution' for row in revisions))
+    # Saved external documents are observations, not independent crawl roots.
+    # Follow them only through a retained first-party distribution edge.
+    reachable.update(url for url in documents if sonos_url(url))
     edges = defaultdict(list)
     for edge in state.get('graph', {}).get('edges', []):
         edges[edge['parent']].append((edge['url'], edge.get('reason')))
@@ -98,7 +94,7 @@ def _distribution_scope(state, evidence):
             metadata = manifest.get('metadata', {})
             reachable.update(normalize(link) for field in ('landing_links', 'document_links', 'manifest_links')
                              for link in metadata.get(field, [])
-                             if distribution_url(url, link))
+                             if advertised_url(normalize(link), manifest.get('advertised_by') or url))
             if 'document_links' not in metadata:
                 snapshot = evidence / Path(manifest.get('snapshot', '')).name
                 try:

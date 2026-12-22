@@ -71,6 +71,37 @@ class LandingPageTests(unittest.TestCase):
         self.assertIn(PAYLOAD, reachable)
         self.assertNotIn(unrelated, reachable)
 
+    def test_store_privacy_and_support_pages_are_not_reseeded_as_downloads(self):
+        from sonos_firmware.source_links import distribution_urls
+        redirect = "https://www.sonos.com/icr2_appstore"
+        store = "https://apps.apple.com/us/app/sonos/id1488977981?ls=1"
+        recommendation = "https://apps.apple.com/us/app/smart-led-light-controller/id1670269554"
+        policy = "https://sites.google.com/view/light-controller-policy/"
+        support = "https://intercom.help/codenhagenio-aps/en/collections/12991147-led-controller-help-desk"
+        script = "https://static.intercomassets.com/_next/static/chunks/page.js"
+        body = (f'<a href="{policy}">Controller privacy policy</a>'
+                f'<a href="{support}">Controller support</a>'
+                f'<script src="{script}"></script><a href="{PAYLOAD}">Firmware</a>').encode()
+        self.assertEqual(distribution_urls(store, body), {PAYLOAD})
+        state = {
+            "manifests": [{"url": MANIFEST, "metadata": {"landing_links": [redirect]}}],
+            "documents": [
+                {"url": url, "metadata": {"link_scope": "software-distribution", "links": links}}
+                for url, links in [(store, [recommendation, policy, support, PAYLOAD]),
+                                   (recommendation, [policy, support]),
+                                   (policy, []), (support, [script]), (script, [])]
+            ],
+            "graph": {"edges": [
+                {"parent": redirect, "url": store, "reason": "redirect"},
+                {"parent": "current-feed", "url": policy, "reason": "current-manifest"}
+            ]},
+            "pending_manifest_urls": [policy, support, script]
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            reachable = frontier._distribution_scope(state, Path(temporary))
+        self.assertTrue({redirect, store, PAYLOAD} <= reachable)
+        self.assertFalse({recommendation, policy, support, script} & reachable)
+
     def test_download_buttons_can_delegate_to_an_opaque_external_document(self):
         external = 'https://distribution.example/opaque-route'
         body = ('<a href="'+external+'">Download previous firmware versions</a>').encode()

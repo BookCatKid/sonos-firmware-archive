@@ -4,6 +4,8 @@ import urllib.parse
 from html import unescape
 from html.parser import HTMLParser
 
+from .source_urls import sonos_url
+
 URL_RE = re.compile(r'''(?:(?:src|href)=["']([^"']+)|["'(]((?:https?://[^"')\\ ]+|/(?:_next/static|assets|fonts)/[^"')\\ ]+)))(?=["')\s]|$)''')
 PAYLOAD_SUFFIXES = ('.upd', '.exe', '.dmg', '.apk', '.bin', '.img', '.pkg', '.zip',
                     '.tar', '.gz', '.bz2', '.xz', '.tgz', '.txz')
@@ -58,8 +60,8 @@ def distribution_url(base, url, actions=()):
     same_origin = (parent.scheme, parent.netloc) == (child.scheme, child.netloc)
     # Storefront recommendations, localization, and unrelated app listings
     # are not firmware distribution links, even when their names say "controller".
-    if same_origin and parent.hostname in {'apps.apple.com', 'play.google.com'}:
-        return path.endswith(('.upm', *PAYLOAD_SUFFIXES))
+    if parent.hostname in {'apps.apple.com', 'play.google.com'}:
+        return (same_origin or sonos_url(url)) and path.endswith(('.upm', *PAYLOAD_SUFFIXES))
     if path.endswith(('.upm', *PAYLOAD_SUFFIXES)) or path.startswith('/_next/static/') or url in actions:
         return True
     folder = parent.path.rsplit('/', 1)[0]
