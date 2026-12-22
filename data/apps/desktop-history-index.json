@@ -5399,7 +5399,7 @@
     "update-stage.sonos.com": null,
     "update-test.sonos.com": null
   },
-  "next_host": 5,
+  "next_host": 3,
   "retries": {
     "sonos.com": {
       "url": "https://web.archive.org/cdx/search/cdx?url=sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -5424,29 +5424,48 @@
       "checked_at": "2026-12-22T08:56:02.468788+00:00",
       "consecutive_failures": 1,
       "next_attempt_at": "2026-12-22T09:56:02.468788+00:00"
+    },
+    "update-stage.sonos.com": {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "<urlopen error [Errno 111] Connection refused>",
+      "http_status": null,
+      "checked_at": "2026-12-22T16:49:11.966125+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-22T17:49:11.966125+00:00"
     }
   },
   "index_retry": {
-    "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-    "error": "HTTP Error 503: Service Unavailable",
-    "http_status": 503,
-    "checked_at": "2026-12-22T08:56:02.468788+00:00",
+    "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+    "error": "<urlopen error [Errno 111] Connection refused>",
+    "http_status": null,
+    "checked_at": "2026-12-22T16:49:11.966125+00:00",
     "consecutive_failures": 1,
-    "next_attempt_at": "2026-12-22T09:56:02.468788+00:00"
+    "next_attempt_at": "2026-12-22T17:49:11.966125+00:00"
   },
   "completed_hosts": [
     "update-firmware.sonos.com",
     "update-software.sonos.com",
-    "update-stage.sonos.com",
     "update-test.sonos.com"
   ],
   "pending_hosts": [
     "sonos.com",
+    "update-stage.sonos.com",
     "update.sonos.com",
     "www.sonos.com"
   ],
   "status": "partial",
-  "observations": [],
+  "observations": [
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 253,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 14,
+      "more_pages": false
+    }
+  ],
   "errors": [
     {
       "url": "https://web.archive.org/cdx/search/cdx?url=sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -5471,6 +5490,14 @@
       "checked_at": "2026-12-22T08:56:02.468788+00:00",
       "consecutive_failures": 1,
       "next_attempt_at": "2026-12-22T09:56:02.468788+00:00"
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "<urlopen error [Errno 111] Connection refused>",
+      "http_status": null,
+      "checked_at": "2026-12-22T16:49:11.966125+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-22T17:49:11.966125+00:00"
     },
     {
       "next_page": 12,
@@ -5498,9 +5525,9 @@
       "next_page": 1,
       "pages": 3,
       "status": "failed",
-      "checked_at": "2026-12-21T08:57:50.407833+00:00",
-      "consecutive_failures": 9,
-      "next_attempt_at": "2026-12-22T08:57:50.407833+00:00",
+      "checked_at": "2026-12-22T16:49:22.129145+00:00",
+      "consecutive_failures": 10,
+      "next_attempt_at": "2026-12-23T16:49:22.129145+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2014-15-index",
       "http_status": 504
@@ -6188,7 +6215,7 @@
       "update-stage.sonos.com": null,
       "update-test.sonos.com": null
     },
-    "next_host": 5,
+    "next_host": 3,
     "retries": {
       "sonos.com": {
         "url": "https://web.archive.org/cdx/search/cdx?url=sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -6213,29 +6240,48 @@
         "checked_at": "2026-12-22T08:56:02.468788+00:00",
         "consecutive_failures": 1,
         "next_attempt_at": "2026-12-22T09:56:02.468788+00:00"
+      },
+      "update-stage.sonos.com": {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "error": "<urlopen error [Errno 111] Connection refused>",
+        "http_status": null,
+        "checked_at": "2026-12-22T16:49:11.966125+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-22T17:49:11.966125+00:00"
       }
     },
     "index_retry": {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "HTTP Error 503: Service Unavailable",
-      "http_status": 503,
-      "checked_at": "2026-12-22T08:56:02.468788+00:00",
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "<urlopen error [Errno 111] Connection refused>",
+      "http_status": null,
+      "checked_at": "2026-12-22T16:49:11.966125+00:00",
       "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-22T09:56:02.468788+00:00"
+      "next_attempt_at": "2026-12-22T17:49:11.966125+00:00"
     },
     "completed_hosts": [
       "update-firmware.sonos.com",
       "update-software.sonos.com",
-      "update-stage.sonos.com",
       "update-test.sonos.com"
     ],
     "pending_hosts": [
       "sonos.com",
+      "update-stage.sonos.com",
       "update.sonos.com",
       "www.sonos.com"
     ],
     "status": "partial",
-    "observations": [],
+    "observations": [
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 253,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 14,
+        "more_pages": false
+      }
+    ],
     "errors": [
       {
         "url": "https://web.archive.org/cdx/search/cdx?url=sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -6260,6 +6306,14 @@
         "checked_at": "2026-12-22T08:56:02.468788+00:00",
         "consecutive_failures": 1,
         "next_attempt_at": "2026-12-22T09:56:02.468788+00:00"
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "error": "<urlopen error [Errno 111] Connection refused>",
+        "http_status": null,
+        "checked_at": "2026-12-22T16:49:11.966125+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2026-12-22T17:49:11.966125+00:00"
       }
     ]
   },
@@ -7086,9 +7140,9 @@
         "next_page": 1,
         "pages": 3,
         "status": "failed",
-        "checked_at": "2026-12-21T08:57:50.407833+00:00",
-        "consecutive_failures": 9,
-        "next_attempt_at": "2026-12-22T08:57:50.407833+00:00",
+        "checked_at": "2026-12-22T16:49:22.129145+00:00",
+        "consecutive_failures": 10,
+        "next_attempt_at": "2026-12-23T16:49:22.129145+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2014-15-index",
         "http_status": 504
@@ -12751,9 +12805,9 @@
         "next_page": 1,
         "pages": 3,
         "status": "failed",
-        "checked_at": "2026-12-21T08:57:50.407833+00:00",
-        "consecutive_failures": 9,
-        "next_attempt_at": "2026-12-22T08:57:50.407833+00:00",
+        "checked_at": "2026-12-22T16:49:22.129145+00:00",
+        "consecutive_failures": 10,
+        "next_attempt_at": "2026-12-23T16:49:22.129145+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2014-15-index",
         "http_status": 504
@@ -17486,12 +17540,12 @@
       }
     },
     "index_retry": {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "HTTP Error 503: Service Unavailable",
-      "http_status": 503,
-      "checked_at": "2026-12-22T08:56:02.468788+00:00",
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "<urlopen error [Errno 111] Connection refused>",
+      "http_status": null,
+      "checked_at": "2026-12-22T16:49:11.966125+00:00",
       "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-22T09:56:02.468788+00:00"
+      "next_attempt_at": "2026-12-22T17:49:11.966125+00:00"
     },
     "completed_hosts": [
       "https://update-firmware.sonos.com/firmware/Dev/80.1-56190-v16.3.3-2rZ4DF8eqv-RC-2/80.1-56190-1-3.exe",
