@@ -73,7 +73,11 @@ def _public_destination(url):
 
 
 def _public_addresses(host, port):
-    addresses = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    try:
+        addresses = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except socket.gaierror as error:
+        error.dns_host = host
+        raise
     if not addresses or any(not ipaddress.ip_address(row[4][0]).is_global or
                             ipaddress.ip_address(row[4][0]).is_multicast for row in addresses):
         raise ValueError('advertised source resolves to a non-public address')

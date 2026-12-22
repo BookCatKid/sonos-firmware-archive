@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import socket
 import time
 import urllib.error
 import urllib.request
@@ -287,9 +288,13 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
             failures.append({'url': url, 'attempted': True, 'status': status,
                              'kind': 'not-found' if status == 404 else 'error', 'error': str(error),
                              'snapshot': str(snapshot) if snapshot else None, 'sha256': digest})
-            if status in {403, 429, 503}:
+            reason = getattr(error, 'reason', error)
+            dns_host = getattr(reason, 'dns_host', None) if isinstance(reason, socket.gaierror) else None
+            if dns_host or status in {403, 429, 503}:
                 blocked = True
-                blocked_hosts.add(urlsplit(url).hostname)
+                blocked_hosts.add(dns_host or urlsplit(url).hostname)
+                if dns_host:
+                    deferred.append(url)
         finally:
             if url not in bodies and delay:
                 time.sleep(delay)

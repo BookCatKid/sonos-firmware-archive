@@ -95,6 +95,29 @@ class CrawlTests(unittest.TestCase):
         self.assertEqual(visited, [first, other])
         self.assertEqual(result['pending_manifest_urls'], [deferred])
 
+    def test_dns_failure_defers_host_without_losing_other_hosts(self):
+        import socket
+        from unittest.mock import patch
+        host = 'update-perf.sonos.com'
+        first, second = [f'https://{host}/{name}.upm' for name in ('first', 'second')]
+        other = BASE + 'update.upm'
+        resolved = []
+
+        def resolve(hostname, *args, **kwargs):
+            resolved.append(hostname)
+            raise socket.gaierror(socket.EAI_NONAME, 'Name or service not known')
+
+        with tempfile.TemporaryDirectory() as directory, patch('socket.getaddrinfo', side_effect=resolve):
+            result = crawl_manifests({}, [
+                {'url': first}, {'url': second},
+                {'url': other, 'body': b'<update_manifest version="1.1"></update_manifest>'},
+            ], [], Path(directory), delay=0)
+        self.assertEqual(resolved, [host])
+        self.assertEqual(result['blocked_hosts'], [host])
+        self.assertEqual(set(result['pending_manifest_urls']), {first, second})
+        self.assertEqual(len(result['failures']), 1)
+        self.assertEqual([row['url'] for row in result['manifests']], [other])
+
     def test_missing_unsupported_malformed_and_limits_visible(self):
         def fetch(url):
             raise urllib.error.HTTPError(url,404,'missing',{},None)
