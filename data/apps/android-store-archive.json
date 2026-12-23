@@ -26389,13 +26389,1210 @@
         "20261209.fe0834b",
         "92.01.7-release+20261209.fe0834b"
       ]
+    },
+    {
+      "source_kind": "google-play-direct",
+      "source_version_selector": "1270601007",
+      "source_url": "https://play.google.com/store/apps/details?id=com.sonos.acr2",
+      "acquired_at": "2026-12-23T10:08:38.297608+00:00",
+      "acquisition_tool": {
+        "name": "sonos-firmware-archive",
+        "backend": "google-play-device-anonymous",
+        "protocol_revision": "2f03e8babee8adf791d4f3a3b17c268a704be76c",
+        "download_tool": {
+          "name": "goopdl",
+          "revision": "b66bf60d686fd93724b7c9f1963fe8bf4070b89d"
+        }
+      },
+      "delivery_profile": {
+        "arch": "arm64",
+        "device": "lv",
+        "authentication": "anonymous",
+        "split_apk": true,
+        "include_dex_metadata": true,
+        "include_additional_files": true
+      },
+      "family": "s2",
+      "package": "com.sonos.acr2",
+      "version_code": "1270601007",
+      "version_name": "92.01.7-release+20261209.fe0834b",
+      "release_tag": "apps-google-play-s2",
+      "complete_wrapper": null,
+      "components": [
+        {
+          "name": "base.apk",
+          "bytes": 80673372,
+          "sha256": "5011cabf7f3ae10adc4c4f09e338a21bdaa421256720e3d9ef06bbd72bb21c7b",
+          "path": "base.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": "92.01.7-release+20261209.fe0834b",
+            "split": null
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--base--5011cabf7f3ae10adc4c4f09e338a21bdaa421256720e3d9ef06bbd72bb21c7b.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--base--5011cabf7f3ae10adc4c4f09e338a21bdaa421256720e3d9ef06bbd72bb21c7b.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.arm64_v8a.apk",
+          "bytes": 74287343,
+          "sha256": "4140e771f684b0f3868a7066ad569f95226efa903b29a8371f9820db8e766f28",
+          "path": "com.sonos.acr2-1270601007-config.arm64_v8a.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.arm64_v8a"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.arm64_v8a--4140e771f684b0f3868a7066ad569f95226efa903b29a8371f9820db8e766f28.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.arm64_v8a--4140e771f684b0f3868a7066ad569f95226efa903b29a8371f9820db8e766f28.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.xxhdpi.apk",
+          "bytes": 1373550,
+          "sha256": "b41d763e9c45ef24ade53508b47613fbdaba545ade528b09269863e3f07dc79c",
+          "path": "com.sonos.acr2-1270601007-config.xxhdpi.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.xxhdpi"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.xxhdpi--b41d763e9c45ef24ade53508b47613fbdaba545ade528b09269863e3f07dc79c.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.xxhdpi--b41d763e9c45ef24ade53508b47613fbdaba545ade528b09269863e3f07dc79c.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007.dm",
+          "bytes": 1048868,
+          "sha256": "a49f52ba36429c4e88f4b693282155430a2615a7710c18dcef5bd058b078bfc4",
+          "path": "com.sonos.acr2-1270601007.dm",
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--com.sonos.acr2-1270601007--a49f52ba36429c4e88f4b693282155430a2615a7710c18dcef5bd058b078bfc4.dm",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--com.sonos.acr2-1270601007--a49f52ba36429c4e88f4b693282155430a2615a7710c18dcef5bd058b078bfc4.dm"
+        }
+      ],
+      "repository": "BookCatKid/sonos-firmware-archive",
+      "delivery_sha256": "7a49bb3df5d6735a586bb5809ed2ad66e8f55f5e26357f3fc1f2081d4f179b3a",
+      "delivery_profiles": [
+        {
+          "arch": "arm64",
+          "device": "lv",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "lv",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "b2",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "VP",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "1Z",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "HE",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "B1",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "D2",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "VP",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "HE",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "1Z",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "D2",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "Pv",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        }
+      ],
+      "source_urls": [
+        "https://play.google.com/store/apps/details?id=com.sonos.acr2"
+      ],
+      "source_version_selectors": [
+        "1270601007"
+      ]
+    },
+    {
+      "source_kind": "google-play-direct",
+      "source_version_selector": "1270601007",
+      "source_url": "https://play.google.com/store/apps/details?id=com.sonos.acr2",
+      "acquired_at": "2026-12-23T10:02:30.056164+00:00",
+      "acquisition_tool": {
+        "name": "sonos-firmware-archive",
+        "backend": "google-play-device-anonymous",
+        "protocol_revision": "2f03e8babee8adf791d4f3a3b17c268a704be76c",
+        "download_tool": {
+          "name": "goopdl",
+          "revision": "b66bf60d686fd93724b7c9f1963fe8bf4070b89d"
+        }
+      },
+      "delivery_profile": {
+        "arch": "x86",
+        "device": "x8",
+        "authentication": "anonymous",
+        "split_apk": true,
+        "include_dex_metadata": true,
+        "include_additional_files": true
+      },
+      "family": "s2",
+      "package": "com.sonos.acr2",
+      "version_code": "1270601007",
+      "version_name": "92.01.7-release+20261209.fe0834b",
+      "release_tag": "apps-google-play-s2",
+      "complete_wrapper": null,
+      "components": [
+        {
+          "name": "base.apk",
+          "bytes": 80743004,
+          "sha256": "74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d",
+          "path": "base.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": "92.01.7-release+20261209.fe0834b",
+            "split": null
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--base--74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--base--74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.x86_64.apk",
+          "bytes": 42710902,
+          "sha256": "bda28540227e7f085450b8bfd77252f2c69b16efe8149186669b7de4d5079068",
+          "path": "com.sonos.acr2-1270601007-config.x86_64.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.x86_64"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.x86_64--bda28540227e7f085450b8bfd77252f2c69b16efe8149186669b7de4d5079068.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.x86_64--bda28540227e7f085450b8bfd77252f2c69b16efe8149186669b7de4d5079068.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.xxhdpi.apk",
+          "bytes": 1389934,
+          "sha256": "9bd58caf6f3dcca434836f7fa597e21a12ec07c415444cf5bccdaf426bdf00e3",
+          "path": "com.sonos.acr2-1270601007-config.xxhdpi.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.xxhdpi"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.xxhdpi--9bd58caf6f3dcca434836f7fa597e21a12ec07c415444cf5bccdaf426bdf00e3.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.xxhdpi--9bd58caf6f3dcca434836f7fa597e21a12ec07c415444cf5bccdaf426bdf00e3.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007.dm",
+          "bytes": 78058,
+          "sha256": "31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf",
+          "path": "com.sonos.acr2-1270601007.dm",
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--com.sonos.acr2-1270601007--31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf.dm",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--com.sonos.acr2-1270601007--31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf.dm"
+        }
+      ],
+      "repository": "BookCatKid/sonos-firmware-archive",
+      "delivery_sha256": "a85be1dc4d295d5b31749ec0ad08091fefdad4d5d9653bba4a7f729f22d7ef01",
+      "delivery_profiles": [
+        {
+          "arch": "x86",
+          "device": "x8",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "x86_64",
+          "device": "x8",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        }
+      ],
+      "source_urls": [
+        "https://play.google.com/store/apps/details?id=com.sonos.acr2"
+      ],
+      "source_version_selectors": [
+        "1270601007"
+      ]
+    },
+    {
+      "source_kind": "google-play-direct",
+      "source_version_selector": "1270601007",
+      "source_url": "https://play.google.com/store/apps/details?id=com.sonos.acr2",
+      "acquired_at": "2026-12-23T10:03:03.563726+00:00",
+      "acquisition_tool": {
+        "name": "sonos-firmware-archive",
+        "backend": "google-play-device-anonymous",
+        "protocol_revision": "2f03e8babee8adf791d4f3a3b17c268a704be76c",
+        "download_tool": {
+          "name": "goopdl",
+          "revision": "b66bf60d686fd93724b7c9f1963fe8bf4070b89d"
+        }
+      },
+      "delivery_profile": {
+        "arch": "armv7",
+        "device": "Gj",
+        "authentication": "anonymous",
+        "split_apk": true,
+        "include_dex_metadata": true,
+        "include_additional_files": true
+      },
+      "family": "s2",
+      "package": "com.sonos.acr2",
+      "version_code": "1270601007",
+      "version_name": "92.01.7-release+20261209.fe0834b",
+      "release_tag": "apps-google-play-s2",
+      "complete_wrapper": null,
+      "components": [
+        {
+          "name": "base.apk",
+          "bytes": 80673372,
+          "sha256": "5011cabf7f3ae10adc4c4f09e338a21bdaa421256720e3d9ef06bbd72bb21c7b",
+          "path": "base.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": "92.01.7-release+20261209.fe0834b",
+            "split": null
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--base--5011cabf7f3ae10adc4c4f09e338a21bdaa421256720e3d9ef06bbd72bb21c7b.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--base--5011cabf7f3ae10adc4c4f09e338a21bdaa421256720e3d9ef06bbd72bb21c7b.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.armeabi_v7a.apk",
+          "bytes": 55535909,
+          "sha256": "8d66b97aa5ce158a1f717728f05427c2b5ed81a5cc028ed91e92cd29edab24e5",
+          "path": "com.sonos.acr2-1270601007-config.armeabi_v7a.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.armeabi_v7a"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.armeabi_v7a--8d66b97aa5ce158a1f717728f05427c2b5ed81a5cc028ed91e92cd29edab24e5.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.armeabi_v7a--8d66b97aa5ce158a1f717728f05427c2b5ed81a5cc028ed91e92cd29edab24e5.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.xhdpi.apk",
+          "bytes": 750893,
+          "sha256": "0244b0cf5dcb7852268fa36753c5cddbc66e972ede36310db03f178978433bb7",
+          "path": "com.sonos.acr2-1270601007-config.xhdpi.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.xhdpi"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.xhdpi--0244b0cf5dcb7852268fa36753c5cddbc66e972ede36310db03f178978433bb7.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.xhdpi--0244b0cf5dcb7852268fa36753c5cddbc66e972ede36310db03f178978433bb7.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007.dm",
+          "bytes": 1048868,
+          "sha256": "a49f52ba36429c4e88f4b693282155430a2615a7710c18dcef5bd058b078bfc4",
+          "path": "com.sonos.acr2-1270601007.dm",
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--com.sonos.acr2-1270601007--a49f52ba36429c4e88f4b693282155430a2615a7710c18dcef5bd058b078bfc4.dm",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--com.sonos.acr2-1270601007--a49f52ba36429c4e88f4b693282155430a2615a7710c18dcef5bd058b078bfc4.dm"
+        }
+      ],
+      "repository": "BookCatKid/sonos-firmware-archive",
+      "delivery_sha256": "5e7ceb882b2eee2cb2b04ef4d74eab046c0143a1e17de690f24d651329d27078"
+    },
+    {
+      "source_kind": "google-play-direct",
+      "source_version_selector": "1270601007",
+      "source_url": "https://play.google.com/store/apps/details?id=com.sonos.acr2",
+      "acquired_at": "2026-12-23T10:08:05.106959+00:00",
+      "acquisition_tool": {
+        "name": "sonos-firmware-archive",
+        "backend": "google-play-device-anonymous",
+        "protocol_revision": "2f03e8babee8adf791d4f3a3b17c268a704be76c",
+        "download_tool": {
+          "name": "goopdl",
+          "revision": "b66bf60d686fd93724b7c9f1963fe8bf4070b89d"
+        }
+      },
+      "delivery_profile": {
+        "arch": "armv7",
+        "device": "iq",
+        "authentication": "anonymous",
+        "split_apk": true,
+        "include_dex_metadata": true,
+        "include_additional_files": true
+      },
+      "family": "s2",
+      "package": "com.sonos.acr2",
+      "version_code": "1270601007",
+      "version_name": "92.01.7-release+20261209.fe0834b",
+      "release_tag": "apps-google-play-s2",
+      "complete_wrapper": null,
+      "components": [
+        {
+          "name": "base.apk",
+          "bytes": 80743004,
+          "sha256": "74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d",
+          "path": "base.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": "92.01.7-release+20261209.fe0834b",
+            "split": null
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--base--74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--base--74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.arm64_v8a.apk",
+          "bytes": 74287343,
+          "sha256": "de6c8676e011f12392b03874227ae096ca892c9eb0909902060dd4ac858328b1",
+          "path": "com.sonos.acr2-1270601007-config.arm64_v8a.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.arm64_v8a"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.arm64_v8a--de6c8676e011f12392b03874227ae096ca892c9eb0909902060dd4ac858328b1.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.arm64_v8a--de6c8676e011f12392b03874227ae096ca892c9eb0909902060dd4ac858328b1.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.xxhdpi.apk",
+          "bytes": 1389934,
+          "sha256": "9bd58caf6f3dcca434836f7fa597e21a12ec07c415444cf5bccdaf426bdf00e3",
+          "path": "com.sonos.acr2-1270601007-config.xxhdpi.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.xxhdpi"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.xxhdpi--9bd58caf6f3dcca434836f7fa597e21a12ec07c415444cf5bccdaf426bdf00e3.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.xxhdpi--9bd58caf6f3dcca434836f7fa597e21a12ec07c415444cf5bccdaf426bdf00e3.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007.dm",
+          "bytes": 78058,
+          "sha256": "31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf",
+          "path": "com.sonos.acr2-1270601007.dm",
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--com.sonos.acr2-1270601007--31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf.dm",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--com.sonos.acr2-1270601007--31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf.dm"
+        }
+      ],
+      "repository": "BookCatKid/sonos-firmware-archive",
+      "delivery_sha256": "4db38579b2357c9e0debffa8dab34990800a1623445cc3d4a1839417c3859bf8",
+      "delivery_profiles": [
+        {
+          "arch": "armv7",
+          "device": "iq",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "Yc",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "eV",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "L8",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "Yc",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "L8",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "Fj",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "Fj",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "iq",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "eV",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        }
+      ],
+      "source_urls": [
+        "https://play.google.com/store/apps/details?id=com.sonos.acr2"
+      ],
+      "source_version_selectors": [
+        "1270601007"
+      ]
+    },
+    {
+      "source_kind": "google-play-direct",
+      "source_version_selector": "1270601007",
+      "source_url": "https://play.google.com/store/apps/details?id=com.sonos.acr2",
+      "acquired_at": "2026-12-23T10:03:52.503260+00:00",
+      "acquisition_tool": {
+        "name": "sonos-firmware-archive",
+        "backend": "google-play-device-anonymous",
+        "protocol_revision": "2f03e8babee8adf791d4f3a3b17c268a704be76c",
+        "download_tool": {
+          "name": "goopdl",
+          "revision": "b66bf60d686fd93724b7c9f1963fe8bf4070b89d"
+        }
+      },
+      "delivery_profile": {
+        "arch": "armv7",
+        "device": "IV",
+        "authentication": "anonymous",
+        "split_apk": true,
+        "include_dex_metadata": true,
+        "include_additional_files": true
+      },
+      "family": "s2",
+      "package": "com.sonos.acr2",
+      "version_code": "1270601007",
+      "version_name": "92.01.7-release+20261209.fe0834b",
+      "release_tag": "apps-google-play-s2",
+      "complete_wrapper": null,
+      "components": [
+        {
+          "name": "base.apk",
+          "bytes": 80743004,
+          "sha256": "74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d",
+          "path": "base.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": "92.01.7-release+20261209.fe0834b",
+            "split": null
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--base--74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--base--74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.armeabi_v7a.apk",
+          "bytes": 55535909,
+          "sha256": "2aced9b18846ce169835013d7dd749b0b5a3c180c10442892b999742b0b06c1f",
+          "path": "com.sonos.acr2-1270601007-config.armeabi_v7a.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.armeabi_v7a"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.armeabi_v7a--2aced9b18846ce169835013d7dd749b0b5a3c180c10442892b999742b0b06c1f.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.armeabi_v7a--2aced9b18846ce169835013d7dd749b0b5a3c180c10442892b999742b0b06c1f.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.xxhdpi.apk",
+          "bytes": 1389934,
+          "sha256": "9bd58caf6f3dcca434836f7fa597e21a12ec07c415444cf5bccdaf426bdf00e3",
+          "path": "com.sonos.acr2-1270601007-config.xxhdpi.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.xxhdpi"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.xxhdpi--9bd58caf6f3dcca434836f7fa597e21a12ec07c415444cf5bccdaf426bdf00e3.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.xxhdpi--9bd58caf6f3dcca434836f7fa597e21a12ec07c415444cf5bccdaf426bdf00e3.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007.dm",
+          "bytes": 78058,
+          "sha256": "31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf",
+          "path": "com.sonos.acr2-1270601007.dm",
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--com.sonos.acr2-1270601007--31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf.dm",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--com.sonos.acr2-1270601007--31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf.dm"
+        }
+      ],
+      "repository": "BookCatKid/sonos-firmware-archive",
+      "delivery_sha256": "a9970363bca92e1097b306dc9e375b25d707afda2a349999c51407bcc385dbcf"
+    },
+    {
+      "source_kind": "google-play-direct",
+      "source_version_selector": "1270601007",
+      "source_url": "https://play.google.com/store/apps/details?id=com.sonos.acr2",
+      "acquired_at": "2026-12-23T10:09:00.581153+00:00",
+      "acquisition_tool": {
+        "name": "sonos-firmware-archive",
+        "backend": "google-play-device-anonymous",
+        "protocol_revision": "2f03e8babee8adf791d4f3a3b17c268a704be76c",
+        "download_tool": {
+          "name": "goopdl",
+          "revision": "b66bf60d686fd93724b7c9f1963fe8bf4070b89d"
+        }
+      },
+      "delivery_profile": {
+        "arch": "armv7",
+        "device": "wD",
+        "authentication": "anonymous",
+        "split_apk": true,
+        "include_dex_metadata": true,
+        "include_additional_files": true
+      },
+      "family": "s2",
+      "package": "com.sonos.acr2",
+      "version_code": "1270601007",
+      "version_name": "92.01.7-release+20261209.fe0834b",
+      "release_tag": "apps-google-play-s2",
+      "complete_wrapper": null,
+      "components": [
+        {
+          "name": "base.apk",
+          "bytes": 80743004,
+          "sha256": "74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d",
+          "path": "base.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": "92.01.7-release+20261209.fe0834b",
+            "split": null
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--base--74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--base--74a71e964bfc9eb66da33845648ca5f62e0b2388d974f560d00c855cd438962d.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.arm64_v8a.apk",
+          "bytes": 74287343,
+          "sha256": "de6c8676e011f12392b03874227ae096ca892c9eb0909902060dd4ac858328b1",
+          "path": "com.sonos.acr2-1270601007-config.arm64_v8a.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.arm64_v8a"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.arm64_v8a--de6c8676e011f12392b03874227ae096ca892c9eb0909902060dd4ac858328b1.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.arm64_v8a--de6c8676e011f12392b03874227ae096ca892c9eb0909902060dd4ac858328b1.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.xhdpi.apk",
+          "bytes": 763181,
+          "sha256": "c2b1787af8179efc7c3d08d66200fa80f9f60484e2e0bfba2bc5e708650b3b91",
+          "path": "com.sonos.acr2-1270601007-config.xhdpi.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.xhdpi"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.xhdpi--c2b1787af8179efc7c3d08d66200fa80f9f60484e2e0bfba2bc5e708650b3b91.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.xhdpi--c2b1787af8179efc7c3d08d66200fa80f9f60484e2e0bfba2bc5e708650b3b91.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007.dm",
+          "bytes": 78058,
+          "sha256": "31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf",
+          "path": "com.sonos.acr2-1270601007.dm",
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--com.sonos.acr2-1270601007--31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf.dm",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--com.sonos.acr2-1270601007--31e5a965439ca475a6054b73a92a778df0edf63566efb4d507ddf9dbdb2c17bf.dm"
+        }
+      ],
+      "repository": "BookCatKid/sonos-firmware-archive",
+      "delivery_sha256": "89b1508ff63c8f4f486d8859f00336578abb23dd4d64a2660c78dd529a21f0c4",
+      "delivery_profiles": [
+        {
+          "arch": "armv7",
+          "device": "wD",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "wD",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "F-",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "Hb",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "armv7",
+          "device": "F-",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        },
+        {
+          "arch": "arm64",
+          "device": "Hb",
+          "authentication": "anonymous",
+          "split_apk": true,
+          "include_dex_metadata": true,
+          "include_additional_files": true
+        }
+      ],
+      "source_urls": [
+        "https://play.google.com/store/apps/details?id=com.sonos.acr2"
+      ],
+      "source_version_selectors": [
+        "1270601007"
+      ]
+    },
+    {
+      "source_kind": "google-play-direct",
+      "source_version_selector": "1270601007",
+      "source_url": "https://play.google.com/store/apps/details?id=com.sonos.acr2",
+      "acquired_at": "2026-12-23T10:06:46.080935+00:00",
+      "acquisition_tool": {
+        "name": "sonos-firmware-archive",
+        "backend": "google-play-device-anonymous",
+        "protocol_revision": "2f03e8babee8adf791d4f3a3b17c268a704be76c",
+        "download_tool": {
+          "name": "goopdl",
+          "revision": "b66bf60d686fd93724b7c9f1963fe8bf4070b89d"
+        }
+      },
+      "delivery_profile": {
+        "arch": "arm64",
+        "device": "8r",
+        "authentication": "anonymous",
+        "split_apk": true,
+        "include_dex_metadata": true,
+        "include_additional_files": true
+      },
+      "family": "s2",
+      "package": "com.sonos.acr2",
+      "version_code": "1270601007",
+      "version_name": "92.01.7-release+20261209.fe0834b",
+      "release_tag": "apps-google-play-s2",
+      "complete_wrapper": null,
+      "components": [
+        {
+          "name": "base.apk",
+          "bytes": 80673372,
+          "sha256": "5011cabf7f3ae10adc4c4f09e338a21bdaa421256720e3d9ef06bbd72bb21c7b",
+          "path": "base.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": "92.01.7-release+20261209.fe0834b",
+            "split": null
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--base--5011cabf7f3ae10adc4c4f09e338a21bdaa421256720e3d9ef06bbd72bb21c7b.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--base--5011cabf7f3ae10adc4c4f09e338a21bdaa421256720e3d9ef06bbd72bb21c7b.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.arm64_v8a.apk",
+          "bytes": 74287343,
+          "sha256": "4140e771f684b0f3868a7066ad569f95226efa903b29a8371f9820db8e766f28",
+          "path": "com.sonos.acr2-1270601007-config.arm64_v8a.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.arm64_v8a"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.arm64_v8a--4140e771f684b0f3868a7066ad569f95226efa903b29a8371f9820db8e766f28.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.arm64_v8a--4140e771f684b0f3868a7066ad569f95226efa903b29a8371f9820db8e766f28.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007-config.xhdpi.apk",
+          "bytes": 750893,
+          "sha256": "0244b0cf5dcb7852268fa36753c5cddbc66e972ede36310db03f178978433bb7",
+          "path": "com.sonos.acr2-1270601007-config.xhdpi.apk",
+          "verified": true,
+          "signer_sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+          "signer_subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US",
+          "signers": [
+            {
+              "sha256": "7c34eb3cfbda05faf56e8890a2abbac14b3036e6e4358849b98e8819b6b7b329",
+              "subject": "CN=Sonos\\, Inc.,OU=Sonos Software Release Team,O=Sonos\\, Inc.,L=Santa Barbara,ST=CA,C=US"
+            }
+          ],
+          "schemes": [
+            "v3"
+          ],
+          "metadata": {
+            "package": "com.sonos.acr2",
+            "version_code": "1270601007",
+            "version_name": null,
+            "split": "config.xhdpi"
+          },
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--split-config.xhdpi--0244b0cf5dcb7852268fa36753c5cddbc66e972ede36310db03f178978433bb7.apk",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--split-config.xhdpi--0244b0cf5dcb7852268fa36753c5cddbc66e972ede36310db03f178978433bb7.apk"
+        },
+        {
+          "name": "com.sonos.acr2-1270601007.dm",
+          "bytes": 1048868,
+          "sha256": "a49f52ba36429c4e88f4b693282155430a2615a7710c18dcef5bd058b078bfc4",
+          "path": "com.sonos.acr2-1270601007.dm",
+          "release_tag": "apps-google-play-s2",
+          "release_asset": "com.sonos.acr2--92.01.7-release+20261209.fe0834b--com.sonos.acr2-1270601007--a49f52ba36429c4e88f4b693282155430a2615a7710c18dcef5bd058b078bfc4.dm",
+          "status": "verified",
+          "repository": "BookCatKid/sonos-firmware-archive",
+          "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-google-play-s2/com.sonos.acr2--92.01.7-release%2B20261209.fe0834b--com.sonos.acr2-1270601007--a49f52ba36429c4e88f4b693282155430a2615a7710c18dcef5bd058b078bfc4.dm"
+        }
+      ],
+      "repository": "BookCatKid/sonos-firmware-archive",
+      "delivery_sha256": "e8b17e3f98e5514893a4781a34b385b682b52744a84de9049683fffe4a196b34"
     }
   ],
-  "updated": "2026-12-16T09:54:10.923369+00:00",
-  "artifact_total": 135,
+  "updated": "2026-12-23T10:09:01.483456+00:00",
+  "artifact_total": 142,
   "pending_captures": [],
   "repository": "BookCatKid/sonos-firmware-archive",
-  "source_kind": "apkpure-recovery",
+  "source_kind": "google-play-direct",
   "pending_total": 0,
   "status": "ok",
   "errors": []
