@@ -193,7 +193,8 @@ def discover_preserved(root, work, repository, *, acquire=download_verified, sca
             records[identity] = {'status': 'scanned' if result['complete'] else 'partial', 'revision': revision,
                                  'bytes_scanned': result.get('bytes_scanned', 0)}
             if not result['complete']:
-                records[identity].update(checkpoint(eligible.get(identity)))
+                # The input hash is verified; repeat decoding is unlikely to repair it.
+                records[identity].update(checkpoint(eligible.get(identity), negative=True))
         except (OSError, subprocess.CalledProcessError) as error:
             records[identity] = {**checkpoint(records.get(identity)), 'status': 'failed',
                                  'revision': revision, 'source_revision': candidate['source_revision'],

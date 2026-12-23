@@ -5,6 +5,7 @@ import tarfile
 import tempfile
 import unittest
 import zipfile
+from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -226,3 +227,12 @@ class BinaryDiscoveryTests(unittest.TestCase):
             self.assertIn('22.17', result['version_evidence'])
             self.assertEqual(result['pending_total'], 1)
             self.assertEqual(result['status'], 'partial')
+            record = result['repositories']['owner/repo'][hashlib.sha256(body).hexdigest()]
+            self.assertEqual(record['status'], 'partial')
+            self.assertEqual(datetime.fromisoformat(record['next_attempt_at']) -
+                             datetime.fromisoformat(record['checked_at']), timedelta(days=7))
+            no_network = Mock(side_effect=AssertionError('partial scan is cooling down'))
+            again = discover_preserved(root, root/'worker', 'owner/repo', acquire=no_network, scan=partial)
+            no_network.assert_not_called()
+            self.assertEqual(again['pending_total'], 1)
+            self.assertEqual(again['scans'], result['scans'])
