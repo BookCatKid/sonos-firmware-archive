@@ -10846,301 +10846,23 @@
         "status": "preserved"
       },
       "https://update.sonos.com/firmware/Gold/25.1-33280-v4.3.2-CR100-L4/25.1-33280-1-2.upd": {
-        "checked_at": "2026-12-15T23:00:52.802735+00:00",
+        "checked_at": "2026-12-22T23:48:44.579848+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-22T23:00:52.802735+00:00",
+        "next_attempt_at": "2026-12-29T23:48:44.579848+00:00",
         "candidate": {
           "version": "25.1-33280",
           "package_model": 2,
           "url": "https://update.sonos.com/firmware/Gold/25.1-33280-v4.3.2-CR100-L4/25.1-33280-1-2.upd",
-          "source": "image",
           "filename": "25.1-33280-1-2.upd",
+          "source": "saved-archive-observation",
           "advertised_by": "https://update-firmware.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/update_1498092878.upm",
-          "inferred_namespace": "https://update.sonos.com/firmware/Gold/25.1-33280-v4.3.2-CR100-L4/^25.1-33280",
-          "discovered_available": true,
-          "inferred_only": true,
-          "historical_manifests": [
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Alpha/41.0-48092-v8.4-cevsti-Alpha-123/update_1513182605.upm",
-              "sha256": "f1790c0b0d6f2bb84189a1a86dca9d0c4ebb601f401a5f71335b30e925ced188",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20171223035945",
-                "digest": "YRVC454RCJBVDXBNWFYERTJ7BSH5LAFT",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Alpha/41.0-48092-v8.4-cevsti-Alpha-123/update_1513182605.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Alpha/41.0-48092-v8.4-cevsti-Alpha-123/update_1513182605.upm",
-              "sha256": "f1790c0b0d6f2bb84189a1a86dca9d0c4ebb601f401a5f71335b30e925ced188",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20180123111634",
-                "digest": "YRVC454RCJBVDXBNWFYERTJ7BSH5LAFT",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Alpha/41.0-48092-v8.4-cevsti-Alpha-123/update_1513182605.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/beta/36.4-40230-v7.3-mdrzmk-Beta-1/update_1493148697.upm",
-              "sha256": "da7e025703690eb83787695393910f01868a2c46a7ef220f3cf5fa7965343719",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20170520175755",
-                "digest": "KKKEQM5SWRL5I7YKQH5AWFDJJ6747K5Y",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/beta/36.4-40230-v7.3-mdrzmk-Beta-1/update_1493148697.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20180202152601",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20180305062727",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20180404142836",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20180505065259",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20180604192335",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20180705165935",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20180805153559",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20180906040252",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20181007032724",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20181106150009",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20181207142939",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20190107145010",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20190207010010",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20190310003412",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20190410015406",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20190510210347",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20190610082737",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20190715142516",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20190815174650",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280",
-              "archive_capture": {
-                "timestamp": "20190915043524",
-                "digest": "4URTFF4BAMCHGJSBR65JYEKMTONREY7W",
-                "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aupm%7Cupd%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-                "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm"
-              }
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/update_1498092878.upm",
-              "sha256": "9e5ed848a26f57c9520ac8c30247274e98962eac3bd4591b448f2dc725008023",
-              "advertised_version": "25.1-33280"
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Alpha/41.0-48092-v8.4-cevsti-Alpha-123/update_1513182605.upm",
-              "sha256": "f1790c0b0d6f2bb84189a1a86dca9d0c4ebb601f401a5f71335b30e925ced188",
-              "advertised_version": "25.1-33280"
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/beta/36.4-40230-v7.3-mdrzmk-Beta-1/update_1493148697.upm",
-              "sha256": "da7e025703690eb83787695393910f01868a2c46a7ef220f3cf5fa7965343719",
-              "advertised_version": "25.1-33280"
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/firmware/Gold/40.5-49250-v8.3.1-xvadov-SP-1/update_1517240516.upm",
-              "sha256": "00b44d75ead86957762eeb0ea33de701db10f8451fe73c31aee8c285f4dbdc09",
-              "advertised_version": "25.1-33280"
-            }
-          ],
           "available": true,
           "http_status": 200,
           "bytes": 4834776,
           "resolved_url": "https://update.sonos.com/firmware/Gold/25.1-33280-v4.3.2-CR100-L4/25.1-33280-1-2.upd",
           "etag": null,
           "last_modified": null,
-          "attempt_sequence": 49170
+          "attempt_sequence": 119373
         },
         "revision": {
           "version": "25.1-33280",
@@ -11153,26 +10875,23 @@
         "status": "preserved"
       },
       "https://update-firmware.sonos.com/firmware/Gold/25.1-33280-v4.3.2-CR100-L4/25.1-33280-1-2.upd": {
-        "checked_at": "2026-12-15T23:00:52.137531+00:00",
+        "checked_at": "2026-12-22T23:48:42.808334+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-22T23:00:52.137531+00:00",
+        "next_attempt_at": "2026-12-29T23:48:42.808334+00:00",
         "candidate": {
           "version": "25.1-33280",
           "package_model": 2,
           "url": "https://update-firmware.sonos.com/firmware/Gold/25.1-33280-v4.3.2-CR100-L4/25.1-33280-1-2.upd",
-          "source": "manifest-host-counterpart",
           "filename": "25.1-33280-1-2.upd",
+          "source": "saved-archive-observation",
           "advertised_by": "https://update-firmware.sonos.com/firmware/Gold/36.4-42130-v7.3-atqtwy-GA-1/update_1498092878.upm",
-          "inferred_namespace": "https://update-firmware.sonos.com/firmware/Gold/25.1-33280-v4.3.2-CR100-L4/^25.1-33280",
-          "discovered_available": true,
-          "inferred_only": true,
           "available": true,
           "http_status": 200,
           "bytes": 4834776,
           "resolved_url": "https://update-firmware.sonos.com/firmware/Gold/25.1-33280-v4.3.2-CR100-L4/25.1-33280-1-2.upd",
           "etag": null,
           "last_modified": null,
-          "attempt_sequence": 49168
+          "attempt_sequence": 119371
         },
         "revision": {
           "version": "25.1-33280",
@@ -50570,9 +50289,9 @@
         "status": "preserved"
       },
       "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/connectx.upd": {
-        "checked_at": "2026-12-22T17:50:54.928499+00:00",
+        "checked_at": "2026-12-22T23:53:48.189304+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-22T23:50:54.928499+00:00",
+        "next_attempt_at": "2026-12-23T05:53:48.189304+00:00",
         "candidate": {
           "version": "unknown",
           "package_model": 17,
@@ -50587,7 +50306,7 @@
           "resolved_url": "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/connectx.upd",
           "etag": null,
           "last_modified": null,
-          "attempt_sequence": 117194
+          "attempt_sequence": 120038
         },
         "revision": {
           "version": "unknown",
@@ -73714,9 +73433,9 @@
         "status": "preserved"
       },
       "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fenway.upd": {
-        "checked_at": "2026-12-22T17:47:40.540408+00:00",
+        "checked_at": "2026-12-22T23:50:46.563226+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-22T23:47:40.540408+00:00",
+        "next_attempt_at": "2026-12-23T05:50:46.563226+00:00",
         "candidate": {
           "version": "unknown",
           "package_model": 8,
@@ -73731,7 +73450,7 @@
           "resolved_url": "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fenway.upd",
           "etag": null,
           "last_modified": null,
-          "attempt_sequence": 116799
+          "attempt_sequence": 119643
         },
         "revision": {
           "version": "unknown",
@@ -73744,9 +73463,9 @@
         "status": "preserved"
       },
       "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fillmore.upd": {
-        "checked_at": "2026-12-22T17:47:41.832561+00:00",
+        "checked_at": "2026-12-22T23:50:48.263762+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-22T23:47:41.832561+00:00",
+        "next_attempt_at": "2026-12-23T05:50:48.263762+00:00",
         "candidate": {
           "version": "unknown",
           "package_model": 12,
@@ -73761,7 +73480,7 @@
           "resolved_url": "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fillmore.upd",
           "etag": null,
           "last_modified": null,
-          "attempt_sequence": 116800
+          "attempt_sequence": 119644
         },
         "revision": {
           "version": "unknown",
@@ -75750,36 +75469,23 @@
         "status": "preserved"
       },
       "https://update-firmware.sonos.com/firmware/products/players/cep25/prod/98.1-83231-5436DF1B5D79FDCA-RC-2/98.1-83231-1-21.upd": {
-        "checked_at": "2026-12-15T23:00:48.646089+00:00",
+        "checked_at": "2026-12-22T23:48:07.438308+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-22T23:00:48.646089+00:00",
+        "next_attempt_at": "2026-12-29T23:48:07.438308+00:00",
         "candidate": {
           "version": "98.1-83231",
           "package_model": 21,
           "url": "https://update-firmware.sonos.com/firmware/products/players/cep25/prod/98.1-83231-5436DF1B5D79FDCA-RC-2/98.1-83231-1-21.upd",
-          "source": "default-base",
           "filename": "98.1-83231-1-21.upd",
+          "source": "default-base",
           "advertised_by": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
-          "historical_manifests": [
-            {
-              "manifest_url": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
-              "sha256": "5697de63074999fdc8c0b70208f1b6fa75d117e2fd7cdef705860731eafe818a",
-              "advertised_version": "98.1-83231"
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
-              "sha256": "5697de63074999fdc8c0b70208f1b6fa75d117e2fd7cdef705860731eafe818a",
-              "advertised_version": "98.1-83231"
-            }
-          ],
-          "discovered_available": true,
           "available": true,
           "http_status": 200,
           "bytes": 71481724,
           "resolved_url": "https://update-firmware.sonos.com/firmware/products/players/cep25/prod/98.1-83231-5436DF1B5D79FDCA-RC-2/98.1-83231-1-21.upd",
           "etag": null,
           "last_modified": null,
-          "attempt_sequence": 49102
+          "attempt_sequence": 119307
         },
         "revision": {
           "version": "98.1-83231",
@@ -75792,24 +75498,23 @@
         "status": "preserved"
       },
       "https://update.sonos.com/firmware/products/players/cep25/prod/98.1-83231-5436DF1B5D79FDCA-RC-2/98.1-83231-1-21.upd": {
-        "checked_at": "2026-12-15T23:00:50.119387+00:00",
+        "checked_at": "2026-12-22T23:48:10.115519+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-22T23:00:50.119387+00:00",
+        "next_attempt_at": "2026-12-29T23:48:10.115519+00:00",
         "candidate": {
           "version": "98.1-83231",
           "package_model": 21,
           "url": "https://update.sonos.com/firmware/products/players/cep25/prod/98.1-83231-5436DF1B5D79FDCA-RC-2/98.1-83231-1-21.upd",
-          "source": "manifest-host-counterpart",
           "filename": "98.1-83231-1-21.upd",
+          "source": "manifest-host-counterpart",
           "advertised_by": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
-          "discovered_available": true,
           "available": true,
           "http_status": 200,
           "bytes": 71481724,
           "resolved_url": "https://update.sonos.com/firmware/products/players/cep25/prod/98.1-83231-5436DF1B5D79FDCA-RC-2/98.1-83231-1-21.upd",
           "etag": null,
           "last_modified": null,
-          "attempt_sequence": 49103
+          "attempt_sequence": 119308
         },
         "revision": {
           "version": "98.1-83231",
@@ -75822,36 +75527,23 @@
         "status": "preserved"
       },
       "https://update-firmware.sonos.com/firmware/products/players/cep25/prod/98.1-83231-5436DF1B5D79FDCA-RC-2/98.1-83231-1-23.upd": {
-        "checked_at": "2026-12-15T23:00:51.352089+00:00",
+        "checked_at": "2026-12-22T23:48:13.303476+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-22T23:00:51.352089+00:00",
+        "next_attempt_at": "2026-12-29T23:48:13.303476+00:00",
         "candidate": {
           "version": "98.1-83231",
           "package_model": 23,
           "url": "https://update-firmware.sonos.com/firmware/products/players/cep25/prod/98.1-83231-5436DF1B5D79FDCA-RC-2/98.1-83231-1-23.upd",
-          "source": "default-base",
           "filename": "98.1-83231-1-23.upd",
+          "source": "default-base",
           "advertised_by": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
-          "historical_manifests": [
-            {
-              "manifest_url": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
-              "sha256": "5697de63074999fdc8c0b70208f1b6fa75d117e2fd7cdef705860731eafe818a",
-              "advertised_version": "98.1-83231"
-            },
-            {
-              "manifest_url": "https://update-firmware.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
-              "sha256": "5697de63074999fdc8c0b70208f1b6fa75d117e2fd7cdef705860731eafe818a",
-              "advertised_version": "98.1-83231"
-            }
-          ],
-          "discovered_available": true,
           "available": true,
           "http_status": 200,
           "bytes": 83689072,
           "resolved_url": "https://update-firmware.sonos.com/firmware/products/players/cep25/prod/98.1-83231-5436DF1B5D79FDCA-RC-2/98.1-83231-1-23.upd",
           "etag": null,
           "last_modified": null,
-          "attempt_sequence": 49104
+          "attempt_sequence": 119309
         },
         "revision": {
           "version": "98.1-83231",
@@ -97242,6 +96934,6 @@
     "BookCatKid/sonos-firmware-archive": {}
   },
   "unpublished_captures": [],
-  "updated": "2026-12-22T20:47:03.044875+00:00",
+  "updated": "2026-12-23T01:58:17.667583+00:00",
   "last_job_kind": "source"
 }
