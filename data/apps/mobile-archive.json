@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-24T18:46:07.453753+00:00",
+  "updated": "2026-12-24T23:32:21.733890+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 62,
   "gap_total": 50,
@@ -1026,8 +1026,8 @@
       },
       "wayback_timestamp": "20141030162531",
       "wayback_digest": "SWCNWHGVG5K2PNHSQNWTRLEFBB5GWH4E",
-      "reason": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-fjvi_da5/sonos-app-archive-vvjqvq66/tmpia2c4som/SonosAndroidController512.apk']' returned non-zero exit status 1.",
-      "checked_at": "2026-12-23T22:58:20.984566+00:00"
+      "reason": "APKSignatureVerificationFailed",
+      "checked_at": "2026-12-24T23:28:50.854672+00:00"
     },
     {
       "url": "https://update.sonos.com/software/android/acr/SonosAndroidController512.apk",
@@ -10038,9 +10038,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "wayback:6d0eb2e383f7a0cecbcdf647bb76f1414d59a35152a5c76e07efcf739c74a4da": {
-        "checked_at": "2026-12-23T22:58:20.984566+00:00",
-        "consecutive_failures": 11,
-        "next_attempt_at": "2026-12-24T22:58:20.984566+00:00",
+        "checked_at": "2026-12-24T23:28:50.854672+00:00",
+        "consecutive_failures": 12,
+        "next_attempt_at": "2026-12-31T23:28:50.854672+00:00",
         "candidate": {
           "url": "https://update.sonos.com/software/android/acr/SonosAndroidController512.apk",
           "family": "legacy",
@@ -10066,7 +10066,7 @@
         },
         "status": "failed",
         "failure_phase": "acquisition",
-        "error": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-fjvi_da5/sonos-app-archive-vvjqvq66/tmpia2c4som/SonosAndroidController512.apk']' returned non-zero exit status 1.",
+        "error": "APKSignatureVerificationFailed",
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "wayback:e13b69e94a8cab500841650ec3dbee13ff6831b65de9b084ec275912ae4e3f0e": {
@@ -10250,7 +10250,7 @@
           "archive_capture": {
             "timestamp": "20150130020905",
             "digest": "FDVBVV3SSMD3DXHXBVO5HILXBCOAMPYE",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28-1-85100-v5.3-avkojr-Beta1%2F28.1-85100-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28-1-85100-v5.3-avkojr-Beta1/28.1-85100-1-11.apk"
           },
           "wayback_timestamp": "20150130020905",
@@ -10283,7 +10283,7 @@
           "archive_capture": {
             "timestamp": "20141106152537",
             "digest": "VXWR7F6RQAI227GRFMGRVD2RQE5B5AQQ",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-82291-v5.2-zskrfi-RC2%2F28.1-82291-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-82291-v5.2-zskrfi-RC2/28.1-82291-1-11.apk"
           },
           "wayback_timestamp": "20141106152537",
@@ -10316,7 +10316,7 @@
           "archive_capture": {
             "timestamp": "20141207021013",
             "digest": "VXWR7F6RQAI227GRFMGRVD2RQE5B5AQQ",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-82291-v5.2-zskrfi-RC2%2F28.1-82291-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-82291-v5.2-zskrfi-RC2/28.1-82291-1-11.apk"
           },
           "wayback_timestamp": "20141207021013",
@@ -10349,7 +10349,7 @@
           "archive_capture": {
             "timestamp": "20150123060759",
             "digest": "FDVBVV3SSMD3DXHXBVO5HILXBCOAMPYE",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85100-v5.3-hiifeb-Beta1%2F28.1-85100-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85100-v5.3-hiifeb-Beta1/28.1-85100-1-11.apk"
           },
           "wayback_timestamp": "20150123060759",
@@ -10382,7 +10382,7 @@
           "archive_capture": {
             "timestamp": "20150210081343",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20150210081343",
@@ -10415,7 +10415,7 @@
           "archive_capture": {
             "timestamp": "20150313062918",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20150313062918",
@@ -10448,7 +10448,7 @@
           "archive_capture": {
             "timestamp": "20150415051756",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20150415051756",
@@ -10481,7 +10481,7 @@
           "archive_capture": {
             "timestamp": "20150416161009",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20150416161009",
@@ -10514,7 +10514,7 @@
           "archive_capture": {
             "timestamp": "20150519052526",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20150519052526",
@@ -10547,7 +10547,7 @@
           "archive_capture": {
             "timestamp": "20150619055609",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20150619055609",
@@ -10580,7 +10580,7 @@
           "archive_capture": {
             "timestamp": "20150719214840",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20150719214840",
@@ -10613,7 +10613,7 @@
           "archive_capture": {
             "timestamp": "20150821072317",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20150821072317",
@@ -10646,7 +10646,7 @@
           "archive_capture": {
             "timestamp": "20150921024405",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20150921024405",
@@ -10679,7 +10679,7 @@
           "archive_capture": {
             "timestamp": "20151117172210",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20151117172210",
@@ -10712,7 +10712,7 @@
           "archive_capture": {
             "timestamp": "20160322051455",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20160322051455",
@@ -10745,7 +10745,7 @@
           "archive_capture": {
             "timestamp": "20160422031544",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20160422031544",
@@ -10778,7 +10778,7 @@
           "archive_capture": {
             "timestamp": "20160524001114",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20160524001114",
@@ -10811,7 +10811,7 @@
           "archive_capture": {
             "timestamp": "20160525113731",
             "digest": "X4XHI6Q4APAGYUNCEYE4LTRKKMVFWZ3K",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2Fbeta%2F28.1-85281-v5.3-dagnqy-Beta2%2F28.1-85280-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/beta/28.1-85281-v5.3-dagnqy-Beta2/28.1-85280-1-11.apk"
           },
           "wayback_timestamp": "20160525113731",
@@ -10844,7 +10844,7 @@
           "archive_capture": {
             "timestamp": "20141122210125",
             "digest": "ETNDRJJBRIYOAZGPH5PLRYUFUX6FSR62",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-83040-v5.2-pcyakr-RC3%2F28.1-83040-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-83040-v5.2-pcyakr-RC3/28.1-83040-1-11.apk"
           },
           "wayback_timestamp": "20141122210125",
@@ -10877,7 +10877,7 @@
           "archive_capture": {
             "timestamp": "20141223102946",
             "digest": "ETNDRJJBRIYOAZGPH5PLRYUFUX6FSR62",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-83040-v5.2-pcyakr-RC3%2F28.1-83040-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-83040-v5.2-pcyakr-RC3/28.1-83040-1-11.apk"
           },
           "wayback_timestamp": "20141223102946",
@@ -10910,7 +10910,7 @@
           "archive_capture": {
             "timestamp": "20150124023437",
             "digest": "ETNDRJJBRIYOAZGPH5PLRYUFUX6FSR62",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-83040-v5.2-pcyakr-RC3%2F28.1-83040-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-83040-v5.2-pcyakr-RC3/28.1-83040-1-11.apk"
           },
           "wayback_timestamp": "20150124023437",
@@ -10943,7 +10943,7 @@
           "archive_capture": {
             "timestamp": "20141204010818",
             "digest": "ITZB77ECSCTZMWYDLZWXUXY5VLEJAJ5E",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-83040-v5.2-pcyakr-RC3%2F28.1-83050-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-83040-v5.2-pcyakr-RC3/28.1-83050-1-11.apk"
           },
           "wayback_timestamp": "20141204010818",
@@ -10976,7 +10976,7 @@
           "archive_capture": {
             "timestamp": "20150103095030",
             "digest": "ITZB77ECSCTZMWYDLZWXUXY5VLEJAJ5E",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-83040-v5.2-pcyakr-RC3%2F28.1-83050-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-83040-v5.2-pcyakr-RC3/28.1-83050-1-11.apk"
           },
           "wayback_timestamp": "20150103095030",
@@ -11009,7 +11009,7 @@
           "archive_capture": {
             "timestamp": "20150203010812",
             "digest": "ITZB77ECSCTZMWYDLZWXUXY5VLEJAJ5E",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-83040-v5.2-pcyakr-RC3%2F28.1-83050-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-83040-v5.2-pcyakr-RC3/28.1-83050-1-11.apk"
           },
           "wayback_timestamp": "20150203010812",
@@ -11042,7 +11042,7 @@
           "archive_capture": {
             "timestamp": "20150221193936",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20150221193936",
@@ -11075,7 +11075,7 @@
           "archive_capture": {
             "timestamp": "20150325163254",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20150325163254",
@@ -11108,7 +11108,7 @@
           "archive_capture": {
             "timestamp": "20150426053203",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20150426053203",
@@ -11141,7 +11141,7 @@
           "archive_capture": {
             "timestamp": "20150427062221",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20150427062221",
@@ -11174,7 +11174,7 @@
           "archive_capture": {
             "timestamp": "20150527195924",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20150527195924",
@@ -11207,7 +11207,7 @@
           "archive_capture": {
             "timestamp": "20150627125224",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20150627125224",
@@ -11240,7 +11240,7 @@
           "archive_capture": {
             "timestamp": "20150728084753",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20150728084753",
@@ -11273,7 +11273,7 @@
           "archive_capture": {
             "timestamp": "20150828083730",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20150828083730",
@@ -11306,7 +11306,7 @@
           "archive_capture": {
             "timestamp": "20150928035506",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20150928035506",
@@ -11339,7 +11339,7 @@
           "archive_capture": {
             "timestamp": "20151119160312",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20151119160312",
@@ -11372,7 +11372,7 @@
           "archive_capture": {
             "timestamp": "20160322022057",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20160322022057",
@@ -11405,7 +11405,7 @@
           "archive_capture": {
             "timestamp": "20160425181758",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20160425181758",
@@ -11438,7 +11438,7 @@
           "archive_capture": {
             "timestamp": "20160427003036",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20160427003036",
@@ -11471,7 +11471,7 @@
           "archive_capture": {
             "timestamp": "20160601180727",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20160601180727",
@@ -11504,7 +11504,7 @@
           "archive_capture": {
             "timestamp": "20160714101831",
             "digest": "PUXYSAW4ED6XLUXDG2EZCEM5FW26IM4H",
-            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+            "index_url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FGold%2F28.1-86171-v5.3-rposda-RC1%2F28.1-86171-1-11.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
             "original_url": "http://update-firmware.sonos.com:80/firmware/Gold/28.1-86171-v5.3-rposda-RC1/28.1-86171-1-11.apk"
           },
           "wayback_timestamp": "20160714101831",
@@ -12447,7 +12447,7 @@
     },
     {
       "url": "https://update.sonos.com/software/android/acr/SonosAndroidController512.apk",
-      "error": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-fjvi_da5/sonos-app-archive-vvjqvq66/tmpia2c4som/SonosAndroidController512.apk']' returned non-zero exit status 1.",
+      "error": "APKSignatureVerificationFailed",
       "acquisition_id": "wayback:6d0eb2e383f7a0cecbcdf647bb76f1414d59a35152a5c76e07efcf739c74a4da"
     },
     {
@@ -12466,5 +12466,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 19,
-  "discovery_error_total": 23
+  "discovery_error_total": 20
 }
