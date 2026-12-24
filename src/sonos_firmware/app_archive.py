@@ -20,6 +20,10 @@ from .deadline import winding_down
 from .source_urls import sonos_url
 
 
+class RejectedInstaller(ValueError):
+    """An inspector explicitly rejected the captured bytes."""
+
+
 @dataclass(frozen=True)
 class AppSource:
     """Acquire writes one destination and returns its public fetch URL."""
@@ -516,7 +520,8 @@ def preserve(source: AppSource, discovery: Path, receipt: Path, repository: str,
                     not_found = (phase == 'acquisition' and not archived and
                                  isinstance(error, urllib.error.HTTPError) and error.code in {404, 410})
                     incomplete_capture = phase == 'acquisition' and archived and isinstance(error, IncompleteCapture)
-                    observations[identity] = {**error_checkpoint(error, previous, negative=not_found or incomplete_capture),
+                    rejected = isinstance(error, RejectedInstaller) and not candidate.get('current')
+                    observations[identity] = {**error_checkpoint(error, previous, negative=not_found or incomplete_capture or rejected),
                                          'candidate': candidate, 'revision': {**previous.get('revision', {}), **revision(candidate)},
                                          'status': 'not-found' if not_found else 'failed', 'failure_phase': phase,
                                          **({'http_status': error.code} if not_found else {'error': str(error)})}

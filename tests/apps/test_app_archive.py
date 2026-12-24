@@ -1,6 +1,8 @@
 """Exercise app capture through acquisition, retry and real publication helpers."""
 import hashlib
 import json
+import subprocess
+from dataclasses import replace
 import tempfile
 import unittest
 import urllib.error
@@ -9,7 +11,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from sonos_firmware import releases, retry
+from sonos_firmware import apk, installers, releases, retry
 from sonos_firmware.app_archive import AppSource, preserve
 
 NOW = datetime(2026, 1, 1, tzinfo=timezone.utc)
@@ -141,6 +143,31 @@ class AppArchiveTests(unittest.TestCase):
         self.assertEqual(recovered['artifact_total'], 1)
         self.assertEqual(recovered['not_found_total'], 0)
         self.assertEqual(recovered['status'], 'ok')
+
+    def test_rejected_historical_apk_remains_failed_with_long_retry(self):
+        candidate = self.candidate('legacy.apk', platform='fireos-android-apk')
+        self.source = replace(self.source, inspect=installers.inspect_mobile, inspection_revision='fixture')
+        error = subprocess.CalledProcessError(1, ['verify-apk', 'fixture.apk'],
+                                              output='verified=false\nv1=false\n')
+        with patch.object(apk.subprocess, 'check_output', side_effect=error):
+            first = self.run_archive([candidate])
+            retry_record = first['source_observations']['owner/repo'][candidate['url']]
+            self.assertEqual(first['artifact_total'], 0)
+            self.assertEqual(first['status'], 'partial')
+            self.assertEqual(retry_record['status'], 'failed')
+            self.assertEqual(retry_record['error'], 'APKSignatureVerificationFailed')
+            self.assertEqual(retry_record['next_attempt_at'], (NOW+timedelta(days=7)).isoformat())
+            self.assertEqual(self.run_archive(now=NOW+timedelta(days=6))['attempted_this_run'], 0)
+            self.assertEqual(self.run_archive(now=NOW+timedelta(days=7))['attempted_this_run'], 1)
+            self.assertEqual(self.github.uploads, [])
+        # A verifier execution failure and a mutable current URL keep ordinary retries.
+        for name, current, output in [('broken-tool.apk', False, ''), ('current.apk', True, 'verified=false')]:
+            other = self.candidate(name, platform='fireos-android-apk', current=current)
+            with patch.object(apk.subprocess, 'check_output', side_effect=subprocess.CalledProcessError(
+                    1, ['verify-apk', 'fixture.apk'], output=output)):
+                result = self.run_archive([other])
+            row = result['source_observations']['owner/repo'][other['url']]
+            self.assertEqual(row['next_attempt_at'], (NOW+timedelta(hours=1)).isoformat())
 
     def test_existing_404_gaps_migrate_to_negative_observations_without_losing_urls(self):
         candidate = self.candidate('missing.exe', sources=['derived-cross-platform'])

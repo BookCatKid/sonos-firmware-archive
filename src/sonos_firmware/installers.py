@@ -15,7 +15,7 @@ from pathlib import Path
 from xml.parsers.expat import ExpatError
 from urllib.parse import urlsplit
 
-from .app_archive import AppSource, preserve
+from .app_archive import AppSource, RejectedInstaller, preserve
 from .archive_index import discover_archives as discover_sources, paused_index_hosts
 from .archive_replay import canonical_source, open_capture, capture_host
 from .storage import atomic_json
@@ -371,13 +371,25 @@ def versioned_desktop(candidate):
                              Path(urlsplit(url).path).name, re.I) is not None)
 
 
+def inspect_mobile(candidate, path):
+    from .apk import inspect_official
+    try:
+        return inspect_official(candidate, path)
+    except subprocess.CalledProcessError as error:
+        # The verifier explicitly distinguishes a rejected APK from tool failure.
+        if (error.returncode == 1 and Path(error.cmd[0]).name == 'verify-apk'
+                and 'verified=false' in (error.output or '').splitlines()):
+            raise RejectedInstaller('APKSignatureVerificationFailed') from error
+        raise
+
+
 def source(*, refresh_hours=168, current_refresh_hours=6, default_platform='', paused_hosts=()):
-    from .apk import inspect_official, inspection_revision
+    from .apk import inspection_revision
     mobile = default_platform == 'fireos-android-apk'
     return AppSource(partial(acquire, blocked=set(paused_hosts), inspection_required=mobile), release_for,
                      'Exact public Sonos installer captures with verified hashes and source provenance.',
                      default_platform=default_platform, refresh_hours=refresh_hours, current_refresh_hours=current_refresh_hours,
-                     inspect=inspect_official if mobile else inspect_desktop,
+                     inspect=inspect_mobile if mobile else inspect_desktop,
                      inspection_revision=inspection_revision() if mobile else 'desktop-metadata-5',
                      inspect_if=None if mobile else pivotable,
                      inspection_blocks_publication=mobile,
