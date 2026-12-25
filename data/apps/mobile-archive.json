@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-25T06:08:00.686608+00:00",
+  "updated": "2026-12-25T13:49:40.581571+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 62,
-  "gap_total": 52,
+  "gap_total": 54,
   "gaps": [
     {
       "url": "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController512.apk",
@@ -18,8 +18,8 @@
       "http_status": 200,
       "content_length": 8847654,
       "etag": "\"1079a96d195e1f6e5181eca9f962363e-2\"",
-      "reason": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-qr7ljjm1/sonos-app-archive-f89_my61/tmpd354fzpr/SonosAndroidController512.apk']' returned non-zero exit status 1.",
-      "checked_at": "2026-12-24T11:29:44.148284+00:00"
+      "reason": "APKSignatureVerificationFailed",
+      "checked_at": "2026-12-25T13:47:34.985537+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/android/acr/SonosAndroidController1201.apk",
@@ -966,6 +966,40 @@
       },
       "reason": "Common Crawl capture is truncated or has a non-200 original status",
       "checked_at": "2026-12-20T22:25:32.685736+00:00"
+    },
+    {
+      "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk",
+      "family": "s2",
+      "platform": "fireos-android-apk",
+      "version": "unknown",
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json"
+      ],
+      "advertised_by": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
+      "current": false,
+      "http_status": null,
+      "content_length": null,
+      "etag": null,
+      "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+      "checked_at": "2026-12-25T13:47:43.518286+00:00"
+    },
+    {
+      "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk",
+      "family": "s2",
+      "platform": "fireos-android-apk",
+      "version": "unknown",
+      "sources": [
+        "firmware-observation:data/discovery/firmware-frontier.json"
+      ],
+      "advertised_by": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
+      "current": false,
+      "http_status": null,
+      "content_length": null,
+      "etag": null,
+      "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+      "checked_at": "2026-12-25T13:47:43.562170+00:00"
     },
     {
       "url": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-arm64-v8a.apk",
@@ -8764,14 +8798,14 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk": {
-        "checked_at": "2026-12-23T22:57:51.457013+00:00",
-        "consecutive_failures": 8,
-        "next_attempt_at": "2026-12-30T22:57:51.457013+00:00",
+        "checked_at": "2026-12-25T13:47:43.518286+00:00",
+        "consecutive_failures": 9,
+        "next_attempt_at": "2026-12-26T13:47:43.518286+00:00",
         "candidate": {
           "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk",
           "family": "s2",
           "platform": "fireos-android-apk",
-          "version": "70.1-12345",
+          "version": "unknown",
           "sources": [
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
@@ -8783,23 +8817,23 @@
           "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
         },
         "revision": {
-          "version": "70.1-12345",
+          "version": "unknown",
           "http_status": 404
         },
-        "status": "not-found",
+        "status": "failed",
         "failure_phase": "acquisition",
-        "http_status": 404,
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk": {
-        "checked_at": "2026-12-23T22:57:51.796240+00:00",
-        "consecutive_failures": 8,
-        "next_attempt_at": "2026-12-30T22:57:51.796240+00:00",
+        "checked_at": "2026-12-25T13:47:43.562170+00:00",
+        "consecutive_failures": 9,
+        "next_attempt_at": "2026-12-26T13:47:43.562170+00:00",
         "candidate": {
           "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk",
           "family": "s2",
           "platform": "fireos-android-apk",
-          "version": "70.1-12345",
+          "version": "unknown",
           "sources": [
             "firmware-observation:data/discovery/firmware-frontier.json"
           ],
@@ -8811,12 +8845,12 @@
           "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
         },
         "revision": {
-          "version": "70.1-12345",
+          "version": "unknown",
           "http_status": 404
         },
-        "status": "not-found",
+        "status": "failed",
         "failure_phase": "acquisition",
-        "http_status": 404,
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/nvasc21FQF/Sonos_78.1-51030_64bit.apk": {
@@ -10010,9 +10044,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk": {
-        "checked_at": "2026-12-25T06:05:37.771176+00:00",
+        "checked_at": "2026-12-25T13:47:43.476944+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-25T12:05:37.771176+00:00",
+        "next_attempt_at": "2026-12-25T19:47:43.476944+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk",
           "family": "s2",
@@ -11901,9 +11935,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController512.apk": {
-        "checked_at": "2026-12-24T11:29:44.148284+00:00",
-        "consecutive_failures": 11,
-        "next_attempt_at": "2026-12-25T11:29:44.148284+00:00",
+        "checked_at": "2026-12-25T13:47:34.985537+00:00",
+        "consecutive_failures": 12,
+        "next_attempt_at": "2027-01-01T13:47:34.985537+00:00",
         "candidate": {
           "url": "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController512.apk",
           "family": "legacy",
@@ -11926,7 +11960,7 @@
         },
         "status": "failed",
         "failure_phase": "acquisition",
-        "error": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-qr7ljjm1/sonos-app-archive-f89_my61/tmpd354fzpr/SonosAndroidController512.apk']' returned non-zero exit status 1.",
+        "error": "APKSignatureVerificationFailed",
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController52.apk": {
@@ -12357,6 +12391,14 @@
       "acquisition_id": "wayback:b8c60ab154cebe37359fec1953d689e8e5eb535f4560e42c849d09b6e93bc9aa"
     },
     {
+      "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
+    },
+    {
+      "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
+    },
+    {
       "url": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-arm64-v8a.apk",
       "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
     },
@@ -12500,7 +12542,7 @@
     },
     {
       "url": "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController512.apk",
-      "error": "Command '['/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/tools/android/verify-apk', '/home/runner/work/_temp/sonos-mobile-qr7ljjm1/sonos-app-archive-f89_my61/tmpd354fzpr/SonosAndroidController512.apk']' returned non-zero exit status 1."
+      "error": "APKSignatureVerificationFailed"
     }
   ],
   "pending_total": 0,
@@ -12509,6 +12551,6 @@
   "added_this_run": 0,
   "unpublished_captures": [],
   "last_job_kind": "source",
-  "not_found_total": 17,
+  "not_found_total": 15,
   "discovery_error_total": 30
 }
