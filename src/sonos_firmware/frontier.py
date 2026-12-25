@@ -563,8 +563,8 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
         _advance_namespace(namespaces, row, result)
         if result.get('available'):
             row['discovered_available'] = True
-        if result.get('http_status') in {403, 429, 503}:
-            blocked.add(host)
+        if result.get('blocked_host') or result.get('http_status') in {403, 429, 503}:
+            blocked.add(result.get('blocked_host') or host)
         if result.get('available') and on_available is not None:
             blocked.update(on_available(result, frozenset(blocked)))
         time.sleep(.1)

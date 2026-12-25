@@ -118,6 +118,27 @@ class CrawlTests(unittest.TestCase):
         self.assertEqual(len(result['failures']), 1)
         self.assertEqual([row['url'] for row in result['manifests']], [other])
 
+    def test_certificate_failure_defers_host_without_losing_other_hosts(self):
+        import ssl
+        from unittest.mock import patch
+        host = "update-stage.sonos.com"
+        first, second = [f"https://{host}/{name}.upm" for name in ("first", "second")]
+        other = BASE + "update.upm"
+        with tempfile.TemporaryDirectory() as directory, patch(
+            "http.client.HTTPSConnection.connect",
+            side_effect=ssl.SSLCertVerificationError("certificate has expired"),
+        ) as connect:
+            result = crawl_manifests({}, [
+                {"url": first}, {"url": second},
+                {"url": other, "body": b'<update_manifest version="1.1"></update_manifest>'},
+            ], [], Path(directory), delay=0)
+        self.assertEqual(connect.call_count, 1)
+        self.assertEqual(result["blocked_hosts"], [host])
+        self.assertEqual(set(result["pending_manifest_urls"]), {first, second})
+        self.assertEqual(len(result["failures"]), 1)
+        self.assertIn("certificate has expired", result["failures"][0]["error"])
+        self.assertEqual([row["url"] for row in result["manifests"]], [other])
+
     def test_missing_unsupported_malformed_and_limits_visible(self):
         def fetch(url):
             raise urllib.error.HTTPError(url,404,'missing',{},None)

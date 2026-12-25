@@ -4,6 +4,7 @@ import copy
 import http.client
 import ipaddress
 import socket
+import ssl
 import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
@@ -109,6 +110,13 @@ class _PublicHTTPSConnection(http.client.HTTPSConnection):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._create_connection = _connect_public
+
+    def connect(self):
+        try:
+            super().connect()
+        except ssl.SSLCertVerificationError as error:
+            error.tls_host = self.host
+            raise
 
 
 class _PublicHTTPSHandler(urllib.request.HTTPSHandler):

@@ -290,10 +290,11 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
                              'snapshot': str(snapshot) if snapshot else None, 'sha256': digest})
             reason = getattr(error, 'reason', error)
             dns_host = getattr(reason, 'dns_host', None) if isinstance(reason, socket.gaierror) else None
-            if dns_host or status in {403, 429, 503}:
+            failed_host = dns_host or getattr(reason, 'tls_host', None)
+            if failed_host or status in {403, 429, 503}:
                 blocked = True
-                blocked_hosts.add(dns_host or urlsplit(url).hostname)
-                if dns_host:
+                blocked_hosts.add(failed_host or urlsplit(url).hostname)
+                if failed_host:
                     deferred.append(url)
         finally:
             if url not in bodies and delay:

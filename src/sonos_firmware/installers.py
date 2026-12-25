@@ -169,9 +169,10 @@ def acquire(candidate, destination, *, blocked=None, inspection_required=False):
         except Exception as error:
             destination.unlink(missing_ok=True)
             last_error = error
-            if getattr(error, 'pause_replay', False) or getattr(error, 'code', None) in {403, 429}:
-                blocked.add(host)
-                error.pause_replay, error.pause_host = True, host
+            failed_host = getattr(getattr(error, 'reason', error), 'tls_host', None)
+            if failed_host or getattr(error, 'pause_replay', False) or getattr(error, 'code', None) in {403, 429}:
+                blocked.add(failed_host or host)
+                error.pause_replay, error.pause_host = True, failed_host or host
             if isinstance(error, urllib.error.HTTPError):
                 error.close()
     raise last_error

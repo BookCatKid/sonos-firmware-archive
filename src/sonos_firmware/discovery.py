@@ -174,6 +174,8 @@ def probe(candidate: Candidate, timeout: float = 20) -> dict:
         result.update(available=False, http_status=error.code, bytes=None)
     except (urllib.error.URLError, TimeoutError, ValueError) as error:
         result.update(available=False, http_status=None, bytes=None, error=str(error))
+        if host := getattr(getattr(error, 'reason', error), 'tls_host', None):
+            result['blocked_host'] = host
     return result
 
 
@@ -190,9 +192,9 @@ def probe_all(candidates: list[Candidate]) -> list[dict]:
             continue
         row = probe(candidate)
         results.append(row)
-        if row.get("http_status") in {403, 429, 503}:
-            blocked_hosts.add(urlsplit(candidate.url).hostname)
-            row["error"] = "source host is cooling down"
+        if row.get("blocked_host") or row.get("http_status") in {403, 429, 503}:
+            blocked_hosts.add(row.get("blocked_host") or urlsplit(candidate.url).hostname)
+            row.setdefault("error", "source host is cooling down")
         else:
             time.sleep(.25)
     return results
