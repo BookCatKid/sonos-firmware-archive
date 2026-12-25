@@ -4,7 +4,7 @@
   "provider": "desktop",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-25T13:47:24.873291+00:00",
+  "started_at": "2026-12-25T19:51:31.382242+00:00",
   "steps": [
     {
       "name": "discover_desktop_installers",
@@ -17,14 +17,14 @@
       "name": "archive_desktop_installers",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "verified artifacts=264 attempted=7 new=0\n",
+      "output_tail": "verified artifacts=264 attempted=310 new=0\n",
       "source_status": "partial"
     },
     {
       "name": "archive-installer-history",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "{\n  \"status\": \"partial\",\n  \"artifact_total\": 264,\n  \"attempted\": 0,\n  \"errors\": [\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController32.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:6a22b36bf91ea832120634586969fb60eb78e5dc80df22b897d3cc36a27d9eab\"\n    },\n    {\n      \"url\": \"https://update.sonos.com/software/mac/mdcr/SonosDesktopController37g.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:4620ab6fc8f17810e843ed308831d15238a0527d32ee159405f8c3d7ff15af29\"\n    },\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController32.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:72848acde56fd502ec083dbc359c60cfdbf751b51b514d4f4a277b95274a1074\"\n    },\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController362.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:f4d8569fd605bde935e0e3846d6d599fcf253a3da0aac6dcc2e8f1cbaebffa66\"\n    }\n  ],\n  \"pending\": 0,\n  \"index_status\": \"partial\"\n}\n",
+      "output_tail": "\"\n    },\n    {\n      \"url\": \"https://update-stage.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-LR-1/34.16-37101-1-4.dmg\",\n      \"error\": \"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>\"\n    },\n    {\n      \"url\": \"https://update-stage.sonos.com/firmware/Prod/38.9-46251-v8.1.1-mvckho-LR-1/38.9-46251-1-4.dmg\",\n      \"error\": \"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>\"\n    },\n    {\n      \"url\": \"https://update-stage.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg\",\n      \"error\": \"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>\"\n    },\n    {\n      \"url\": \"https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-4.dmg\",\n      \"error\": \"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>\"\n    },\n    {\n      \"url\": \"https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-4.dmg\",\n      \"error\": \"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>\"\n    },\n    {\n      \"url\": \"https://update-stage.sonos.com/firmware/Prod/28.1-86141-v5.3.2-twphva-LR-1/28.1-86141-1-3.exe\",\n      \"error\": \"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>\"\n    },\n    {\n      \"url\": \"https://update-stage.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-LR-1/34.16-37101-1-3.exe\",\n      \"error\": \"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>\"\n    },\n    {\n      \"url\": \"https://update-stage.sonos.com/firmware/Prod/38.9-46251-v8.1.1-mvckho-LR-1/38.9-46251-1-3.exe\",\n      \"error\": \"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>\"\n    },\n    {\n      \"url\": \"https://update-stage.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-3.exe\",\n      \"error\": \"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>\"\n    },\n    {\n      \"url\": \"https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-3.exe\",\n      \"error\": \"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>\"\n    },\n    {\n      \"url\": \"https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-3.exe\",\n      \"error\": \"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>\"\n    },\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController32.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:6a22b36bf91ea832120634586969fb60eb78e5dc80df22b897d3cc36a27d9eab\"\n    },\n    {\n      \"url\": \"https://update.sonos.com/software/mac/mdcr/SonosDesktopController37g.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:4620ab6fc8f17810e843ed308831d15238a0527d32ee159405f8c3d7ff15af29\"\n    },\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController32.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:72848acde56fd502ec083dbc359c60cfdbf751b51b514d4f4a277b95274a1074\"\n    },\n    {\n      \"url\": \"https://update-software.sonos.com/software/mac/mdcr/SonosDesktopController362.dmg\",\n      \"error\": \"Common Crawl original Content-Length does not match its payload\",\n      \"acquisition_id\": \"commoncrawl:f4d8569fd605bde935e0e3846d6d599fcf253a3da0aac6dcc2e8f1cbaebffa66\"\n    }\n  ],\n  \"pending\": 0,\n  \"index_status\": \"partial\"\n}\n",
       "source_status": "partial"
     }
   ],
@@ -43,6 +43,6 @@
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-25T13:50:50.515950+00:00",
-  "next_due": "2026-12-25T14:50:50.515950+00:00"
+  "finished_at": "2026-12-25T19:58:33.301272+00:00",
+  "next_due": "2026-12-25T20:58:33.301272+00:00"
 }
