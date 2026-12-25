@@ -1,8 +1,25 @@
 {
-  "status": "ok",
-  "errors": [],
+  "status": "partial",
+  "errors": [
+    {
+      "source": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
+    },
+    {
+      "source": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
+    },
+    {
+      "source": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-arm64-v8a.apk",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
+    },
+    {
+      "source": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-armeabi-v7a.apk",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
+    }
+  ],
   "schema_version": 1,
-  "checked": "2026-12-24T23:28:34.182864+00:00",
+  "checked": "2026-12-25T06:00:19.376507+00:00",
   "current_only": false,
   "official_redirect": {
     "url": "https://www.sonos.com/redir/controller_software_android2",
@@ -575,9 +592,10 @@
       ],
       "advertised_by": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
       "current": false,
-      "http_status": 404,
+      "http_status": null,
       "content_length": null,
-      "etag": null
+      "etag": null,
+      "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
     },
     {
       "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk",
@@ -589,9 +607,10 @@
       ],
       "advertised_by": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/update.upm",
       "current": false,
-      "http_status": 404,
+      "http_status": null,
       "content_length": null,
-      "etag": null
+      "etag": null,
+      "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
     },
     {
       "url": "https://update-software.sonos.com/software/ziyilgwh/Sonos_70.3-35094_32bit.apk",
@@ -1185,9 +1204,10 @@
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "current": false,
-      "http_status": 404,
+      "http_status": null,
       "content_length": null,
-      "etag": null
+      "etag": null,
+      "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
     },
     {
       "url": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-armeabi-v7a.apk",
@@ -1198,9 +1218,10 @@
         "firmware-observation:data/discovery/firmware-frontier.json"
       ],
       "current": false,
-      "http_status": 404,
+      "http_status": null,
       "content_length": null,
-      "etag": null
+      "etag": null,
+      "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
     }
   ]
 }
