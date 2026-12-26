@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-26T13:06:47.959032+00:00",
+  "updated": "2026-12-26T18:07:04.977186+00:00",
   "discovery": "data/apps/desktop-history-index.json",
   "artifact_total": 264,
   "artifacts": [
@@ -1878,7 +1878,7 @@
       "release_asset": "SonosDesktopController64--1158ec0dba41f739b9dcb24cef8f5230d78c99857abdb67586705d02199f205f.dmg",
       "acquired_at": "2026-11-27T19:27:57.958196+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-macos/SonosDesktopController64--1158ec0dba41f739b9dcb24cef8f5230d78c99857abdb67586705d02199f205f.dmg",
-      "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController64.dmg",
+      "fetched_from": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController64.dmg",
       "versions": [
         "classic-64"
       ],
@@ -2010,7 +2010,7 @@
       "release_asset": "SonosDesktopController71--29193badf9b96ff41811796ddf0da979dbac9516af02a7cc4ffbee2e62aafc7d.dmg",
       "acquired_at": "2026-11-27T19:28:00.536097+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-macos/SonosDesktopController71--29193badf9b96ff41811796ddf0da979dbac9516af02a7cc4ffbee2e62aafc7d.dmg",
-      "fetched_from": "https://update-firmware.sonos.com/software/mac/mdcr/SonosDesktopController71.dmg",
+      "fetched_from": "https://update.sonos.com/software/mac/mdcr/SonosDesktopController71.dmg",
       "versions": [
         "classic-71"
       ],
@@ -5273,7 +5273,7 @@
       "release_asset": "SonosDesktopController64--bb574ec87c5d8303396ea14df8aa91214b7b4a55d1573868a10864a8012c3595.exe",
       "acquired_at": "2026-11-27T19:28:02.523025+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-windows/SonosDesktopController64--bb574ec87c5d8303396ea14df8aa91214b7b4a55d1573868a10864a8012c3595.exe",
-      "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController64.exe",
+      "fetched_from": "https://update.sonos.com/software/pc/dcr/SonosDesktopController64.exe",
       "versions": [
         "classic-64"
       ],
@@ -5407,7 +5407,7 @@
       "release_asset": "SonosDesktopController71--56a131bd3cee5718c070a7971b78357563737b5c9cd09a6d51f10c9bdbde3d81.exe",
       "acquired_at": "2026-11-27T19:28:05.210907+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-legacy-windows/SonosDesktopController71--56a131bd3cee5718c070a7971b78357563737b5c9cd09a6d51f10c9bdbde3d81.exe",
-      "fetched_from": "https://update-firmware.sonos.com/software/pc/dcr/SonosDesktopController71.exe",
+      "fetched_from": "https://update.sonos.com/software/pc/dcr/SonosDesktopController71.exe",
       "versions": [
         "classic-71"
       ],
@@ -40844,9 +40844,9 @@
         "release_asset": "SonosDesktopController361b--7e2580698b60.exe"
       },
       "wayback:7e44ab02307e36e61ee9b51cf8a2155c4c60443425e714d865e5004b8c630248": {
-        "checked_at": "2026-12-19T14:12:52.059663+00:00",
+        "checked_at": "2026-12-26T18:06:43.953973+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-26T14:12:52.059663+00:00",
+        "next_attempt_at": "2027-01-02T18:06:43.953973+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/pc/dcr/SonosDesktopController361b.exe",
           "family": "legacy",
@@ -47208,9 +47208,9 @@
         "release_asset": "34.16-37101-1-4--b306c3a2fc6b29c26f396a07ec5e554228a70e73854159588002e0911b8bb9c5.dmg"
       },
       "https://update-stage.sonos.com/firmware/Prod/34.16-37101-v7.1-nzhemz-LR-1/34.16-37101-1-4.dmg": {
-        "checked_at": "2026-12-25T19:54:05.026242+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-26T11:54:05.026242+00:00",
+        "checked_at": "2026-12-26T18:06:44.038643+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-27T18:06:44.038643+00:00",
         "candidate": {
           "family": "unknown",
           "platform": "macos",
@@ -55199,9 +55199,9 @@
         "status": "covered-by-live"
       },
       "https://update.sonos.com/software/mac/mdcr/SonosDesktopController64.dmg": {
-        "checked_at": "2026-12-19T14:12:47.488838+00:00",
+        "checked_at": "2026-12-26T18:06:41.009734+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-26T14:12:47.488838+00:00",
+        "next_attempt_at": "2027-01-02T18:06:41.009734+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -55234,9 +55234,9 @@
         "release_asset": "SonosDesktopController64--1158ec0dba41f739b9dcb24cef8f5230d78c99857abdb67586705d02199f205f.dmg"
       },
       "https://update.sonos.com/software/mac/mdcr/SonosDesktopController71.dmg": {
-        "checked_at": "2026-12-19T14:12:47.885924+00:00",
+        "checked_at": "2026-12-26T18:06:41.990018+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-26T14:12:47.885924+00:00",
+        "next_attempt_at": "2027-01-02T18:06:41.990018+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "macos",
@@ -55269,9 +55269,9 @@
         "release_asset": "SonosDesktopController71--29193badf9b96ff41811796ddf0da979dbac9516af02a7cc4ffbee2e62aafc7d.dmg"
       },
       "https://update.sonos.com/software/pc/dcr/SonosDesktopController64.exe": {
-        "checked_at": "2026-12-19T14:12:48.842336+00:00",
+        "checked_at": "2026-12-26T18:06:43.030005+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-26T14:12:48.842336+00:00",
+        "next_attempt_at": "2027-01-02T18:06:43.030005+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -55304,9 +55304,9 @@
         "release_asset": "SonosDesktopController64--bb574ec87c5d8303396ea14df8aa91214b7b4a55d1573868a10864a8012c3595.exe"
       },
       "https://update.sonos.com/software/pc/dcr/SonosDesktopController71.exe": {
-        "checked_at": "2026-12-19T14:12:49.416181+00:00",
+        "checked_at": "2026-12-26T18:06:43.632857+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-26T14:12:49.416181+00:00",
+        "next_attempt_at": "2027-01-02T18:06:43.632857+00:00",
         "candidate": {
           "family": "legacy",
           "platform": "windows",
@@ -60991,9 +60991,9 @@
         "http_status": 503
       },
       "update-stage.sonos.com": {
-        "checked_at": "2026-12-26T13:04:50.317681+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2026-12-26T17:04:50.317681+00:00",
+        "checked_at": "2026-12-26T18:06:44.038610+00:00",
+        "consecutive_failures": 4,
+        "next_attempt_at": "2026-12-27T02:06:44.038610+00:00",
         "http_status": null
       }
     }
@@ -61153,7 +61153,7 @@
       "etag": null,
       "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
       "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
-      "checked_at": "2026-12-25T19:54:05.026242+00:00"
+      "checked_at": "2026-12-26T18:06:44.038643+00:00"
     },
     {
       "family": "unknown",
