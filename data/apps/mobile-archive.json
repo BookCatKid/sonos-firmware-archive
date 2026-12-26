@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-26T13:04:19.357517+00:00",
+  "updated": "2026-12-26T18:06:07.912342+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 62,
   "gap_total": 54,
@@ -982,7 +982,7 @@
       "etag": null,
       "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
       "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
-      "checked_at": "2026-12-25T13:47:43.518286+00:00"
+      "checked_at": "2026-12-26T18:05:52.320634+00:00"
     },
     {
       "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk",
@@ -8798,9 +8798,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk": {
-        "checked_at": "2026-12-25T13:47:43.518286+00:00",
-        "consecutive_failures": 9,
-        "next_attempt_at": "2026-12-26T13:47:43.518286+00:00",
+        "checked_at": "2026-12-26T18:05:52.320634+00:00",
+        "consecutive_failures": 10,
+        "next_attempt_at": "2026-12-27T18:05:52.320634+00:00",
         "candidate": {
           "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk",
           "family": "s2",
@@ -12276,9 +12276,9 @@
         "http_status": 503
       },
       "update-stage.sonos.com": {
-        "checked_at": "2026-12-26T05:54:00.510322+00:00",
-        "consecutive_failures": 2,
-        "next_attempt_at": "2026-12-26T07:54:00.510322+00:00",
+        "checked_at": "2026-12-26T18:05:52.320601+00:00",
+        "consecutive_failures": 3,
+        "next_attempt_at": "2026-12-26T22:05:52.320601+00:00",
         "http_status": null
       }
     }
@@ -12558,5 +12558,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 15,
-  "discovery_error_total": 31
+  "discovery_error_total": 29
 }
