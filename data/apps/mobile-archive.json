@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-26T00:03:26.083089+00:00",
+  "updated": "2026-12-26T05:54:29.457161+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 62,
   "gap_total": 54,
@@ -1031,7 +1031,7 @@
       "etag": null,
       "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
       "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
-      "checked_at": "2026-12-25T06:05:27.657356+00:00"
+      "checked_at": "2026-12-26T05:54:00.510348+00:00"
     },
     {
       "url": "https://update.sonos.com/software/android/acr/SonosAndroidController104.apk",
@@ -9065,9 +9065,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-armeabi-v7a.apk": {
-        "checked_at": "2026-12-25T06:05:27.657356+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-25T22:05:27.657356+00:00",
+        "checked_at": "2026-12-26T05:54:00.510348+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-27T05:54:00.510348+00:00",
         "candidate": {
           "url": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-armeabi-v7a.apk",
           "family": "s2",
@@ -10044,9 +10044,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk": {
-        "checked_at": "2026-12-25T19:51:10.469010+00:00",
+        "checked_at": "2026-12-26T05:54:08.827171+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-26T01:51:10.469010+00:00",
+        "next_attempt_at": "2026-12-26T11:54:08.827171+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk",
           "family": "s2",
@@ -12276,9 +12276,9 @@
         "http_status": 503
       },
       "update-stage.sonos.com": {
-        "checked_at": "2026-12-26T00:00:12.798223+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-26T01:00:12.798223+00:00",
+        "checked_at": "2026-12-26T05:54:00.510322+00:00",
+        "consecutive_failures": 2,
+        "next_attempt_at": "2026-12-26T07:54:00.510322+00:00",
         "http_status": null
       }
     }
