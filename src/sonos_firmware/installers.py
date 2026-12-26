@@ -10,7 +10,9 @@ import tempfile
 import urllib.error
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from functools import partial
+from threading import Lock
 from pathlib import Path
 from xml.parsers.expat import ExpatError
 from urllib.parse import urlsplit
@@ -20,6 +22,50 @@ from .archive_index import discover_archives as discover_sources, paused_index_h
 from .archive_replay import canonical_source, open_capture, capture_host
 from .storage import atomic_json
 from .source_urls import sonos_url, open_advertised, advertised_url
+
+def probe_installer(item):
+    request = urllib.request.Request(item['url'], method='HEAD',
+                                     headers={'User-Agent': 'sonos-firmware-archive/1'})
+    try:
+        with open_advertised(request, advertised_by=item.get('advertised_by'), timeout=30) as response:
+            return {**item, 'http_status': response.status,
+                    'content_length': int(response.headers.get('Content-Length', 0)) or None,
+                    'etag': response.headers.get('ETag')}
+    except urllib.error.HTTPError as error:
+        error.close()
+        return {**item, 'http_status': error.code, 'content_length': None, 'etag': None}
+    except (OSError, ValueError) as error:
+        host = getattr(getattr(error, 'reason', error), 'tls_host', None)
+        return {**item, 'http_status': None, 'content_length': None, 'etag': None,
+                'probe_error': str(error), **({'blocked_host': host} if host else {})}
+
+
+def probe_installers(candidates, workers):
+    # Check one real candidate per host before sending parallel requests to it.
+    first, rest, blocked = {}, [], set()
+    lock = Lock()
+    for item in candidates:
+        host = urlsplit(item['url']).hostname
+        if host in first:
+            rest.append(item)
+        else:
+            first[host] = item
+
+    def probe(item):
+        host = urlsplit(item['url']).hostname
+        with lock:
+            if host in blocked:
+                return {**item, 'http_status': None, 'content_length': None, 'etag': None,
+                        'probe_deferred': 'source TLS verification failed'}
+        result = probe_installer(item)
+        if failed_host := result.get('blocked_host'):
+            with lock:
+                blocked.add(failed_host)
+        return result
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return list(pool.map(probe, first.values())) + list(pool.map(probe, rest))
+
 
 def official_source(url):
     return sonos_url(url) and urlsplit(url).path.lower().endswith(('.exe', '.dmg', '.apk'))

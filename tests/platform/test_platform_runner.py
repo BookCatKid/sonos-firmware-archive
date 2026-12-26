@@ -562,7 +562,7 @@ class IndependentSourceFailureTests(unittest.TestCase):
                  patch.object(module, 'resolve_latest_redirect', return_value={
                      'location': 'https://update-software.sonos.com/software/android/Sonos_90.0-12345.apk',
                      'location_source': 'live'}), \
-                 patch.object(module, 'probe', side_effect=lambda item: {**item, 'http_status': 200}):
+                 patch('sonos_firmware.installers.probe_installer', side_effect=lambda item: {**item, 'http_status': 200}):
                 self.assertEqual(module.main(), 0)
             report = json.loads(output.read_text())
             self.assertEqual(report['status'], 'ok')

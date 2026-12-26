@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
-import concurrent.futures
 import json
 import re
 import subprocess
@@ -25,8 +24,8 @@ from curl_cffi import requests as tls_requests
 import yaml
 from sonos_firmware.deadline import winding_down
 from sonos_firmware.storage import atomic_json
-from sonos_firmware.installers import family as installer_family, version as installer_version, observed_candidates, installer_location, manifest_candidates
-from sonos_firmware.source_urls import open_advertised, sonos_url, advertised_url, curl_source_options
+from sonos_firmware.installers import family as installer_family, version as installer_version, observed_candidates, installer_location, manifest_candidates, probe_installers
+from sonos_firmware.source_urls import sonos_url, advertised_url, curl_source_options
 from sonos_firmware.archive_replay import canonical_source
 from sonos_firmware.package_history import ManifestHistory
 
@@ -361,21 +360,6 @@ def counterpart(candidate: dict) -> tuple[str, str] | None:
     return None
 
 
-def probe(item: dict) -> dict:
-    request = urllib.request.Request(item["url"], method="HEAD",
-                                     headers={"User-Agent": "sonos-firmware-archive/1"})
-    try:
-        with open_advertised(request, advertised_by=item.get('advertised_by'), timeout=30) as response:
-            return {**item, "http_status": response.status,
-                    "content_length": int(response.headers.get("Content-Length", 0)) or None,
-                    "etag": response.headers.get("ETag")}
-    except urllib.error.HTTPError as error:
-        return {**item, "http_status": error.code, "content_length": None, "etag": None}
-    except (OSError, ValueError) as error:
-        return {**item, "http_status": None, "content_length": None,
-                "etag": None, "probe_error": str(error)}
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, metavar="FILE.json",
@@ -437,8 +421,7 @@ def main() -> int:
                           source="derived-cross-platform")
     for item in candidates.values():
         item['current'] = item['url'] in current_urls
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        results = list(pool.map(probe, candidates.values()))
+    results = probe_installers(candidates.values(), args.workers)
     results.sort(key=lambda x: (x["family"], x["platform"], x["version"], x["url"]))
     errors.extend({'source': x['url'], 'error': x.get('probe_error') or str(x.get('http_status'))}
                   for x in results if x.get('probe_error') or x.get('http_status') in (403, 429)

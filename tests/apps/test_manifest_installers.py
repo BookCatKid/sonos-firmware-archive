@@ -72,7 +72,7 @@ class ManifestInstallerTests(unittest.TestCase):
                 spec.loader.exec_module(module)
                 output = root/f'data/apps/{kind}-discovery.json'
                 stack.enter_context(patch.object(sys, 'argv', ['discover', '--output', str(output), '--archive-root', str(root)]))
-                stack.enter_context(patch.object(module, 'probe', side_effect=lambda row: {**row, 'http_status': 200}))
+                stack.enter_context(patch('sonos_firmware.installers.probe_installer', side_effect=lambda row: {**row, 'http_status': 200}))
                 if kind == 'desktop':
                     for name in ('winget_candidates', 'homebrew_candidates', 'check_direct_redirects'):
                         stack.enter_context(patch.object(module, name, return_value=[]))

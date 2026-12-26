@@ -1,5 +1,7 @@
 import importlib.util
 import urllib.error
+import ssl
+from sonos_firmware import installers
 from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
@@ -32,14 +34,32 @@ class RedirectHistoryTests(unittest.TestCase):
             self.assertGreater(opener.open.call_count, 0)
 
     def test_probe_errors_do_not_hide_programming_faults(self):
-        for name in ['discover_desktop_installers', 'discover_mobile_installers']:
-            m = load(name)
-            item = {'url': 'https://update.sonos.com/software/Sonos_1.exe'}
-            with self.subTest(name=name), patch.object(m, 'open_advertised', side_effect=TypeError('coding bug')):
-                with self.assertRaisesRegex(TypeError, 'coding bug'):
-                    m.probe(item)
-            with patch.object(m, 'open_advertised', side_effect=OSError('network failed')):
-                self.assertEqual(m.probe(item)['probe_error'], 'network failed')
+        item = {'url': 'https://update.sonos.com/software/Sonos_1.exe'}
+        with patch.object(installers, 'open_advertised', side_effect=TypeError('coding bug')):
+            with self.assertRaisesRegex(TypeError, 'coding bug'):
+                installers.probe_installer(item)
+        with patch.object(installers, 'open_advertised', side_effect=OSError('network failed')):
+            self.assertEqual(installers.probe_installer(item)['probe_error'], 'network failed')
+
+    def test_tls_failure_defers_only_matching_host(self):
+        bad = 'update-stage.sonos.com'
+        good = 'update.sonos.com'
+        candidates = [{'url': f'https://{host}/{i}.exe'} for host in (bad, good) for i in range(4)]
+        def request(req, **kwargs):
+            if bad in req.full_url:
+                error = ssl.SSLCertVerificationError('expired')
+                error.tls_host = bad
+                raise urllib.error.URLError(error)
+            response = Mock(status=200, headers={'Content-Length': '100'})
+            response.__enter__ = Mock(return_value=response)
+            response.__exit__ = Mock(return_value=False)
+            return response
+        with patch.object(installers, 'open_advertised', side_effect=request) as opened:
+            rows = installers.probe_installers(candidates, 8)
+        self.assertEqual(opened.call_count, 5)
+        self.assertEqual(sum(bool(row.get('probe_error')) for row in rows), 1)
+        self.assertEqual(sum(bool(row.get('probe_deferred')) for row in rows), 3)
+        self.assertEqual(sum(row['http_status'] == 200 for row in rows), 4)
 
     def test_live_redirects_stop_before_requesting_private_hosts(self):
         for name in ['discover_desktop_installers', 'discover_mobile_installers']:
