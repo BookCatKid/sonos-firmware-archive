@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-27T16:14:40.649495+00:00",
+  "updated": "2026-12-27T20:45:07.979564+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 62,
   "gap_total": 54,
@@ -1051,7 +1051,7 @@
       "wayback_timestamp": "20190917234101",
       "wayback_digest": "Y4V63J24FL3AIIHRMIE3FPIVGU7P6FP5",
       "reason": "Wayback capture is truncated: saved response is shorter than the original crawler length",
-      "checked_at": "2026-12-20T18:23:34.537538+00:00"
+      "checked_at": "2026-12-27T20:44:02.427110+00:00"
     },
     {
       "url": "https://update.sonos.com/software/android/acr/SonosAndroidController104.apk",
@@ -1073,7 +1073,7 @@
         "length": "1046402"
       },
       "reason": "Common Crawl capture is truncated or has a non-200 original status",
-      "checked_at": "2026-12-20T18:23:51.302942+00:00"
+      "checked_at": "2026-12-27T20:44:02.773909+00:00"
     },
     {
       "url": "https://update.sonos.com/software/android/acr/SonosAndroidController512.apk",
@@ -1134,7 +1134,7 @@
       "release_asset": "SonosAndroidController104--8103b96bca9eb6c975ed08ea99642e30486f95ced03eed81f3c1f15dc98c8c36.apk",
       "acquired_at": "2026-12-13T01:12:28.518640+00:00",
       "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/apps-fireos-legacy/SonosAndroidController104--8103b96bca9eb6c975ed08ea99642e30486f95ced03eed81f3c1f15dc98c8c36.apk",
-      "fetched_from": "https://update.sonos.com/software/android/acr/SonosAndroidController104.apk",
+      "fetched_from": "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController104.apk",
       "versions": [
         "104"
       ],
@@ -9952,9 +9952,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "commoncrawl:5f674d8bc442ab4e216f0b60bf87e172876e4f907b2911ab224eb4236e883845": {
-        "checked_at": "2026-12-20T18:23:51.302942+00:00",
-        "consecutive_failures": 7,
-        "next_attempt_at": "2026-12-27T18:23:51.302942+00:00",
+        "checked_at": "2026-12-27T20:44:02.773909+00:00",
+        "consecutive_failures": 8,
+        "next_attempt_at": "2027-01-03T20:44:02.773909+00:00",
         "candidate": {
           "url": "https://update.sonos.com/software/android/acr/SonosAndroidController104.apk",
           "family": "legacy",
@@ -10015,9 +10015,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController104.apk": {
-        "checked_at": "2026-12-20T18:23:26.510188+00:00",
+        "checked_at": "2026-12-27T20:44:01.594672+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-27T18:23:26.510188+00:00",
+        "next_attempt_at": "2027-01-03T20:44:01.594672+00:00",
         "candidate": {
           "url": "https://update-firmware.sonos.com/software/android/acr/SonosAndroidController104.apk",
           "family": "legacy",
@@ -10077,9 +10077,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "wayback:cf5aca5b69682a0276d9a2b65ac75a9b86fdd0fa7c08411502e5d50172a61910": {
-        "checked_at": "2026-12-20T18:23:34.537538+00:00",
-        "consecutive_failures": 8,
-        "next_attempt_at": "2026-12-27T18:23:34.537538+00:00",
+        "checked_at": "2026-12-27T20:44:02.427110+00:00",
+        "consecutive_failures": 9,
+        "next_attempt_at": "2027-01-03T20:44:02.427110+00:00",
         "candidate": {
           "url": "https://update.sonos.com/software/android/acr/SonosAndroidController104.apk",
           "family": "legacy",
@@ -12559,5 +12559,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 15,
-  "discovery_error_total": 28
+  "discovery_error_total": 27
 }
