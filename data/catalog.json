@@ -3089,7 +3089,7 @@
       "sha256": "e7ffac98d4e2757bab25c3643d99469f1b0314676fbf8bceaa6eea4dfd7f0dff",
       "bytes": 6362,
       "source_url": "https://update.sonos.com/firmware/Prod/57.23-83121-v11.16.2-40G2W5Dpkq-GA-1/update.upm",
-      "advertised_by": "https://update.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=41&cmin=0&cbld=48092&subm=100&rev=1&reg=2",
+      "advertised_by": "https://update.sonos.com/firmware/swgen/1/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=25&cmin=0&cbld=34",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -3188,7 +3188,7 @@
       "sha256": "2524e17d818e3764a7e2c7c4bf7c7202a6e87e962b3167626713ba8aab69efce",
       "bytes": 14366,
       "source_url": "https://update-test.sonos.com/releases/alpha/c6f38e9f884349afba786f630ead94ca/update.upm",
-      "advertised_by": "https://update-test.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=81&cmin=0&cbld=52",
+      "advertised_by": "https://update-test.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=4&cmin=2492&cbld=1&subm=100&rev=1&reg=2",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -6270,7 +6270,7 @@
       "sha256": "5697de63074999fdc8c0b70208f1b6fa75d117e2fd7cdef705860731eafe818a",
       "bytes": 14217,
       "source_url": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
-      "advertised_by": "https://update.sonos.com/releases/ga1/364081f68d074ebdae86729c21a9efe4/update.upm",
+      "advertised_by": "https://update.sonos.com/firmware/swgen/2/latest/update.upm?sonosid=Anonymous&householdid=nohhid&cmaj=81&cmin=0&cbld=52",
       "publications": {
         "BookCatKid/sonos-firmware-archive": {
           "status": "verified",
@@ -64359,7 +64359,7 @@
       "bytes": 18687192,
       "sha256": "405b56d1cabf39857dd5a3b6a580d6c0bd1f47e03362117a1a29f2bc0ffee74b",
       "artifact_status": "preserved",
-      "raw_status": "pending",
+      "raw_status": "complete",
       "source_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-8.upd",
       "source_urls": [
         "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-8.upd",
@@ -64381,7 +64381,38 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "405b56d1cabf39857dd5a3b6a580d6c0bd1f47e03362117a1a29f2bc0ffee74b",
+        "complete": true,
+        "revision": {
+          "source_sha256": "405b56d1cabf39857dd5a3b6a580d6c0bd1f47e03362117a1a29f2bc0ffee74b",
+          "ready_recipients": [
+            "346ce6e38225ca8177024fbebfaad7043344b3bd"
+          ],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-405b56d1cabf39857dd5a3b6a580d6c0bd1f47e03362117a1a29f2bc0ffee74b-7e564f4b4a3028b8614dfd80e21d8662213bf60b76cf6ba222ca50ab0834841c.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-405b56d1cabf39857dd5a3b6a580d6c0bd1f47e03362117a1a29f2bc0ffee74b-7e564f4b4a3028b8614dfd80e21d8662213bf60b76cf6ba222ca50ab0834841c.json",
+            "sha256": "7e564f4b4a3028b8614dfd80e21d8662213bf60b76cf6ba222ca50ab0834841c",
+            "bytes": 123223
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-405b56d1cabf39857dd5a3b6a580d6c0bd1f47e03362117a1a29f2bc0ffee74b-49fe5106b589e6e56cebbd8beccaea51d15773d65e7a0063deca08f330037d77.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-405b56d1cabf39857dd5a3b6a580d6c0bd1f47e03362117a1a29f2bc0ffee74b-49fe5106b589e6e56cebbd8beccaea51d15773d65e7a0063deca08f330037d77.tar.xz",
+            "sha256": "49fe5106b589e6e56cebbd8beccaea51d15773d65e7a0063deca08f330037d77",
+            "bytes": 19398780
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-9",
@@ -64400,7 +64431,7 @@
       "bytes": 14153346,
       "sha256": "2aa99ed2f78ec716c491724d30c889a3634c7d11a32709127f7a78d32c014386",
       "artifact_status": "preserved",
-      "raw_status": "pending",
+      "raw_status": "complete",
       "source_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-9.upd",
       "source_urls": [
         "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-9.upd",
@@ -64422,7 +64453,38 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "2aa99ed2f78ec716c491724d30c889a3634c7d11a32709127f7a78d32c014386",
+        "complete": true,
+        "revision": {
+          "source_sha256": "2aa99ed2f78ec716c491724d30c889a3634c7d11a32709127f7a78d32c014386",
+          "ready_recipients": [
+            "12e82a182af27801eba0ff3c94e8e649ed962dbb"
+          ],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-2aa99ed2f78ec716c491724d30c889a3634c7d11a32709127f7a78d32c014386-7e131c67a42c947767c6562b53dfa710353b75578b01ae44f3705d8a31e013aa.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-2aa99ed2f78ec716c491724d30c889a3634c7d11a32709127f7a78d32c014386-7e131c67a42c947767c6562b53dfa710353b75578b01ae44f3705d8a31e013aa.json",
+            "sha256": "7e131c67a42c947767c6562b53dfa710353b75578b01ae44f3705d8a31e013aa",
+            "bytes": 126490
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-2aa99ed2f78ec716c491724d30c889a3634c7d11a32709127f7a78d32c014386-3f1fdaf6df07a408f3ca317a2efb70476b1b9cae74de779ab46f3476c3cd527f.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-2aa99ed2f78ec716c491724d30c889a3634c7d11a32709127f7a78d32c014386-3f1fdaf6df07a408f3ca317a2efb70476b1b9cae74de779ab46f3476c3cd527f.tar.xz",
+            "sha256": "3f1fdaf6df07a408f3ca317a2efb70476b1b9cae74de779ab46f3476c3cd527f",
+            "bytes": 25406736
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-12",
@@ -64441,7 +64503,7 @@
       "bytes": 6833932,
       "sha256": "21bd51c7e585f9ab99a6b6e4e6d21d77813bbc83f1a020f080e63848694613bb",
       "artifact_status": "preserved",
-      "raw_status": "pending",
+      "raw_status": "complete",
       "source_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-12.upd",
       "source_urls": [
         "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-12.upd",
@@ -64463,7 +64525,38 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "21bd51c7e585f9ab99a6b6e4e6d21d77813bbc83f1a020f080e63848694613bb",
+        "complete": true,
+        "revision": {
+          "source_sha256": "21bd51c7e585f9ab99a6b6e4e6d21d77813bbc83f1a020f080e63848694613bb",
+          "ready_recipients": [
+            "e35f7c21c0ec00a768bfbd364a9a105cf300f023"
+          ],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-21bd51c7e585f9ab99a6b6e4e6d21d77813bbc83f1a020f080e63848694613bb-1882fa6ddbf326b253258ea47fc79938bcc6282f0e7229c0ba3f37467c612909.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-21bd51c7e585f9ab99a6b6e4e6d21d77813bbc83f1a020f080e63848694613bb-1882fa6ddbf326b253258ea47fc79938bcc6282f0e7229c0ba3f37467c612909.json",
+            "sha256": "1882fa6ddbf326b253258ea47fc79938bcc6282f0e7229c0ba3f37467c612909",
+            "bytes": 102373
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-21bd51c7e585f9ab99a6b6e4e6d21d77813bbc83f1a020f080e63848694613bb-c90633ff434514f8817538b938975af5e0d5217d22908904ff88ab4e8ca4cca9.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-21bd51c7e585f9ab99a6b6e4e6d21d77813bbc83f1a020f080e63848694613bb-c90633ff434514f8817538b938975af5e0d5217d22908904ff88ab4e8ca4cca9.tar.xz",
+            "sha256": "c90633ff434514f8817538b938975af5e0d5217d22908904ff88ab4e8ca4cca9",
+            "bytes": 9961516
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-13",
@@ -64504,7 +64597,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "42a17ea93fe3b127ab846ffb74b3e3d7e1721a1f05e2c83087d40c67675df906",
+        "complete": false,
+        "revision": {
+          "source_sha256": "42a17ea93fe3b127ab846ffb74b3e3d7e1721a1f05e2c83087d40c67675df906",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-42a17ea93fe3b127ab846ffb74b3e3d7e1721a1f05e2c83087d40c67675df906-9b22be408fc46b10284ac45047a565e265e780885c760d5d50faafaa8fd4819e.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-42a17ea93fe3b127ab846ffb74b3e3d7e1721a1f05e2c83087d40c67675df906-9b22be408fc46b10284ac45047a565e265e780885c760d5d50faafaa8fd4819e.json",
+            "sha256": "9b22be408fc46b10284ac45047a565e265e780885c760d5d50faafaa8fd4819e",
+            "bytes": 9748
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-42a17ea93fe3b127ab846ffb74b3e3d7e1721a1f05e2c83087d40c67675df906-2f05b8182783cc076c127086af5d877cf55a7119a9c0960cd93a14aeab3310cb.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-42a17ea93fe3b127ab846ffb74b3e3d7e1721a1f05e2c83087d40c67675df906-2f05b8182783cc076c127086af5d877cf55a7119a9c0960cd93a14aeab3310cb.tar.xz",
+            "sha256": "2f05b8182783cc076c127086af5d877cf55a7119a9c0960cd93a14aeab3310cb",
+            "bytes": 109536
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-14",
@@ -64545,7 +64667,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "df43950892701eaf6bdad1e1a4fa930e8978ea171ebe0c7e6c905447e55394ed",
+        "complete": false,
+        "revision": {
+          "source_sha256": "df43950892701eaf6bdad1e1a4fa930e8978ea171ebe0c7e6c905447e55394ed",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-df43950892701eaf6bdad1e1a4fa930e8978ea171ebe0c7e6c905447e55394ed-0af0b2742ff7d4f670fe3bfcb18554c874aeabfdcc3862df9b0a7166fb9ab3b4.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-df43950892701eaf6bdad1e1a4fa930e8978ea171ebe0c7e6c905447e55394ed-0af0b2742ff7d4f670fe3bfcb18554c874aeabfdcc3862df9b0a7166fb9ab3b4.json",
+            "sha256": "0af0b2742ff7d4f670fe3bfcb18554c874aeabfdcc3862df9b0a7166fb9ab3b4",
+            "bytes": 10438
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-df43950892701eaf6bdad1e1a4fa930e8978ea171ebe0c7e6c905447e55394ed-b143308b7c9d15de70107a6f910a374829dda2b9121ffb8f87454bf8ff089b3b.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-df43950892701eaf6bdad1e1a4fa930e8978ea171ebe0c7e6c905447e55394ed-b143308b7c9d15de70107a6f910a374829dda2b9121ffb8f87454bf8ff089b3b.tar.xz",
+            "sha256": "b143308b7c9d15de70107a6f910a374829dda2b9121ffb8f87454bf8ff089b3b",
+            "bytes": 109616
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-17",
@@ -64564,7 +64715,7 @@
       "bytes": 18164312,
       "sha256": "241527e68f77f2995d4f4d7e564eac7bb42745d8ba55476405cda65cd3526586",
       "artifact_status": "preserved",
-      "raw_status": "pending",
+      "raw_status": "complete",
       "source_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-17.upd",
       "source_urls": [
         "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-17.upd",
@@ -64586,7 +64737,38 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "241527e68f77f2995d4f4d7e564eac7bb42745d8ba55476405cda65cd3526586",
+        "complete": true,
+        "revision": {
+          "source_sha256": "241527e68f77f2995d4f4d7e564eac7bb42745d8ba55476405cda65cd3526586",
+          "ready_recipients": [
+            "f2acc70d8db3ee388c534d99d4bff64d9dab8154"
+          ],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-241527e68f77f2995d4f4d7e564eac7bb42745d8ba55476405cda65cd3526586-13b39a77a6d2bb7e3fbeacfe81bfaf3d0fab776451615961c7cde48981f5f768.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-241527e68f77f2995d4f4d7e564eac7bb42745d8ba55476405cda65cd3526586-13b39a77a6d2bb7e3fbeacfe81bfaf3d0fab776451615961c7cde48981f5f768.json",
+            "sha256": "13b39a77a6d2bb7e3fbeacfe81bfaf3d0fab776451615961c7cde48981f5f768",
+            "bytes": 120660
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-241527e68f77f2995d4f4d7e564eac7bb42745d8ba55476405cda65cd3526586-c757b9ec7b624c1ff19f33656c4c237a87342bb5f3964809eb0d6ed0cbafa633.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-241527e68f77f2995d4f4d7e564eac7bb42745d8ba55476405cda65cd3526586-c757b9ec7b624c1ff19f33656c4c237a87342bb5f3964809eb0d6ed0cbafa633.tar.xz",
+            "sha256": "c757b9ec7b624c1ff19f33656c4c237a87342bb5f3964809eb0d6ed0cbafa633",
+            "bytes": 18622588
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-20",
@@ -64627,7 +64809,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "20b22ac704a02301228983285150ef4b3070bad791064999208f2af322df3b13",
+        "complete": false,
+        "revision": {
+          "source_sha256": "20b22ac704a02301228983285150ef4b3070bad791064999208f2af322df3b13",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-20b22ac704a02301228983285150ef4b3070bad791064999208f2af322df3b13-3dae76437bd508c243215fa9993e9dd58a6ae15156b5ef8cdc71e720d3a2cee7.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-20b22ac704a02301228983285150ef4b3070bad791064999208f2af322df3b13-3dae76437bd508c243215fa9993e9dd58a6ae15156b5ef8cdc71e720d3a2cee7.json",
+            "sha256": "3dae76437bd508c243215fa9993e9dd58a6ae15156b5ef8cdc71e720d3a2cee7",
+            "bytes": 9748
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-20b22ac704a02301228983285150ef4b3070bad791064999208f2af322df3b13-7709ed4704d23ec00ee85c0c644434fed4c93c402cc75fba8982983afb098828.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-20b22ac704a02301228983285150ef4b3070bad791064999208f2af322df3b13-7709ed4704d23ec00ee85c0c644434fed4c93c402cc75fba8982983afb098828.tar.xz",
+            "sha256": "7709ed4704d23ec00ee85c0c644434fed4c93c402cc75fba8982983afb098828",
+            "bytes": 109548
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-21",
@@ -64668,7 +64879,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "74f21014024b0b3c8dedc330e93084cc91d1b6ea648a27b5a6afd0d3245e0be1",
+        "complete": false,
+        "revision": {
+          "source_sha256": "74f21014024b0b3c8dedc330e93084cc91d1b6ea648a27b5a6afd0d3245e0be1",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-74f21014024b0b3c8dedc330e93084cc91d1b6ea648a27b5a6afd0d3245e0be1-5fbf7e6683f84a6a76304863cdb8507c9bbece53a0c8f00d27518e33f83647fc.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-74f21014024b0b3c8dedc330e93084cc91d1b6ea648a27b5a6afd0d3245e0be1-5fbf7e6683f84a6a76304863cdb8507c9bbece53a0c8f00d27518e33f83647fc.json",
+            "sha256": "5fbf7e6683f84a6a76304863cdb8507c9bbece53a0c8f00d27518e33f83647fc",
+            "bytes": 9748
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-74f21014024b0b3c8dedc330e93084cc91d1b6ea648a27b5a6afd0d3245e0be1-8a70470ac0fdc17c3587f69c8bea3959804896adac0088cdf8d7bbeca2d22ed1.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-74f21014024b0b3c8dedc330e93084cc91d1b6ea648a27b5a6afd0d3245e0be1-8a70470ac0fdc17c3587f69c8bea3959804896adac0088cdf8d7bbeca2d22ed1.tar.xz",
+            "sha256": "8a70470ac0fdc17c3587f69c8bea3959804896adac0088cdf8d7bbeca2d22ed1",
+            "bytes": 109528
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-22",
@@ -64709,7 +64949,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "b0808975e70433e7d496c31d2d17b4680926ccb5dfda22719306ae9f8bda2453",
+        "complete": false,
+        "revision": {
+          "source_sha256": "b0808975e70433e7d496c31d2d17b4680926ccb5dfda22719306ae9f8bda2453",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-b0808975e70433e7d496c31d2d17b4680926ccb5dfda22719306ae9f8bda2453-268bf8be7060d80958abd043d4c99aca8b6b27eb6b3fb7684594e95f6ef61cc4.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-b0808975e70433e7d496c31d2d17b4680926ccb5dfda22719306ae9f8bda2453-268bf8be7060d80958abd043d4c99aca8b6b27eb6b3fb7684594e95f6ef61cc4.json",
+            "sha256": "268bf8be7060d80958abd043d4c99aca8b6b27eb6b3fb7684594e95f6ef61cc4",
+            "bytes": 9748
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-b0808975e70433e7d496c31d2d17b4680926ccb5dfda22719306ae9f8bda2453-6cda4017e5c6a3c9e6d64e75671b8a02e8b97acb2c42f54f0d2ff59ac4976836.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-b0808975e70433e7d496c31d2d17b4680926ccb5dfda22719306ae9f8bda2453-6cda4017e5c6a3c9e6d64e75671b8a02e8b97acb2c42f54f0d2ff59ac4976836.tar.xz",
+            "sha256": "6cda4017e5c6a3c9e6d64e75671b8a02e8b97acb2c42f54f0d2ff59ac4976836",
+            "bytes": 109532
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-23",
@@ -64750,7 +65019,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "3350302c962c738abd3eb54c070f5fee3247dba6b38c63e24bdad7f41a7fd0d5",
+        "complete": false,
+        "revision": {
+          "source_sha256": "3350302c962c738abd3eb54c070f5fee3247dba6b38c63e24bdad7f41a7fd0d5",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-3350302c962c738abd3eb54c070f5fee3247dba6b38c63e24bdad7f41a7fd0d5-5648be2d4a527cc9d5dcf555c8c457689acd30100fbddfc362bc341b72089ef0.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-3350302c962c738abd3eb54c070f5fee3247dba6b38c63e24bdad7f41a7fd0d5-5648be2d4a527cc9d5dcf555c8c457689acd30100fbddfc362bc341b72089ef0.json",
+            "sha256": "5648be2d4a527cc9d5dcf555c8c457689acd30100fbddfc362bc341b72089ef0",
+            "bytes": 11132
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-3350302c962c738abd3eb54c070f5fee3247dba6b38c63e24bdad7f41a7fd0d5-fa2ec2fc7615764657e5d0fc5f8e4cb7eb2552b26b303eecad5b2158f01ac198.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-3350302c962c738abd3eb54c070f5fee3247dba6b38c63e24bdad7f41a7fd0d5-fa2ec2fc7615764657e5d0fc5f8e4cb7eb2552b26b303eecad5b2158f01ac198.tar.xz",
+            "sha256": "fa2ec2fc7615764657e5d0fc5f8e4cb7eb2552b26b303eecad5b2158f01ac198",
+            "bytes": 109712
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-24",
@@ -64791,7 +65089,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "1abdf28093d0734fb92c7ae9284ecde4ed7a456a284fd76f14587699deec7168",
+        "complete": false,
+        "revision": {
+          "source_sha256": "1abdf28093d0734fb92c7ae9284ecde4ed7a456a284fd76f14587699deec7168",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-1abdf28093d0734fb92c7ae9284ecde4ed7a456a284fd76f14587699deec7168-d174ea3c369977af093ce601b380ec5fa1ab2040d6acaca3849adc2c20c5f034.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-1abdf28093d0734fb92c7ae9284ecde4ed7a456a284fd76f14587699deec7168-d174ea3c369977af093ce601b380ec5fa1ab2040d6acaca3849adc2c20c5f034.json",
+            "sha256": "d174ea3c369977af093ce601b380ec5fa1ab2040d6acaca3849adc2c20c5f034",
+            "bytes": 11132
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-1abdf28093d0734fb92c7ae9284ecde4ed7a456a284fd76f14587699deec7168-ca6662d2eb8de89f40ff9437a3b82b31b700236471dc2f734be1fa652549baf2.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-1abdf28093d0734fb92c7ae9284ecde4ed7a456a284fd76f14587699deec7168-ca6662d2eb8de89f40ff9437a3b82b31b700236471dc2f734be1fa652549baf2.tar.xz",
+            "sha256": "ca6662d2eb8de89f40ff9437a3b82b31b700236471dc2f734be1fa652549baf2",
+            "bytes": 109732
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-25",
@@ -64832,7 +65159,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "57c43d7a0c5cc69882172735ac52d8e48ae2170982bc22d9c0e591fb3ce1f826",
+        "complete": false,
+        "revision": {
+          "source_sha256": "57c43d7a0c5cc69882172735ac52d8e48ae2170982bc22d9c0e591fb3ce1f826",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-57c43d7a0c5cc69882172735ac52d8e48ae2170982bc22d9c0e591fb3ce1f826-1170fe4ea854d0ddb2964192eefddceeade730dc038132b312a5ee3c210667b8.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-57c43d7a0c5cc69882172735ac52d8e48ae2170982bc22d9c0e591fb3ce1f826-1170fe4ea854d0ddb2964192eefddceeade730dc038132b312a5ee3c210667b8.json",
+            "sha256": "1170fe4ea854d0ddb2964192eefddceeade730dc038132b312a5ee3c210667b8",
+            "bytes": 9749
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-57c43d7a0c5cc69882172735ac52d8e48ae2170982bc22d9c0e591fb3ce1f826-dc3257ab1a566656a6daf89f73ec6a9722e06065a4907debfd99fb77ae981ad2.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-57c43d7a0c5cc69882172735ac52d8e48ae2170982bc22d9c0e591fb3ce1f826-dc3257ab1a566656a6daf89f73ec6a9722e06065a4907debfd99fb77ae981ad2.tar.xz",
+            "sha256": "dc3257ab1a566656a6daf89f73ec6a9722e06065a4907debfd99fb77ae981ad2",
+            "bytes": 109548
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-26",
@@ -64851,7 +65207,7 @@
       "bytes": 80848706,
       "sha256": "770f440f4f3d8aef36d56ee9471b7c8766205986a1653d3c48cd6673689a2a41",
       "artifact_status": "preserved",
-      "raw_status": "pending",
+      "raw_status": "complete",
       "source_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-26.upd",
       "source_urls": [
         "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-26.upd",
@@ -64873,7 +65229,38 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "770f440f4f3d8aef36d56ee9471b7c8766205986a1653d3c48cd6673689a2a41",
+        "complete": true,
+        "revision": {
+          "source_sha256": "770f440f4f3d8aef36d56ee9471b7c8766205986a1653d3c48cd6673689a2a41",
+          "ready_recipients": [
+            "b271039ff7ab0f3d395039f1f079ff71af9dea71"
+          ],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-770f440f4f3d8aef36d56ee9471b7c8766205986a1653d3c48cd6673689a2a41-a070ce9b61ef193c77c13b8334b0771e2f75e63d684467d21bd9de2b9f39ac93.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-770f440f4f3d8aef36d56ee9471b7c8766205986a1653d3c48cd6673689a2a41-a070ce9b61ef193c77c13b8334b0771e2f75e63d684467d21bd9de2b9f39ac93.json",
+            "sha256": "a070ce9b61ef193c77c13b8334b0771e2f75e63d684467d21bd9de2b9f39ac93",
+            "bytes": 265603
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-770f440f4f3d8aef36d56ee9471b7c8766205986a1653d3c48cd6673689a2a41-528294a63b968deae3ef926cf940ff8153b1e747cbdc4dc09ce153699be2843f.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-770f440f4f3d8aef36d56ee9471b7c8766205986a1653d3c48cd6673689a2a41-528294a63b968deae3ef926cf940ff8153b1e747cbdc4dc09ce153699be2843f.tar.xz",
+            "sha256": "528294a63b968deae3ef926cf940ff8153b1e747cbdc4dc09ce153699be2843f",
+            "bytes": 113945808
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-27",
@@ -64892,7 +65279,7 @@
       "bytes": 102558016,
       "sha256": "53e6b9e3240e7e918fe75be2610905bf4ed9d635037a6af96173db2582c56ea8",
       "artifact_status": "preserved",
-      "raw_status": "pending",
+      "raw_status": "complete",
       "source_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-27.upd",
       "source_urls": [
         "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-27.upd",
@@ -64914,7 +65301,38 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "53e6b9e3240e7e918fe75be2610905bf4ed9d635037a6af96173db2582c56ea8",
+        "complete": true,
+        "revision": {
+          "source_sha256": "53e6b9e3240e7e918fe75be2610905bf4ed9d635037a6af96173db2582c56ea8",
+          "ready_recipients": [
+            "c9d56d385d3e0449fcc91dd57c315b387dbfa873"
+          ],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-53e6b9e3240e7e918fe75be2610905bf4ed9d635037a6af96173db2582c56ea8-eafbe54e28f5ee8c64286bb0db95fac6eb99d6ece0fc4e16ca8e1844cabb2620.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-53e6b9e3240e7e918fe75be2610905bf4ed9d635037a6af96173db2582c56ea8-eafbe54e28f5ee8c64286bb0db95fac6eb99d6ece0fc4e16ca8e1844cabb2620.json",
+            "sha256": "eafbe54e28f5ee8c64286bb0db95fac6eb99d6ece0fc4e16ca8e1844cabb2620",
+            "bytes": 285488
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-53e6b9e3240e7e918fe75be2610905bf4ed9d635037a6af96173db2582c56ea8-cccc5b05aa1faf7159adb5e89932a791dc153cc50428b4801149a2eed54bb258.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-53e6b9e3240e7e918fe75be2610905bf4ed9d635037a6af96173db2582c56ea8-cccc5b05aa1faf7159adb5e89932a791dc153cc50428b4801149a2eed54bb258.tar.xz",
+            "sha256": "cccc5b05aa1faf7159adb5e89932a791dc153cc50428b4801149a2eed54bb258",
+            "bytes": 151604856
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-28",
@@ -64933,7 +65351,7 @@
       "bytes": 27753620,
       "sha256": "8f051712a2c126334dfb39faf1bb2ef18cb577df049946c34aa9cb5417f6f45d",
       "artifact_status": "preserved",
-      "raw_status": "pending",
+      "raw_status": "complete",
       "source_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-28.upd",
       "source_urls": [
         "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-28.upd",
@@ -64955,7 +65373,38 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "8f051712a2c126334dfb39faf1bb2ef18cb577df049946c34aa9cb5417f6f45d",
+        "complete": true,
+        "revision": {
+          "source_sha256": "8f051712a2c126334dfb39faf1bb2ef18cb577df049946c34aa9cb5417f6f45d",
+          "ready_recipients": [
+            "13c6f1c74b396d2ad490381d12ccdd7c545fe1d7"
+          ],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-8f051712a2c126334dfb39faf1bb2ef18cb577df049946c34aa9cb5417f6f45d-0a45b1eb1f317dc2fc0b8193b8e689a82fd0e8f18ebdbb82f973ba6d7320abea.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-8f051712a2c126334dfb39faf1bb2ef18cb577df049946c34aa9cb5417f6f45d-0a45b1eb1f317dc2fc0b8193b8e689a82fd0e8f18ebdbb82f973ba6d7320abea.json",
+            "sha256": "0a45b1eb1f317dc2fc0b8193b8e689a82fd0e8f18ebdbb82f973ba6d7320abea",
+            "bytes": 210378
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-8f051712a2c126334dfb39faf1bb2ef18cb577df049946c34aa9cb5417f6f45d-5e1d56eaf95bd545e3c30e5ea060abd039db61c33ca82e8344461947e0e44146.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-8f051712a2c126334dfb39faf1bb2ef18cb577df049946c34aa9cb5417f6f45d-5e1d56eaf95bd545e3c30e5ea060abd039db61c33ca82e8344461947e0e44146.tar.xz",
+            "sha256": "5e1d56eaf95bd545e3c30e5ea060abd039db61c33ca82e8344461947e0e44146",
+            "bytes": 49563980
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-29",
@@ -64996,7 +65445,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "83f372ae03db8b4f0f9999ed569cf0eaa178121bd7ccc9da6260aa90d26ab1b3",
+        "complete": false,
+        "revision": {
+          "source_sha256": "83f372ae03db8b4f0f9999ed569cf0eaa178121bd7ccc9da6260aa90d26ab1b3",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-83f372ae03db8b4f0f9999ed569cf0eaa178121bd7ccc9da6260aa90d26ab1b3-4050e7c5ae7377d967f6f5c176dac01fa18fa4bc992cfc95ddacce66eb2f1ee8.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-83f372ae03db8b4f0f9999ed569cf0eaa178121bd7ccc9da6260aa90d26ab1b3-4050e7c5ae7377d967f6f5c176dac01fa18fa4bc992cfc95ddacce66eb2f1ee8.json",
+            "sha256": "4050e7c5ae7377d967f6f5c176dac01fa18fa4bc992cfc95ddacce66eb2f1ee8",
+            "bytes": 9748
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-83f372ae03db8b4f0f9999ed569cf0eaa178121bd7ccc9da6260aa90d26ab1b3-b0564f235b932aa61e2a6febba22cc167b6ec54fce570d712b92720b580bf2dc.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-83f372ae03db8b4f0f9999ed569cf0eaa178121bd7ccc9da6260aa90d26ab1b3-b0564f235b932aa61e2a6febba22cc167b6ec54fce570d712b92720b580bf2dc.tar.xz",
+            "sha256": "b0564f235b932aa61e2a6febba22cc167b6ec54fce570d712b92720b580bf2dc",
+            "bytes": 109552
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-30",
@@ -65037,7 +65515,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "f5829354ed422698c7675bb8b66bd1d34caeb25dd3c98faac78ae19411cf85a2",
+        "complete": false,
+        "revision": {
+          "source_sha256": "f5829354ed422698c7675bb8b66bd1d34caeb25dd3c98faac78ae19411cf85a2",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-f5829354ed422698c7675bb8b66bd1d34caeb25dd3c98faac78ae19411cf85a2-49150424d8473a0c9834221e0758cac05dff4e4a5163b120346f4ec6003b96d2.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-f5829354ed422698c7675bb8b66bd1d34caeb25dd3c98faac78ae19411cf85a2-49150424d8473a0c9834221e0758cac05dff4e4a5163b120346f4ec6003b96d2.json",
+            "sha256": "49150424d8473a0c9834221e0758cac05dff4e4a5163b120346f4ec6003b96d2",
+            "bytes": 11132
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-f5829354ed422698c7675bb8b66bd1d34caeb25dd3c98faac78ae19411cf85a2-ed8d8adf8a1e03ec4de263bf4bdd96a936e2f438acaecbd6d3175eb75ced61ff.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-f5829354ed422698c7675bb8b66bd1d34caeb25dd3c98faac78ae19411cf85a2-ed8d8adf8a1e03ec4de263bf4bdd96a936e2f438acaecbd6d3175eb75ced61ff.tar.xz",
+            "sha256": "ed8d8adf8a1e03ec4de263bf4bdd96a936e2f438acaecbd6d3175eb75ced61ff",
+            "bytes": 109712
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-32",
@@ -65078,7 +65585,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "7987bc8b5f9155e0cedc4902abcebc2b250670c8e7ad6350933ffa654a10cad2",
+        "complete": false,
+        "revision": {
+          "source_sha256": "7987bc8b5f9155e0cedc4902abcebc2b250670c8e7ad6350933ffa654a10cad2",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-7987bc8b5f9155e0cedc4902abcebc2b250670c8e7ad6350933ffa654a10cad2-fab583e66cdc1c524c213f9fd786d8a6450fb65e81976120ffcf731231a2e09c.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-7987bc8b5f9155e0cedc4902abcebc2b250670c8e7ad6350933ffa654a10cad2-fab583e66cdc1c524c213f9fd786d8a6450fb65e81976120ffcf731231a2e09c.json",
+            "sha256": "fab583e66cdc1c524c213f9fd786d8a6450fb65e81976120ffcf731231a2e09c",
+            "bytes": 9748
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-7987bc8b5f9155e0cedc4902abcebc2b250670c8e7ad6350933ffa654a10cad2-5e75c07a6b20ec87f772bc90e143df69c408a08c96d5b2c8664de9d5b16af151.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-7987bc8b5f9155e0cedc4902abcebc2b250670c8e7ad6350933ffa654a10cad2-5e75c07a6b20ec87f772bc90e143df69c408a08c96d5b2c8664de9d5b16af151.tar.xz",
+            "sha256": "5e75c07a6b20ec87f772bc90e143df69c408a08c96d5b2c8664de9d5b16af151",
+            "bytes": 109552
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-33",
@@ -65119,7 +65655,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "c343eca15ebea237ea94118744f7efdb4b286e847677d209694cd00122e51046",
+        "complete": false,
+        "revision": {
+          "source_sha256": "c343eca15ebea237ea94118744f7efdb4b286e847677d209694cd00122e51046",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-c343eca15ebea237ea94118744f7efdb4b286e847677d209694cd00122e51046-4148e54b4fa726787e021a9d1ffc5998a3ba693b2661cdaf75a33f2c16f9709c.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-c343eca15ebea237ea94118744f7efdb4b286e847677d209694cd00122e51046-4148e54b4fa726787e021a9d1ffc5998a3ba693b2661cdaf75a33f2c16f9709c.json",
+            "sha256": "4148e54b4fa726787e021a9d1ffc5998a3ba693b2661cdaf75a33f2c16f9709c",
+            "bytes": 9751
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-c343eca15ebea237ea94118744f7efdb4b286e847677d209694cd00122e51046-fe9556b35277ff8ce55b58e26390b90f951dd8eaa1520edfa874a01ed7ff11e3.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-c343eca15ebea237ea94118744f7efdb4b286e847677d209694cd00122e51046-fe9556b35277ff8ce55b58e26390b90f951dd8eaa1520edfa874a01ed7ff11e3.tar.xz",
+            "sha256": "fe9556b35277ff8ce55b58e26390b90f951dd8eaa1520edfa874a01ed7ff11e3",
+            "bytes": 109592
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-34",
@@ -65160,7 +65725,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "f44d55f0e788d0ea2aabe8478bd81553a4db5a859316ceefb68a76c8e3d7fb41",
+        "complete": false,
+        "revision": {
+          "source_sha256": "f44d55f0e788d0ea2aabe8478bd81553a4db5a859316ceefb68a76c8e3d7fb41",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-f44d55f0e788d0ea2aabe8478bd81553a4db5a859316ceefb68a76c8e3d7fb41-e41c77b3af7f64bf0a88094452ceccc3fb91ff8ad8116f32f12b325571919ef1.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-f44d55f0e788d0ea2aabe8478bd81553a4db5a859316ceefb68a76c8e3d7fb41-e41c77b3af7f64bf0a88094452ceccc3fb91ff8ad8116f32f12b325571919ef1.json",
+            "sha256": "e41c77b3af7f64bf0a88094452ceccc3fb91ff8ad8116f32f12b325571919ef1",
+            "bytes": 9748
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-f44d55f0e788d0ea2aabe8478bd81553a4db5a859316ceefb68a76c8e3d7fb41-eaf18eb16f40f0d13169436e1d5d854ef7a39ec4e0358108b3062355b146e717.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-f44d55f0e788d0ea2aabe8478bd81553a4db5a859316ceefb68a76c8e3d7fb41-eaf18eb16f40f0d13169436e1d5d854ef7a39ec4e0358108b3062355b146e717.tar.xz",
+            "sha256": "eaf18eb16f40f0d13169436e1d5d854ef7a39ec4e0358108b3062355b146e717",
+            "bytes": 109544
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-35",
@@ -65179,7 +65773,7 @@
       "bytes": 92322667,
       "sha256": "5f77afacb5865b6670e2c22b8154a8536553916f1f3e3c5537dec17cd8daabd6",
       "artifact_status": "preserved",
-      "raw_status": "pending",
+      "raw_status": "complete",
       "source_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-35.upd",
       "source_urls": [
         "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-35.upd",
@@ -65201,7 +65795,38 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "5f77afacb5865b6670e2c22b8154a8536553916f1f3e3c5537dec17cd8daabd6",
+        "complete": true,
+        "revision": {
+          "source_sha256": "5f77afacb5865b6670e2c22b8154a8536553916f1f3e3c5537dec17cd8daabd6",
+          "ready_recipients": [
+            "552e8388ee19100c81dc9f7da977b9341234fe03"
+          ],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-5f77afacb5865b6670e2c22b8154a8536553916f1f3e3c5537dec17cd8daabd6-6bca35e18712991495c33bd745b4a8bb93f9c199e099f4293c37237685da5f3d.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-5f77afacb5865b6670e2c22b8154a8536553916f1f3e3c5537dec17cd8daabd6-6bca35e18712991495c33bd745b4a8bb93f9c199e099f4293c37237685da5f3d.json",
+            "sha256": "6bca35e18712991495c33bd745b4a8bb93f9c199e099f4293c37237685da5f3d",
+            "bytes": 343452
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-5f77afacb5865b6670e2c22b8154a8536553916f1f3e3c5537dec17cd8daabd6-24dcc1a30394c84984078f11d8791552fa647696dc80a9a57bdff07996b1751b.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-5f77afacb5865b6670e2c22b8154a8536553916f1f3e3c5537dec17cd8daabd6-24dcc1a30394c84984078f11d8791552fa647696dc80a9a57bdff07996b1751b.tar.xz",
+            "sha256": "24dcc1a30394c84984078f11d8791552fa647696dc80a9a57bdff07996b1751b",
+            "bytes": 166614028
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-36",
@@ -65242,7 +65867,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "9d4966449e8ffd67ce842babc0ac89b3d5f379a99091a26f9e3ef0ef93284543",
+        "complete": false,
+        "revision": {
+          "source_sha256": "9d4966449e8ffd67ce842babc0ac89b3d5f379a99091a26f9e3ef0ef93284543",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-9d4966449e8ffd67ce842babc0ac89b3d5f379a99091a26f9e3ef0ef93284543-8d7c6d41f9fb65bd3f5b970d5368e2392951ad7c4fc2c0a9ec801bb17f4e71cd.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-9d4966449e8ffd67ce842babc0ac89b3d5f379a99091a26f9e3ef0ef93284543-8d7c6d41f9fb65bd3f5b970d5368e2392951ad7c4fc2c0a9ec801bb17f4e71cd.json",
+            "sha256": "8d7c6d41f9fb65bd3f5b970d5368e2392951ad7c4fc2c0a9ec801bb17f4e71cd",
+            "bytes": 9749
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-9d4966449e8ffd67ce842babc0ac89b3d5f379a99091a26f9e3ef0ef93284543-8e2232b6c060680ea2e43785007287a1606927dabd921e3b1dc75fa1e7df5ad2.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-9d4966449e8ffd67ce842babc0ac89b3d5f379a99091a26f9e3ef0ef93284543-8e2232b6c060680ea2e43785007287a1606927dabd921e3b1dc75fa1e7df5ad2.tar.xz",
+            "sha256": "8e2232b6c060680ea2e43785007287a1606927dabd921e3b1dc75fa1e7df5ad2",
+            "bytes": 109568
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-37",
@@ -65283,7 +65937,36 @@
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "41ab0b4c02a094ae37db253cb2ba922eb176e7d188e2f30480cdc36feea4cb64",
+        "complete": false,
+        "revision": {
+          "source_sha256": "41ab0b4c02a094ae37db253cb2ba922eb176e7d188e2f30480cdc36feea4cb64",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-41ab0b4c02a094ae37db253cb2ba922eb176e7d188e2f30480cdc36feea4cb64-adbe87f0de9c204abecd64300e60bc1b6333e2390147edfad09ba7733cb52db9.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-41ab0b4c02a094ae37db253cb2ba922eb176e7d188e2f30480cdc36feea4cb64-adbe87f0de9c204abecd64300e60bc1b6333e2390147edfad09ba7733cb52db9.json",
+            "sha256": "adbe87f0de9c204abecd64300e60bc1b6333e2390147edfad09ba7733cb52db9",
+            "bytes": 9748
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-41ab0b4c02a094ae37db253cb2ba922eb176e7d188e2f30480cdc36feea4cb64-77fb0e4d825c4c1c408ec8175542ae9eb8b6f850492f880d90bb0e6e987198f7.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-41ab0b4c02a094ae37db253cb2ba922eb176e7d188e2f30480cdc36feea4cb64-77fb0e4d825c4c1c408ec8175542ae9eb8b6f850492f880d90bb0e6e987198f7.tar.xz",
+            "sha256": "77fb0e4d825c4c1c408ec8175542ae9eb8b6f850492f880d90bb0e6e987198f7",
+            "bytes": 109532
+          }
+        }
+      }
     },
     {
       "id": "79.1-53290-1-38",
@@ -65305,7 +65988,8 @@
       "raw_status": "pending",
       "source_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-38.upd",
       "source_urls": [
-        "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-38.upd"
+        "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-38.upd",
+        "https://update.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-38.upd"
       ],
       "release_tag": "firmware-79.1-53290",
       "release_asset": "79.1-53290-1-38--128acb06b31298bdf3c6745f26011f32a765933905150b0d3373070c0b4124de.upd",
@@ -65317,10 +66001,83 @@
       "retrievals": [
         {
           "url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-38.upd"
+        },
+        {
+          "url": "https://update.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-38.upd"
         }
       ],
       "embedded_version": "79.1-53290",
-      "extraction_policy": "all-sections"
+      "extraction_policy": "all-sections",
+      "inventory": {
+        "source_sha256": "128acb06b31298bdf3c6745f26011f32a765933905150b0d3373070c0b4124de",
+        "complete": false,
+        "revision": {
+          "source_sha256": "128acb06b31298bdf3c6745f26011f32a765933905150b0d3373070c0b4124de",
+          "ready_recipients": [],
+          "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+        },
+        "publications": {
+          "manifest": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-128acb06b31298bdf3c6745f26011f32a765933905150b0d3373070c0b4124de-eea4874257d4d67bf82d2de235be9d3ed35692d734626f749264bffb2fe72812.json",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-128acb06b31298bdf3c6745f26011f32a765933905150b0d3373070c0b4124de-eea4874257d4d67bf82d2de235be9d3ed35692d734626f749264bffb2fe72812.json",
+            "sha256": "eea4874257d4d67bf82d2de235be9d3ed35692d734626f749264bffb2fe72812",
+            "bytes": 9757
+          },
+          "bundle": {
+            "status": "verified",
+            "repository": "BookCatKid/sonos-firmware-archive",
+            "release_tag": "firmware-79.1-53290",
+            "release_asset": "inventory-128acb06b31298bdf3c6745f26011f32a765933905150b0d3373070c0b4124de-31347fb157127adf8d5dd27b6ca24371150843711a5603c188aa63fdc07d681c.tar.xz",
+            "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-128acb06b31298bdf3c6745f26011f32a765933905150b0d3373070c0b4124de-31347fb157127adf8d5dd27b6ca24371150843711a5603c188aa63fdc07d681c.tar.xz",
+            "sha256": "31347fb157127adf8d5dd27b6ca24371150843711a5603c188aa63fdc07d681c",
+            "bytes": 109576
+          }
+        }
+      }
+    },
+    {
+      "id": "79.1-53290-1-40",
+      "version": "79.1-53290",
+      "advertised_versions": [
+        "79.1-53290"
+      ],
+      "package_model": 40,
+      "product": null,
+      "model_number": null,
+      "filename": "79.1-53290-1-40.upd",
+      "advertised_filenames": [
+        "79.1-53290-1-40.upd"
+      ],
+      "artifact_type": "upd",
+      "bytes": 83616387,
+      "sha256": "2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f",
+      "artifact_status": "preserved",
+      "raw_status": "pending",
+      "source_url": "https://update.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd",
+      "source_urls": [
+        "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd",
+        "https://update.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd"
+      ],
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-40--2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f.upd",
+      "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/79.1-53290-1-40--2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f.upd",
+      "repository": "BookCatKid/sonos-firmware-archive",
+      "retrievals": [
+        {
+          "url": "https://update.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd"
+        },
+        {
+          "url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd"
+        }
+      ],
+      "embedded_version": "79.1-53290",
+      "extraction_policy": "all-sections",
+      "advertised_sources": {
+        "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/update.upm"
+      }
     },
     {
       "id": "Sonos_79.1-53290.dmg",
@@ -145669,6 +146426,2632 @@
       "recipient_id": null,
       "release_tag": "firmware-79.0-52294",
       "release_asset": "79.0-52294-1-9-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-12",
+      "section_index": 7,
+      "section_type": 6,
+      "kind": "kernel",
+      "filename": "79.1-53290-1-12-kernel.uImage",
+      "bytes": 1022549,
+      "sha256": "98db57317351fbf24e54ca3768b6c4e27c5e616e59de8a5fb6880c02e5d1cd46",
+      "source_encrypted": true,
+      "recipient_id": "e35f7c21c0ec00a768bfbd364a9a105cf300f023",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-12-kernel.uImage"
+    },
+    {
+      "package_id": "79.1-53290-1-12",
+      "section_index": 6,
+      "section_type": 3,
+      "kind": "preinstall",
+      "filename": "79.1-53290-1-12-preinstall.sh",
+      "bytes": 1409,
+      "sha256": "0b270cda22438c49e20336547d4a7d46f0dc3c3c0d23e30b5c47d759ca875f13",
+      "source_encrypted": true,
+      "recipient_id": "e35f7c21c0ec00a768bfbd364a9a105cf300f023",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-12-preinstall.sh"
+    },
+    {
+      "package_id": "79.1-53290-1-12",
+      "section_index": 8,
+      "section_type": 4,
+      "kind": "rootfs",
+      "filename": "79.1-53290-1-12-rootfs.squashfs",
+      "bytes": 3190784,
+      "sha256": "d974741dde3a0fb9d2293f46561c5cf548a378091496b215ca0769f1d6df6ada",
+      "source_encrypted": true,
+      "recipient_id": "e35f7c21c0ec00a768bfbd364a9a105cf300f023",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-12-rootfs.squashfs"
+    },
+    {
+      "package_id": "79.1-53290-1-12",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-12-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-12-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-12",
+      "section_index": 9,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-12-section-17.bin",
+      "bytes": 364,
+      "sha256": "ad9e01791b5123841df681eccc0d1352cd2186a515299006015eebcb804dad5c",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-12-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-12",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-12-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "b4183ae7a503b6d41c6bf067c37c4808e2f25d3efba0a9fa1a75e746aca552d9",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-12-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-12",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-12-section-2.bin",
+      "bytes": 28,
+      "sha256": "5f6b2087472c48a0bbdcddc3922453b82ce67d2987068c3f1c0631fd766a4187",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-12-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-12",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-12-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-12-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-12",
+      "section_index": 4,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-12-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-12-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-12",
+      "section_index": 5,
+      "section_type": 23,
+      "kind": "section-23",
+      "filename": "79.1-53290-1-12-section-23.bin",
+      "bytes": 2467840,
+      "sha256": "516e307710809851d185ec9896434d063037f8fad88cf2e7f5a0a847620e5a2c",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-12-section-23.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-13",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-13-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-13-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-13",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-13-section-17.bin",
+      "bytes": 364,
+      "sha256": "b692ff46547b559d1f340c338f114d98ad95d6a7473419e0a6d4a72d26acb5a8",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-13-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-13",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-13-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-13-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-13",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-13-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-13-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-13",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-13-section-2.bin",
+      "bytes": 28,
+      "sha256": "9b4e2dd1b03788b974e94142bf7e2617c8d55490c734bb8ad81764f2fcfa16f9",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-13-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-13",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-13-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-13-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-13",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-13-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-13-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-14",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-14-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-14-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-14",
+      "section_index": 11,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-14-section-17.bin",
+      "bytes": 364,
+      "sha256": "df2e4a6cf34e899f228c965ad50afbc5e51563473eb0c41f8b475538c427bcd9",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-14-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-14",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-14-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-14-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-14",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-14-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-14-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-14",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-14-section-2.bin",
+      "bytes": 28,
+      "sha256": "462e5b124f1a7d93e25e1583a65d26541318dccd259e8f8c5cc93e8f1265259b",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-14-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-14",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-14-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-14-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-14",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-14-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-14-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-17",
+      "section_index": 8,
+      "section_type": 6,
+      "kind": "kernel",
+      "filename": "79.1-53290-1-17-kernel.uImage",
+      "bytes": 1598846,
+      "sha256": "75f51fcd16a4b8a4fc9117f7a238a51595a33fd1899b207f7ee14ce689b36245",
+      "source_encrypted": true,
+      "recipient_id": "f2acc70d8db3ee388c534d99d4bff64d9dab8154",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-17-kernel.uImage"
+    },
+    {
+      "package_id": "79.1-53290-1-17",
+      "section_index": 7,
+      "section_type": 3,
+      "kind": "preinstall",
+      "filename": "79.1-53290-1-17-preinstall.sh",
+      "bytes": 1409,
+      "sha256": "0b270cda22438c49e20336547d4a7d46f0dc3c3c0d23e30b5c47d759ca875f13",
+      "source_encrypted": true,
+      "recipient_id": "f2acc70d8db3ee388c534d99d4bff64d9dab8154",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-17-preinstall.sh"
+    },
+    {
+      "package_id": "79.1-53290-1-17",
+      "section_index": 9,
+      "section_type": 4,
+      "kind": "rootfs",
+      "filename": "79.1-53290-1-17-rootfs.squashfs",
+      "bytes": 4329472,
+      "sha256": "97106f660700acbbd3c06170c199d98fba4421a86bf6927e414bb61410e1519c",
+      "source_encrypted": true,
+      "recipient_id": "f2acc70d8db3ee388c534d99d4bff64d9dab8154",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-17-rootfs.squashfs"
+    },
+    {
+      "package_id": "79.1-53290-1-17",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-17-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-17-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-17",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-17-section-17.bin",
+      "bytes": 364,
+      "sha256": "765962ffa83bb137dd8b2803364989f513147d65a325b99a99f7bbf97f23b0bb",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-17-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-17",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-17-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "b4183ae7a503b6d41c6bf067c37c4808e2f25d3efba0a9fa1a75e746aca552d9",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-17-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-17",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-17-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "72a07112f150b88982440cb3fadc7d51afb90e01956ddee8f82a9aa43370be1b",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-17-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-17",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-17-section-2.bin",
+      "bytes": 28,
+      "sha256": "7546bb7078cbd6bed0aa17a69545e156aaea35be168fe5bb052abc0664c94955",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-17-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-17",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-17-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-17-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-17",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-17-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-17-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-17",
+      "section_index": 6,
+      "section_type": 23,
+      "kind": "section-23",
+      "filename": "79.1-53290-1-17-section-23.bin",
+      "bytes": 12083200,
+      "sha256": "262e19271c743bd302eeac85bca03c3a1d68f419088a8574d888762b33969696",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-17-section-23.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-20",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-20-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-20-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-20",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-20-section-17.bin",
+      "bytes": 364,
+      "sha256": "218f35bd8e3256572f5bd2d99859a03e0cdc463d6cd958fc8c890ad005c9dcc5",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-20-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-20",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-20-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-20-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-20",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-20-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-20-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-20",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-20-section-2.bin",
+      "bytes": 28,
+      "sha256": "ceb451f4accc0d3fd9a63a639bceb0f34469276424495b1b2d0813705158521f",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-20-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-20",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-20-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-20-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-20",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-20-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-20-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-21",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-21-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-21-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-21",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-21-section-17.bin",
+      "bytes": 364,
+      "sha256": "9763ccdf8f0af0f0d2bb1a9f6e3a6fbd429ead1ec8179e6e7f3828b65fd2cff9",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-21-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-21",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-21-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-21-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-21",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-21-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-21-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-21",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-21-section-2.bin",
+      "bytes": 28,
+      "sha256": "f764c914c4b0450bdbcd5b2d20eb8ed8f669648f76ee83b097b27940ac8f2b50",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-21-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-21",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-21-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-21-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-21",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-21-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-21-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-22",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-22-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-22-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-22",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-22-section-17.bin",
+      "bytes": 364,
+      "sha256": "c4f086b1bc55f6d6031612521e306dcf55e4abef7966fb026e47bf9f5971fc4b",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-22-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-22",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-22-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-22-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-22",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-22-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-22-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-22",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-22-section-2.bin",
+      "bytes": 28,
+      "sha256": "f1e963283d4acec76aec7bfa71c7459cd3308a8c4ca0af238128974999cd301d",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-22-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-22",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-22-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-22-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-22",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-22-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-22-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-23",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-23-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-23-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-23",
+      "section_index": 12,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-23-section-17.bin",
+      "bytes": 364,
+      "sha256": "5cd2fac5fd2b84c6b015544f8f7ed42b8cf56e8a713cf92678ffcc76a4f3270a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-23-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-23",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-23-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "8c8205ec8876d571fc1eddc7a8f8439af368ea3c05dd908ac9e89e19677ee543",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-23-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-23",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-23-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "32e3373c0f99b2f7582a1aea8ea8a5f0e4f995a026d0ab9c998b848d25540c32",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-23-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-23",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-23-section-2.bin",
+      "bytes": 28,
+      "sha256": "9c2a0d0fb4b0b0faa2f6141154ac0a90adfd579c1956a5857ee4a4125be06922",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-23-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-23",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-23-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-23-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-23",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-23-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-23-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-24",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-24-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-24-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-24",
+      "section_index": 12,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-24-section-17.bin",
+      "bytes": 364,
+      "sha256": "18676bc8107209176d072a467c788c6787af048b5422b75adaec1080e4547786",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-24-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-24",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-24-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-24-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-24",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-24-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "32e3373c0f99b2f7582a1aea8ea8a5f0e4f995a026d0ab9c998b848d25540c32",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-24-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-24",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-24-section-2.bin",
+      "bytes": 28,
+      "sha256": "c5c5d751c8b5bef863a33a73f589cdaa74a562138ec7a0962456c22f299b396a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-24-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-24",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-24-section-21.bin",
+      "bytes": 179,
+      "sha256": "a6f5c39cc8980085faf12b7bbf9b1a3a22a443b7f989d4599fbfce1e529fa1e6",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-24-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-24",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-24-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-24-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-25",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-25-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-25-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-25",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-25-section-17.bin",
+      "bytes": 364,
+      "sha256": "1258a625095dda1fb4a6cb5f2e3c0e2b1e5fe23bda6759144f107118da6d5cd9",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-25-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-25",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-25-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "10918666974f3461130311cfa498278cb86f37d721fe0b47b2d23f72e2240578",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-25-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-25",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-25-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-25-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-25",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-25-section-2.bin",
+      "bytes": 28,
+      "sha256": "ff32bc09e8a8ae9e0fb78596607c6885cf1c75562c7abae541bb12c09fef6a95",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-25-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-25",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-25-section-21.bin",
+      "bytes": 129,
+      "sha256": "75581b8e10636b15128066b7c7a765225c9dcd4dd08ba7760ff7c765e314030b",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-25-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-25",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-25-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-25-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-26",
+      "section_index": 7,
+      "section_type": 6,
+      "kind": "kernel",
+      "filename": "79.1-53290-1-26-kernel.uImage",
+      "bytes": 8611576,
+      "sha256": "7a5c28d63bc81c9d87f75da26bc3da08ad27d3065a5013c1dc4146c912912892",
+      "source_encrypted": true,
+      "recipient_id": "b271039ff7ab0f3d395039f1f079ff71af9dea71",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-26-kernel.uImage"
+    },
+    {
+      "package_id": "79.1-53290-1-26",
+      "section_index": 6,
+      "section_type": 3,
+      "kind": "preinstall",
+      "filename": "79.1-53290-1-26-preinstall.sh",
+      "bytes": 1409,
+      "sha256": "0b270cda22438c49e20336547d4a7d46f0dc3c3c0d23e30b5c47d759ca875f13",
+      "source_encrypted": true,
+      "recipient_id": "b271039ff7ab0f3d395039f1f079ff71af9dea71",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-26-preinstall.sh"
+    },
+    {
+      "package_id": "79.1-53290-1-26",
+      "section_index": 8,
+      "section_type": 4,
+      "kind": "rootfs",
+      "filename": "79.1-53290-1-26-rootfs.squashfs",
+      "bytes": 71118848,
+      "sha256": "e6fd8a83a3e73f29e1a370fea01c24d40db80d97d9bd6bbcd124249a4f0cc8aa",
+      "source_encrypted": true,
+      "recipient_id": "b271039ff7ab0f3d395039f1f079ff71af9dea71",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-26-rootfs.squashfs"
+    },
+    {
+      "package_id": "79.1-53290-1-26",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-26-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-26-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-26",
+      "section_index": 9,
+      "section_type": 15,
+      "kind": "section-15",
+      "filename": "79.1-53290-1-26-section-15.bin",
+      "bytes": 965120,
+      "sha256": "abfb71bcc70b9dbb864fe961c6954cb7b562f4afeaece887d649965c2ebcc5ad",
+      "source_encrypted": true,
+      "recipient_id": "b271039ff7ab0f3d395039f1f079ff71af9dea71",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-26-section-15.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-26",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-26-section-17.bin",
+      "bytes": 364,
+      "sha256": "bad10a49762c983e0ddfbe56485c4c841273140a9a6580b53339c24a08278d63",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-26-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-26",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-26-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "10918666974f3461130311cfa498278cb86f37d721fe0b47b2d23f72e2240578",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-26-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-26",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-26-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-26-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-26",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-26-section-2.bin",
+      "bytes": 28,
+      "sha256": "99461b3f0a90ba6e998e1be08ca90c3650b993fb316bffad9938272fe7117d0f",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-26-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-26",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-26-section-21.bin",
+      "bytes": 127,
+      "sha256": "9e124ba378dd59664d3d7e6a971384f4804f59edb91ca21eb111565931a59e43",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-26-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-26",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-26-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-26-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-27",
+      "section_index": 7,
+      "section_type": 6,
+      "kind": "kernel",
+      "filename": "79.1-53290-1-27-kernel.uImage",
+      "bytes": 9103576,
+      "sha256": "ac7ffebe5622a8b5c9ce449a14ae4f947bb0ed0fd8d9ec8c8c583069a38d11b7",
+      "source_encrypted": true,
+      "recipient_id": "c9d56d385d3e0449fcc91dd57c315b387dbfa873",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-27-kernel.uImage"
+    },
+    {
+      "package_id": "79.1-53290-1-27",
+      "section_index": 6,
+      "section_type": 3,
+      "kind": "preinstall",
+      "filename": "79.1-53290-1-27-preinstall.sh",
+      "bytes": 1409,
+      "sha256": "0b270cda22438c49e20336547d4a7d46f0dc3c3c0d23e30b5c47d759ca875f13",
+      "source_encrypted": true,
+      "recipient_id": "c9d56d385d3e0449fcc91dd57c315b387dbfa873",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-27-preinstall.sh"
+    },
+    {
+      "package_id": "79.1-53290-1-27",
+      "section_index": 8,
+      "section_type": 4,
+      "kind": "rootfs",
+      "filename": "79.1-53290-1-27-rootfs.squashfs",
+      "bytes": 92336128,
+      "sha256": "493430d73582f2d2e5b243e53a302afd3265dfe7b0ddcec4a6d5c79944fe9559",
+      "source_encrypted": true,
+      "recipient_id": "c9d56d385d3e0449fcc91dd57c315b387dbfa873",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-27-rootfs.squashfs"
+    },
+    {
+      "package_id": "79.1-53290-1-27",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-27-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-27-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-27",
+      "section_index": 9,
+      "section_type": 15,
+      "kind": "section-15",
+      "filename": "79.1-53290-1-27-section-15.bin",
+      "bytes": 965120,
+      "sha256": "5d4ffdabcf3159ac89aa809edd8464f4ce5adb5bad316064cd7d1f61d74bd2b3",
+      "source_encrypted": true,
+      "recipient_id": "c9d56d385d3e0449fcc91dd57c315b387dbfa873",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-27-section-15.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-27",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-27-section-17.bin",
+      "bytes": 364,
+      "sha256": "5ea7a8f23b3bd5fdf01d5e805b06025fe3aa812e57604037f89a260195bbff8c",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-27-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-27",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-27-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "10918666974f3461130311cfa498278cb86f37d721fe0b47b2d23f72e2240578",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-27-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-27",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-27-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-27-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-27",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-27-section-2.bin",
+      "bytes": 28,
+      "sha256": "846ea510332fda3ba5dd1de9c853a949b8b49607587fdde103b85bfc6f839e10",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-27-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-27",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-27-section-21.bin",
+      "bytes": 157,
+      "sha256": "cbc464092aff28594f81b73b44467cf4bafad991ae35b03179eb62c34f25da0e",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-27-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-27",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-27-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-27-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-28",
+      "section_index": 7,
+      "section_type": 6,
+      "kind": "kernel",
+      "filename": "79.1-53290-1-28-kernel.uImage",
+      "bytes": 5473692,
+      "sha256": "dc0be7b76e99b6f9c3a8e369974f6051ae4fa939941f001d16a1b5d18d515a2a",
+      "source_encrypted": true,
+      "recipient_id": "13c6f1c74b396d2ad490381d12ccdd7c545fe1d7",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-28-kernel.uImage"
+    },
+    {
+      "package_id": "79.1-53290-1-28",
+      "section_index": 6,
+      "section_type": 3,
+      "kind": "preinstall",
+      "filename": "79.1-53290-1-28-preinstall.sh",
+      "bytes": 1409,
+      "sha256": "0b270cda22438c49e20336547d4a7d46f0dc3c3c0d23e30b5c47d759ca875f13",
+      "source_encrypted": true,
+      "recipient_id": "13c6f1c74b396d2ad490381d12ccdd7c545fe1d7",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-28-preinstall.sh"
+    },
+    {
+      "package_id": "79.1-53290-1-28",
+      "section_index": 8,
+      "section_type": 4,
+      "kind": "rootfs",
+      "filename": "79.1-53290-1-28-rootfs.squashfs",
+      "bytes": 21475328,
+      "sha256": "22997335f0b9f323536128c816f392776541ce399a78e13cfea511a349868092",
+      "source_encrypted": true,
+      "recipient_id": "13c6f1c74b396d2ad490381d12ccdd7c545fe1d7",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-28-rootfs.squashfs"
+    },
+    {
+      "package_id": "79.1-53290-1-28",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-28-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-28-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-28",
+      "section_index": 9,
+      "section_type": 15,
+      "kind": "section-15",
+      "filename": "79.1-53290-1-28-section-15.bin",
+      "bytes": 651440,
+      "sha256": "7d2d6c215678a6ea28576477170a325f4649de8332613337a4fa0ed2726c4921",
+      "source_encrypted": true,
+      "recipient_id": "13c6f1c74b396d2ad490381d12ccdd7c545fe1d7",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-28-section-15.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-28",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-28-section-17.bin",
+      "bytes": 364,
+      "sha256": "1d37827975e0f9caf0243617b3a643a42f3807f2057dfaa09507d93b23854afd",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-28-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-28",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-28-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-28-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-28",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-28-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-28-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-28",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-28-section-2.bin",
+      "bytes": 28,
+      "sha256": "ac84957940902ef691475a84672b19f856ee0626f42ce6f207d8efe31fa38b26",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-28-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-28",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-28-section-21.bin",
+      "bytes": 129,
+      "sha256": "b42a930d1f8ebbab81fd9edc98e15a62890d181ecbe3b39937d6eb93f0a6061f",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-28-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-28",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-28-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-28-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-29",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-29-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-29-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-29",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-29-section-17.bin",
+      "bytes": 364,
+      "sha256": "a9ffa17518694856b5258d16dec15eb3dc73dcb9b6a6ccdb640f305137e63f48",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-29-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-29",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-29-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-29-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-29",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-29-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-29-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-29",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-29-section-2.bin",
+      "bytes": 28,
+      "sha256": "cbc02a4713df20712e926add6d0424c13d197cac372449125fba2de18bcc6e46",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-29-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-29",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-29-section-21.bin",
+      "bytes": 132,
+      "sha256": "7d0f321766132e5d187377dfe43fd33157b87a66be7245db9e518675283fbacf",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-29-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-29",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-29-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-29-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-30",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-30-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-30-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-30",
+      "section_index": 12,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-30-section-17.bin",
+      "bytes": 364,
+      "sha256": "75c92a922b82a3f36d0c8a675b025ff2404d2d4bb2321261a702ec5468bb2ffb",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-30-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-30",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-30-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-30-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-30",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-30-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-30-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-30",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-30-section-2.bin",
+      "bytes": 28,
+      "sha256": "7328f99923f3dd60269007b71317c9d1533a0cf31fa50c634962699a916d9868",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-30-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-30",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-30-section-21.bin",
+      "bytes": 139,
+      "sha256": "1b38d5b36037f5b35c2aadf9dd7c0122074791f33cf76f1b1ffc712163eb1e04",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-30-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-30",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-30-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-30-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-32",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-32-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-32-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-32",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-32-section-17.bin",
+      "bytes": 364,
+      "sha256": "9c15507c770aa989ed8aa0684fc7071dc63a35927b4cdb6f46f93d5a9eaf6827",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-32-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-32",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-32-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-32-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-32",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-32-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-32-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-32",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-32-section-2.bin",
+      "bytes": 28,
+      "sha256": "e70003b95937440606ba7bdb914a4bb6a5dd1f3bc98a308dfe1e3520b5a169ef",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-32-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-32",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-32-section-21.bin",
+      "bytes": 134,
+      "sha256": "53f27edcd7e0299ae80b4a08427070ec31980618ccc0d8ff23b60d853309734b",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-32-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-32",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-32-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-32-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-33",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-33-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-33-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-33",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-33-section-17.bin",
+      "bytes": 364,
+      "sha256": "303a18002641acacb8d392003cbbbaea79e8638aa23864ac93e25235b12ece95",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-33-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-33",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-33-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "10918666974f3461130311cfa498278cb86f37d721fe0b47b2d23f72e2240578",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-33-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-33",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-33-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "70520da638ba1ef3977d962ecfadb5cb24850ec13b4a783a7e305d40ae62437e",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-33-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-33",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-33-section-2.bin",
+      "bytes": 28,
+      "sha256": "f31f24c5453faba0d3eb4b318292258df27a8a4e98d577558b444aa12e5f43d7",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-33-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-33",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-33-section-21.bin",
+      "bytes": 211,
+      "sha256": "23f49c2f4d8c0b3a99c9983416ca1ea2101be9e36881943b8f78833f338a0635",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-33-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-33",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-33-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-33-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-34",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-34-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-34-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-34",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-34-section-17.bin",
+      "bytes": 364,
+      "sha256": "ad8849671c25013ed457f09b0908d74436637d3399e8a1f3add4c371a348382a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-34-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-34",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-34-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-34-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-34",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-34-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "0b662d91cd3dcb3617587ea655813310609577e9637c5f76b89042227ec51d94",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-34-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-34",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-34-section-2.bin",
+      "bytes": 28,
+      "sha256": "e438c4d7d449e48d6e3c17619ec24b9ffa28a0bbcc526f9b35819edddd1e1265",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-34-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-34",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-34-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-34-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-34",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-34-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-34-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 8,
+      "section_type": 6,
+      "kind": "kernel",
+      "filename": "79.1-53290-1-35-kernel.uImage",
+      "bytes": 6842464,
+      "sha256": "eab765b9631dc7620f5810eb974d17923e60c6edd12138682640fbceface61d7",
+      "source_encrypted": true,
+      "recipient_id": "552e8388ee19100c81dc9f7da977b9341234fe03",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-kernel.uImage"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 7,
+      "section_type": 3,
+      "kind": "preinstall",
+      "filename": "79.1-53290-1-35-preinstall.sh",
+      "bytes": 1409,
+      "sha256": "0b270cda22438c49e20336547d4a7d46f0dc3c3c0d23e30b5c47d759ca875f13",
+      "source_encrypted": true,
+      "recipient_id": "552e8388ee19100c81dc9f7da977b9341234fe03",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-preinstall.sh"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 9,
+      "section_type": 4,
+      "kind": "rootfs",
+      "filename": "79.1-53290-1-35-rootfs.squashfs",
+      "bytes": 83378176,
+      "sha256": "2a151ee6390c3670f67661ca38c0070cb380c0e1ace485d20efd6b8866cca1a7",
+      "source_encrypted": true,
+      "recipient_id": "552e8388ee19100c81dc9f7da977b9341234fe03",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-rootfs.squashfs"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-35-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 10,
+      "section_type": 15,
+      "kind": "section-15",
+      "filename": "79.1-53290-1-35-section-15.bin",
+      "bytes": 482572,
+      "sha256": "8061ccdd15012bf5145a90cc4c39747225569eacfc6a26fa00d735c12412cf62",
+      "source_encrypted": true,
+      "recipient_id": "552e8388ee19100c81dc9f7da977b9341234fe03",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-section-15.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 13,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-35-section-17.bin",
+      "bytes": 364,
+      "sha256": "ee038b156eb8c9a52367d866e9a9cc53885996cea21f1730b54ff4b5aea2d287",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 11,
+      "section_type": 18,
+      "kind": "section-18",
+      "filename": "79.1-53290-1-35-section-18.bin",
+      "bytes": 190464,
+      "sha256": "59d4726507569ff3eb8983f9a563847d8fbe51f15e2c9c9a15bf0d887a3430ed",
+      "source_encrypted": true,
+      "recipient_id": "552e8388ee19100c81dc9f7da977b9341234fe03",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-section-18.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 12,
+      "section_type": 19,
+      "kind": "section-19",
+      "filename": "79.1-53290-1-35-section-19.bin",
+      "bytes": 1275026,
+      "sha256": "92aa0cfe7efd32e8efe8c5cc41ad0ed8c9e0ad2590990de7ee77c0d718565531",
+      "source_encrypted": true,
+      "recipient_id": "552e8388ee19100c81dc9f7da977b9341234fe03",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-section-19.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-35-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "1f85b0af38f6aac065f1af8ddca2e4645565adace4818fa3d8b0584b344ea24e",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-35-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 5,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-35-section-2-section-05.bin",
+      "bytes": 28,
+      "sha256": "c2da40e8939bade72e26e0d9c1982641c7d998a5cdef9306184cabbebcdc402b",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-section-2-section-05.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-35-section-2.bin",
+      "bytes": 28,
+      "sha256": "eeb2dd215dd29067c18095100d319405c9c539cbc18497920a967b8bae775574",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-35-section-21.bin",
+      "bytes": 168,
+      "sha256": "e42e893b48a1d38714e02c20841186357a8b3bb3675642b11c68e482cb330fa0",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-35",
+      "section_index": 6,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-35-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-35-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-36",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-36-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-36-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-36",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-36-section-17.bin",
+      "bytes": 364,
+      "sha256": "145b845f2257b9f40312999d0d053adcae9184f748066b528274d2f07ead1972",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-36-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-36",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-36-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "10918666974f3461130311cfa498278cb86f37d721fe0b47b2d23f72e2240578",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-36-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-36",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-36-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-36-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-36",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-36-section-2.bin",
+      "bytes": 28,
+      "sha256": "ecdcc356d5ae78e3028cc9085ca954fb03f82efb19faa1c2436747efaa046d7d",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-36-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-36",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-36-section-21.bin",
+      "bytes": 146,
+      "sha256": "c8a83cc1cf441636bc7f42830f861be5683975c8660b97cc09e20a168813a0d3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-36-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-36",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-36-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-36-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-37",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-37-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-37-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-37",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-37-section-17.bin",
+      "bytes": 364,
+      "sha256": "533a1826cd730b5682a247d9c75a5727d7e21b6261e2ca3ac2dd0e081cf38f3b",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-37-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-37",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-37-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-37-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-37",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-37-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-37-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-37",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-37-section-2.bin",
+      "bytes": 28,
+      "sha256": "3c7518791be1934c87502a0b7692546478da2491a6b7c5e420da84c1c55f524f",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-37-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-37",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-37-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-37-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-37",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-37-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-37-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-38",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-38-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-38-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-38",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-38-section-17.bin",
+      "bytes": 364,
+      "sha256": "d575e4ff60996fcf274237f8df31dc8c323076fe0c0de922f7ef588e883a1f45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-38-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-38",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-38-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "c611bcc816a20f1e6104e25b606c7d782c936c8d3cf35c66c9010fed37108416",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-38-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-38",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-38-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "6473acbdb9dde8dd5e6fd2e31a413961f8f74882ade7a101e6fb7cfba1bcf494",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-38-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-38",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-38-section-2.bin",
+      "bytes": 28,
+      "sha256": "20aa4a7c55625e0556b81e065d474a8b3d40fec89b80108a1e1109eab01cdfd7",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-38-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-38",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-38-section-21.bin",
+      "bytes": 228,
+      "sha256": "f2d2704a8d66771502ffa24b3b61228c425f4499a69b668e592111ed6497d21f",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-38-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-38",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-38-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-38-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-8",
+      "section_index": 8,
+      "section_type": 6,
+      "kind": "kernel",
+      "filename": "79.1-53290-1-8-kernel.uImage",
+      "bytes": 1474555,
+      "sha256": "38cbf03f998fd18e1acda2f44e3359249171f860cf3fd7ff0242925e157a489e",
+      "source_encrypted": true,
+      "recipient_id": "346ce6e38225ca8177024fbebfaad7043344b3bd",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-8-kernel.uImage"
+    },
+    {
+      "package_id": "79.1-53290-1-8",
+      "section_index": 7,
+      "section_type": 3,
+      "kind": "preinstall",
+      "filename": "79.1-53290-1-8-preinstall.sh",
+      "bytes": 1409,
+      "sha256": "0b270cda22438c49e20336547d4a7d46f0dc3c3c0d23e30b5c47d759ca875f13",
+      "source_encrypted": true,
+      "recipient_id": "346ce6e38225ca8177024fbebfaad7043344b3bd",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-8-preinstall.sh"
+    },
+    {
+      "package_id": "79.1-53290-1-8",
+      "section_index": 9,
+      "section_type": 4,
+      "kind": "rootfs",
+      "filename": "79.1-53290-1-8-rootfs.squashfs",
+      "bytes": 4710400,
+      "sha256": "2b94ac303960b79e44fc3a96b30ccb3941b011fa552270b56c6e1c63378a099e",
+      "source_encrypted": true,
+      "recipient_id": "346ce6e38225ca8177024fbebfaad7043344b3bd",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-8-rootfs.squashfs"
+    },
+    {
+      "package_id": "79.1-53290-1-8",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-8-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-8-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-8",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-8-section-17.bin",
+      "bytes": 364,
+      "sha256": "3b2e61d41cec5639c7ca6fe13f29d27f98be8d8196296447c9b3e744a0955936",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-8-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-8",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-8-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "b4183ae7a503b6d41c6bf067c37c4808e2f25d3efba0a9fa1a75e746aca552d9",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-8-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-8",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-8-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "1dfcb8ec3f72b5f7576057857d14a9d47f67d0c7a0ebf16cb7d06165dbd77cd6",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-8-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-8",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-8-section-2.bin",
+      "bytes": 28,
+      "sha256": "ef2da9a975f907eb41768e92f8dddfb7ae2dd2fc9b4dd9fd4af11d7de03c516d",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-8-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-8",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-8-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-8-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-8",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-8-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-8-section-22.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-8",
+      "section_index": 6,
+      "section_type": 23,
+      "kind": "section-23",
+      "filename": "79.1-53290-1-8-section-23.bin",
+      "bytes": 12349440,
+      "sha256": "914c7f7ba74b07a7c39a1512231dc6360a395011b1bb22fcb8ac46a318e09401",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-8-section-23.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-9",
+      "section_index": 9,
+      "section_type": 13,
+      "kind": "device-payload",
+      "filename": "79.1-53290-1-9-device-payload.bin",
+      "bytes": 54757,
+      "sha256": "36b47a4c7ef9e974ccfa82efda203754f0316ddc38b836e66b050e71074ae7cc",
+      "source_encrypted": true,
+      "recipient_id": "12e82a182af27801eba0ff3c94e8e649ed962dbb",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-9-device-payload.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-9",
+      "section_index": 7,
+      "section_type": 6,
+      "kind": "kernel",
+      "filename": "79.1-53290-1-9-kernel.uImage",
+      "bytes": 1792615,
+      "sha256": "9055a458a03c14ce7ba6db3e9617212ec967c107e87fcf5292098e1ef145427b",
+      "source_encrypted": true,
+      "recipient_id": "12e82a182af27801eba0ff3c94e8e649ed962dbb",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-9-kernel.uImage"
+    },
+    {
+      "package_id": "79.1-53290-1-9",
+      "section_index": 6,
+      "section_type": 3,
+      "kind": "preinstall",
+      "filename": "79.1-53290-1-9-preinstall.sh",
+      "bytes": 1409,
+      "sha256": "0b270cda22438c49e20336547d4a7d46f0dc3c3c0d23e30b5c47d759ca875f13",
+      "source_encrypted": true,
+      "recipient_id": "12e82a182af27801eba0ff3c94e8e649ed962dbb",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-9-preinstall.sh"
+    },
+    {
+      "package_id": "79.1-53290-1-9",
+      "section_index": 8,
+      "section_type": 4,
+      "kind": "rootfs",
+      "filename": "79.1-53290-1-9-rootfs.squashfs",
+      "bytes": 12152832,
+      "sha256": "2a07436577ba0eb36e0ad0495c091da168be2bf81c765d3a70fdd2c6f925d082",
+      "source_encrypted": true,
+      "recipient_id": "12e82a182af27801eba0ff3c94e8e649ed962dbb",
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-9-rootfs.squashfs"
+    },
+    {
+      "package_id": "79.1-53290-1-9",
+      "section_index": 0,
+      "section_type": 1,
+      "kind": "section-1",
+      "filename": "79.1-53290-1-9-section-1.bin",
+      "bytes": 12,
+      "sha256": "d875aa048924d2868f8ef4327ef2f0ad906e3df41aea9391b53ea5c34381cc6a",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-9-section-1.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-9",
+      "section_index": 10,
+      "section_type": 17,
+      "kind": "section-17",
+      "filename": "79.1-53290-1-9-section-17.bin",
+      "bytes": 364,
+      "sha256": "52a4433dc000f63742368d378c03826a2aa3ddaefef2a7654ec5badba37b1902",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-9-section-17.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-9",
+      "section_index": 3,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-9-section-2-section-03.bin",
+      "bytes": 132,
+      "sha256": "b4183ae7a503b6d41c6bf067c37c4808e2f25d3efba0a9fa1a75e746aca552d9",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-9-section-2-section-03.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-9",
+      "section_index": 4,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-9-section-2-section-04.bin",
+      "bytes": 28,
+      "sha256": "0436bd5ec3cb6d497ce7a37f6060e47a7e39e6ade1b79dd4edf4519018c797d0",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-9-section-2-section-04.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-9",
+      "section_index": 2,
+      "section_type": 2,
+      "kind": "section-2",
+      "filename": "79.1-53290-1-9-section-2.bin",
+      "bytes": 28,
+      "sha256": "d5bb5184b2bc3d84ed55f15ffecbad99760d3c9a3a07c4576cc041e739f212f8",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-9-section-2.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-9",
+      "section_index": 1,
+      "section_type": 21,
+      "kind": "section-21",
+      "filename": "79.1-53290-1-9-section-21.bin",
+      "bytes": 111,
+      "sha256": "d5f94392c0d46301648e1b8a0ed3154d39ed8fe02fa49b86dc19e1fb4d819a45",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-9-section-21.bin"
+    },
+    {
+      "package_id": "79.1-53290-1-9",
+      "section_index": 5,
+      "section_type": 22,
+      "kind": "section-22",
+      "filename": "79.1-53290-1-9-section-22.bin",
+      "bytes": 149511,
+      "sha256": "3b2e7146bb019dbfb9f5816924692b2d3a955c5af5996307148cff3dc2fdcac3",
+      "source_encrypted": false,
+      "recipient_id": null,
+      "release_tag": "firmware-79.1-53290",
+      "release_asset": "79.1-53290-1-9-section-22.bin"
     },
     {
       "package_id": "80.1-55014-1-12",

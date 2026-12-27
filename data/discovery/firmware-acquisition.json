@@ -50289,9 +50289,9 @@
         "status": "preserved"
       },
       "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/connectx.upd": {
-        "checked_at": "2026-12-27T09:07:43.753190+00:00",
+        "checked_at": "2026-12-27T18:37:22.761384+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-27T15:07:43.753190+00:00",
+        "next_attempt_at": "2026-12-28T00:37:22.761384+00:00",
         "candidate": {
           "version": "unknown",
           "package_model": 17,
@@ -50306,7 +50306,7 @@
           "resolved_url": "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/connectx.upd",
           "etag": null,
           "last_modified": null,
-          "attempt_sequence": 159660
+          "attempt_sequence": 162509
         },
         "revision": {
           "version": "unknown",
@@ -73433,9 +73433,9 @@
         "status": "preserved"
       },
       "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fenway.upd": {
-        "checked_at": "2026-12-27T09:05:19.649206+00:00",
+        "checked_at": "2026-12-27T18:34:16.011215+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-27T15:05:19.649206+00:00",
+        "next_attempt_at": "2026-12-28T00:34:16.011215+00:00",
         "candidate": {
           "version": "unknown",
           "package_model": 8,
@@ -73450,7 +73450,7 @@
           "resolved_url": "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fenway.upd",
           "etag": null,
           "last_modified": null,
-          "attempt_sequence": 159291
+          "attempt_sequence": 162140
         },
         "revision": {
           "version": "unknown",
@@ -73463,9 +73463,9 @@
         "status": "preserved"
       },
       "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fillmore.upd": {
-        "checked_at": "2026-12-27T09:05:20.720260+00:00",
+        "checked_at": "2026-12-27T18:34:17.963462+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-27T15:05:20.720260+00:00",
+        "next_attempt_at": "2026-12-28T00:34:17.963462+00:00",
         "candidate": {
           "version": "unknown",
           "package_model": 12,
@@ -73480,7 +73480,7 @@
           "resolved_url": "https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fillmore.upd",
           "etag": null,
           "last_modified": null,
-          "attempt_sequence": 159292
+          "attempt_sequence": 162141
         },
         "revision": {
           "version": "unknown",
@@ -98714,6 +98714,102 @@
         "sha256": "128acb06b31298bdf3c6745f26011f32a765933905150b0d3373070c0b4124de",
         "package_id": "79.1-53290-1-38",
         "status": "preserved"
+      },
+      "https://update.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd": {
+        "checked_at": "2026-12-27T18:16:02.381381+00:00",
+        "consecutive_failures": 0,
+        "next_attempt_at": "2027-01-03T18:16:02.381381+00:00",
+        "candidate": {
+          "version": "79.1-53290",
+          "package_model": 40,
+          "url": "https://update.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd",
+          "source": "host-counterpart",
+          "filename": "79.1-53290-1-40.upd",
+          "advertised_by": null,
+          "parent_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd",
+          "available": true,
+          "http_status": 200,
+          "bytes": 83616387,
+          "resolved_url": "https://update.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd",
+          "etag": null,
+          "last_modified": null,
+          "attempt_sequence": 160055
+        },
+        "revision": {
+          "version": "79.1-53290",
+          "package_model": 40,
+          "bytes": 83616387,
+          "http_status": 200
+        },
+        "sha256": "2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f",
+        "package_id": "79.1-53290-1-40",
+        "status": "preserved"
+      },
+      "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd": {
+        "checked_at": "2026-12-27T18:16:06.277650+00:00",
+        "consecutive_failures": 0,
+        "next_attempt_at": "2027-01-03T18:16:06.277650+00:00",
+        "candidate": {
+          "version": "79.1-53290",
+          "package_model": 40,
+          "url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd",
+          "source": "default-base",
+          "filename": "79.1-53290-1-40.upd",
+          "advertised_by": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/update.upm",
+          "historical_manifests": [
+            {
+              "manifest_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/update.upm",
+              "sha256": "f2dc85d8b63a91502ee6355c21e548b48faad6a9640b34007b216692345385f8",
+              "advertised_version": "79.1-53290"
+            }
+          ],
+          "available": true,
+          "http_status": 200,
+          "bytes": 83616387,
+          "resolved_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-40.upd",
+          "etag": null,
+          "last_modified": null,
+          "attempt_sequence": 160056
+        },
+        "revision": {
+          "version": "79.1-53290",
+          "package_model": 40,
+          "bytes": 83616387,
+          "http_status": 200
+        },
+        "sha256": "2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f",
+        "package_id": "79.1-53290-1-40",
+        "status": "preserved"
+      },
+      "https://update.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-38.upd": {
+        "checked_at": "2026-12-27T18:16:12.110777+00:00",
+        "consecutive_failures": 0,
+        "next_attempt_at": "2027-01-03T18:16:12.110777+00:00",
+        "candidate": {
+          "version": "79.1-53290",
+          "package_model": 38,
+          "url": "https://update.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-38.upd",
+          "source": "host-counterpart",
+          "filename": "79.1-53290-1-38.upd",
+          "advertised_by": null,
+          "parent_url": "https://update-firmware.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-38.upd",
+          "available": true,
+          "http_status": 200,
+          "bytes": 85776439,
+          "resolved_url": "https://update.sonos.com/firmware/Prod/79.1-53290-v16.2-6T0nrTOYJg-SP-1/79.1-53290-1-38.upd",
+          "etag": null,
+          "last_modified": null,
+          "attempt_sequence": 160057
+        },
+        "revision": {
+          "version": "79.1-53290",
+          "package_model": 38,
+          "bytes": 85776439,
+          "http_status": 200
+        },
+        "sha256": "128acb06b31298bdf3c6745f26011f32a765933905150b0d3373070c0b4124de",
+        "package_id": "79.1-53290-1-38",
+        "status": "preserved"
       }
     }
   },
@@ -98721,6 +98817,6 @@
     "BookCatKid/sonos-firmware-archive": {}
   },
   "unpublished_captures": [],
-  "updated": "2026-12-27T12:50:08.277734+00:00",
+  "updated": "2026-12-27T20:11:25.177976+00:00",
   "last_job_kind": "source"
 }

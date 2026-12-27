@@ -4,7 +4,7 @@
   "provider": "firmware",
   "status": "partial",
   "executed": true,
-  "started_at": "2026-12-27T08:50:41.306827+00:00",
+  "started_at": "2026-12-27T16:12:02.543073+00:00",
   "steps": [
     {
       "name": "archive-historical-firmware",
@@ -15,26 +15,30 @@
     },
     {
       "name": "extract-firmware",
-      "status": "ok",
+      "status": "partial",
       "exit_code": 0,
-      "output_tail": "{\n  \"encrypted_upd_packages\": 1113,\n  \"unidentified_encrypted_packages\": 0,\n  \"missing_upd_section_manifests\": 0,\n  \"plaintext_upd_packages\": 32,\n  \"unique_recipients\": 34\n}\nprepared recipients=10; unavailable recipients=24\nno preserved packages are pending decryption\n",
-      "source_status": null
+      "output_tail": "  \"section_index\": 6,\n      \"section_type\": 3,\n      \"recipient_id\": \"73faa22a2c82c6244ce2acfad362064f4313f649\",\n      \"reason\": \"no matching model key\"\n    },\n    {\n      \"package_id\": \"79.1-53290-1-38\",\n      \"section_index\": 7,\n      \"section_type\": 6,\n      \"recipient_id\": \"73faa22a2c82c6244ce2acfad362064f4313f649\",\n      \"reason\": \"no matching model key\"\n    },\n    {\n      \"package_id\": \"79.1-53290-1-38\",\n      \"section_index\": 8,\n      \"section_type\": 4,\n      \"recipient_id\": \"73faa22a2c82c6244ce2acfad362064f4313f649\",\n      \"reason\": \"no matching model key\"\n    },\n    {\n      \"package_id\": \"79.1-53290-1-38\",\n      \"section_index\": 9,\n      \"section_type\": 15,\n      \"recipient_id\": \"73faa22a2c82c6244ce2acfad362064f4313f649\",\n      \"reason\": \"no matching model key\"\n    }\n  ],\n  \"errors\": [],\n  \"status\": \"partial\"\n}\nregistered 10 raw components from 1 receipts\nverified 10 raw assets in firmware-79.1-53290\nreconciled 10 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-79.1-53290\nreconciled 11 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-79.1-53290\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-79.1-53290\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-79.1-53290\nreconciled 11 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 14 raw components from 1 receipts\nverified 14 raw assets in firmware-79.1-53290\nreconciled 14 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 7 raw components from 1 receipts\nverified 7 raw assets in firmware-79.1-53290\nreconciled 7 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-79.1-53290\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-79.1-53290\nreconciled 11 raw assets across 1 releases\n",
+      "source_status": "partial"
     },
     {
       "name": "discover_firmware",
       "status": "partial",
       "exit_code": 0,
-      "output_tail": "manifests=174 candidates=5721 checked=2847 pending=188877\n",
+      "output_tail": "manifests=174 candidates=5721 checked=2849 pending=189024\n",
       "source_status": "partial"
     }
   ],
   "errors": [],
   "pending": [
     {
+      "step": "extract-firmware",
+      "reason": "source reports incomplete work"
+    },
+    {
       "step": "discover_firmware",
       "reason": "source reports incomplete work"
     }
   ],
-  "finished_at": "2026-12-27T12:51:06.407434+00:00",
-  "next_due": "2026-12-27T13:51:06.407434+00:00"
+  "finished_at": "2026-12-27T20:12:19.174608+00:00",
+  "next_due": "2026-12-27T21:12:19.174608+00:00"
 }
