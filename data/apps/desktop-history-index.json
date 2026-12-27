@@ -5470,13 +5470,7 @@
     "www.sonos.com"
   ],
   "status": "partial",
-  "observations": [
-    {
-      "url": "https://index.commoncrawl.org/CC-MAIN-2026-51-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-      "records": 0,
-      "more_pages": false
-    }
-  ],
+  "observations": [],
   "errors": [
     {
       "url": "https://web.archive.org/cdx/search/cdx?url=sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -5563,9 +5557,9 @@
       "next_page": 8,
       "pages": 10,
       "status": "failed",
-      "checked_at": "2026-12-26T13:05:54.391630+00:00",
-      "consecutive_failures": 9,
-      "next_attempt_at": "2026-12-27T13:05:54.391630+00:00",
+      "checked_at": "2026-12-27T16:13:37.741760+00:00",
+      "consecutive_failures": 10,
+      "next_attempt_at": "2026-12-28T16:13:37.741760+00:00",
       "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
       "http_status": 504
@@ -5582,13 +5576,13 @@
       "http_status": 504
     },
     {
-      "checked_at": "2026-12-26T21:51:55.522572+00:00",
-      "consecutive_failures": 5,
-      "next_attempt_at": "2026-12-27T13:51:55.522572+00:00",
+      "checked_at": "2026-12-27T16:13:47.966455+00:00",
+      "consecutive_failures": 6,
+      "next_attempt_at": "2026-12-28T16:13:47.966455+00:00",
       "status": "failed",
-      "error": "<urlopen error [Errno 111] Connection refused>",
+      "error": "HTTP Error 504: Gateway Time-out",
       "url": "https://index.commoncrawl.org/CC-MAIN-2026-51-index",
-      "http_status": null
+      "http_status": 504
     },
     {
       "checked_at": "2026-12-27T01:31:36.972612+00:00",
@@ -9661,9 +9655,9 @@
         "next_page": 8,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-26T13:05:54.391630+00:00",
-        "consecutive_failures": 9,
-        "next_attempt_at": "2026-12-27T13:05:54.391630+00:00",
+        "checked_at": "2026-12-27T16:13:37.741760+00:00",
+        "consecutive_failures": 10,
+        "next_attempt_at": "2026-12-28T16:13:37.741760+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
         "http_status": 504
@@ -12874,13 +12868,13 @@
         "checked_at": "2026-12-25T13:49:08.819048+00:00"
       },
       "https://index.commoncrawl.org/CC-MAIN-2026-51-index|update-test.sonos.com/": {
-        "checked_at": "2026-12-26T21:51:55.522572+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-27T13:51:55.522572+00:00",
+        "checked_at": "2026-12-27T16:13:47.966455+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-28T16:13:47.966455+00:00",
         "status": "failed",
-        "error": "<urlopen error [Errno 111] Connection refused>",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-51-index",
-        "http_status": null
+        "http_status": 504
       },
       "https://index.commoncrawl.org/CC-MAIN-2026-51-index|update.sonos.com/": {
         "checked_at": "2026-12-27T01:31:36.972612+00:00",
@@ -12969,9 +12963,9 @@
         "next_page": 8,
         "pages": 10,
         "status": "failed",
-        "checked_at": "2026-12-26T13:05:54.391630+00:00",
-        "consecutive_failures": 9,
-        "next_attempt_at": "2026-12-27T13:05:54.391630+00:00",
+        "checked_at": "2026-12-27T16:13:37.741760+00:00",
+        "consecutive_failures": 10,
+        "next_attempt_at": "2026-12-28T16:13:37.741760+00:00",
         "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index",
         "http_status": 504
@@ -12988,13 +12982,13 @@
         "http_status": 504
       },
       {
-        "checked_at": "2026-12-26T21:51:55.522572+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-27T13:51:55.522572+00:00",
+        "checked_at": "2026-12-27T16:13:47.966455+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-28T16:13:47.966455+00:00",
         "status": "failed",
-        "error": "<urlopen error [Errno 111] Connection refused>",
+        "error": "HTTP Error 504: Gateway Time-out",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-51-index",
-        "http_status": null
+        "http_status": 504
       },
       {
         "checked_at": "2026-12-27T01:31:36.972612+00:00",
@@ -16481,19 +16475,18 @@
         "http_status": 504
       }
     ],
-    "observations": [
-      {
-        "url": "https://index.commoncrawl.org/CC-MAIN-2026-51-index?url=update.sonos.com%2Fsoftware%2Fpc%2Fdcr%2F&matchType=prefix&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=0",
-        "records": 0,
-        "more_pages": false
-      }
-    ],
+    "observations": [],
     "pending_queries": 2,
-    "status": "partial"
+    "status": "partial",
+    "host_retry": {
+      "checked_at": "2026-12-26T21:51:55.522631+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2026-12-26T22:51:55.522631+00:00"
+    }
   },
   "wayback_exact": {
     "schema_version": 2,
-    "query_revision": "115223330b82436622c85f0425b18d093af497ea0aa569a46a12609bbce4f913",
+    "query_revision": "53b5c2d69b9fbe390b36d7abce3b859608310124e060dfc56bcd30d74469b7f6",
     "query_specs": {
       "https://update-firmware.sonos.com/firmware/Prod/28.1-86141-v5.3.2-twphva-LR-1/28.1-86141-1-4.dmg": "a1780996f032978d4825bfd8f688ed051d8e63fcce05330787453d81bd8ef5b9",
       "https://update-firmware.sonos.com/firmware/Prod/47.2-59120-v9.3-fctsul-LR-1/47.2-59120-1-4.dmg": "b6d1c402b0a1985495fd4d69da70a3f9ac6efe4414f9d938ecaa1f2b7c78c121",
@@ -18578,6 +18571,6 @@
         "next_attempt_at": "2026-12-22T02:31:42.929016+00:00"
       }
     ],
-    "pending_host_count": 442
+    "pending_host_count": 446
   }
 }
