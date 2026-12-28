@@ -10126,6 +10126,14 @@
             "ready_recipients": [],
             "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
           }
+        },
+        "79.1-53290-1-40": {
+          "status": "published",
+          "revision": {
+            "source_sha256": "2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f",
+            "ready_recipients": [],
+            "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+          }
         }
       },
       "captures": {
@@ -114140,9 +114148,54 @@
               "bytes": 109576
             }
           }
+        },
+        "60c6457beceee874cb9586f1b3b94cb25ad804b1768e25237592ce476953c1e6": {
+          "package_id": "79.1-53290-1-40",
+          "revision": {
+            "source_sha256": "2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f",
+            "ready_recipients": [],
+            "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+          },
+          "complete": false,
+          "analysis_errors": [],
+          "assets": {
+            "manifest": {
+              "sha256": "60c6457beceee874cb9586f1b3b94cb25ad804b1768e25237592ce476953c1e6",
+              "bytes": 9757,
+              "release_tag": "firmware-79.1-53290",
+              "release_asset": "inventory-2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f-60c6457beceee874cb9586f1b3b94cb25ad804b1768e25237592ce476953c1e6.json"
+            },
+            "bundle": {
+              "sha256": "8a88ea5cc34e390bd7c33b309deaf5f43392d39ccc013723d991a387747c3272",
+              "bytes": 109592,
+              "release_tag": "firmware-79.1-53290",
+              "release_asset": "inventory-2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f-8a88ea5cc34e390bd7c33b309deaf5f43392d39ccc013723d991a387747c3272.tar.xz"
+            }
+          },
+          "status": "published",
+          "publications": {
+            "manifest": {
+              "status": "verified",
+              "repository": "BookCatKid/sonos-firmware-archive",
+              "release_tag": "firmware-79.1-53290",
+              "release_asset": "inventory-2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f-60c6457beceee874cb9586f1b3b94cb25ad804b1768e25237592ce476953c1e6.json",
+              "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f-60c6457beceee874cb9586f1b3b94cb25ad804b1768e25237592ce476953c1e6.json",
+              "sha256": "60c6457beceee874cb9586f1b3b94cb25ad804b1768e25237592ce476953c1e6",
+              "bytes": 9757
+            },
+            "bundle": {
+              "status": "verified",
+              "repository": "BookCatKid/sonos-firmware-archive",
+              "release_tag": "firmware-79.1-53290",
+              "release_asset": "inventory-2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f-8a88ea5cc34e390bd7c33b309deaf5f43392d39ccc013723d991a387747c3272.tar.xz",
+              "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-79.1-53290/inventory-2ee37aebd0c63ad8a44d19e3602ce20f9c6f818a2b08c9603ffc3f58eab4dc1f-8a88ea5cc34e390bd7c33b309deaf5f43392d39ccc013723d991a387747c3272.tar.xz",
+              "sha256": "8a88ea5cc34e390bd7c33b309deaf5f43392d39ccc013723d991a387747c3272",
+              "bytes": 109592
+            }
+          }
         }
       },
-      "queue_sequence": 2162,
+      "queue_sequence": 2163,
       "compatible_decoder_revisions": {
         "517f94c1e294ebdd4b2d6febb823d55bcf9b4310c854fa9dc091bddf76a309e9": [
           "9981ddcc7ea48e12b731cac5aa6c79c2534e4c9c86c5bb96a4dc35551a8651d6"
