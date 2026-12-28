@@ -58,18 +58,19 @@ def main() -> int:
 
     preflight: list[dict] = []
     existing_targets: list[str] = []
-    for tag, paths in sorted(groups.items()):
-        assets = releases.remote_assets(args.repo, tag)
-        names = [item['release_asset'] for path, item in paths]
-        existing = [name for name in names if name in assets]
-        existing_targets.extend(f"{tag}/{name}" for name in existing)
-        preflight.append(
-            {
-                "release_tag": tag,
-                "intended_assets": names,
-                "intended_assets_already_present": existing,
-            }
-        )
+    if args.preflight_output or args.require_absent:
+        for tag, paths in sorted(groups.items()):
+            assets = releases.remote_assets(args.repo, tag)
+            names = [item['release_asset'] for path, item in paths]
+            existing = [name for name in names if name in assets]
+            existing_targets.extend(f"{tag}/{name}" for name in existing)
+            preflight.append(
+                {
+                    "release_tag": tag,
+                    "intended_assets": names,
+                    "intended_assets_already_present": existing,
+                }
+            )
     if args.preflight_output:
         atomic_json(args.preflight_output, {
                     "audited_at": datetime.now(timezone.utc).isoformat(),

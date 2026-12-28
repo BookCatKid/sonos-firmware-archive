@@ -107,7 +107,7 @@ class UploadResumeTests(unittest.TestCase):
                    "browser_download_url": "https://example.invalid/" + name}
             for name, item in ITEMS.items()
         }
-        with mock.patch("sys.argv", self.argv),              mock.patch.object(releases, "public_release", return_value={"id": 1}),              mock.patch.object(releases, "remote_assets", side_effect=[{}, {}, full_remote]),              mock.patch.object(releases, "verified_remote_digest",
+        with mock.patch("sys.argv", self.argv),              mock.patch.object(releases, "public_release", return_value={"id": 1}),              mock.patch.object(releases, "remote_assets", side_effect=[{}, full_remote]),              mock.patch.object(releases, "verified_remote_digest",
                                side_effect=lambda asset: asset["digest"].removeprefix("sha256:")),              mock.patch.object(releases, "upload_asset") as upload_asset,              mock.patch.object(releases, "upload_streaming") as upload_streaming:
             result = MODULE.main()
         self.assertEqual(result, 0)
