@@ -117,6 +117,7 @@ jobs:
           SONOS_MODEL_27_PRIVATE_KEY: ${{ secrets.SONOS_MODEL_27_PRIVATE_KEY }}
           SONOS_MODEL_28_PRIVATE_KEY: ${{ secrets.SONOS_MODEL_28_PRIVATE_KEY }}
           SONOS_MODEL_35_PRIVATE_KEY: ${{ secrets.SONOS_MODEL_35_PRIVATE_KEY }}
+          SONOS_MODEL_36_PRIVATE_KEY: ${{ secrets.SONOS_MODEL_36_PRIVATE_KEY }}
           SONOS_PRIVATE_KEYS: ${{ secrets.SONOS_PRIVATE_KEYS }}
           SONOS_WEB_EMAIL: ${{ matrix.provider == 'web' && secrets.SONOS_WEB_EMAIL || '' }}
           SONOS_WEB_PASSWORD: ${{ matrix.provider == 'web' && secrets.SONOS_WEB_PASSWORD || '' }}
