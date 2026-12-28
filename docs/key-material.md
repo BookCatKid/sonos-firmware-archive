@@ -9,6 +9,7 @@ historical firmware containers:
 | Model 8 / Play:1 family | `346ce6e38225ca8177024fbebfaad7043344b3bd` | Archived model-8 packages |
 | Model 9 / Playbar family | `12e82a182af27801eba0ff3c94e8e649ed962dbb` | Archived model-9 packages |
 | Model 12 legacy family | `e35f7c21c0ec00a768bfbd364a9a105cf300f023` | All 16 preserved encrypted model-12 packages |
+| Model 13 / Encore (Play:5 Gen 2) | `87da92d5173e329c366300810f9d94f525bf2d65` | Key recovered for 47 preserved encrypted packages; one locally decrypted and verified |
 | Model 16 legacy family | `fd88f2642a9c89a44747c7b4342cdb483fe1d437` | All four preserved encrypted model-16 packages |
 | Model 17 legacy family | `f2acc70d8db3ee388c534d99d4bff64d9dab8154` | All 17 preserved encrypted model-17 packages |
 | Model 26 / Tupelo (Sonos One) | `b271039ff7ab0f3d395039f1f079ff71af9dea71` | Key recovered for 29 preserved encrypted packages; two locally decrypted and verified so far |
@@ -192,6 +193,23 @@ sonos-fw recover-legacy-updater-key /path/to/upgrade \
   --expect-recipient fd88f2642a9c89a44747c7b4342cdb483fe1d437 \
   --output /secure/model16-private.pem
 ```
+
+### Model 13 / Encore (Play:5 Gen 2)
+
+On 2026-12-27, an owned Play:5 (Gen 2) on firmware `84.1-63110` was used to
+unwrap the CAAM-protected model key from its MDP3 manufacturing data. The
+20,992-byte `/dev/mdp` image carries the model-key field at offset `0x1980`
+with header magic `0xF4CCC68D` and a 1,239-byte CAAM SM_SECMEM red blob.
+Passing only that blob through the kernel `/dev/caamkeys` interface
+(`CAAMKEYS_IOCTL_ENC_DEC`, command `0xC0006A01`) with the `model` key modifier
+returned 1,191 bytes of PKCS#1 RSA-2048 DER private-key material. Its public
+fingerprint is `87da92d5173e329c366300810f9d94f525bf2d65`, matching every
+preserved model-13 envelope.
+
+`sonos-fw key-id` confirms the fingerprint, and the recovered key decrypted
+`86.8-78270-1-13.upd` into valid preinstall, kernel, and SquashFS rootfs
+components. The private PEM is not committed; the archive workflow receives
+it through the `SONOS_MODEL_13_PRIVATE_KEY` repository secret.
 
 ### Model 26 / Tupelo (Sonos One)
 
