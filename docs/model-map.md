@@ -38,19 +38,19 @@ their names without any `mdp.h` coverage.
 | 10 | `ICR` | iOS controller-era family |
 | 11 | `ACR` | Android controller-era family |
 | 12 | `FILLMORE` | Play:3 family. **Key recovered** |
-| 13 | `ENCORE` | Play:5 Gen 2 (S6). i.MX6 CAAM path documented in `model13-recovery.md`. **Key missing** |
+| 13 | `ENCORE` | Play:5 Gen 2 (S6). **Key missing** |
 | 14 | `SOLBASE` | i.MX6 SoloX-family (`SOLBASE_IMX6SX_REVC` revision). **Key missing** — 22 blocked packages |
 | 15 | `TEST_CONTROLLER` | Factory/test image family |
 | 16 | `WEMBLEY` | ZP120 Connect:Amp Gen 1; public console log identifies board "Sonos Wembley" (MPC8272). **Key recovered** |
 | 17 | `CONNECTX` | Connect family (submodels shared with WEMBLEY). **Key recovered** |
 | 18 | `RESERVED1` | Reserved |
 | 19 | `RESERVED2` | Reserved |
-| 20 | `ROYALE` | IKEA SYMFONISK bookshelf (per public systemcrash manifest mapping); i.MX6 SoloX. Submodels ROYALE/MARQUEE/LARGO. CAAM path in `model20-recovery.md`. **Key missing** |
+| 20 | `ROYALE` | IKEA SYMFONISK bookshelf (per public systemcrash manifest mapping); i.MX6 SoloX. Submodels ROYALE/MARQUEE/LARGO. **Key missing** |
 | 21 | `BOOTLEG` | S2-era (2016+) device. **Key missing** |
 | 22 | `PARAMOUNT` | i.MX6 SoloX (`PARAMOUNT_MP_SOLOX` revision). **Key missing** |
 | 23 | `ELREY` | Secure-boot era (`ELREY_AUTH_3_0` revision). **Key missing** |
 | 24 | `HIDEOUT` | Secure-boot era (`HIDEOUT_AUTH_3_0`); confirmed by `HIDEOUT_ADP8863`/`HIDEOUT_STM32`/`HIDEOUT_FNI_PSOC`/`HIDEOUT_PSOC_4248` strings. **Key missing** |
-| 25 | `DHUEZ` | Move (S17); confirmed by `DHUEZ_PSOC_BL483` string. Amlogic path candidate in `model25-recovery.md`. **Key missing** |
+| 25 | `DHUEZ` | Move (S17); confirmed by `DHUEZ_PSOC_BL483` string. **Key missing** |
 | 26 | `TUPELO` | Sonos One Gen 2 (S18); confirmed by `TUPELO_LED_NTC` string. **Key recovered** from the tracked public MDP3+OTP inputs; [CI recovery and publication evidence](model26-recovery.md). |
 | 27 | `APOLLO` | Confirmed by `APOLLO_PSOC_FNI`/`APOLLO_RICHTEK`/`APOLLO_GB11` strings. Pre-envelope updater uses on-device `upgradekey.priv` (see `key-material.md`). **Key missing** |
 | 28 | `CHAPLIN` / `KAPITAL` | GPL header says CHAPLIN; UPD capability strings say `KAPITAL_PSOC_FNI` (probably a rename or board variant). **Key missing** — 25 blocked packages |

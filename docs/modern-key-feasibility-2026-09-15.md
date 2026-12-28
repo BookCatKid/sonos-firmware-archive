@@ -66,10 +66,10 @@ construction to Dhuez is therefore a **candidate test**, not an established
 model-25 result. A successful RSA parse alone would be insufficient: it must
 produce the model-25 package recipient
 `83fb98ffd324255b26fdab99105a1a02a82bae93` and actually decrypt a
-preserved package. See [model-25 evidence](model25-recovery.md).
+preserved package.
 
-The historical [model-20 Royale](model20-recovery.md) and
-[model-13 Encore](model13-recovery.md) evidence establishes a *different*
+The historical model-20 Royale and model-13 Encore evidence establishes a
+*different*
 i.MX6 CAAM-wrapped-key design, requiring an unwrap on the exact matching
 authorized unit. Neither model has a `97.1` package in this archive, but the
 contrast matters: the Amlogic OTP formula must not be generalized to models
@@ -113,7 +113,7 @@ or key extraction from a live speaker were performed for this note.
 | Decrypt `97.1` with the six locally recovered legacy keys | Blocked: their public fingerprints differ from every `97.1` encrypted recipient. [Key inventory](key-material.md), [UPD manifests](../data/upd/) |
 | Obtain model 26 key using the checked-in offline tool *without* matching MDP and OTP captures | Blocked: the tool requires both inputs, and the published source supplies code rather than these device-bound values. [`mdp.py`](../src/sonos_firmware/mdp.py), [original `sonostool`](https://github.com/blasty/sonos/blob/27be43832f6106d068541534ed0f151b841d1fa4/sonostool/sonostool.py) |
 | Treat Sonos GPL source as publishing the 2026 private key | Unsupported: it exposes the MDP *field layout*, not a filled manufacturing page or key. [Sonos GPL index](https://www.sonos.com/documents/gpl/10.6/gpl.html), [`mdp.h`](../sonos-research/gpl-10.6/includes/includes1/mdp.h) |
-| Apply model-26 Amlogic OTP derivation to all 23 modern model IDs | Unsupported: the source implementation names model 26; model 25 is only a same-platform candidate and other models need specific evidence. [Original `sonostool`](https://github.com/blasty/sonos/blob/27be43832f6106d068541534ed0f151b841d1fa4/sonostool/sonostool.py), [model-25 note](model25-recovery.md) |
+| Apply model-26 Amlogic OTP derivation to all 23 modern model IDs | Unsupported: the source implementation names model 26; model 25 is only a same-platform candidate and other models need specific evidence. [Original `sonostool`](https://github.com/blasty/sonos/blob/27be43832f6106d068541534ed0f151b841d1fa4/sonostool/sonostool.py) |
 | Brute-force the RSA private key from an update envelope | Not a viable recovery strategy: the UPD records a recipient fingerprint and encrypted payload, not an RSA private exponent or the OTP/CAAM secret needed to unwrap one. [Extractor](../src/sonos_firmware/extract.py), [model-26 construction](model26-recovery.md) |
 
 The practical next decision is whether an **owned model-26 unit and authorized

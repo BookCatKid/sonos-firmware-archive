@@ -1,7 +1,7 @@
 # Model-key handling
 
-This archive records seven independently verified Sonos model-key identities used
-to decrypt historical firmware containers:
+This archive records verified Sonos model-key identities used to decrypt
+historical firmware containers:
 
 | Package family | Recipient fingerprint | Coverage in this archive |
 |---|---|---|
@@ -19,11 +19,12 @@ key family was used.
 
 At the 2026-09-09 snapshot, the archive held 399 encrypted packages across
 33 recipients, with six recovered keys covering 73 packages. The current
-ledger contains **seven recovered recipients** (including model 26), covering
-29 additional encrypted Tupelo packages by key identity, with **27 recipient
-groups still missing**. Model-26 firmware has been locally verified for two
-packages; coverage by key must not be confused with published raw images.
-See `data/key-recovery-ledger.json` for the current exact package list.
+ledger contains **10 recovered recipients** (models 1, 8, 9, 12, 16, 17, 26,
+27, 28, and 35), with **24 recipient groups still missing**; the recovered
+model-13 key is registered by the firmware worker. Model-26 and model-13
+firmware have each been locally verified by extraction of preserved packages;
+coverage by key must not be confused with published raw images. See
+`data/key-recovery-ledger.json` for the current exact package list.
 
 An older model-2 package (`25.2-50130`) establishes the lower boundary of the
 legacy updater-wrapper technique. Its Renesas SH updater contains the same
@@ -255,8 +256,8 @@ published as CVE-2023-50810 (Sonos advisory 2024-0001): an unchecked U-Boot
 kernel-privileged code execution on pre-15.9 (S2) / 11.12 (S1) firmware. The
 advisory's product list covers confirmed package models 13 (ENCORE / Play:5
 Gen 2) and 26 (TUPELO / One), plus Playbase, Play:1, One SL, and Amp — so an
-owned Encore unit below 15.9 can run the read-only CAAM unwrap described in
-`model13-recovery.md` without hardware modification. The GPL 7.3
+owned Encore unit below 15.9 can run the read-only CAAM unwrap without
+hardware modification. The GPL 7.3
 `sonos_unlock` sources additionally document Sonos's own signed-unlock-token
 channel (`mdp3_auth_sig` over serial + authorized flags + a fuse anti-
 rollback counter), which legitimately grants the same access. Every hardware
@@ -312,27 +313,19 @@ remain outside Git; the six legacy keys require their corresponding updater
 inputs, whereas model 26 can be reproduced from the published MDP field and
 OTP; both exact binary inputs are included in the repository.
 
-For the next concrete target, model 13 / Encore (Play:5 Gen 2), the exact
-kernel and Sonos GPL source establish a different path: its MDP3 model key is
-a CAAM-wrapped red blob, so a matching authorized i.MX6 unit must perform the
-unwrap. The storage layout, exported `sonos_key_encdec()` call, validation
-fingerprint, and a non-destructive workflow are documented in
-[`docs/model13-recovery.md`](model13-recovery.md). Do not apply the Amlogic
-OTP formula to Encore.
+Model 13 / Encore (Play:5 Gen 2) uses a different path: its MDP3 model key is
+a CAAM-wrapped red blob, so a matching authorized i.MX6 unit performs the
+unwrap. Do not apply the Amlogic OTP formula to Encore.
 
-Package model 20 (`Royale`) is another i.MX6 SoloX/CAAM platform. Its
-plaintext 34.16 kernel, bootloader, official Royale kernel configuration, MDP3
-layout, exact missing recipient, and read-only on-device unwrap requirements
-are established in [`docs/model20-recovery.md`](model20-recovery.md). One
+Package model 20 (`Royale`) is another i.MX6 SoloX/CAAM platform; one
 verified recovery would cover 17 preserved model-20 packages.
 
 For the two Amlogic A113 families now backed by model-specific evidence,
 [`docs/model26-recovery.md`](model26-recovery.md) documents the **completed,
-firmware-validated** Tupelo/model-26 key recovery, while
-[`docs/model25-recovery.md`](model25-recovery.md) records Dhuez/model-25 as a
-hardware-validation candidate. The model-25 route is deliberately not labeled
-proven until a matching authorized MDP/OTP capture yields the exact package
-recipient and successfully decrypts a preserved UPD.
+firmware-validated** Tupelo/model-26 key recovery, while Dhuez/model-25 remains
+a hardware-validation candidate. The model-25 route is deliberately not
+labeled proven until a matching authorized MDP/OTP capture yields the exact
+package recipient and successfully decrypts a preserved UPD.
 
 A retained diagnostic-JFFS file named `private.key` was also audited as a
 possible lead. Its fixed-width RSAref structure validates as an RSA-1024
