@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-28T08:12:14.596517+00:00",
+  "updated": "2026-12-28T19:07:43.881025+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 62,
   "gap_total": 54,
@@ -649,7 +649,7 @@
       "wayback_timestamp": "20220927103639",
       "wayback_digest": "AFWCY5SWKIIKWIJ5OYFB2XVK4YJQDQJP",
       "reason": "Wayback capture is truncated: saved response is shorter than the original crawler length",
-      "checked_at": "2026-12-21T08:55:28.653379+00:00"
+      "checked_at": "2026-12-28T19:01:35.960022+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/gjocspcx/Sonos_69.1-33120_32bit.apk",
@@ -669,7 +669,7 @@
       "wayback_timestamp": "20221003013800",
       "wayback_digest": "AFWCY5SWKIIKWIJ5OYFB2XVK4YJQDQJP",
       "reason": "Wayback capture is truncated: saved response is shorter than the original crawler length",
-      "checked_at": "2026-12-21T08:55:29.016468+00:00"
+      "checked_at": "2026-12-28T19:01:36.870784+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/gjocspcx/Sonos_69.1-33120_32bit.apk",
@@ -689,7 +689,7 @@
       "wayback_timestamp": "20221007180005",
       "wayback_digest": "AFWCY5SWKIIKWIJ5OYFB2XVK4YJQDQJP",
       "reason": "Wayback capture is truncated: saved response is shorter than the original crawler length",
-      "checked_at": "2026-12-21T08:55:29.459886+00:00"
+      "checked_at": "2026-12-28T19:01:38.442263+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/gjocspcx/Sonos_69.1-33120_32bit.apk",
@@ -775,7 +775,7 @@
       "wayback_timestamp": "20230401195618",
       "wayback_digest": "BBUBK362BKDIUGJNYCFWOZHZJ2HD34EW",
       "reason": "Wayback capture is truncated: saved response is shorter than the original crawler length",
-      "checked_at": "2026-12-21T08:55:30.101456+00:00"
+      "checked_at": "2026-12-28T19:01:39.124493+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/vgnciqkn/Sonos_72.2-39150_32bit.apk",
@@ -817,7 +817,7 @@
       "wayback_timestamp": "20231129144008",
       "wayback_digest": "6IAKNVFSY6T3TQ7V3ZXYO2FDHBURFLRL",
       "reason": "Wayback capture is truncated: saved response is shorter than the original crawler length",
-      "checked_at": "2026-12-21T08:55:30.683533+00:00"
+      "checked_at": "2026-12-28T19:01:40.053410+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/wfdshdmg/Sonos_76.2-46300_32bit.apk",
@@ -899,7 +899,7 @@
       "wayback_timestamp": "20221203020409",
       "wayback_digest": "7GBAOD4HPIXD7VNSR6HL7YCZVNLZSVRB",
       "reason": "Wayback capture is truncated: saved response is shorter than the original crawler length",
-      "checked_at": "2026-12-21T08:55:31.013844+00:00"
+      "checked_at": "2026-12-28T19:01:42.427710+00:00"
     },
     {
       "url": "https://update-software.sonos.com/software/ziyilgwh/Sonos_70.3-35094_32bit.apk",
@@ -1029,9 +1029,9 @@
       "http_status": null,
       "content_length": null,
       "etag": null,
-      "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+      "probe_deferred": "source TLS verification failed",
       "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
-      "checked_at": "2026-12-26T05:54:00.510348+00:00"
+      "checked_at": "2026-12-28T19:01:42.536077+00:00"
     },
     {
       "url": "https://update.sonos.com/software/android/acr/SonosAndroidController104.apk",
@@ -8478,9 +8478,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "wayback:48d6baa154125b7fdd332aab7fefbc3f7b86ab2e1e437eb43d06dfbb2f5351dc": {
-        "checked_at": "2026-12-21T08:55:28.653379+00:00",
-        "consecutive_failures": 24,
-        "next_attempt_at": "2026-12-28T08:55:28.653379+00:00",
+        "checked_at": "2026-12-28T19:01:35.960022+00:00",
+        "consecutive_failures": 25,
+        "next_attempt_at": "2027-01-04T19:01:35.960022+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/gjocspcx/Sonos_69.1-33120_32bit.apk",
           "family": "s2",
@@ -8510,9 +8510,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "wayback:d61edd359da25c2ca42e3fb02d5e9a3b118d90a1dae81451286e65eed0cc91fe": {
-        "checked_at": "2026-12-21T08:55:29.016468+00:00",
-        "consecutive_failures": 24,
-        "next_attempt_at": "2026-12-28T08:55:29.016468+00:00",
+        "checked_at": "2026-12-28T19:01:36.870784+00:00",
+        "consecutive_failures": 25,
+        "next_attempt_at": "2027-01-04T19:01:36.870784+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/gjocspcx/Sonos_69.1-33120_32bit.apk",
           "family": "s2",
@@ -8542,9 +8542,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "wayback:797e4bb8335c2d3c967331377226653a26e4693e8552feaca134a352bf8b6499": {
-        "checked_at": "2026-12-21T08:55:29.459886+00:00",
-        "consecutive_failures": 24,
-        "next_attempt_at": "2026-12-28T08:55:29.459886+00:00",
+        "checked_at": "2026-12-28T19:01:38.442263+00:00",
+        "consecutive_failures": 25,
+        "next_attempt_at": "2027-01-04T19:01:38.442263+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/gjocspcx/Sonos_69.1-33120_32bit.apk",
           "family": "s2",
@@ -8638,9 +8638,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "wayback:253336c1a22a45bf654c46d0bd7c201dffe2b566f25fd6bcbe9aea640c8b0d08": {
-        "checked_at": "2026-12-21T08:55:30.101456+00:00",
-        "consecutive_failures": 24,
-        "next_attempt_at": "2026-12-28T08:55:30.101456+00:00",
+        "checked_at": "2026-12-28T19:01:39.124493+00:00",
+        "consecutive_failures": 25,
+        "next_attempt_at": "2027-01-04T19:01:39.124493+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/vgnciqkn/Sonos_72.2-39150_32bit.apk",
           "family": "s2",
@@ -8670,9 +8670,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "wayback:8031552bebfcc34185f92758bd7e76152009ee9bbd11b98474fb64794bbdbb31": {
-        "checked_at": "2026-12-21T08:55:30.683533+00:00",
-        "consecutive_failures": 24,
-        "next_attempt_at": "2026-12-28T08:55:30.683533+00:00",
+        "checked_at": "2026-12-28T19:01:40.053410+00:00",
+        "consecutive_failures": 25,
+        "next_attempt_at": "2027-01-04T19:01:40.053410+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/wfdshdmg/Sonos_76.2-46300_32bit.apk",
           "family": "s2",
@@ -8766,9 +8766,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "wayback:b8c60ab154cebe37359fec1953d689e8e5eb535f4560e42c849d09b6e93bc9aa": {
-        "checked_at": "2026-12-21T08:55:31.013844+00:00",
-        "consecutive_failures": 24,
-        "next_attempt_at": "2026-12-28T08:55:31.013844+00:00",
+        "checked_at": "2026-12-28T19:01:42.427710+00:00",
+        "consecutive_failures": 25,
+        "next_attempt_at": "2027-01-04T19:01:42.427710+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/ziyilgwh/Sonos_70.3-35094_32bit.apk",
           "family": "s2",
@@ -9066,9 +9066,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-armeabi-v7a.apk": {
-        "checked_at": "2026-12-26T05:54:00.510348+00:00",
-        "consecutive_failures": 6,
-        "next_attempt_at": "2026-12-27T05:54:00.510348+00:00",
+        "checked_at": "2026-12-28T19:01:42.536077+00:00",
+        "consecutive_failures": 7,
+        "next_attempt_at": "2026-12-29T19:01:42.536077+00:00",
         "candidate": {
           "url": "https://update-stage.sonos.com/firmware/swgen/2/latest/70.1-12345-1-11-armeabi-v7a.apk",
           "family": "s2",
@@ -10045,9 +10045,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk": {
-        "checked_at": "2026-12-28T08:07:52.800388+00:00",
+        "checked_at": "2026-12-28T19:01:53.042809+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-28T14:07:52.800388+00:00",
+        "next_attempt_at": "2026-12-29T01:01:53.042809+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/d1abf8a0-8518-4e88-97d7-c8178b2fa112/Sonos_92.01.7.apk",
           "family": "s2",
@@ -12277,9 +12277,9 @@
         "http_status": 503
       },
       "update-stage.sonos.com": {
-        "checked_at": "2026-12-27T16:12:27.100780+00:00",
-        "consecutive_failures": 5,
-        "next_attempt_at": "2026-12-28T08:12:27.100780+00:00",
+        "checked_at": "2026-12-28T19:01:42.536045+00:00",
+        "consecutive_failures": 6,
+        "next_attempt_at": "2026-12-29T19:01:42.536045+00:00",
         "http_status": null
       }
     }
@@ -12559,5 +12559,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 15,
-  "discovery_error_total": 25
+  "discovery_error_total": 27
 }
