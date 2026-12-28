@@ -78,6 +78,50 @@
       "sha256": "0f6a580c06b4be601eeb057205ca77f1d00808633cff438311237d606661ad7d",
       "source_encrypted": false,
       "recipient_id": null
+    },
+    {
+      "package_id": "75.1-46030-1-36",
+      "section_index": 6,
+      "section_type": 3,
+      "kind": "preinstall",
+      "filename": "75.1-46030-1-36-preinstall.sh",
+      "bytes": 1409,
+      "sha256": "0b270cda22438c49e20336547d4a7d46f0dc3c3c0d23e30b5c47d759ca875f13",
+      "source_encrypted": true,
+      "recipient_id": "3af77ce81e8a4e8d4797ce60641c97513dd9c5d6"
+    },
+    {
+      "package_id": "75.1-46030-1-36",
+      "section_index": 7,
+      "section_type": 6,
+      "kind": "kernel",
+      "filename": "75.1-46030-1-36-kernel.uImage",
+      "bytes": 8583092,
+      "sha256": "7ad8b405d892868618a068f848d62ce56d87e7b6f4219855e7e062181422c0eb",
+      "source_encrypted": true,
+      "recipient_id": "3af77ce81e8a4e8d4797ce60641c97513dd9c5d6"
+    },
+    {
+      "package_id": "75.1-46030-1-36",
+      "section_index": 8,
+      "section_type": 4,
+      "kind": "rootfs",
+      "filename": "75.1-46030-1-36-rootfs.squashfs",
+      "bytes": 27209728,
+      "sha256": "c8ccd1112dbbffcbb2c751c859e3cf2540e480cbc82658904da5bb293c7fe5de",
+      "source_encrypted": true,
+      "recipient_id": "3af77ce81e8a4e8d4797ce60641c97513dd9c5d6"
+    },
+    {
+      "package_id": "75.1-46030-1-36",
+      "section_index": 9,
+      "section_type": 15,
+      "kind": "section-15",
+      "filename": "75.1-46030-1-36-section-15.bin",
+      "bytes": 968704,
+      "sha256": "eaa122b89a6e84af74fa3bf3a0e0c69b05fdf49129c52997c54c28bd9aaf013c",
+      "source_encrypted": true,
+      "recipient_id": "3af77ce81e8a4e8d4797ce60641c97513dd9c5d6"
     }
   ]
 }

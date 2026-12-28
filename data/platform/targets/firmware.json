@@ -2,9 +2,9 @@
   "schema_version": 1,
   "target": "firmware",
   "provider": "firmware",
-  "status": "failed",
+  "status": "partial",
   "executed": true,
-  "started_at": "2026-12-28T05:08:32.689550+00:00",
+  "started_at": "2026-12-28T08:07:38.057203+00:00",
   "steps": [
     {
       "name": "archive-historical-firmware",
@@ -15,21 +15,30 @@
     },
     {
       "name": "extract-firmware",
-      "status": "failed",
-      "exit_code": 1,
-      "output_tail": "dtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/_base.py\", line 402, in __get_result\n    raise self._exception\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/firmware/upload_raw_assets.py\", line 86, in upload\n    releases.publish_collection(args.repo, tag, paths)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/releases.py\", line 273, in publish_collection\n    upload_streaming(repository, release['id'], name, path)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/releases.py\", line 369, in upload_streaming\n    response.check_returncode()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/subprocess.py\", line 509, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\n                             self.stderr)\nsubprocess.CalledProcessError: Command '['gh', 'api', '--method', 'POST', '-H', 'Content-Type: application/octet-stream', '--input', '/home/runner/work/_temp/sonos-firmware-4_e7zteo/extract/raw/36.4-42130-1-13/36.4-42130-1-13-rootfs.bin', 'https://uploads.github.com/repos/BookCatKid/sonos-firmware-archive/releases/474636142/assets?name=36.4-42130-1-13-rootfs.bin']' returned non-zero exit status 1.\ngh: API rate limit exceeded for installation. If you reach out to GitHub Support for help, please include the request ID F33F:35EE1A:2B3C229:7CAFE34:6B31F810 and timestamp 2026-12-28 05:48:00 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service ([URL] (HTTP 403)\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 149, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 130, in main\n    extract_firmware(args.root, args.work_dir, args.repository)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 63, in extract_firmware\n    run('firmware/upload_raw_assets.py', '--directory', work / 'raw', '--catalog', staged,\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        '--package-id', receipt.stem, '--repo', repository)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/platform/tasks.py\", line 40, in run\n    subprocess.run([sys.executable, str(root / 'scripts' / script),\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                    *(str(a) for a in args)], cwd=root, check=True)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/firmware/upload_raw_assets.py', '--directory', '/home/runner/work/_temp/sonos-firmware-4_e7zteo/extract/raw', '--catalog', '/home/runner/work/_temp/sonos-firmware-4_e7zteo/extract/raw-catalog.json', '--package-id', '36.4-42130-1-13', '--repo', 'BookCatKid/sonos-firmware-archive']' returned non-zero exit status 1.\n",
-      "failure_kind": "exception",
-      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'extract-firmware', '--work-dir', '/home/runner/work/_temp/sonos-firmware-4_e7zteo/extract', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
+      "status": "partial",
+      "exit_code": 0,
+      "output_tail": "iled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-80.1-56190\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-81.1-58074\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-81.1-58074\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-81.1-58210\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-81.1-58210\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-82.2-59204\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-82.2-59204\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-82.3-60160\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-82.3-60160\nreconciled 3 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-83.1-61210\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-83.1-61210\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-84.1-63110\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-84.1-63110\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-85.0-64200\nreconciled 11 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-85.0-64200\nreconciled 11 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-86.1-68260\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-86.10-80260\nreconciled 3 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-86.10-81100\nreconciled 11 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-86.11-82170\nreconciled 3 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-86.12-83150\nreconciled 11 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-86.8-78270\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-90.0-67171\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-91.0-68261\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-91.0-69300\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-96.0-78270\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-96.1-79270\nreconciled 3 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-97.1-80312\nreconciled 3 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-97.2-81220\nreconciled 11 raw assets across 1 releases\nregistered 3 raw components from 1 receipts\nverified 3 raw assets in firmware-98.0-82170\nreconciled 3 raw assets across 1 releases\nregistered 11 raw components from 1 receipts\nverified 11 raw assets in firmware-98.1-83231\nreconciled 11 raw assets across 1 releases\n",
+      "source_status": "partial"
+    },
+    {
+      "name": "discover_firmware",
+      "status": "partial",
+      "exit_code": 0,
+      "output_tail": "manifests=174 candidates=5721 checked=2846 pending=190189\n",
+      "source_status": "partial"
     }
   ],
-  "errors": [
+  "errors": [],
+  "pending": [
     {
       "step": "extract-firmware",
-      "kind": "exception",
-      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-m', 'sonos_firmware.platform.tasks', '--root', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive', 'extract-firmware', '--work-dir', '/home/runner/work/_temp/sonos-firmware-4_e7zteo/extract', '--repository', 'BookCatKid/sonos-firmware-archive')' returned non-zero exit status 1."
+      "reason": "source reports incomplete work"
+    },
+    {
+      "step": "discover_firmware",
+      "reason": "source reports incomplete work"
     }
   ],
-  "pending": [],
-  "finished_at": "2026-12-28T05:48:01.219441+00:00",
-  "next_due": "2026-12-28T06:48:01.219441+00:00"
+  "finished_at": "2026-12-28T12:07:49.069105+00:00",
+  "next_due": "2026-12-28T13:07:49.069105+00:00"
 }

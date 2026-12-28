@@ -1,0 +1,39 @@
+{
+  "source": "86.10-80260-1-13.upd",
+  "source_sha256": "2937f83f8fe3c5adffaec3acfdb40d0c1519dbeca6f105bb6336039725b88a05",
+  "components": [
+    {
+      "package_id": "86.10-80260-1-13",
+      "section_index": 6,
+      "section_type": 3,
+      "kind": "preinstall",
+      "filename": "86.10-80260-1-13-preinstall.sh",
+      "bytes": 1599,
+      "sha256": "feddb7ad14034b06c316ccbed244a11925093a882a9d7bd81ea64a61364cbe70",
+      "source_encrypted": true,
+      "recipient_id": "87da92d5173e329c366300810f9d94f525bf2d65"
+    },
+    {
+      "package_id": "86.10-80260-1-13",
+      "section_index": 7,
+      "section_type": 6,
+      "kind": "kernel",
+      "filename": "86.10-80260-1-13-kernel.uImage",
+      "bytes": 5538316,
+      "sha256": "fa96bad02246d4afdb3aba9ea38beb42224715ee5a6110a08e980b35b58a1ccd",
+      "source_encrypted": true,
+      "recipient_id": "87da92d5173e329c366300810f9d94f525bf2d65"
+    },
+    {
+      "package_id": "86.10-80260-1-13",
+      "section_index": 8,
+      "section_type": 4,
+      "kind": "rootfs",
+      "filename": "86.10-80260-1-13-rootfs.squashfs",
+      "bytes": 18075648,
+      "sha256": "b5c6b9dc7344fc9440381d52cee5a301b8175ecda280064c1e9e0a5b3f2ea422",
+      "source_encrypted": true,
+      "recipient_id": "87da92d5173e329c366300810f9d94f525bf2d65"
+    }
+  ]
+}
