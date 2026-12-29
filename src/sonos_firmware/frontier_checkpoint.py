@@ -28,6 +28,9 @@ def read_frontier(path):
         for field in ('roots', 'pending_manifest_urls'):
             if field in record:
                 record[field] = [urls[index] for index in record[field]]
+    if 'manifest_cooldowns' in state:
+        state['manifest_cooldowns'] = {until: [urls[index] for index in indices]
+                                       for until, indices in state['manifest_cooldowns'].items()}
     if 'edges' in graph:
         graph['edges'] = [{'url': urls[url], 'parent': urls[parent], 'reason': reason}
                           for url, parent, reason in graph['edges']]
@@ -78,6 +81,9 @@ def pack_frontier(state):
         for field in ('roots', 'pending_manifest_urls'):
             if field in record:
                 record[field] = list(dict.fromkeys(ref(url) for url in record[field]))
+    if 'manifest_cooldowns' in checkpoint:
+        checkpoint['manifest_cooldowns'] = {until: [ref(url) for url in group]
+                                            for until, group in checkpoint['manifest_cooldowns'].items()}
     if urls or 'observation_metadata' in checkpoint.get('graph', {}):
         checkpoint['url_table'] = list(urls)
     return checkpoint

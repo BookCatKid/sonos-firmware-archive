@@ -54,6 +54,59 @@ def scan_frontier(state, evidence, *, work_units=8, **options):
 
 
 class FrontierTests(unittest.TestCase):
+    def test_missing_historical_manifests_are_deferred_until_negative_retry_due(self):
+        from datetime import datetime, timedelta, timezone
+        from sonos_firmware.frontier_checkpoint import read_frontier, write_frontier
+
+        live = HOST + '/firmware/current/update.upm'
+        historical = HOST + '/firmware/historical/update.upm'
+        gone = HOST + '/firmware/gone/update.upm'
+        transient = HOST + '/firmware/transient/update.upm'
+        now = datetime(2026, 12, 29, tzinfo=timezone.utc)
+        visits = []
+        statuses = {live: 404, historical: 404, gone: 410, transient: 500}
+
+        def fetch(url):
+            visits.append(url)
+            status = statuses[url]
+            if status == 200:
+                return b'<update_manifest version="1.1"></update_manifest>'
+            raise urllib.error.HTTPError(url, status, 'observed HTTP status', {}, None)
+
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(frontier, 'protocol_roots', return_value=[live]), \
+             patch.object(frontier.time, 'sleep'), \
+             patch('sonos_firmware.retry._now', side_effect=lambda value=None: value or now):
+            evidence = Path(temporary)
+            options = {'fetch': fetch, 'metadata_fetch': lambda: (b'', {})}
+            state = scan_frontier({'pending_manifest_urls': [historical, gone, transient]},
+                                  evidence, **options)
+            self.assertEqual(visits, [live, historical, gone, transient])
+            self.assertEqual(list(state['manifest_cooldowns'].values()), [[historical, gone]])
+            self.assertEqual(set(state['pending_manifest_urls']), set(statuses))
+            checkpoint = evidence / 'frontier.json'
+            write_frontier(checkpoint, state)
+            self.assertEqual(read_frontier(checkpoint)['manifest_cooldowns'], state['manifest_cooldowns'])
+
+            now += timedelta(hours=4)
+            visits.clear()
+            state = scan_frontier(read_frontier(checkpoint), evidence, **options)
+            self.assertEqual(visits, [live, transient])
+            self.assertEqual(set(state['pending_manifest_urls']), set(statuses))
+            self.assertEqual(list(state['manifest_cooldowns'].values()), [[historical, gone]])
+            self.assertEqual({f['url'] for f in state['graph']['failures']}, {live, transient})
+            self.assertEqual(state['manifests'], [])
+
+            now += timedelta(days=7)
+            statuses[historical] = 200
+            visits.clear()
+            state = scan_frontier(state, evidence, **options)
+            self.assertIn(historical, visits)
+            self.assertIn(gone, visits)
+            self.assertNotIn(historical, state['pending_manifest_urls'])
+            self.assertEqual([row['request_url'] for row in state['manifests']], [historical])
+            self.assertEqual(list(state['manifest_cooldowns'].values()), [[gone]])
+
     def test_live_acquisition_runs_before_history_and_manifest_backlog_finish(self):
         root = BASE + 'update.upm'
         waiting = HOST + '/firmware/queued/update.upm'

@@ -57,7 +57,8 @@ def rejected_url_kind(url: str) -> str:
 
 def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
                     evidence_dir: Path, delay=.25, fetch=None, include_history=True,
-                    explore_channels=False, paused_hosts=(), seen=None, after_request=None) -> dict:
+                    explore_channels=False, paused_hosts=(), seen=None, after_request=None,
+                    deferred_urls=()) -> dict:
     """Return raw snapshot receipts, source edges and failures.
 
     Only explicit seed/history links or the literal sibling update.upm are visited.
@@ -181,7 +182,7 @@ def crawl_manifests(catalog: dict, initial: list[dict], seed_urls: list[str],
         # manifest must not hide Dev history. Queue before host backoff too so
         # challenged counterparts survive in the resumable frontier.
         channels(url)
-        if urlsplit(url).hostname in blocked_hosts:
+        if urlsplit(url).hostname in blocked_hosts or (url in deferred_urls and url not in bodies):
             deferred.append(url)
             continue
         found.clear()

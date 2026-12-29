@@ -497,6 +497,11 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
     known_urls.extend(m['url'] for m in saved_documents)
     # Current feeds and exact installer leads must not wait behind inferred URLs.
     priority = live_roots + priority_pivots
+    priority_urls = set(priority)
+    manifest_cooldowns = {until: [url for url in urls if url not in priority_urls]
+                          for until, urls in state.get('manifest_cooldowns', {}).items()
+                          if not due({'next_attempt_at': until})}
+    cooling_urls = {url for urls in manifest_cooldowns.values() for url in urls}
     initial = [{'url': url, **({'advertised_by': authorities[url]} if url in authorities else {})}
                for url in dict.fromkeys(priority + pending + roots + known_urls)
                if advertised_url(url, authorities.get(url))]
@@ -619,7 +624,8 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
         blocked.update(batch.get('blocked_hosts', ()))
 
     graph = crawl_manifests(observed, initial, [], evidence, explore_channels=True, fetch=fetch,
-                            paused_hosts=blocked, seen=seen, after_request=after_manifest)
+                            paused_hosts=blocked, seen=seen, after_request=after_manifest,
+                            deferred_urls=cooling_urls)
     manifests = {(m['url'], m['sha256']): m for m in state.get('manifests', [])}
     documents = {(m['url'], m['sha256']): m for m in saved_documents}
     absorb_manifest_records(graph)
@@ -648,7 +654,8 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
             {},
             [{'url': url, **({'advertised_by': witness} if witness else {})}],
             [], evidence, explore_channels=True, fetch=fetch,
-            paused_hosts=blocked, seen=seen, after_request=after_manifest)
+            paused_hosts=blocked, seen=seen, after_request=after_manifest,
+            deferred_urls=cooling_urls)
         absorb_manifest_records(batch)
         for key in ('manifests', 'documents', 'edges', 'failures', 'directories', 'pending_manifest_urls'):
             graph.setdefault(key, []).extend(batch.get(key, []))
@@ -782,7 +789,21 @@ def _discover(state, evidence, workers, stop, *, fetch=None, probe_fn=None,
             authorities[url] = witness
     deferred = list(dict.fromkeys(graph['pending_manifest_urls'] + [f['url'] for f in graph['failures']
                         if f.get('attempted') and advertised_url(f['url'], authorities.get(f['url']))]))
-    result = {'schema_version': 1, 'roots': roots, 'manifests': list(manifests.values()),
+    # A negative observation is not a completed acquisition. Keep its URL
+    # pending, but apply the same seven-day retry cadence as package probes.
+    refreshed = {row['request_url'] for field in ('manifests', 'documents')
+                 for row in graph.get(field, [])}
+    refreshed.update(f['url'] for f in graph['failures'] if f.get('attempted'))
+    manifest_cooldowns = {until: [url for url in urls if url not in refreshed]
+                          for until, urls in manifest_cooldowns.items()}
+    negative = list(dict.fromkeys(f['url'] for f in graph['failures']
+                    if f.get('attempted') and f.get('status') in {404, 410}
+                    and f['url'] not in priority_urls))
+    if negative:
+        manifest_cooldowns[checkpoint(negative=True)['next_attempt_at']] = negative
+    result = {'schema_version': 1, 'roots': roots,
+              'manifest_cooldowns': {until: urls for until, urls in manifest_cooldowns.items() if urls},
+              'manifests': list(manifests.values()),
               'documents': list(documents.values()),
               'candidates': list(retained.values()), 'probes': probes,
               'inferred_namespaces': namespaces, 'inference_pending': inference_pending,
