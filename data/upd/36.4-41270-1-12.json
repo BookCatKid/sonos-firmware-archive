@@ -1,0 +1,98 @@
+{
+  "package_id": "36.4-41270-1-12",
+  "bytes": 4098609,
+  "sha256": "6c015253a163a158e12e6b6639863b4cb0ad3f9317338704448c3c568ed0913b",
+  "sections": [
+    {
+      "index": 0,
+      "offset": 0,
+      "section_type": 1,
+      "name": "unknown",
+      "length": 28,
+      "payload_length": 12,
+      "flags": 0,
+      "encrypted": false,
+      "sha256": "c3bb815e3e18a50a7c508c98d6add6b250eb92f989cb4dfcb1d8f1398b169256",
+      "payload_magic": "2400000004000000",
+      "recipient_id": null
+    },
+    {
+      "index": 1,
+      "offset": 28,
+      "section_type": 2,
+      "name": "unknown",
+      "length": 44,
+      "payload_length": 28,
+      "flags": 0,
+      "encrypted": false,
+      "sha256": "5f6b2087472c48a0bbdcddc3922453b82ce67d2987068c3f1c0631fd766a4187",
+      "payload_magic": "010000000c000000",
+      "recipient_id": null
+    },
+    {
+      "index": 2,
+      "offset": 72,
+      "section_type": 2,
+      "name": "unknown",
+      "length": 148,
+      "payload_length": 132,
+      "flags": 0,
+      "encrypted": false,
+      "sha256": "bc1fc7e08ef71ced21c4edaece4072f7c17dcf5b43211c02c9d96823148b4973",
+      "payload_magic": "fdffffff01000000",
+      "recipient_id": null
+    },
+    {
+      "index": 3,
+      "offset": 220,
+      "section_type": 3,
+      "name": "preinstall",
+      "length": 4410,
+      "payload_length": 4394,
+      "flags": 4,
+      "encrypted": true,
+      "sha256": "1f1187b3e0549965fe697c831437f64050572de6a6a94ce9dc7946a11c19fbed",
+      "payload_magic": "886499ca0000013a",
+      "recipient_id": "e35f7c21c0ec00a768bfbd364a9a105cf300f023"
+    },
+    {
+      "index": 4,
+      "offset": 4630,
+      "section_type": 6,
+      "name": "kernel",
+      "length": 984373,
+      "payload_length": 984357,
+      "flags": 0,
+      "encrypted": false,
+      "sha256": "2d90d422e1a31c7fdbaf5badd64cb82b24c9328000456ba2245dd7a8f4da7e46",
+      "payload_magic": "27051956ecc48793",
+      "recipient_id": null
+    },
+    {
+      "index": 5,
+      "offset": 989003,
+      "section_type": 4,
+      "name": "rootfs",
+      "length": 3109226,
+      "payload_length": 3109210,
+      "flags": 4,
+      "encrypted": true,
+      "sha256": "78e48fbf16c32aeac2b80607ca2f6e373c15d1b110cdc14debec29c99c4870a1",
+      "payload_magic": "886499ca0000013a",
+      "recipient_id": "e35f7c21c0ec00a768bfbd364a9a105cf300f023"
+    },
+    {
+      "index": 6,
+      "offset": 4098229,
+      "section_type": 17,
+      "name": "application",
+      "length": 380,
+      "payload_length": 364,
+      "flags": 1,
+      "encrypted": false,
+      "sha256": "ff83c1edc03805dc3667e3dfb6aebc7bc7c4513c3ff2e9a25073fd822da08b9e",
+      "payload_magic": "621da74d0000016c",
+      "recipient_id": null
+    }
+  ]
+}
