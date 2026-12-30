@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-29T18:54:33.036936+00:00",
+  "updated": "2026-12-30T00:43:32.981595+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 62,
   "gap_total": 54,
@@ -981,8 +981,9 @@
       "content_length": null,
       "etag": null,
       "probe_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+      "blocked_host": "update-stage.sonos.com",
       "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
-      "checked_at": "2026-12-26T18:05:52.320634+00:00"
+      "checked_at": "2026-12-30T00:39:26.002141+00:00"
     },
     {
       "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-armeabi-v7a.apk",
@@ -8798,9 +8799,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk": {
-        "checked_at": "2026-12-26T18:05:52.320634+00:00",
-        "consecutive_failures": 10,
-        "next_attempt_at": "2026-12-27T18:05:52.320634+00:00",
+        "checked_at": "2026-12-30T00:39:26.002141+00:00",
+        "consecutive_failures": 11,
+        "next_attempt_at": "2026-12-31T00:39:26.002141+00:00",
         "candidate": {
           "url": "https://update-stage.sonos.com/firmware/QAtest/70.1-12345-v12.0-SWGen1-FakeRelease1/70.1-12345-1-11-arm64-v8a.apk",
           "family": "s2",
@@ -9860,9 +9861,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk": {
-        "checked_at": "2026-12-22T21:59:00.350292+00:00",
+        "checked_at": "2026-12-30T00:39:25.936577+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-29T21:59:00.350292+00:00",
+        "next_attempt_at": "2027-01-06T00:39:25.936577+00:00",
         "candidate": {
           "url": "https://update-software.sonos.com/software/7cab555f-d2a9-4222-bac4-c57c0b08e525/Sonos_92.00.33.apk",
           "family": "s2",
@@ -9890,9 +9891,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-beta.sonos.com/software/dmCadce79S/Sonos_83.1-61210_32bit.apk": {
-        "checked_at": "2026-12-22T21:58:50.716578+00:00",
+        "checked_at": "2026-12-30T00:39:14.011054+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-29T21:58:50.716578+00:00",
+        "next_attempt_at": "2027-01-06T00:39:14.011054+00:00",
         "candidate": {
           "url": "https://update-beta.sonos.com/software/dmCadce79S/Sonos_83.1-61210_32bit.apk",
           "family": "s2",
@@ -9921,9 +9922,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "https://update-beta.sonos.com/software/dmCadce79S/Sonos_83.1-61210_64bit.apk": {
-        "checked_at": "2026-12-22T21:58:55.133405+00:00",
+        "checked_at": "2026-12-30T00:39:20.606495+00:00",
         "consecutive_failures": 0,
-        "next_attempt_at": "2026-12-29T21:58:55.133405+00:00",
+        "next_attempt_at": "2027-01-06T00:39:20.606495+00:00",
         "candidate": {
           "url": "https://update-beta.sonos.com/software/dmCadce79S/Sonos_83.1-61210_64bit.apk",
           "family": "s2",
@@ -12277,9 +12278,9 @@
         "http_status": 503
       },
       "update-stage.sonos.com": {
-        "checked_at": "2026-12-28T19:01:42.536045+00:00",
-        "consecutive_failures": 6,
-        "next_attempt_at": "2026-12-29T19:01:42.536045+00:00",
+        "checked_at": "2026-12-30T00:39:26.002114+00:00",
+        "consecutive_failures": 7,
+        "next_attempt_at": "2026-12-31T00:39:26.002114+00:00",
         "http_status": null
       }
     }
@@ -12559,5 +12560,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 15,
-  "discovery_error_total": 16
+  "discovery_error_total": 17
 }
