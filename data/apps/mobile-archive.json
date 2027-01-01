@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-31T18:52:29.941304+00:00",
+  "updated": "2027-01-01T00:43:17.065205+00:00",
   "discovery": "data/apps/mobile-history-index.json",
   "artifact_total": 62,
   "gap_total": 54,
@@ -1088,13 +1088,13 @@
       "archive_capture": {
         "timestamp": "20141030162531",
         "digest": "SWCNWHGVG5K2PNHSQNWTRLEFBB5GWH4E",
-        "index_url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "index_url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Fsoftware%2Fandroid%2Facr%2FSonosAndroidController512.apk&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aapk%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
         "original_url": "http://update.sonos.com:80/software/android/acr/SonosAndroidController512.apk"
       },
       "wayback_timestamp": "20141030162531",
       "wayback_digest": "SWCNWHGVG5K2PNHSQNWTRLEFBB5GWH4E",
       "reason": "APKSignatureVerificationFailed",
-      "checked_at": "2026-12-24T23:28:50.854672+00:00"
+      "checked_at": "2027-01-01T00:37:08.852173+00:00"
     },
     {
       "url": "https://update.sonos.com/software/android/acr/SonosAndroidController512.apk",
@@ -10110,9 +10110,9 @@
         "inspection_revision": "e19954ae9fb807589fb5faba21f0827c11380fd4803b0052cfec5a287c4f3496"
       },
       "wayback:6d0eb2e383f7a0cecbcdf647bb76f1414d59a35152a5c76e07efcf739c74a4da": {
-        "checked_at": "2026-12-24T23:28:50.854672+00:00",
-        "consecutive_failures": 12,
-        "next_attempt_at": "2026-12-31T23:28:50.854672+00:00",
+        "checked_at": "2027-01-01T00:37:08.852173+00:00",
+        "consecutive_failures": 13,
+        "next_attempt_at": "2027-01-08T00:37:08.852173+00:00",
         "candidate": {
           "url": "https://update.sonos.com/software/android/acr/SonosAndroidController512.apk",
           "family": "legacy",
@@ -12560,5 +12560,5 @@
   "unpublished_captures": [],
   "last_job_kind": "source",
   "not_found_total": 15,
-  "discovery_error_total": 10
+  "discovery_error_total": 13
 }
