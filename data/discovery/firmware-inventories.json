@@ -10340,6 +10340,42 @@
             "ready_recipients": [],
             "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
           }
+        },
+        "36.4-41270-1-16": {
+          "status": "published",
+          "revision": {
+            "source_sha256": "19850418eebbace8eb01af26f9a1eb237c0bacc9f362ade60c444e789d75a953",
+            "ready_recipients": [
+              "fd88f2642a9c89a44747c7b4342cdb483fe1d437"
+            ],
+            "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+          }
+        },
+        "36.4-41270-1-17": {
+          "status": "published",
+          "revision": {
+            "source_sha256": "bd85cc7fcbc323352b2a492df66a163c2b728ede9c70eda785acc0e790d1accb",
+            "ready_recipients": [
+              "f2acc70d8db3ee388c534d99d4bff64d9dab8154"
+            ],
+            "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+          }
+        },
+        "36.4-41270-1-20": {
+          "status": "published",
+          "revision": {
+            "source_sha256": "1907d6caebeac8838d9bacc365d55c4a930e4a50255def2647637106acf696d5",
+            "ready_recipients": [],
+            "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+          }
+        },
+        "36.4-41270-1-22": {
+          "status": "published",
+          "revision": {
+            "source_sha256": "2a367934a6578cec6031fa22f7898b45310fd6bb5e55f6f9a41dd0c623ab16fe",
+            "ready_recipients": [],
+            "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+          }
         }
       },
       "captures": {
@@ -118202,9 +118238,193 @@
               "bytes": 3289232
             }
           }
+        },
+        "9ed0b0d9bc29813a0999936ab8b0dbbcc33564b55b2a150996d4953d9bdc49c2": {
+          "package_id": "36.4-41270-1-16",
+          "revision": {
+            "source_sha256": "19850418eebbace8eb01af26f9a1eb237c0bacc9f362ade60c444e789d75a953",
+            "ready_recipients": [
+              "fd88f2642a9c89a44747c7b4342cdb483fe1d437"
+            ],
+            "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+          },
+          "complete": true,
+          "analysis_errors": [],
+          "assets": {
+            "manifest": {
+              "sha256": "9ed0b0d9bc29813a0999936ab8b0dbbcc33564b55b2a150996d4953d9bdc49c2",
+              "bytes": 87321,
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-19850418eebbace8eb01af26f9a1eb237c0bacc9f362ade60c444e789d75a953-9ed0b0d9bc29813a0999936ab8b0dbbcc33564b55b2a150996d4953d9bdc49c2.json"
+            },
+            "bundle": {
+              "sha256": "70432f0fc2331fc2673c9bffb6f763d558a07e18509c75f7e7aa63ee17b6b007",
+              "bytes": 8669776,
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-19850418eebbace8eb01af26f9a1eb237c0bacc9f362ade60c444e789d75a953-70432f0fc2331fc2673c9bffb6f763d558a07e18509c75f7e7aa63ee17b6b007.tar.xz"
+            }
+          },
+          "status": "published",
+          "publications": {
+            "manifest": {
+              "status": "verified",
+              "repository": "BookCatKid/sonos-firmware-archive",
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-19850418eebbace8eb01af26f9a1eb237c0bacc9f362ade60c444e789d75a953-9ed0b0d9bc29813a0999936ab8b0dbbcc33564b55b2a150996d4953d9bdc49c2.json",
+              "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-36.4-41270/inventory-19850418eebbace8eb01af26f9a1eb237c0bacc9f362ade60c444e789d75a953-9ed0b0d9bc29813a0999936ab8b0dbbcc33564b55b2a150996d4953d9bdc49c2.json",
+              "sha256": "9ed0b0d9bc29813a0999936ab8b0dbbcc33564b55b2a150996d4953d9bdc49c2",
+              "bytes": 87321
+            },
+            "bundle": {
+              "status": "verified",
+              "repository": "BookCatKid/sonos-firmware-archive",
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-19850418eebbace8eb01af26f9a1eb237c0bacc9f362ade60c444e789d75a953-70432f0fc2331fc2673c9bffb6f763d558a07e18509c75f7e7aa63ee17b6b007.tar.xz",
+              "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-36.4-41270/inventory-19850418eebbace8eb01af26f9a1eb237c0bacc9f362ade60c444e789d75a953-70432f0fc2331fc2673c9bffb6f763d558a07e18509c75f7e7aa63ee17b6b007.tar.xz",
+              "sha256": "70432f0fc2331fc2673c9bffb6f763d558a07e18509c75f7e7aa63ee17b6b007",
+              "bytes": 8669776
+            }
+          }
+        },
+        "0cdb110487c51558e74ef42a306eafec9f38d8a74676cf4299ab572b392a7d34": {
+          "package_id": "36.4-41270-1-17",
+          "revision": {
+            "source_sha256": "bd85cc7fcbc323352b2a492df66a163c2b728ede9c70eda785acc0e790d1accb",
+            "ready_recipients": [
+              "f2acc70d8db3ee388c534d99d4bff64d9dab8154"
+            ],
+            "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+          },
+          "complete": true,
+          "analysis_errors": [],
+          "assets": {
+            "manifest": {
+              "sha256": "0cdb110487c51558e74ef42a306eafec9f38d8a74676cf4299ab572b392a7d34",
+              "bytes": 85916,
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-bd85cc7fcbc323352b2a492df66a163c2b728ede9c70eda785acc0e790d1accb-0cdb110487c51558e74ef42a306eafec9f38d8a74676cf4299ab572b392a7d34.json"
+            },
+            "bundle": {
+              "sha256": "91e1f7955bd34c4c81bd442465a8017227a7e8bde2b5abb6951e5211efe20661",
+              "bytes": 9287028,
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-bd85cc7fcbc323352b2a492df66a163c2b728ede9c70eda785acc0e790d1accb-91e1f7955bd34c4c81bd442465a8017227a7e8bde2b5abb6951e5211efe20661.tar.xz"
+            }
+          },
+          "status": "published",
+          "publications": {
+            "manifest": {
+              "status": "verified",
+              "repository": "BookCatKid/sonos-firmware-archive",
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-bd85cc7fcbc323352b2a492df66a163c2b728ede9c70eda785acc0e790d1accb-0cdb110487c51558e74ef42a306eafec9f38d8a74676cf4299ab572b392a7d34.json",
+              "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-36.4-41270/inventory-bd85cc7fcbc323352b2a492df66a163c2b728ede9c70eda785acc0e790d1accb-0cdb110487c51558e74ef42a306eafec9f38d8a74676cf4299ab572b392a7d34.json",
+              "sha256": "0cdb110487c51558e74ef42a306eafec9f38d8a74676cf4299ab572b392a7d34",
+              "bytes": 85916
+            },
+            "bundle": {
+              "status": "verified",
+              "repository": "BookCatKid/sonos-firmware-archive",
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-bd85cc7fcbc323352b2a492df66a163c2b728ede9c70eda785acc0e790d1accb-91e1f7955bd34c4c81bd442465a8017227a7e8bde2b5abb6951e5211efe20661.tar.xz",
+              "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-36.4-41270/inventory-bd85cc7fcbc323352b2a492df66a163c2b728ede9c70eda785acc0e790d1accb-91e1f7955bd34c4c81bd442465a8017227a7e8bde2b5abb6951e5211efe20661.tar.xz",
+              "sha256": "91e1f7955bd34c4c81bd442465a8017227a7e8bde2b5abb6951e5211efe20661",
+              "bytes": 9287028
+            }
+          }
+        },
+        "e87c470a268c9db4e67633022c36211ee31903def22aab73eb444eb1eb436462": {
+          "package_id": "36.4-41270-1-20",
+          "revision": {
+            "source_sha256": "1907d6caebeac8838d9bacc365d55c4a930e4a50255def2647637106acf696d5",
+            "ready_recipients": [],
+            "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+          },
+          "complete": false,
+          "analysis_errors": [],
+          "assets": {
+            "manifest": {
+              "sha256": "e87c470a268c9db4e67633022c36211ee31903def22aab73eb444eb1eb436462",
+              "bytes": 8375,
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-1907d6caebeac8838d9bacc365d55c4a930e4a50255def2647637106acf696d5-e87c470a268c9db4e67633022c36211ee31903def22aab73eb444eb1eb436462.json"
+            },
+            "bundle": {
+              "sha256": "023e093f5854870f37468d406ddc36e6bd13b3a8318511206f9acf1c90a9d166",
+              "bytes": 3298848,
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-1907d6caebeac8838d9bacc365d55c4a930e4a50255def2647637106acf696d5-023e093f5854870f37468d406ddc36e6bd13b3a8318511206f9acf1c90a9d166.tar.xz"
+            }
+          },
+          "status": "published",
+          "publications": {
+            "manifest": {
+              "status": "verified",
+              "repository": "BookCatKid/sonos-firmware-archive",
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-1907d6caebeac8838d9bacc365d55c4a930e4a50255def2647637106acf696d5-e87c470a268c9db4e67633022c36211ee31903def22aab73eb444eb1eb436462.json",
+              "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-36.4-41270/inventory-1907d6caebeac8838d9bacc365d55c4a930e4a50255def2647637106acf696d5-e87c470a268c9db4e67633022c36211ee31903def22aab73eb444eb1eb436462.json",
+              "sha256": "e87c470a268c9db4e67633022c36211ee31903def22aab73eb444eb1eb436462",
+              "bytes": 8375
+            },
+            "bundle": {
+              "status": "verified",
+              "repository": "BookCatKid/sonos-firmware-archive",
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-1907d6caebeac8838d9bacc365d55c4a930e4a50255def2647637106acf696d5-023e093f5854870f37468d406ddc36e6bd13b3a8318511206f9acf1c90a9d166.tar.xz",
+              "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-36.4-41270/inventory-1907d6caebeac8838d9bacc365d55c4a930e4a50255def2647637106acf696d5-023e093f5854870f37468d406ddc36e6bd13b3a8318511206f9acf1c90a9d166.tar.xz",
+              "sha256": "023e093f5854870f37468d406ddc36e6bd13b3a8318511206f9acf1c90a9d166",
+              "bytes": 3298848
+            }
+          }
+        },
+        "739757d83d7f4e24482674e78df50a77bceab4855aa95b6e92057beb6e67216d": {
+          "package_id": "36.4-41270-1-22",
+          "revision": {
+            "source_sha256": "2a367934a6578cec6031fa22f7898b45310fd6bb5e55f6f9a41dd0c623ab16fe",
+            "ready_recipients": [],
+            "decoder_revision": "f2336aa4fa64f0070c6b6052e6cad1e9a07088a2d0e4bd665c6427d92615ae1e"
+          },
+          "complete": false,
+          "analysis_errors": [],
+          "assets": {
+            "manifest": {
+              "sha256": "739757d83d7f4e24482674e78df50a77bceab4855aa95b6e92057beb6e67216d",
+              "bytes": 8365,
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-2a367934a6578cec6031fa22f7898b45310fd6bb5e55f6f9a41dd0c623ab16fe-739757d83d7f4e24482674e78df50a77bceab4855aa95b6e92057beb6e67216d.json"
+            },
+            "bundle": {
+              "sha256": "e165d9f0fdc97193c23d6addab2e107f1f9f3b540141f4397ac5e0ac7aacc888",
+              "bytes": 3305536,
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-2a367934a6578cec6031fa22f7898b45310fd6bb5e55f6f9a41dd0c623ab16fe-e165d9f0fdc97193c23d6addab2e107f1f9f3b540141f4397ac5e0ac7aacc888.tar.xz"
+            }
+          },
+          "status": "published",
+          "publications": {
+            "manifest": {
+              "status": "verified",
+              "repository": "BookCatKid/sonos-firmware-archive",
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-2a367934a6578cec6031fa22f7898b45310fd6bb5e55f6f9a41dd0c623ab16fe-739757d83d7f4e24482674e78df50a77bceab4855aa95b6e92057beb6e67216d.json",
+              "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-36.4-41270/inventory-2a367934a6578cec6031fa22f7898b45310fd6bb5e55f6f9a41dd0c623ab16fe-739757d83d7f4e24482674e78df50a77bceab4855aa95b6e92057beb6e67216d.json",
+              "sha256": "739757d83d7f4e24482674e78df50a77bceab4855aa95b6e92057beb6e67216d",
+              "bytes": 8365
+            },
+            "bundle": {
+              "status": "verified",
+              "repository": "BookCatKid/sonos-firmware-archive",
+              "release_tag": "firmware-36.4-41270",
+              "release_asset": "inventory-2a367934a6578cec6031fa22f7898b45310fd6bb5e55f6f9a41dd0c623ab16fe-e165d9f0fdc97193c23d6addab2e107f1f9f3b540141f4397ac5e0ac7aacc888.tar.xz",
+              "release_url": "https://github.com/BookCatKid/sonos-firmware-archive/releases/download/firmware-36.4-41270/inventory-2a367934a6578cec6031fa22f7898b45310fd6bb5e55f6f9a41dd0c623ab16fe-e165d9f0fdc97193c23d6addab2e107f1f9f3b540141f4397ac5e0ac7aacc888.tar.xz",
+              "sha256": "e165d9f0fdc97193c23d6addab2e107f1f9f3b540141f4397ac5e0ac7aacc888",
+              "bytes": 3305536
+            }
+          }
         }
       },
-      "queue_sequence": 2244,
+      "queue_sequence": 2248,
       "compatible_decoder_revisions": {
         "517f94c1e294ebdd4b2d6febb823d55bcf9b4310c854fa9dc091bddf76a309e9": [
           "9981ddcc7ea48e12b731cac5aa6c79c2534e4c9c86c5bb96a4dc35551a8651d6"
