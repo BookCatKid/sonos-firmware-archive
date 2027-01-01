@@ -5417,57 +5417,150 @@
       "consecutive_failures": 26,
       "next_attempt_at": "2027-01-01T18:47:56.648469+00:00"
     },
-    "update-software.sonos.com": {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "<urlopen error [Errno 111] Connection refused>",
+    "update-stage.sonos.com": {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "The read operation timed out",
       "http_status": null,
-      "checked_at": "2027-01-01T00:39:17.775146+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2027-01-01T04:39:17.775146+00:00"
-    },
-    "update-firmware.sonos.com": {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "<urlopen error [Errno 111] Connection refused>",
-      "http_status": null,
-      "checked_at": "2026-12-31T18:49:05.843319+00:00",
+      "checked_at": "2027-01-01T08:28:57.384002+00:00",
       "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-31T19:49:05.843319+00:00"
+      "next_attempt_at": "2027-01-01T09:28:57.384002+00:00"
+    },
+    "update-test.sonos.com": {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-test.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "The read operation timed out",
+      "http_status": null,
+      "checked_at": "2027-01-01T08:29:42.490879+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2027-01-01T09:29:42.490879+00:00"
     }
   },
-  "index_retry": {
-    "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-    "error": "<urlopen error [Errno 111] Connection refused>",
-    "http_status": null,
-    "checked_at": "2027-01-01T00:39:17.775146+00:00",
-    "consecutive_failures": 3,
-    "next_attempt_at": "2027-01-01T04:39:17.775146+00:00"
-  },
+  "index_retry": {},
   "completed_hosts": [
-    "update-stage.sonos.com",
-    "update-test.sonos.com",
+    "update-firmware.sonos.com",
+    "update-software.sonos.com",
     "update.sonos.com"
   ],
   "pending_hosts": [
     "sonos.com",
-    "update-firmware.sonos.com",
-    "update-software.sonos.com",
+    "update-stage.sonos.com",
+    "update-test.sonos.com",
     "www.sonos.com"
   ],
   "status": "partial",
   "observations": [
     {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
-      "more_pages": false
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-test.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "records": 0,
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 14,
       "more_pages": false
     },
     {
       "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
       "records": 43,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 253,
+      "more_pages": false
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2026-51-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
+      "records": 0,
+      "more_pages": true
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FDev%2F80.1-56190-v16.3.3-2rZ4DF8eqv-RC-2%2F80.1-56190-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FDev%2F80.1-56190-v16.3.3-2rZ4DF8eqv-RC-2%2F80.1-56190-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F81.1-58074-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F81.1-58074-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F81.1-58074-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F81.1-58074-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FR3MV5bKh64%2FSonos_81.1-58074.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FR3MV5bKh64%2FSonos_81.1-58074.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 2,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F81.1-58210-v16.4.4-mXM1doJeKr-GA-2%2F81.1-58210-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F81.1-58210-v16.4.4-mXM1doJeKr-GA-2%2F81.1-58210-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F81.1-58210-v16.4.4-mXM1doJeKr-GA-2%2F81.1-58210-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F81.1-58210-v16.4.4-mXM1doJeKr-GA-2%2F81.1-58210-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F82.2-59204-v16.5-tNGSLOBaIg-GA-1%2F82.2-59204-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F82.2-59204-v16.5-tNGSLOBaIg-GA-1%2F82.2-59204-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F82.2-59204-v16.5-tNGSLOBaIg-GA-1%2F82.2-59204-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F82.2-59204-v16.5-tNGSLOBaIg-GA-1%2F82.2-59204-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FtNGSLOBaIg%2FSonos_82.2-59204.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FtNGSLOBaIg%2FSonos_82.2-59204.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 5,
+      "more_pages": false
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F82.3-60160-v16.5.1-BMh6lQokUO-GA-1%2F82.3-60160-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "records": 0,
       "more_pages": false
     }
   ],
@@ -5489,31 +5582,31 @@
       "next_attempt_at": "2027-01-01T18:47:56.648469+00:00"
     },
     {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "<urlopen error [Errno 111] Connection refused>",
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "The read operation timed out",
       "http_status": null,
-      "checked_at": "2027-01-01T00:39:17.775146+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2027-01-01T04:39:17.775146+00:00"
-    },
-    {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "<urlopen error [Errno 111] Connection refused>",
-      "http_status": null,
-      "checked_at": "2026-12-31T18:49:05.843319+00:00",
+      "checked_at": "2027-01-01T08:28:57.384002+00:00",
       "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-31T19:49:05.843319+00:00"
+      "next_attempt_at": "2027-01-01T09:28:57.384002+00:00"
     },
     {
-      "next_page": 4,
+      "url": "https://web.archive.org/cdx/search/cdx?url=update-test.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "error": "The read operation timed out",
+      "http_status": null,
+      "checked_at": "2027-01-01T08:29:42.490879+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2027-01-01T09:29:42.490879+00:00"
+    },
+    {
+      "next_page": 5,
       "pages": 11,
       "status": "failed",
-      "checked_at": "2027-01-01T00:39:47.999004+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2027-01-01T04:39:47.999004+00:00",
-      "error": "HTTP Error 504: Gateway Time-out",
+      "checked_at": "2027-01-01T08:31:05.709310+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2027-01-01T09:31:05.709310+00:00",
+      "error": "HTTP Error 400: Bad Request",
       "url": "https://index.commoncrawl.org/CC-MAIN-2026-51-index",
-      "http_status": 504
+      "http_status": 400
     },
     {
       "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FyNhAXS5QQR%2FSonos_57.22-67080.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -6092,14 +6185,6 @@
       "next_attempt_at": "2026-12-06T21:53:19.113778+00:00"
     },
     {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F82.2-59204-v16.5-tNGSLOBaIg-GA-1%2F82.2-59204-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "<urlopen error [Errno 111] Connection refused>",
-      "http_status": null,
-      "checked_at": "2026-12-08T06:11:50.827344+00:00",
-      "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-08T07:11:50.827344+00:00"
-    },
-    {
       "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F90.0-67171-v17.2-ZethjbGivZ-GA-1%2F90.0-67171-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
       "error": "<urlopen error timed out>",
       "http_status": null,
@@ -6140,12 +6225,12 @@
       "next_attempt_at": "2026-12-14T06:53:59.500390+00:00"
     },
     {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F81.1-58074-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F82.3-60160-v16.5.1-BMh6lQokUO-GA-1%2F82.3-60160-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
       "error": "<urlopen error [Errno 111] Connection refused>",
       "http_status": null,
-      "checked_at": "2026-12-22T01:31:42.929016+00:00",
+      "checked_at": "2027-01-01T08:31:15.460508+00:00",
       "consecutive_failures": 1,
-      "next_attempt_at": "2026-12-22T02:31:42.929016+00:00"
+      "next_attempt_at": "2027-01-01T09:31:15.460508+00:00"
     }
   ],
   "wayback": {
@@ -6194,57 +6279,50 @@
         "consecutive_failures": 26,
         "next_attempt_at": "2027-01-01T18:47:56.648469+00:00"
       },
-      "update-software.sonos.com": {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "<urlopen error [Errno 111] Connection refused>",
+      "update-stage.sonos.com": {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "error": "The read operation timed out",
         "http_status": null,
-        "checked_at": "2027-01-01T00:39:17.775146+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2027-01-01T04:39:17.775146+00:00"
-      },
-      "update-firmware.sonos.com": {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "<urlopen error [Errno 111] Connection refused>",
-        "http_status": null,
-        "checked_at": "2026-12-31T18:49:05.843319+00:00",
+        "checked_at": "2027-01-01T08:28:57.384002+00:00",
         "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-31T19:49:05.843319+00:00"
+        "next_attempt_at": "2027-01-01T09:28:57.384002+00:00"
+      },
+      "update-test.sonos.com": {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-test.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "error": "The read operation timed out",
+        "http_status": null,
+        "checked_at": "2027-01-01T08:29:42.490879+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2027-01-01T09:29:42.490879+00:00"
       }
     },
-    "index_retry": {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-      "error": "<urlopen error [Errno 111] Connection refused>",
-      "http_status": null,
-      "checked_at": "2027-01-01T00:39:17.775146+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2027-01-01T04:39:17.775146+00:00"
-    },
+    "index_retry": {},
     "completed_hosts": [
-      "update-stage.sonos.com",
-      "update-test.sonos.com",
+      "update-firmware.sonos.com",
+      "update-software.sonos.com",
       "update.sonos.com"
     ],
     "pending_hosts": [
       "sonos.com",
-      "update-firmware.sonos.com",
-      "update-software.sonos.com",
+      "update-stage.sonos.com",
+      "update-test.sonos.com",
       "www.sonos.com"
     ],
     "status": "partial",
     "observations": [
       {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
-        "more_pages": false
-      },
-      {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-test.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "records": 0,
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 14,
         "more_pages": false
       },
       {
         "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
         "records": 43,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 253,
         "more_pages": false
       }
     ],
@@ -6266,20 +6344,20 @@
         "next_attempt_at": "2027-01-01T18:47:56.648469+00:00"
       },
       {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "<urlopen error [Errno 111] Connection refused>",
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-stage.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "error": "The read operation timed out",
         "http_status": null,
-        "checked_at": "2027-01-01T00:39:17.775146+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2027-01-01T04:39:17.775146+00:00"
+        "checked_at": "2027-01-01T08:28:57.384002+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2027-01-01T09:28:57.384002+00:00"
       },
       {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "<urlopen error [Errno 111] Connection refused>",
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-test.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "error": "The read operation timed out",
         "http_status": null,
-        "checked_at": "2026-12-31T18:49:05.843319+00:00",
+        "checked_at": "2027-01-01T08:29:42.490879+00:00",
         "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-31T19:49:05.843319+00:00"
+        "next_attempt_at": "2027-01-01T09:29:42.490879+00:00"
       }
     ]
   },
@@ -6418,9 +6496,9 @@
       "https://index.commoncrawl.org/CC-MAIN-2026-51-index": "CC-MAIN-2026-51"
     },
     "registry": {
-      "checked_at": "2026-12-25T06:06:11.619846+00:00",
+      "checked_at": "2027-01-01T08:30:16.696338+00:00",
       "consecutive_failures": 0,
-      "next_attempt_at": "2027-01-01T06:06:11.619846+00:00"
+      "next_attempt_at": "2027-01-08T08:30:16.696338+00:00"
     },
     "queries": {
       "https://index.commoncrawl.org/CC-MAIN-2026-47-index|sonos.com/": {
@@ -12700,15 +12778,15 @@
         "consecutive_failures": 0
       },
       "https://index.commoncrawl.org/CC-MAIN-2026-51-index|sonos.com/": {
-        "next_page": 4,
+        "next_page": 5,
         "pages": 11,
         "status": "failed",
-        "checked_at": "2027-01-01T00:39:47.999004+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2027-01-01T04:39:47.999004+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2027-01-01T08:31:05.709310+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2027-01-01T09:31:05.709310+00:00",
+        "error": "HTTP Error 400: Bad Request",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-51-index",
-        "http_status": 504
+        "http_status": 400
       },
       "https://index.commoncrawl.org/CC-MAIN-2026-51-index|update-firmware.sonos.com/": {
         "next_page": 1,
@@ -12769,18 +12847,24 @@
     },
     "errors": [
       {
-        "next_page": 4,
+        "next_page": 5,
         "pages": 11,
         "status": "failed",
-        "checked_at": "2027-01-01T00:39:47.999004+00:00",
-        "consecutive_failures": 3,
-        "next_attempt_at": "2027-01-01T04:39:47.999004+00:00",
-        "error": "HTTP Error 504: Gateway Time-out",
+        "checked_at": "2027-01-01T08:31:05.709310+00:00",
+        "consecutive_failures": 1,
+        "next_attempt_at": "2027-01-01T09:31:05.709310+00:00",
+        "error": "HTTP Error 400: Bad Request",
         "url": "https://index.commoncrawl.org/CC-MAIN-2026-51-index",
-        "http_status": 504
+        "http_status": 400
       }
     ],
-    "observations": [],
+    "observations": [
+      {
+        "url": "https://index.commoncrawl.org/CC-MAIN-2026-51-index?url=sonos.com%2F&matchType=domain&output=json&filter=%3Dstatus%3A200&filter=~url%3A%28%3Fi%29.%2A%5B.%5D%28exe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&page=4",
+        "records": 0,
+        "more_pages": true
+      }
+    ],
     "pending_queries": 1,
     "status": "partial"
   },
@@ -12919,9 +13003,9 @@
       "https://index.commoncrawl.org/CC-MAIN-2026-51-index": "CC-MAIN-2026-51"
     },
     "registry": {
-      "checked_at": "2026-12-25T06:06:11.619846+00:00",
+      "checked_at": "2027-01-01T08:30:16.696338+00:00",
       "consecutive_failures": 0,
-      "next_attempt_at": "2027-01-01T06:06:11.619846+00:00"
+      "next_attempt_at": "2027-01-08T08:30:16.696338+00:00"
     },
     "queries": {
       "https://index.commoncrawl.org/CC-MAIN-2026-47-index|update-software.sonos.com/software/mac/mdcr/": {
@@ -16303,15 +16387,21 @@
       "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-3.exe": "194f551f04e11132f8bb4debdb68dd56a582a06083d7ef8a1c0abfadfcbd24a1",
       "https://update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-3.exe": "8c286032b4f7c392732648d5fc054dd15117339e91db0be0c50287ee3265467f",
       "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-4.dmg": "e1c6a9bc2e6250256ef257318124f8904a9eb45fce67efca30d9c1e11b849034",
+      "https://update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-4.dmg": "408a1afd1ded0f849512268c79db8975deef54c15b74fd44ee04dfb5d95bc7df",
       "https://update-software.sonos.com/software/R3MV5bKh64/Sonos_81.1-58074.dmg": "c1ca99bb502865579e78ea0771bc911830bfa6e50562f1cd0dd152b148b2a450",
       "https://update-software.sonos.com/software/R3MV5bKh64/Sonos_81.1-58074.exe": "1a67a6455fbb45a7393f8763d82414dab197da41f50281afedabfee643a56b63",
       "https://update-firmware.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-3.exe": "d863ca34a8f44772d4d8f873e39f3c22fd4b2313acbe051e5f0698827115e12c",
+      "https://update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-3.exe": "25852ae2edc71e3082371a757504860c54b4e027b4c7df5a0019b947504957bc",
       "https://update-firmware.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-4.dmg": "e7e9c3b453602e3563341041d263db1f079661e526f89946da87d02151660e9d",
+      "https://update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-4.dmg": "07e94e7a02b56559bb6e265a7308c51448597d4ee3fc86783a9b446d7f14bbca",
       "https://update-firmware.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-3.exe": "0ea573ab2cd7ec1e1c5a262a383c1a3ff06c1bc7e81c3a05546380454892cde9",
+      "https://update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-3.exe": "d469507e8024997d6119d4ac5654a176471891ec5e53d5462079722ee53383c9",
       "https://update-firmware.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg": "b04a0be9f94defaf151a8dc6526b4693f5fb8efbcc44030dc667e9bb32ea7688",
+      "https://update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg": "c0a95662b87803bc2382ccd156aaa15217fd48791a3ccb11c6967b1cb87248fc",
       "https://update-software.sonos.com/software/tNGSLOBaIg/Sonos_82.2-59204.dmg": "f177d4d5a0210fd9084f834268731c899ef7e5764c112a897bc46bc397acea9f",
       "https://update-software.sonos.com/software/tNGSLOBaIg/Sonos_82.2-59204.exe": "c981e056381b0a2b6649a1f802b5350128a2d814837e155a34ab5ad136947db5",
       "https://update-firmware.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-3.exe": "c4171a318ee3c57d0dd5c4e827d69ffc1d48526a1fc5b4b325320e7c6eef58d7",
+      "https://update.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-3.exe": "07fd7fdf7f67dfcb78f445bd4b0c620b351422c64548ea2484ba488100f2b9e6",
       "https://update-firmware.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-4.dmg": "b368ad454691560083abc56b82b074438ccc3a31fd4528a4975d9494f70a8e26",
       "https://update-software.sonos.com/software/BMh6lQokUO/Sonos_82.3-60160.dmg": "9bac86707ea1346beddc09c013fe100497eab95f002aae183ab6e3da7fab78b6",
       "https://update-software.sonos.com/software/BMh6lQokUO/Sonos_82.3-60160.exe": "eddfb75192831c63defd6ad74f8fd155a0d215ebfecb74df8302dc7cdd912d1e",
@@ -16532,15 +16622,21 @@
       "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-3.exe": "update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-3.exe",
       "https://update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-3.exe": "update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-3.exe",
       "https://update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-4.dmg": "update-firmware.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-4.dmg",
+      "https://update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-4.dmg": "update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-4.dmg",
       "https://update-software.sonos.com/software/R3MV5bKh64/Sonos_81.1-58074.dmg": "update-software.sonos.com/software/R3MV5bKh64/Sonos_81.1-58074.dmg",
       "https://update-software.sonos.com/software/R3MV5bKh64/Sonos_81.1-58074.exe": "update-software.sonos.com/software/R3MV5bKh64/Sonos_81.1-58074.exe",
       "https://update-firmware.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-3.exe": "update-firmware.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-3.exe",
+      "https://update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-3.exe": "update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-3.exe",
       "https://update-firmware.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-4.dmg": "update-firmware.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-4.dmg",
+      "https://update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-4.dmg": "update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-4.dmg",
       "https://update-firmware.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-3.exe": "update-firmware.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-3.exe",
+      "https://update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-3.exe": "update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-3.exe",
       "https://update-firmware.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg": "update-firmware.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg",
+      "https://update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg": "update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg",
       "https://update-software.sonos.com/software/tNGSLOBaIg/Sonos_82.2-59204.dmg": "update-software.sonos.com/software/tNGSLOBaIg/Sonos_82.2-59204.dmg",
       "https://update-software.sonos.com/software/tNGSLOBaIg/Sonos_82.2-59204.exe": "update-software.sonos.com/software/tNGSLOBaIg/Sonos_82.2-59204.exe",
       "https://update-firmware.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-3.exe": "update-firmware.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-3.exe",
+      "https://update.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-3.exe": "update.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-3.exe",
       "https://update-firmware.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-4.dmg": "update-firmware.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-4.dmg",
       "https://update-software.sonos.com/software/BMh6lQokUO/Sonos_82.3-60160.dmg": "update-software.sonos.com/software/BMh6lQokUO/Sonos_82.3-60160.dmg",
       "https://update-software.sonos.com/software/BMh6lQokUO/Sonos_82.3-60160.exe": "update-software.sonos.com/software/BMh6lQokUO/Sonos_82.3-60160.exe",
@@ -16872,9 +16968,16 @@
       "https://update.sonos.com/firmware/Prod/80.1-55014-v16.3-xqkmivn9QB-GA-1/80.1-55014-1-3.exe": null,
       "https://update.sonos.com/firmware/Prod/80.1-55014-v16.3-xqkmivn9QB-GA-1/80.1-55014-1-4.dmg": null,
       "https://update.sonos.com/firmware/Dev/80.1-56190-v16.3.3-2rZ4DF8eqv-RC-2/80.1-56190-1-3.exe": null,
-      "https://update.sonos.com/firmware/Dev/80.1-56190-v16.3.3-2rZ4DF8eqv-RC-2/80.1-56190-1-4.dmg": null
+      "https://update.sonos.com/firmware/Dev/80.1-56190-v16.3.3-2rZ4DF8eqv-RC-2/80.1-56190-1-4.dmg": null,
+      "https://update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-3.exe": null,
+      "https://update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-4.dmg": null,
+      "https://update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-3.exe": null,
+      "https://update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-4.dmg": null,
+      "https://update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-3.exe": null,
+      "https://update-firmware.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg": null,
+      "https://update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg": null
     },
-    "next_host": 195,
+    "next_host": 215,
     "retries": {
       "https://update-software.sonos.com/software/yNhAXS5QQR/Sonos_57.22-67080.dmg": {
         "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FyNhAXS5QQR%2FSonos_57.22-67080.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -17452,14 +17555,6 @@
         "consecutive_failures": 1,
         "next_attempt_at": "2026-12-06T21:53:19.113778+00:00"
       },
-      "https://update-firmware.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg": {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F82.2-59204-v16.5-tNGSLOBaIg-GA-1%2F82.2-59204-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "<urlopen error [Errno 111] Connection refused>",
-        "http_status": null,
-        "checked_at": "2026-12-08T06:11:50.827344+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-08T07:11:50.827344+00:00"
-      },
       "https://update-firmware.sonos.com/firmware/Prod/90.0-67171-v17.2-ZethjbGivZ-GA-1/90.0-67171-1-3.exe": {
         "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F90.0-67171-v17.2-ZethjbGivZ-GA-1%2F90.0-67171-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
         "error": "<urlopen error timed out>",
@@ -17500,22 +17595,22 @@
         "consecutive_failures": 1,
         "next_attempt_at": "2026-12-14T06:53:59.500390+00:00"
       },
-      "https://update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-3.exe": {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F81.1-58074-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "https://update.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-3.exe": {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F82.3-60160-v16.5.1-BMh6lQokUO-GA-1%2F82.3-60160-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
         "error": "<urlopen error [Errno 111] Connection refused>",
         "http_status": null,
-        "checked_at": "2026-12-22T01:31:42.929016+00:00",
+        "checked_at": "2027-01-01T08:31:15.460508+00:00",
         "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-22T02:31:42.929016+00:00"
+        "next_attempt_at": "2027-01-01T09:31:15.460508+00:00"
       }
     },
     "index_retry": {
-      "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2F&matchType=domain&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+      "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F82.3-60160-v16.5.1-BMh6lQokUO-GA-1%2F82.3-60160-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
       "error": "<urlopen error [Errno 111] Connection refused>",
       "http_status": null,
-      "checked_at": "2027-01-01T00:39:17.775146+00:00",
-      "consecutive_failures": 3,
-      "next_attempt_at": "2027-01-01T04:39:17.775146+00:00"
+      "checked_at": "2027-01-01T08:31:15.460508+00:00",
+      "consecutive_failures": 1,
+      "next_attempt_at": "2027-01-01T09:31:15.460508+00:00"
     },
     "completed_hosts": [
       "https://update-firmware.sonos.com/firmware/Dev/80.1-56190-v16.3.3-2rZ4DF8eqv-RC-2/80.1-56190-1-3.exe",
@@ -17549,6 +17644,7 @@
       "https://update-firmware.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-3.exe",
       "https://update-firmware.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-4.dmg",
       "https://update-firmware.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-3.exe",
+      "https://update-firmware.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg",
       "https://update-firmware.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-3.exe",
       "https://update-firmware.sonos.com/firmware/Prod/82.3-60160-v16.5.1-BMh6lQokUO-GA-1/82.3-60160-1-4.dmg",
       "https://update-firmware.sonos.com/firmware/Prod/90.0-67300-v17.2.1-Lp7WoQPkxr-RC-1/90.0-67300-1-3.exe",
@@ -17640,6 +17736,12 @@
       "https://update.sonos.com/firmware/Prod/79.0-52294-v16.2-nAtvycichO-GA-1/79.0-52294-1-4.dmg",
       "https://update.sonos.com/firmware/Prod/80.1-55014-v16.3-xqkmivn9QB-GA-1/80.1-55014-1-3.exe",
       "https://update.sonos.com/firmware/Prod/80.1-55014-v16.3-xqkmivn9QB-GA-1/80.1-55014-1-4.dmg",
+      "https://update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-3.exe",
+      "https://update.sonos.com/firmware/Prod/81.1-58074-v16.4.2-R3MV5bKh64-GA-1/81.1-58074-1-4.dmg",
+      "https://update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-3.exe",
+      "https://update.sonos.com/firmware/Prod/81.1-58210-v16.4.4-mXM1doJeKr-GA-2/81.1-58210-1-4.dmg",
+      "https://update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-3.exe",
+      "https://update.sonos.com/firmware/Prod/82.2-59204-v16.5-tNGSLOBaIg-GA-1/82.2-59204-1-4.dmg",
       "https://update.sonos.com/software/7GphjB3HVD/Sonos_90.0-81181.dmg",
       "https://update.sonos.com/software/mac/mdc/SonosDesktopController.dmg",
       "https://update.sonos.com/software/mac/mdcr/SonosDesktopController100.dmg",
@@ -17668,7 +17770,103 @@
       "https://update.sonos.com/software/pc/dcr/SonosDesktopController811.exe"
     ],
     "status": "partial",
-    "observations": [],
+    "observations": [
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FDev%2F80.1-56190-v16.3.3-2rZ4DF8eqv-RC-2%2F80.1-56190-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FDev%2F80.1-56190-v16.3.3-2rZ4DF8eqv-RC-2%2F80.1-56190-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F81.1-58074-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F81.1-58074-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F81.1-58074-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F81.1-58074-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FR3MV5bKh64%2FSonos_81.1-58074.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FR3MV5bKh64%2FSonos_81.1-58074.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 2,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F81.1-58210-v16.4.4-mXM1doJeKr-GA-2%2F81.1-58210-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F81.1-58210-v16.4.4-mXM1doJeKr-GA-2%2F81.1-58210-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F81.1-58210-v16.4.4-mXM1doJeKr-GA-2%2F81.1-58210-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F81.1-58210-v16.4.4-mXM1doJeKr-GA-2%2F81.1-58210-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F82.2-59204-v16.5-tNGSLOBaIg-GA-1%2F82.2-59204-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F82.2-59204-v16.5-tNGSLOBaIg-GA-1%2F82.2-59204-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F82.2-59204-v16.5-tNGSLOBaIg-GA-1%2F82.2-59204-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F82.2-59204-v16.5-tNGSLOBaIg-GA-1%2F82.2-59204-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FtNGSLOBaIg%2FSonos_82.2-59204.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FtNGSLOBaIg%2FSonos_82.2-59204.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 5,
+        "more_pages": false
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F82.3-60160-v16.5.1-BMh6lQokUO-GA-1%2F82.3-60160-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "records": 0,
+        "more_pages": false
+      }
+    ],
     "errors": [
       {
         "url": "https://web.archive.org/cdx/search/cdx?url=update-software.sonos.com%2Fsoftware%2FyNhAXS5QQR%2FSonos_57.22-67080.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
@@ -18247,14 +18445,6 @@
         "next_attempt_at": "2026-12-06T21:53:19.113778+00:00"
       },
       {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F82.2-59204-v16.5-tNGSLOBaIg-GA-1%2F82.2-59204-1-4.dmg&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
-        "error": "<urlopen error [Errno 111] Connection refused>",
-        "http_status": null,
-        "checked_at": "2026-12-08T06:11:50.827344+00:00",
-        "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-08T07:11:50.827344+00:00"
-      },
-      {
         "url": "https://web.archive.org/cdx/search/cdx?url=update-firmware.sonos.com%2Ffirmware%2FProd%2F90.0-67171-v17.2-ZethjbGivZ-GA-1%2F90.0-67171-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
         "error": "<urlopen error timed out>",
         "http_status": null,
@@ -18295,14 +18485,14 @@
         "next_attempt_at": "2026-12-14T06:53:59.500390+00:00"
       },
       {
-        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F81.1-58074-v16.4.2-R3MV5bKh64-GA-1%2F81.1-58074-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
+        "url": "https://web.archive.org/cdx/search/cdx?url=update.sonos.com%2Ffirmware%2FProd%2F82.3-60160-v16.5.1-BMh6lQokUO-GA-1%2F82.3-60160-1-3.exe&matchType=exact&output=json&gzip=false&fl=timestamp%2Coriginal%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A%5B.%5D%28%3Fi%3Aexe%7Cdmg%29%28%5B%3F%5D.%2A%29%3F%24&limit=500&showResumeKey=true",
         "error": "<urlopen error [Errno 111] Connection refused>",
         "http_status": null,
-        "checked_at": "2026-12-22T01:31:42.929016+00:00",
+        "checked_at": "2027-01-01T08:31:15.460508+00:00",
         "consecutive_failures": 1,
-        "next_attempt_at": "2026-12-22T02:31:42.929016+00:00"
+        "next_attempt_at": "2027-01-01T09:31:15.460508+00:00"
       }
     ],
-    "pending_host_count": 448
+    "pending_host_count": 441
   }
 }
