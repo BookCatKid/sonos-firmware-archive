@@ -172,7 +172,7 @@ def probe(candidate: Candidate, timeout: float = 20) -> dict:
             )
     except urllib.error.HTTPError as error:
         result.update(available=False, http_status=error.code, bytes=None)
-    except (urllib.error.URLError, TimeoutError, ValueError) as error:
+    except (urllib.error.URLError, ConnectionError, TimeoutError, ValueError) as error:
         result.update(available=False, http_status=None, bytes=None, error=str(error))
         if host := getattr(getattr(error, 'reason', error), 'tls_host', None):
             result['blocked_host'] = host
