@@ -3170,17 +3170,17 @@
       "url": "https://www.sonos.com/documents/gpl/19.4/gpl.html",
       "version": "19.4"
     },
-    "318.576": {
-      "checked_at": "2027-01-01T23:42:29.520242+00:00",
-      "consecutive_failures": 2,
+    "248.655": {
+      "checked_at": "2027-01-02T08:42:29.364798+00:00",
+      "consecutive_failures": 1,
       "evidence": [],
-      "http_status": 403,
-      "next_attempt_at": "2027-01-08T23:42:29.520242+00:00",
+      "http_status": 503,
+      "next_attempt_at": "2027-01-02T09:42:29.364798+00:00",
       "priority": 2,
-      "reason": "AccessDenied XML",
-      "state": "access-denied",
-      "url": "https://www.sonos.com/documents/gpl/318.576/gpl.html",
-      "version": "318.576"
+      "reason": "unexpected HTTP 503",
+      "state": "inconclusive",
+      "url": "https://www.sonos.com/documents/gpl/248.655/gpl.html",
+      "version": "248.655"
     },
     "6.4": {
       "checked_at": "2027-01-01T23:40:47.609144+00:00",
@@ -3404,17 +3404,29 @@
       "version": "9.3"
     }
   },
-  "checked_this_run": 5091,
-  "errors": [],
+  "checked_this_run": 3119,
+  "errors": [
+    {
+      "reason": "unexpected HTTP 503",
+      "state": "inconclusive",
+      "version": "248.655"
+    }
+  ],
   "exploration": {
-    "next_ordinal": 405693,
+    "next_ordinal": 408812,
     "next_saved": true,
     "policy": "continuing-numeric-frontier"
   },
   "pending_version_total": 0,
   "pending_versions": {},
   "schema_version": 1,
-  "source_backoff": {},
-  "status": "ok",
-  "updated": "2027-01-02T03:37:48+00:00"
+  "source_backoff": {
+    "checked_at": "2027-01-02T08:42:29.364844+00:00",
+    "consecutive_failures": 1,
+    "http_status": 503,
+    "next_attempt_at": "2027-01-02T09:42:29.364844+00:00",
+    "reason": "unexpected HTTP 503"
+  },
+  "status": "partial",
+  "updated": "2027-01-02T08:42:29+00:00"
 }
