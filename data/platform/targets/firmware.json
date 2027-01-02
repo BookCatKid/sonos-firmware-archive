@@ -2,15 +2,15 @@
   "schema_version": 1,
   "target": "firmware",
   "provider": "firmware",
-  "status": "partial",
+  "status": "failed",
   "executed": true,
-  "started_at": "2027-01-02T06:15:32.731695+00:00",
+  "started_at": "2027-01-02T14:29:30.613444+00:00",
   "steps": [
     {
       "name": "archive-historical-firmware",
       "status": "ok",
       "exit_code": 0,
-      "output_tail": "{\n  \"attempted\": 0,\n  \"preserved\": 0,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 7,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
+      "output_tail": "{\n  \"attempted\": 0,\n  \"preserved\": 0,\n  \"errors\": [],\n  \"pending\": 0,\n  \"manifests\": {\n    \"attempted\": 0,\n    \"preserved\": 0,\n    \"errors\": [],\n    \"pending\": 0\n  },\n  \"status\": \"ok\"\n}\n",
       "source_status": "ok"
     },
     {
@@ -22,19 +22,21 @@
     },
     {
       "name": "discover_firmware",
-      "status": "partial",
-      "exit_code": 0,
-      "output_tail": "manifests=177 candidates=5771 checked=3561 pending=277197\n",
-      "source_status": "partial"
+      "status": "failed",
+      "exit_code": 1,
+      "output_tail": "\"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/frontier.py\", line 389, in discover\n    return _discover(state, evidence, workers, stop, **sources)\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/frontier.py\", line 626, in _discover\n    graph = crawl_manifests(observed, initial, [], evidence, explore_channels=True, fetch=fetch,\n                            paused_hosts=blocked, seen=seen, after_request=after_manifest,\n                            deferred_urls=cooling_urls)\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/crawl.py\", line 304, in crawl_manifests\n    blocked_hosts.update(after_request(found.values(), frozenset(blocked_hosts)))\n                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/frontier.py\", line 613, in after_manifest\n    probe_next()\n    ~~~~~~~~~~^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/frontier.py\", line 581, in probe_next\n    check(candidates[url])\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/frontier.py\", line 561, in check\n    result = {**row, **(probe_fn or probe)(Candidate(**fields))}\n                       ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/discovery.py\", line 164, in probe\n    with open_advertised(request, advertised_by=candidate.advertised_by, timeout=timeout) as response:\n         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/source_urls.py\", line 172, in open_advertised\n    response = _OPENER.open(request, timeout=timeout)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 489, in open\n    response = self._open(req, data)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 506, in _open\n    result = self._call_chain(self.handle_open, protocol, protocol +\n                              '_open', req)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/src/sonos_firmware/source_urls.py\", line 124, in https_open\n    return self.do_open(_PublicHTTPSConnection, request, context=self._context)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 1335, in do_open\n    r = h.getresponse()\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/http/client.py\", line 1478, in getresponse\n    response.begin()\n    ~~~~~~~~~~~~~~^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/http/client.py\", line 343, in begin\n    version, status, reason = self._read_status()\n                              ~~~~~~~~~~~~~~~~~^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/http/client.py\", line 304, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/socket.py\", line 723, in readinto\n    return self._sock.recv_into(b)\n           ~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py\", line 1315, in recv_into\n    return self.read(nbytes, buffer)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py\", line 1149, in read\n    return self._sslobj.read(len, buffer)\n           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\nConnectionResetError: [Errno 104] Connection reset by peer\n",
+      "failure_kind": "exception",
+      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/firmware/discover_firmware.py', '--evidence-dir', '/home/runner/work/_temp/sonos-discovery-metadata/firmware/manifests', '--work-dir', '/home/runner/work/_temp/sonos-firmware-5pwj_jgj/publish', '--report', '/home/runner/work/_temp/sonos-firmware-5pwj_jgj/discovery.json', '--publish', '--repository', 'BookCatKid/sonos-firmware-archive', '--artifact-root', '{\"package_model\": 8, \"url\": \"https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fenway.upd\", \"refresh_hours\": 6}', '--artifact-root', '{\"package_model\": 12, \"url\": \"https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fillmore.upd\", \"refresh_hours\": 6}', '--artifact-root', '{\"package_model\": 17, \"url\": \"https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/connectx.upd\", \"refresh_hours\": 6}')' returned non-zero exit status 1."
     }
   ],
-  "errors": [],
-  "pending": [
+  "errors": [
     {
       "step": "discover_firmware",
-      "reason": "source reports incomplete work"
+      "kind": "exception",
+      "error": "Command '('/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '/home/runner/work/sonos-firmware-archive/sonos-firmware-archive/scripts/firmware/discover_firmware.py', '--evidence-dir', '/home/runner/work/_temp/sonos-discovery-metadata/firmware/manifests', '--work-dir', '/home/runner/work/_temp/sonos-firmware-5pwj_jgj/publish', '--report', '/home/runner/work/_temp/sonos-firmware-5pwj_jgj/discovery.json', '--publish', '--repository', 'BookCatKid/sonos-firmware-archive', '--artifact-root', '{\"package_model\": 8, \"url\": \"https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fenway.upd\", \"refresh_hours\": 6}', '--artifact-root', '{\"package_model\": 12, \"url\": \"https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/fillmore.upd\", \"refresh_hours\": 6}', '--artifact-root', '{\"package_model\": 17, \"url\": \"https://update-firmware.sonos.com/firmware/Prod/JFFS_Static_Link/connectx.upd\", \"refresh_hours\": 6}')' returned non-zero exit status 1."
     }
   ],
-  "finished_at": "2027-01-02T10:16:15.648961+00:00",
-  "next_due": "2027-01-02T11:16:15.648961+00:00"
+  "pending": [],
+  "finished_at": "2027-01-02T14:39:05.520796+00:00",
+  "next_due": "2027-01-02T15:39:05.520796+00:00"
 }
